@@ -87,6 +87,43 @@
   }
 }
 
+/* Precision drafting-table range slider matching Fragmenta NEXT */
+input[type="range"].miramenta-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type="range"].miramenta-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  cursor: pointer;
+  background: var(--rule-strong);
+}
+input[type="range"].miramenta-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: -6px;
+  background: var(--fg);
+  border: 2px solid var(--canvas);
+  box-shadow: 0 0 0 1px var(--fg);
+  cursor: pointer;
+}
+input[type="range"].miramenta-range::-moz-range-track {
+  height: 2px;
+  background: var(--rule-strong);
+}
+input[type="range"].miramenta-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--canvas);
+  box-shadow: 0 0 0 1px var(--fg);
+  cursor: pointer;
+}
+
 .font-serif-editorial {
   font-family: var(--serif);
 }

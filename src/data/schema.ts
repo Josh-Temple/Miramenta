@@ -55,7 +55,10 @@ export interface MiramentaEntry {
   diagramKey: DiagramKey;
   singleVariableAB: SingleVariableAB;
   promptVocabulary: PromptVocabulary;
-  mediaUrl?: string;
+  /** Optional external/R2 media URLs for real Before/After plates */
+  mediaType?: 'image' | 'video';
+  beforeMediaUrl?: string;
+  afterMediaUrl?: string;
   fragmentaLinks: SisterCrossLink[];
 }
 
