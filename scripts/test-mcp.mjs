@@ -38,23 +38,33 @@ assert.equal(init.result.serverInfo.name, 'miramenta-mcp');
 const list = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
 assert.equal(list.result.tools.length, 3);
 
-const search = await callMcp({
-  jsonrpc: '2.0',
-  id: 3,
-  method: 'tools/call',
-  params: { name: 'search_miramenta', arguments: { discipline: 'cinema' } },
-});
-const searchData = JSON.parse(search.result.content[0].text);
-assert.ok(searchData.count >= 2);
+for (const [discipline, minCount] of [
+  ['photography', 6],
+  ['painting', 6],
+  ['cinema', 6],
+  ['composition', 2],
+]) {
+  const search = await callMcp({
+    jsonrpc: '2.0',
+    id: 3,
+    method: 'tools/call',
+    params: { name: 'search_miramenta', arguments: { discipline } },
+  });
+  const searchData = JSON.parse(search.result.content[0].text);
+  assert.ok(
+    searchData.count >= minCount,
+    `Expected >= ${minCount} entries for ${discipline}, got ${searchData.count}`,
+  );
+}
 
 const spec = await callMcp({
   jsonrpc: '2.0',
   id: 4,
   method: 'tools/call',
-  params: { name: 'get_entry_spec', arguments: { id: 'CN-001' } },
+  params: { name: 'get_entry_spec', arguments: { id: 'CN-005' } },
 });
 const specData = JSON.parse(spec.result.content[0].text);
-assert.equal(specData.slug, 'dolly-in-vs-optical-zoom');
+assert.equal(specData.slug, 'camera-height-and-scale-cues');
 
 const composed = await callMcp({
   jsonrpc: '2.0',
@@ -63,14 +73,14 @@ const composed = await callMcp({
   params: {
     name: 'compose_visual_prompt',
     arguments: {
-      subject: 'fox shrine at dusk',
-      ids: ['CP-001', 'PH-002', 'CN-001'],
+      subject: 'giant bronze insect robot emerging behind a wooden shrine gate',
+      ids: ['CP-001', 'PH-003', 'PT-003', 'CN-005'],
       target: 'video',
     },
   },
 });
 const composedData = JSON.parse(composed.result.content[0].text);
-assert.deepEqual(composedData.appliedIds, ['CP-001', 'PH-002', 'CN-001']);
-assert.ok(composedData.prompt.includes('fox shrine at dusk'));
+assert.deepEqual(composedData.appliedIds, ['CP-001', 'PH-003', 'PT-003', 'CN-005']);
+assert.ok(composedData.prompt.includes('giant bronze insect robot'));
 
-console.log('[miramenta:test-mcp] OK — all 5 MCP assertions passed.');
+console.log('[miramenta:test-mcp] OK — all discipline counts & MCP assertions passed (20 entries).');

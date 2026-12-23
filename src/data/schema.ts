@@ -1,5 +1,27 @@
 export type DisciplineId = 'composition' | 'photography' | 'painting' | 'cinema';
 
+export type DiagramKey =
+  | 'rule-of-thirds'
+  | 'negative-space'
+  | 'focal-compression'
+  | 'rembrandt-lighting'
+  | 'rim-light'
+  | 'shutter-motion'
+  | 'high-vs-low-key'
+  | 'foreground-bokeh'
+  | 'chiaroscuro'
+  | 'velatura'
+  | 'sfumato'
+  | 'impasto'
+  | 'aerial-perspective'
+  | 'limited-palette'
+  | 'dolly-vs-zoom'
+  | 'deep-focus'
+  | 'rack-focus'
+  | 'axis-180-rule'
+  | 'scale-cue-low-angle'
+  | 'correction-vs-grading';
+
 export interface SingleVariableAB {
   variable: string;
   beforeLabel: string;
@@ -30,15 +52,7 @@ export interface MiramentaEntry {
   titleEn: string;
   taglineJa: string;
   summaryJa: string;
-  diagramKey:
-    | 'rule-of-thirds'
-    | 'negative-space'
-    | 'focal-compression'
-    | 'rembrandt-lighting'
-    | 'chiaroscuro'
-    | 'velatura'
-    | 'dolly-vs-zoom'
-    | 'deep-focus';
+  diagramKey: DiagramKey;
   singleVariableAB: SingleVariableAB;
   promptVocabulary: PromptVocabulary;
   mediaUrl?: string;
