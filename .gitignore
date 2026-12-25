@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+.wrangler/
+
+# Logs & local env
+*.log
+.env
+.env.*
+!.env.example
+
+# Heavy raw media (host production MP4/WebM/RAW on Cloudflare R2 or external storage)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.psd
+*.blend
+*.exr
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

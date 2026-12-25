@@ -1,0 +1,622 @@
+[
+  {
+    "id": "CP-001",
+    "slug": "rule-of-thirds-off-center",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "三分割交点と視線余白",
+    "titleEn": "Rule of Thirds & Look Room",
+    "taglineJa": "主役を中央から外し、視線の先に呼吸空間を置く",
+    "summaryJa": "画面を縦横3分割した交点に主役を配置し、被写体が向く方向に広い余白（ルックルーム）を確保する基本構図。静止画でも動画の会話ショットでも視線の落ち着きと進行方向が一瞬で伝わる。",
+    "diagramKey": "rule-of-thirds",
+    "singleVariableAB": {
+      "variable": "主役の水平位置（中央固定 vs 右1/3交点＋左視線余白）",
+      "beforeLabel": "Before: 中央配置",
+      "afterLabel": "After: 三分割交点＋視線余白",
+      "visualDiffJa": "被写体の視線方向に余白が生まれ、画面が説明写真から物語のあるカットへ変わる。",
+      "commonFailureJa": "被写体が向いている側の端を詰めてしまい、壁にぶつかるような窮屈な印象になる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "off-center rule of thirds composition, subject placed on right vertical third line, generous negative look room on the left following gaze direction",
+      "videoPrompt": "static medium shot framed on the right third line, ample look room in the direction of the subject's gaze, steady horizon",
+      "negativeHints": ["centered mugshot framing", "cramped edge margin in front of gaze"],
+      "keyParameters": ["aspect 16:9 or 3:2", "eye-line on upper third"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: ヒーローセクションUI・レイアウト",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "Webの非対称ヒーロー配置と視線誘導の対応関係"
+      }
+    ]
+  },
+  {
+    "id": "CP-002",
+    "slug": "negative-space-isolation",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "ネガティブスペースの孤立構図",
+    "titleEn": "Negative Space Isolation",
+    "taglineJa": "画面の7割以上を無音の空間にし、主題の輪郭を際立たせる",
+    "summaryJa": "情報密度を意図的に落とし、均質な空・壁・霧などの余白で被写体を包む構図。スケール感・静寂・孤独・高級感を少ない要素で演出でき、AI生成でも破綻しにくい。",
+    "diagramKey": "negative-space",
+    "singleVariableAB": {
+      "variable": "背景の情報密度（要素過多 vs 75%以上の均質余白）",
+      "beforeLabel": "Before: 情報過多な背景",
+      "afterLabel": "After: 75%ネガティブスペース",
+      "visualDiffJa": "主題のシルエットが即座に読めるようになり、緊張感と静謐さが生まれる。",
+      "commonFailureJa": "AIが余白を埋めようとして無関係な看板や小物を描き込んでしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "minimalist negative space composition, over 75 percent uncluttered calm background, small isolated subject with crisp silhouette",
+      "videoPrompt": "wide locked-off shot dominated by vast uncluttered negative space, tiny subject moving slowly across lower frame",
+      "negativeHints": ["cluttered background", "busy visual noise", "extra background props"],
+      "keyParameters": ["subject area <= 15% of frame", "low-frequency background"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Design Styles（Editorial / Minimal）",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "余白比率で格を作るエディトリアルデザインとの共通原理"
+      }
+    ]
+  },
+  {
+    "id": "PH-001",
+    "slug": "focal-length-compression-35-vs-85",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "焦点距離による空間圧縮（35mm vs 85mm）",
+    "titleEn": "Focal Length Compression (35mm vs 85mm)",
+    "taglineJa": "被写体の大きさを揃えたまま、背景の距離感だけを変える",
+    "summaryJa": "カメラ距離を調整して被写体の画面内サイズを一定に保つと、広角（35mm）は奥行きが強調され環境と同居し、中望遠（85mm）は背景が大きく引き寄せられて圧縮される。",
+    "diagramKey": "focal-compression",
+    "singleVariableAB": {
+      "variable": "焦点距離＋撮影距離（被写体サイズ一定で 35mm vs 85mm）",
+      "beforeLabel": "Before: 35mm 広角（環境重視）",
+      "afterLabel": "After: 85mm 中望遠（背景圧縮）",
+      "visualDiffJa": "顔の立体感の歪みが減り、背景の建築や街灯が大きくボケて被写体の背後に迫る。",
+      "commonFailureJa": "レンズ焦点距離だけ書いてカメラ距離を指定せず、単なるトリミング差になってしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "shot on 85mm prime lens f/2.0, strong telephoto perspective compression, distant background pulled close and softly separated, natural facial proportions",
+      "videoPrompt": "85mm telephoto lens portrait shot, compressed urban background gliding smoothly behind the subject with gentle parallax",
+      "negativeHints": ["wide-angle facial distortion", "fisheye", "flat smartphone deep focus"],
+      "keyParameters": ["35mm = environmental context", "85mm = compressed background & portrait"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Design Styles（トーンと空間深度）",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "奥行き表現と視覚的ヒエラルキーの対比"
+      }
+    ]
+  },
+  {
+    "id": "PH-002",
+    "slug": "rembrandt-lighting-triangle",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "レンブラント・ライティング",
+    "titleEn": "Rembrandt Lighting",
+    "taglineJa": "影側の頬に逆三角形の光を残す45度キーライト",
+    "summaryJa": "被写体の斜め45度・やや上方から単一キーライトを当て、影側の頬に目の幅以下の逆三角形ハイライトを作る古典的ライティング。写真・絵画・映画のすべてでドラマと立体感を生む。",
+    "diagramKey": "rembrandt-lighting",
+    "singleVariableAB": {
+      "variable": "キーライト角度（正面フラット光 vs 斜め45度上方キーライト）",
+      "beforeLabel": "Before: 正面フラット光",
+      "afterLabel": "After: 45度レンブラント光",
+      "visualDiffJa": "顔の片側が深い陰影に沈み、影側の頬の小さな光三角が視線を顔の中心へ固定する。",
+      "commonFailureJa": "環境光（アンビエント）が強すぎて影側が潰れず、ただの片側順光になる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "classic Rembrandt lighting, single 45-degree overhead key light, distinct inverted triangle of light on shadow-side cheek, deep moody falloff",
+      "videoPrompt": "dramatic Rembrandt studio lighting, subtle dust motes in the 45-degree key beam, deep shadow side with controlled eye catchlight",
+      "negativeHints": ["flat front flash", "overlit shadow side", "ring light"],
+      "keyParameters": ["key angle 45deg horizontal / 30-45deg elevation", "high key-to-fill ratio"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Dark Theme / 高コントラストUI",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "暗部ベースに1点ハイライトを置くコントラスト設計"
+      }
+    ]
+  },
+  {
+    "id": "PH-003",
+    "slug": "backlit-rim-separation",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "逆光リムライト（輪郭分離）",
+    "titleEn": "Backlit Rim Separation",
+    "taglineJa": "背後からの細い縁取り光で、暗い背景からシルエットを切り離す",
+    "summaryJa": "被写体の後方斜め上から強いバックライトを当て、髪・肩・衣装の縁だけに細い光のエッジ（リム）を走らせる技法。暗い背景に黒髪や暗色衣装が溶け込むのを防ぎ、立体的な分離感を生む。",
+    "diagramKey": "rim-light",
+    "singleVariableAB": {
+      "variable": "バックライトの有無（正面光のみで背景と同化 vs 背後リムライトで輪郭分離）",
+      "beforeLabel": "Before: 輪郭が背景に沈む",
+      "afterLabel": "After: 逆光リムライト分離",
+      "visualDiffJa": "被写体の輪郭に1本の光線が走り、暗所でも前後の距離感と質感（髪・布の毛羽立ち）が一気に立つ。",
+      "commonFailureJa": "逆光が強すぎて被写体の正面まで白飛び（フレア過多）し、コントラストが抜けてしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "crisp backlit rim lighting tracing shoulders and hair edge, strong figure-ground separation against dark atmospheric background, controlled soft front fill",
+      "videoPrompt": "moody backlit rim light outlining the moving silhouette, subtle floating haze catching the rear beam while keeping front shadow detail readable",
+      "negativeHints": ["muddy merged silhouette", "blown-out lens flare wash", "flat frontal lighting"],
+      "keyParameters": ["rear light 135-160deg off camera axis", "rim intensity +1.5 to +2 stops over key"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Dark Surface ボーダー分離",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "ダークUIで1pxのハイライト境界線によって要素を浮かせる発想"
+      }
+    ]
+  },
+  {
+    "id": "PH-004",
+    "slug": "shutter-speed-motion-blur-vs-freeze",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "シャッター速度と動感（凍結 vs 流し撮り）",
+    "titleEn": "Shutter Speed: Freeze vs Panning Blur",
+    "taglineJa": "時間を止めるか、流れを残すかで「速度と重さ」が変わる",
+    "summaryJa": "高速シャッター（1/1000秒以上）は水滴や跳躍を彫刻のように凍結させ、低速シャッター（1/15秒前後の流し撮り）は被写体を止めつつ背景を線状に流して強烈なスピード感を生む。",
+    "diagramKey": "shutter-motion",
+    "singleVariableAB": {
+      "variable": "シャッタースピード（1/1000秒の完全静止 vs 1/15秒の流し撮りモーションブラー）",
+      "beforeLabel": "Before: 1/1000s 凍結",
+      "afterLabel": "After: 1/15s 流し撮り動感",
+      "visualDiffJa": "背景が水平の光の筋へ溶けることで、同じ1枚の静止画でも時速や風圧が視覚的に伝わる。",
+      "commonFailureJa": "被写体本体までぶれて輪郭が崩れ、単なるピンボケ写真に見えてしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "1/15s panning photography, sharp locked-on moving subject with strong horizontal directional motion blur streaking across the background",
+      "videoPrompt": "180-degree shutter natural cinematic motion blur, tracking camera panning smoothly at subject speed as background streaks past",
+      "negativeHints": ["frozen static look", "subject out of focus", "artificial radial blur filter"],
+      "keyParameters": ["freeze >= 1/1000s", "panning 1/15s-1/30s", "cinema standard 180deg shutter"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: UIモーション・トランジション",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "静止と速度感のコントラストで方向性を伝えるUI動き設計"
+      }
+    ]
+  },
+  {
+    "id": "PH-005",
+    "slug": "high-key-vs-low-key-exposure",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "ハイキー vs ローキー露出設計",
+    "titleEn": "High-Key vs Low-Key Exposure",
+    "taglineJa": "ヒストグラムの重心を右に振るか左に振るかで感情が決まる",
+    "summaryJa": "画面全体を明るい中間調〜白寄りで構成するハイキーは清潔感・軽やかさ・希望を伝え、暗部を主役にして必要最小限だけ照らすローキーは重厚・緊張・内省を演出する。",
+    "diagramKey": "high-vs-low-key",
+    "singleVariableAB": {
+      "variable": "露出とフィル光比率（明部主体のハイキー vs 暗部主体のローキー）",
+      "beforeLabel": "Before: ハイキー（明部主体）",
+      "afterLabel": "After: ローキー（暗部主体）",
+      "visualDiffJa": "被写体や構図が全く同じでも、明度分布の重心移動だけでジャンルと心理温度が反転する。",
+      "commonFailureJa": "ローキーを狙って全体を一律に暗くしただけで、ハイライトの抜けがなく眠い絵になる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "intentional low-key photography, deep shadow-dominant tonal histogram with crisp selective highlights, rich dark texture without crushed blacks",
+      "videoPrompt": "low-key moody cinematography, controlled pool of practical light surrounded by deep atmospheric shadows, steady exposure",
+      "negativeHints": ["muddy underexposed gray", "blown-out flat brightness", "HDR over-lifted shadows"],
+      "keyParameters": ["high-key = low contrast + bright fill", "low-key = selective key + dark negative space"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Light / Dark テーマ設計",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "ライトテーマ（ハイキー）とダークテーマ（ローキー）の明度配分"
+      }
+    ]
+  },
+  {
+    "id": "PH-006",
+    "slug": "foreground-bokeh-framing",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "前景ボケと額縁効果（フレーム内フレーム）",
+    "titleEn": "Foreground Bokeh Occlusion",
+    "taglineJa": "レンズのすぐ手前に遮蔽物を置き、覗き込む奥行きを作る",
+    "summaryJa": "被写体の手前にある葉・柱・窓枠・人の肩などを画面端に大きくぼかして配置する撮影技法。画面に3層（前景ボケ・主役・背景）の奥行きが生まれ、カメラが空間の内部にいる実在感が出る。",
+    "diagramKey": "foreground-bokeh",
+    "singleVariableAB": {
+      "variable": "前景遮蔽物の有無（開けた正面撮影 vs レンズ近接の前景ボケ額縁）",
+      "beforeLabel": "Before: 遮蔽物なし（平面）",
+      "afterLabel": "After: 前景ボケ額縁（3層深度）",
+      "visualDiffJa": "端の柔らかいボケが視線を中央の主役へ絞り込み、ドキュメンタリー的な臨場感が一気に高まる。",
+      "commonFailureJa": "前景の遮蔽物にまでピントが合ってしまい、主役と視線を奪い合う邪魔な障害物になる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "intimate shoot-through foreground framing, soft out-of-focus foliage and doorway edge framing the crisp midground subject, layered depth",
+      "videoPrompt": "handheld-subtle shot peeking past out-of-focus foreground architectural pillar toward the sharp subject, natural foreground occlusion",
+      "negativeHints": ["sharp distracting foreground", "flat unobstructed studio wall", "fake vignette border"],
+      "keyParameters": ["f/1.8-f/2.8", "foreground element within 0.3-0.8m of lens"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: モーダル・ドロワーの前景レイヤー",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "背景をぼかして主題へフォーカスを絞るレイヤー構造"
+      }
+    ]
+  },
+  {
+    "id": "PT-001",
+    "slug": "chiaroscuro-tonal-sculpting",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "キアロスクーロ（明暗法）",
+    "titleEn": "Chiaroscuro",
+    "taglineJa": "線ではなく「光の面と影の塊」だけで立体を彫刻する",
+    "summaryJa": "ルネサンス〜バロック絵画（カラヴァッジョ等）で確立された強い明暗対比手法。中間調を整理し、暗い背景から明るい主題だけを浮き上がらせることで演劇的な存在感を生む。",
+    "diagramKey": "chiaroscuro",
+    "singleVariableAB": {
+      "variable": "明度レンジの配分（均等な中間調 vs 暗部7割・明部集中）",
+      "beforeLabel": "Before: 均等な中間調",
+      "afterLabel": "After: 明暗法（暗部圧縮＋主題発光）",
+      "visualDiffJa": "輪郭線に頼らず明暗の境界（ターミネーター）だけで量感と緊張感が立ち上がる。",
+      "commonFailureJa": "黒をただ塗り潰してしまい、暗部の中の反射光や質感まで消えてしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "Baroque chiaroscuro oil painting aesthetic, dramatic tenebrism contrast, luminous subject emerging from deep umber shadow, sculpted light-and-shadow planes",
+      "videoPrompt": "painterly chiaroscuro cinematography, candlelit warm highlights against deep velvet shadows, slow atmospheric drift",
+      "negativeHints": ["flat cel shading", "even daylight exposure", "washed-out gray shadows"],
+      "keyParameters": ["70% low-key value mass", "preserved shadow edge detail"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Design Styles（Editorial Dark）",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "低明度キャンバスに主情報だけを浮かせる明度設計"
+      }
+    ]
+  },
+  {
+    "id": "PT-002",
+    "slug": "velatura-optical-glazing",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "ヴェラトゥーラ（透明層の重ね塗り）",
+    "titleEn": "Velatura / Optical Glazing",
+    "taglineJa": "絵具を混ぜず、半透明の層を通して奥から発光させる",
+    "summaryJa": "下層（グリザイユ等）の明暗設計の上に、極薄の半透明絵具を何層も重ねる古典油彩技法。パレット上で混ぜるよりも濁りが少なく、肌や布・大気に内側から光るような奥行きが出る。",
+    "diagramKey": "velatura",
+    "singleVariableAB": {
+      "variable": "色彩の作り方（不透明な単層混色 vs 下地明暗＋半透明グレーズ層）",
+      "beforeLabel": "Before: 不透明な単層塗り",
+      "afterLabel": "After: 透明グレーズ多層発光",
+      "visualDiffJa": "表面のベタつきが消え、下層の温色・寒色が透けて宝石や肌のような光学的深みが出る。",
+      "commonFailureJa": "単にコントラストや彩度を上げる指示になり、デジタルな派手さになってしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "classical oil glazing velatura technique, translucent layered pigments over luminous underpainting, subtle subsurface warmth, fine linen canvas tooth",
+      "videoPrompt": "soft painterly translucent glazed color layers, warm inner luminosity shifting gently as light grazes textured oil surface",
+      "negativeHints": ["flat digital airbrush", "neon oversaturation", "opaque plastic finish"],
+      "keyParameters": ["grisaille underlayer + translucent warm/cool glazes"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: サーフェス・透過トークン",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "不透明ベタ塗りと透過レイヤー重ねの違い"
+      }
+    ]
+  },
+  {
+    "id": "PT-003",
+    "slug": "sfumato-lost-edges",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "スフマート（輪郭の溶融・ロストエッジ）",
+    "titleEn": "Sfumato & Lost Edges",
+    "taglineJa": "見せたい場所だけ硬く描き、影側の輪郭を煙のように溶かす",
+    "summaryJa": "レオナルド・ダ・ヴィンチに代表される、明暗の境界や影側の輪郭線を大気へ溶け込ませる技法。全部を均一にくっきり描かず「硬いエッジと消えるエッジ」を使い分けることで、AI画像特有の切り抜き感を消せる。",
+    "diagramKey": "sfumato",
+    "singleVariableAB": {
+      "variable": "輪郭エッジの硬さ（全周くっきり輪郭 vs 焦点のみ硬く影側を溶かす）",
+      "beforeLabel": "Before: 全周ハードエッジ",
+      "afterLabel": "After: スフマート（ロストエッジ）",
+      "visualDiffJa": "人物や物体が背景の空気と同じ空間に馴染み、視線が自然と最も硬い焦点（目元等）へ吸い込まれる。",
+      "commonFailureJa": "画面全体を均等にぼかしてしまい、焦点の締まりまで失われてピンボケになる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "Renaissance sfumato painting technique, smoky seamless tonal transitions, lost edges melting shadow contours into the background while keeping eyes crisp",
+      "videoPrompt": "soft atmospheric sfumato visual tone, shadowed edges gently dissolving into ambient air while focal features remain finely resolved",
+      "negativeHints": ["harsh black outline", "sticker cutout look", "uniform Gaussian blur"],
+      "keyParameters": ["hard edge only at focal point", "lost edge on shadow side"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: ボーダーレス・ソフトエレベーション",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "硬い枠線に頼らず明度差で領域を区切るデザイン原則"
+      }
+    ]
+  },
+  {
+    "id": "PT-004",
+    "slug": "impasto-sculptural-brushwork",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "インパスト（厚塗りと筆致の物理立体）",
+    "titleEn": "Impasto & Directional Brushwork",
+    "taglineJa": "絵具の厚みと筆の方向そのものを、光の反射面にする",
+    "summaryJa": "油絵具やアクリルをパレットナイフや剛毛筆で厚く盛り上げる技法。特にハイライト側に厚塗りを集中させ、暗部は薄く保つことで、実物の光が絵具の隆起に引っかかる力強い質感と視線誘導を生む。",
+    "diagramKey": "impasto",
+    "singleVariableAB": {
+      "variable": "絵肌の物理テクスチャ（平滑なデジタル塗り vs ハイライト集中インパスト）",
+      "beforeLabel": "Before: 平滑なフラット面",
+      "afterLabel": "After: 厚塗りインパスト筆致",
+      "visualDiffJa": "筆のストローク方向が形態の流れを強調し、触覚的なエネルギーと手仕事の密度が立ち上がる。",
+      "commonFailureJa": "暗部まで無差別にデコボコさせてしまい、画面全体がノイズだらけでうるさくなる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "expressive impasto oil painting, thick sculptural palette-knife ridges concentrated on highlights, directional bristle strokes following form, thinner quiet shadows",
+      "videoPrompt": "animated oil-on-canvas impasto aesthetic, subtle raking light grazing raised paint ridges and deliberate directional brushwork",
+      "negativeHints": ["smooth plastic CGI", "uniform noisy bump filter", "airbrushed gradient"],
+      "keyParameters": ["thick opaque lights", "thin calm shadows", "form-following strokes"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Design Styles（Tactile / Craft）",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "均一なフラットUIに質感のコントラストを与える設計"
+      }
+    ]
+  },
+  {
+    "id": "PT-005",
+    "slug": "aerial-atmospheric-perspective",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "大気遠近法（空気遠近法）",
+    "titleEn": "Aerial / Atmospheric Perspective",
+    "taglineJa": "遠くへ行くほど、彩度・コントラスト・暗部の黒を空の色へ寄せる",
+    "summaryJa": "距離が増すにつれて空気中の微粒子が光を散乱させる現象を利用し、遠景ほどコントラストを下げて青み・霞方向へ寄せる風景画・コンセプトアートの鉄則。パース線だけでは出ない雄大なスケール感を生む。",
+    "diagramKey": "aerial-perspective",
+    "singleVariableAB": {
+      "variable": "距離に応じたコントラスト減衰（遠景も高コントラスト vs 遠景ほど霞み・彩度低下）",
+      "beforeLabel": "Before: 距離差なし（書き割感）",
+      "afterLabel": "After: 大気遠近法（3段減衰）",
+      "visualDiffJa": "近景の濃い黒と遠景の淡い青灰の対比だけで、数キロ先の空気の厚みと奥行きが一瞬で伝わる。",
+      "commonFailureJa": "遠景の山や建物にも近景と同じ真っ黒な影を入れてしまい、ミニチュア模型のように見える。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "strong atmospheric aerial perspective, crisp high-contrast dark foreground silhouettes fading progressively into cool desaturated misty blue distant ridges",
+      "videoPrompt": "sweeping landscape shot with layered atmospheric haze, foreground dark detail sharply separated from pale blue-gray receding mountain planes",
+      "negativeHints": ["crisp black distant shadows", "equal saturation across all depths", "flat cutout layers"],
+      "keyParameters": ["contrast drops with distance", "blacks shift toward sky hue"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: 階層コントラスト（Primary / Muted）",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "手前（主情報）を高コントラストにし背景を弱める階層化"
+      }
+    ]
+  },
+  {
+    "id": "PT-006",
+    "slug": "limited-zorn-palette",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "限定パレットと主従配色（Zorn Palette）",
+    "titleEn": "Limited Palette & Dominant Harmony",
+    "taglineJa": "色数を3〜4色に絞ることで、かえって豊かな色彩と統一感が生まれる",
+    "summaryJa": "白・黒（青の代用）・黄土・朱の4色だけで描くソーン・パレットのように、あえて色相を制限する配色技法。彩度の高い色を画面の5〜10%のアクセントに限定すると、AI生成特有のガチャガチャした安っぽさが消える。",
+    "diagramKey": "limited-palette",
+    "singleVariableAB": {
+      "variable": "使用色相数と彩度配分（全色相フル彩度 vs 4色限定＋1点アクセント）",
+      "beforeLabel": "Before: 多色・高彩度混在",
+      "afterLabel": "After: 限定パレット＋1点朱",
+      "visualDiffJa": "画面全体が同じ光の下にある統一感が生まれ、わずかな朱や金のアクセントが宝石のように効く。",
+      "commonFailureJa": "色数を絞ったつもりが完全なモノクロになり、温度差（暖色 vs 寒色）の対比まで消えてしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "restrained Zorn limited color palette of warm ochre, ivory, charcoal slate, and a single vermilion accent, cohesive muted harmony",
+      "videoPrompt": "cohesive limited-palette cinematography, restrained earthy neutrals with one recurring crimson accent guiding the eye across the scene",
+      "negativeHints": ["rainbow oversaturated clutter", "competing neon hues", "muddy uncoordinated colors"],
+      "keyParameters": ["70% muted neutral / 25% secondary / 5% saturated accent"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: Design Styles カラートークン",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "ベース・サーフェス・1点アクセントで構成するUI配色設計"
+      }
+    ]
+  },
+  {
+    "id": "CN-001",
+    "slug": "dolly-in-vs-optical-zoom",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ドリーイン vs 光学ズーム",
+    "titleEn": "Dolly-In vs Optical Zoom",
+    "taglineJa": "終点の顔サイズを同じにしても、空間の「手前への流れ」が別物になる",
+    "summaryJa": "カメラ自体が物理的に前進するドリーインは前景・中景・背景の視差（パララックス）が変化し「空間に入り込む」没入感を生む。一方ズームは位置が変わらず画角だけが狭まるため「観測・発見」の心理効果になる。",
+    "diagramKey": "dolly-vs-zoom",
+    "singleVariableAB": {
+      "variable": "接近手段（終点フレーム同一で 光学ズーム vs 物理ドリーイン）",
+      "beforeLabel": "Before: 光学ズーム（視差なし）",
+      "afterLabel": "After: 物理ドリーイン（視差変化）",
+      "visualDiffJa": "ドリーインでは手前の遮蔽物や柱がフレーム外へ流れ、観客自身が被写体へ歩み寄る体感が出る。",
+      "commonFailureJa": "AI動画に「zoom in」と書いてしまい、空間の奥行きが動かず2D拡大のような安っぽい動きになる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "cinematic foreground occlusion framing ready for forward camera movement, layered depth planes from foreground pillar to midground subject",
+      "videoPrompt": "smooth physical dolly-in camera movement pushing forward past foreground elements, unmistakable parallax shift between foreground and background, no digital zoom",
+      "negativeHints": ["2D digital scale zoom", "flat magnification without parallax", "shaky handheld"],
+      "keyParameters": ["include foreground object to reveal parallax", "physical camera translation"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: サイトモーション原則",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "意味のある空間移動と単なる拡大アニメーションの違い"
+      }
+    ]
+  },
+  {
+    "id": "CN-002",
+    "slug": "deep-focus-staging",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ディープフォーカス（パンフォーカス演出）",
+    "titleEn": "Deep Focus Staging",
+    "taglineJa": "前景・中景・後景すべてにピントを合わせ、1カットで関係性を語る",
+    "summaryJa": "小絞り・広角寄りのレンズで手前から奥まで鮮明に写し、カット割り（編集）の代わりに空間の奥行きの中で複数の出来事を同時進行させる映画演出（『市民ケーン』等）。",
+    "diagramKey": "deep-focus",
+    "singleVariableAB": {
+      "variable": "被写界深度（背景ボケの単層演出 vs 手前〜奥まで明瞭な多層ステージング）",
+      "beforeLabel": "Before: 浅い被写界深度（単層）",
+      "afterLabel": "After: ディープフォーカス（3層同時）",
+      "visualDiffJa": "前景の人物と遠景の行動が同じフレーム内で対比され、カットを割らずに緊張と因果が成立する。",
+      "commonFailureJa": "奥までピントを合わせた結果、前景と後景の明暗・サイズ差が弱く視線が迷子になる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "classic deep focus cinematography, f/11 crisp sharpness from extreme foreground silhouette to distant background figure, three distinct narrative depth planes",
+      "videoPrompt": "locked-off wide deep-focus shot on 28mm lens, foreground character turns while distant background action unfolds simultaneously in sharp focus",
+      "negativeHints": ["heavy bokeh blur", "shallow depth of field", "portrait mode blur"],
+      "keyParameters": ["24mm-35mm wide lens", "f/8-f/11", "3 depth layers (FG/MG/BG)"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: UI階層・レイヤー設計",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "単一画面で複数階層の情報を衝突させずに見せる構造"
+      }
+    ]
+  },
+  {
+    "id": "CN-003",
+    "slug": "rack-focus-attention-shift",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ラックフォーカス（視線リレー）",
+    "titleEn": "Rack Focus",
+    "taglineJa": "カメラを1ミリも動かさず、ピント移動だけで主役を切り替える",
+    "summaryJa": "同一カット内で前景の被写体から後景の被写体へ（またはその逆へ）ピント面を滑らかに移動させる演出。カット割りを使わずに「気づき・伏線・関係の転換」を観客の視線ごと誘導できる。",
+    "diagramKey": "rack-focus",
+    "singleVariableAB": {
+      "variable": "ピント面の推移（前景固定 vs 前景→後景へのラックフォーカス）",
+      "beforeLabel": "Before: ピント固定（単一視点）",
+      "afterLabel": "After: ラックフォーカス（主役転換）",
+      "visualDiffJa": "手前の小道具や横顔がすっと溶け、奥に潜んでいた人物や手が鮮明に浮かび上がる瞬間に物語が動く。",
+      "commonFailureJa": "前景と後景の距離差が足りず、ピントを動かしても視覚的な切り替わりが弱くなる。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "split-plane cinematic composition with close foreground object and distant midground figure aligned for selective focus storytelling, shallow f/2.0 depth",
+      "videoPrompt": "locked-off shot executing a deliberate smooth rack focus from the sharp foreground teacup to the character entering the doorway in the background",
+      "negativeHints": ["constant deep focus", "camera pan instead of focus pull", "breathing jitter"],
+      "keyParameters": ["50mm-85mm f/2.0", "clear Z-distance gap between subject A and B"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: フォーカス管理・状態遷移UI",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "画面遷移せずに注目対象を切り替えるフォーカス設計"
+      }
+    ]
+  },
+  {
+    "id": "CN-004",
+    "slug": "180-degree-axis-of-action",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "180度ルールと視線軸（イマジナリーライン）",
+    "titleEn": "180-Degree Rule & Axis of Action",
+    "taglineJa": "2者の間を通る仮想線の「同じ側」にカメラを置き、空間の混乱を防ぐ",
+    "summaryJa": "会話や対峙する2人の人物を結ぶ仮想線（イマジナリーライン）の片側180度以内にカメラを限定する編集・撮影原則。Cut 1 で右向きだった人物が Cut 2 でも右向きに保たれ、複数カットを繋いでも観客が位置関係を見失わない。",
+    "diagramKey": "axis-180-rule",
+    "singleVariableAB": {
+      "variable": "カメラ配置側（ライン越えで視線方向が反転 vs 180度内で視線一致）",
+      "beforeLabel": "Before: ライン越え（視線混乱）",
+      "afterLabel": "After: 180度維持（視線対峙）",
+      "visualDiffJa": "Aは常に左から右を向き、Bは右から左を向くため、切り返しカットが自然に向き合って見える。",
+      "commonFailureJa": "AI動画で複数カットを個別生成すると人物の左右向きが反転し、同じ方向を見て話しているように見える。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "over-the-shoulder reverse shot maintaining consistent screen-left to screen-right eye-line continuity, clear spatial staging",
+      "videoPrompt": "shot-reverse-shot dialogue continuity strictly respecting the 180-degree axis, speaker A stays screen-left looking right, speaker B stays screen-right looking left",
+      "negativeHints": ["flipped screen direction", "mismatched eyeline", "disorienting axis jump"],
+      "keyParameters": ["lock screen-left / screen-right roles across cuts", "match eye-line height"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: ナビゲーション一貫性・空間メンタルモデル",
+        "url": "https://fragmenta-next.pages.dev/browse",
+        "relationJa": "画面遷移しても左右・前後関係が裏返らないUI空間設計"
+      }
+    ]
+  },
+  {
+    "id": "CN-005",
+    "slug": "camera-height-and-scale-cues",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "カメラ高とスケール・キュー（巨大感の演出）",
+    "titleEn": "Camera Height & Human Scale Cues",
+    "taglineJa": "煽るだけでは大きく見えない。「既知サイズの基準物」を隣に置く",
+    "summaryJa": "ローアングルで巨大さや威圧感を出す際、被写体単体を煽るだけではミニチュアに見えやすい。人間の目線高にカメラを下げ、手すり・ドアノブ・標識・人物など「大きさが既知の基準物（スケール・キュー）」を同じ画面に配置することで初めて圧倒的な実寸感が成立する。",
+    "diagramKey": "scale-cue-low-angle",
+    "singleVariableAB": {
+      "variable": "既知サイズ基準物の有無（基準物なしローアングル vs 人間サイズ基準物＋人間目線高）",
+      "beforeLabel": "Before: 基準物なし（模型感）",
+      "afterLabel": "After: 基準物あり（巨大実寸感）",
+      "visualDiffJa": "手前の手すりや扉の取っ手と比較した瞬間、奥のロボットや建築の「何十メートルあるか」が脳内で確定する。",
+      "commonFailureJa": "被写体を画面いっぱいに詰めてしまい、周囲の既知サイズ物や空気層が消えておもちゃサイズに見える。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "human eye-level low-angle shot looking up at colossal structure, unmistakable human-scale reference cues like steel handrail, doorway handle, and tiny pedestrian in foreground",
+      "videoPrompt": "low human eye-level camera slowly tilting upward past a weathered metal handrail and doorway, revealing towering monumental scale with crisp foreground scale cues",
+      "negativeHints": ["toy miniature tilt-shift look", "floating subject with no scale reference", "macro close-up"],
+      "keyParameters": ["camera height ~1.5m human eye level", "include known-size everyday prop"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: タイポグラフィ・サイズ対比設計",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "基準サイズ（本文）との比率差で巨大見出しの迫力を作る原理"
+      }
+    ]
+  },
+  {
+    "id": "CN-006",
+    "slug": "color-correction-vs-color-grading",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "カラーコレクション vs カラーグレーディング",
+    "titleEn": "Color Correction vs Color Grading",
+    "taglineJa": "まず全カットをニュートラルに揃え（補正）、その上に作品のルック（演出）を乗せる",
+    "summaryJa": "ポスプロの2段階を厳密に分離する原則。第1段階（カラコレ）で露出・ホワイトバランス・肌色をカット間で統一し、第2段階（カラグレ）で初めて作品固有の色温度・影の青み・フィルム曲線などの感情的ルックを与える。",
+    "diagramKey": "correction-vs-grading",
+    "singleVariableAB": {
+      "variable": "工程の分離（未補正のまま強ルック適用 vs ニュートラル整合→一貫ルック適用）",
+      "beforeLabel": "Before: 未補正＋混在トーン",
+      "afterLabel": "After: 整合済み＋一貫ルック",
+      "visualDiffJa": "カットが変わっても肌色と暗部の黒レベルが安定し、映画として1本の連続した世界観にまとまる。",
+      "commonFailureJa": "元の色ズレを直さずに強いフィルターを掛け、カットごとに肌が緑やオレンジへ暴れてしまう。"
+    },
+    "promptVocabulary": {
+      "imagePrompt": "balanced neutral skin tones anchored under cohesive cinema color grading, cool slate shadows and warm tungsten highlights, filmic highlight roll-off",
+      "videoPrompt": "consistent cinematic color grade across the entire sequence, protected natural skin tones, gentle Kodak-style highlight roll-off and unified shadow black floor",
+      "negativeHints": ["inconsistent white balance", "clipped neon highlights", "greenish sickly skin cast"],
+      "keyParameters": ["Step 1: Match exposure/WB/skin", "Step 2: Apply unified look & roll-off"]
+    },
+    "fragmentaLinks": [
+      {
+        "labelJa": "Fragmenta: セマンティックカラートークン設計",
+        "url": "https://fragmenta-next.pages.dev/styles",
+        "relationJa": "ニュートラル基準面を揃えた上でブランドトーンを重ねる設計"
+      }
+    ]
+  }
+]
