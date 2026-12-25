@@ -195,20 +195,11 @@ export function App() {
               <h1 className="font-serif-editorial mt-2 text-3xl font-normal leading-tight md:text-4xl">
                 絵画・写真・映画の「見方と画づくり」を、1変数で分解する。
               </h1>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
-                Miramenta は、構図・写真撮影技法・絵画手法・映画演出を
-                <strong className="font-medium text-[var(--fg)]"> 1変数 Before/After 比較</strong> と
-                <strong className="font-medium text-[var(--fg)]"> 画像・動画生成AI向け構造化語彙（MCP対応）</strong>
-                で体系化するビジュアル図鑑です。Web UI とコード監査は姉妹サイト{' '}
-                <a
-                  href={FRAGMENTA_SISTER.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-[var(--cobalt-ink)] underline-offset-4 hover:text-[var(--cobalt-ink)]"
-                >
-                  Fragmenta NEXT
-                </a>{' '}
-                と相互リンクで連携します。
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                構図・写真・絵画・映画を
+                <strong className="font-medium text-[var(--fg)]"> 1変数 Before/After</strong> と
+                <strong className="font-medium text-[var(--fg)]"> 生成AI語彙（MCP対応）</strong>
+                で分解するビジュアル図鑑。
               </p>
             </section>
 
@@ -259,11 +250,28 @@ export function App() {
                   return (
                     <article
                       key={entry.id}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => {
+                        if (typeof window !== 'undefined' && !window.matchMedia('(min-width: 1024px)').matches) {
+                          navigateEntry(entry.id);
+                          return;
+                        }
                         setSelectedId(entry.id);
                         setAbMode('after');
                       }}
-                      className={`cursor-pointer border transition-colors ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          if (typeof window !== 'undefined' && !window.matchMedia('(min-width: 1024px)').matches) {
+                            navigateEntry(entry.id);
+                            return;
+                          }
+                          setSelectedId(entry.id);
+                          setAbMode('after');
+                        }
+                      }}
+                      className={`cursor-pointer border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fg)] ${
                         isSelected
                           ? 'border-[var(--fg)] bg-[var(--surface)]'
                           : 'border-[var(--rule-strong)] bg-[var(--canvas)] hover:bg-[var(--surface)]'
@@ -285,22 +293,21 @@ export function App() {
                         <p className="font-mono-code text-[11px] text-[var(--muted)]">
                           {entry.titleEn}
                         </p>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+                        <p className="mt-2 line-clamp-1 text-xs leading-relaxed text-[var(--muted)]">
                           {entry.taglineJa}
                         </p>
-                        <div className="mt-3 pt-2 border-t border-[var(--rule)] flex items-center justify-between">
-                          <a
-                            href={`/entries/${entry.id}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              navigateEntry(entry.id);
-                            }}
-                            className="font-mono-code text-[11px] text-[var(--fg)] underline underline-offset-4 hover:text-[var(--accent)]"
-                          >
-                            詳細・スライダー比較を開く →
-                          </a>
-                        </div>
+                        <a
+                          href={`/entries/${entry.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            navigateEntry(entry.id);
+                          }}
+                          className="mt-3 flex w-full items-center justify-between border-t border-[var(--rule)] pt-2 font-mono-code text-[11px] text-[var(--fg)] hover:text-[var(--accent)]"
+                        >
+                          <span>詳細・スライダー比較</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
                       </div>
                     </article>
                   );
