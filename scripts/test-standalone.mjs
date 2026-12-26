@@ -5,6 +5,8 @@ import { launchBrowser } from './reader-browser.mjs';
 const path = process.argv[2] || 'Miramenta.html';
 const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
 assert.ok(fs.existsSync(path), 'Run npm run export:reader first.');
+const html = fs.readFileSync(path, 'utf8');
+assert.doesNotMatch(html, /\bjsxDEV\b|react\.development\.js|fileName:"[^"]+\.tsx"/);
 const browser = await launchBrowser();
 try {
   // Fulfill just the document from disk. No server, cached assets or external services.

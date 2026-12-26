@@ -45,6 +45,10 @@ const book = assets
     (_, route) => 'src="' + encode('image/svg+xml', assets.get(route)) + '"',
   );
 
+// The SVG renderer starts a Vite development server in this process. Reset
+// NODE_ENV so the portable file ships the production runtime without JSX
+// diagnostics or absolute paths to the machine that produced it.
+process.env.NODE_ENV = 'production';
 const result = await build({
   configFile: false,
   mode: 'standalone',
@@ -60,6 +64,8 @@ const result = await build({
 });
 const chunks = result.output.filter((file) => file.type === 'chunk');
 assert.equal(chunks.length, 1);
+assert.doesNotMatch(chunks[0].code, /\bjsxDEV\b|react\.development\.js/);
+assert.ok(!chunks[0].code.includes(process.cwd()), 'Reader contains a local build path');
 const css = result.output.find((file) => file.fileName.endsWith('.css')).source;
 const payload = JSON.stringify({ images, book }).replaceAll('<', '\\u003c');
 const html = read('index.html')
