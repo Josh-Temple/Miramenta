@@ -1,3 +1,5 @@
+import { composeVisualPrompt, matchesEntry } from './vocabulary.mjs';
+
 const SERVER_INFO = {
   name: 'miramenta-mcp',
   version: '0.1.0',
@@ -11,7 +13,11 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Optional keyword (Japanese or English)' },
+        query: {
+          type: 'string',
+          description:
+            'Japanese or English keywords, technique ID or prompt vocabulary. Space-separated terms are combined with AND.',
+        },
         discipline: {
           type: 'string',
           enum: ['composition', 'photography', 'painting', 'cinema'],
@@ -45,6 +51,11 @@ const TOOLS = [
           items: { type: 'string' },
           description: 'List of Miramenta entry IDs to combine',
         },
+        beforeIds: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Selected IDs to use in A (before) mode. Other IDs use B (after).',
+        },
         target: {
           type: 'string',
           enum: ['image', 'video'],
@@ -59,7 +70,7 @@ const TOOLS = [
 function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id',
   };
 }
@@ -79,7 +90,7 @@ async function fetchAssetJson(env, assetPath) {
     throw new Error('ASSETS binding is unavailable');
   }
   const res = await env.ASSETS.fetch(new Request(`https://miramenta.internal${assetPath}`));
-  if (!res.ok) return null;
+  if (!res.ok || !res.headers.get('Content-Type')?.includes('application/json')) return null;
   return res.json();
 }
 
@@ -88,6 +99,11 @@ export async function handleMcpRequest(request, env) {
     return new Response(null, { status: 204, headers: corsHeaders() });
   }
 
+  if (request.method === 'HEAD') {
+    return new Response(null, {
+      headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders() },
+    });
+  }
   if (request.method === 'GET') {
     return jsonResponse({
       server: SERVER_INFO,
@@ -105,13 +121,20 @@ export async function handleMcpRequest(request, env) {
   try {
     payload = await request.json();
   } catch {
+    return jsonResponse({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400);
+  }
+
+  if (!payload || typeof payload.method !== 'string') {
     return jsonResponse(
-      { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } },
+      { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid request' } },
       400,
     );
   }
-
-  const { id = null, method, params = {} } = payload;
+  const { id = null, method } = payload;
+  const params = payload.params ?? {};
+  if (method === 'notifications/initialized') {
+    return new Response(null, { status: 202, headers: corsHeaders() });
+  }
 
   if (method === 'initialize') {
     return jsonResponse({
@@ -139,18 +162,10 @@ export async function handleMcpRequest(request, env) {
 
     if (toolName === 'search_miramenta') {
       const catalog = await fetchAssetJson(env, '/api/v1/catalog.json');
-      const q = (args.query || '').trim().toLowerCase();
-      const disc = args.discipline || '';
-      const matches = (catalog?.entries || []).filter((item) => {
-        if (disc && item.discipline !== disc) return false;
-        if (!q) return true;
-        return (
-          item.id.toLowerCase().includes(q) ||
-          item.titleJa.toLowerCase().includes(q) ||
-          item.titleEn.toLowerCase().includes(q) ||
-          item.taglineJa.toLowerCase().includes(q)
-        );
-      });
+      const q = String(args.query ?? '');
+      const matches = (catalog?.entries ?? [])
+        .filter((item) => (!args.discipline || item.discipline === args.discipline) && matchesEntry(item, q))
+        .map(({ promptVocabulary, readingText, ...summary }) => summary);
       return jsonResponse({
         jsonrpc: '2.0',
         id,
@@ -194,35 +209,14 @@ export async function handleMcpRequest(request, env) {
         const spec = await fetchAssetJson(env, `/api/v1/entries/${cleanId}.json`);
         if (spec) specs.push(spec);
       }
-      const parts = [
-        String(args.subject || '').trim(),
-        ...specs.map((s) =>
-          target === 'video' ? s.promptVocabulary.videoPrompt : s.promptVocabulary.imagePrompt,
-        ),
-      ].filter(Boolean);
-      const negativeHints = Array.from(
-        new Set(specs.flatMap((s) => s.promptVocabulary.negativeHints || [])),
-      );
+      const beforeIds = Array.isArray(args.beforeIds)
+        ? args.beforeIds.map((value) => String(value).toUpperCase())
+        : [];
+      const result = composeVisualPrompt(specs, String(args.subject ?? ''), target, beforeIds);
       return jsonResponse({
         jsonrpc: '2.0',
         id,
-        result: {
-          content: [
-            {
-              type: 'text',
-              text: JSON.stringify(
-                {
-                  target,
-                  appliedIds: specs.map((s) => s.id),
-                  prompt: parts.join(', '),
-                  negativeHints,
-                },
-                null,
-                2,
-              ),
-            },
-          ],
-        },
+        result: { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] },
       });
     }
 

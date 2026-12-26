@@ -1,205 +1,196 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { atlasAssets, escapeXml as escape, json } from './atlas-assets.mjs';
 
-const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://miramenta.pages.dev';
-const distDir = path.resolve(process.cwd(), 'dist');
-const entriesPath = path.resolve(process.cwd(), 'data/entries.json');
-const entries = JSON.parse(fs.readFileSync(entriesPath, 'utf8'));
-
-if (!fs.existsSync(distDir)) {
-  throw new Error('dist/ directory does not exist. Run vite build first.');
+const origin = (process.env.SITE_ORIGIN || 'https://miramenta.pages.dev').replace(/\/+$/, '');
+const dist = path.resolve('dist');
+const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
+const root = path.join(dist, 'index.html');
+if (!fs.existsSync(root)) throw new Error('Run vite build before emitting atlas assets.');
+const lessons = JSON.parse(fs.readFileSync('data/lessons.json', 'utf8'));
+const glossary = JSON.parse(fs.readFileSync('data/glossary.json', 'utf8'));
+const assets = await atlasAssets(entries, lessons, glossary, origin);
+for (const [route, contents] of assets) {
+  const target = path.join(dist, route);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, contents);
 }
 
-function escapeXml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+// Keep a clean template for repeat runs of agent:emit without a new Vite build.
+const template = fs
+  .readFileSync(root, 'utf8')
+  .replace(/<!-- atlas:head -->[\s\S]*?<!-- atlas:end -->/, '')
+  .replace(/<!-- atlas:body -->[\s\S]*?<!-- atlas:end -->/, '');
+
+function page(url, image, content, entry) {
+  const tags = [
+    `<link rel="canonical" href="${escape(url)}">`,
+    `<meta property="og:url" content="${escape(url)}">`,
+    `<meta property="og:image" content="${escape(origin + image)}">`,
+  ];
+  const metadata = entry
+    ? {
+        '@type': 'LearningResource',
+        name: entry.titleJa,
+        alternateName: entry.titleEn,
+        identifier: entry.id,
+        description: entry.summaryJa,
+        keywords: entry.keywords,
+        image: origin + image,
+        teaches: entry.singleVariableAB.variable,
+        educationalUse: 'Practice',
+        learningResourceType: 'Illustrated article',
+        isPartOf: { '@type': 'WebSite', name: 'Miramenta', url: origin + '/' },
+      }
+    : {
+        '@type': 'CollectionPage',
+        name: 'Miramenta',
+        description: '構図・写真・絵画・映画の技法図鑑',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: entries.map((item, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: item.titleJa,
+            url: origin + '/entries/' + item.id + '/',
+          })),
+        },
+      };
+  const structured = JSON.stringify({
+    '@context': 'https://schema.org',
+    url,
+    inLanguage: 'ja',
+    ...metadata,
+  }).replaceAll('<', '\\u003c');
+  tags.push('<script type="application/ld+json">' + structured + '</script>');
+  let html = template;
+  if (entry) {
+    const title = escape(`${entry.id} ${entry.titleJa} (${entry.titleEn}) — Miramenta`);
+    const description = escape(entry.taglineJa + '。' + entry.summaryJa);
+    html = html
+      .replace(/<title>.*?<\/title>/, () => '<title>' + title + '</title>')
+      .replace(
+        /<meta name="description" content="[^"]*">/,
+        () => `<meta name="description" content="${description}">`,
+      )
+      .replace(
+        /<meta property="og:title" content="[^"]*">/,
+        () => `<meta property="og:title" content="${title}">`,
+      )
+      .replace(
+        /<meta property="og:description" content="[^"]*">/,
+        () => `<meta property="og:description" content="${description}">`,
+      );
+    tags.push(`<link rel="alternate" type="application/json" href="/api/v1/entries/${entry.id}.json">`);
+  }
+  return html
+    .replace('</head>', () => '<!-- atlas:head -->' + tags.join('\n') + '<!-- atlas:end --></head>')
+    .replace(
+      '</body>',
+      () =>
+        '<!-- atlas:body --><noscript><main class="shell fallback">' +
+        content +
+        '</main></noscript><!-- atlas:end --></body>',
+    );
 }
 
-function buildSocialSvg({ id, label, titleJa, titleEn, taglineJa }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0B0C0E"/>
-  <rect x="44" y="44" width="1112" height="542" fill="none" stroke="#F2F1EC" stroke-opacity="0.22" stroke-width="1.5"/>
-  <line x1="414" y1="44" x2="414" y2="586" stroke="#F2F1EC" stroke-opacity="0.08" stroke-dasharray="6 6"/>
-  <line x1="786" y1="44" x2="786" y2="586" stroke="#F2F1EC" stroke-opacity="0.08" stroke-dasharray="6 6"/>
-  <line x1="44" y1="224" x2="1156" y2="224" stroke="#F2F1EC" stroke-opacity="0.08" stroke-dasharray="6 6"/>
-  <line x1="44" y1="406" x2="1156" y2="406" stroke="#F2F1EC" stroke-opacity="0.08" stroke-dasharray="6 6"/>
-  <text x="88" y="112" fill="#FF6B52" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="3">${escapeXml(id)} · ${escapeXml(label.toUpperCase())}</text>
-  <text x="88" y="236" fill="#F2F1EC" font-family="Georgia, 'Yu Mincho', serif" font-size="54">${escapeXml(titleJa)}</text>
-  <text x="88" y="294" fill="#9A9EA8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24">${escapeXml(titleEn)}</text>
-  <text x="88" y="388" fill="#D4D3CE" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="26">${escapeXml(taglineJa)}</text>
-  <line x1="88" y1="498" x2="1112" y2="498" stroke="#F2F1EC" stroke-opacity="0.18"/>
-  <text x="88" y="546" fill="#F2F1EC" font-family="Georgia, serif" font-size="26">Miramenta</text>
-  <text x="242" y="546" fill="#9A9EA8" font-family="ui-monospace, monospace" font-size="18">Visual, Photo, Painting &amp; Cinema Atlas · Sister to Fragmenta NEXT</text>
-</svg>
-`;
-}
-
-const apiV1Dir = path.join(distDir, 'api', 'v1');
-const apiEntriesDir = path.join(apiV1Dir, 'entries');
-const socialDir = path.join(distDir, 'social');
-fs.mkdirSync(apiEntriesDir, { recursive: true });
-fs.mkdirSync(socialDir, { recursive: true });
-
-// 1. Machine-readable Catalog & Individual Entry JSONs
-const catalog = {
-  schemaVersion: '1.0.0',
-  site: 'Miramenta',
-  origin: SITE_ORIGIN,
-  description:
-    'Visual, Photography, Painting & Cinema Atlas for the AI Era — Sister site to Fragmenta NEXT',
-  sisterSite: {
-    name: 'Fragmenta NEXT',
-    url: 'https://fragmenta-next.pages.dev/',
-    llmsTxt: 'https://fragmenta-next.pages.dev/llms.txt',
-    mcp: 'https://fragmenta-next.pages.dev/mcp',
-    scope: 'Web UI Patterns, Design Styles, CSS/Tailwind Tokens, Code Audit',
-  },
-  count: entries.length,
-  entries: entries.map((e) => ({
-    id: e.id,
-    slug: e.slug,
-    discipline: e.discipline,
-    status: e.status,
-    titleJa: e.titleJa,
-    titleEn: e.titleEn,
-    taglineJa: e.taglineJa,
-    pageUrl: `/entries/${e.id}`,
-    specUrl: `/api/v1/entries/${e.id}.json`,
-    ogImageUrl: `/social/${e.id}.svg`,
-  })),
-};
-
-fs.writeFileSync(path.join(apiV1Dir, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
-
-// 2. Social OGP Cards + Prerendered Per-Entry Static HTML Pages
-const baseHtmlPath = fs.existsSync(path.join(distDir, 'index.html'))
-  ? path.join(distDir, 'index.html')
-  : path.resolve(process.cwd(), 'index.html');
-const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
-
+// A top-level 404 makes Pages report missing assets instead of serving the SPA with HTTP 200.
+const styles = template.match(/<link rel="stylesheet"[^>]*>/g)?.join('\n') ?? '';
 fs.writeFileSync(
-  path.join(socialDir, 'home.svg'),
-  buildSocialSvg({
-    id: 'MIRAMENTA',
-    label: 'Visual Atlas',
-    titleJa: '絵画・写真・映画の「見方と画づくり」',
-    titleEn: 'Visual, Photography, Painting & Cinema Atlas',
-    taglineJa: '1変数 Before/After 比較と画像・動画生成AI向け構造化語彙',
-  }),
+  path.join(dist, '404.html'),
+  `<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ページが見つかりません — Miramenta</title>
+  <link rel="icon" href="/favicon.svg">
+  ${styles}
+</head><body>
+  <main class="shell fallback">
+    <a class="brand" href="/">Miramenta</a>
+    <p class="mono">404</p>
+    <h1>ページが見つかりません</h1>
+    <p>技法名や ID が分かれば、図鑑から検索できます。</p>
+    <a href="/#atlas">技法図鑑を開く</a>
+  </main>
+</body></html>`,
 );
 
-for (const entry of entries) {
-  fs.writeFileSync(
-    path.join(apiEntriesDir, `${entry.id}.json`),
-    JSON.stringify(entry, null, 2) + '\n',
-  );
-
-  fs.writeFileSync(
-    path.join(socialDir, `${entry.id}.svg`),
-    buildSocialSvg({
-      id: entry.id,
-      label: entry.discipline,
-      titleJa: entry.titleJa,
-      titleEn: entry.titleEn,
-      taglineJa: entry.taglineJa,
-    }),
-  );
-
-  const entryPageDir = path.join(distDir, 'entries', entry.id);
-  fs.mkdirSync(entryPageDir, { recursive: true });
-
-  const pageTitle = `${entry.id} ${entry.titleJa} (${entry.titleEn}) — Miramenta`;
-  const pageUrl = `${SITE_ORIGIN}/entries/${entry.id}`;
-  const ogImage = `${SITE_ORIGIN}/social/${entry.id}.svg`;
-  const metaInject = [
-    `  <link rel="canonical" href="${escapeXml(pageUrl)}">`,
-    `  <meta property="og:url" content="${escapeXml(pageUrl)}">`,
-    `  <meta property="og:image" content="${escapeXml(ogImage)}">`,
-  ].join('\n');
-
-  const entryHtml = baseHtml
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(pageTitle)}</title>`)
-    .replace(
-      /<meta name="description" content="[^"]*">/,
-      `<meta name="description" content="${escapeXml(entry.taglineJa)} — ${escapeXml(entry.summaryJa)}">`,
-    )
-    .replace(
-      /<meta property="og:title" content="[^"]*">/,
-      `<meta property="og:title" content="${escapeXml(pageTitle)}">`,
-    )
-    .replace(
-      /<meta property="og:description" content="[^"]*">/,
-      `<meta property="og:description" content="${escapeXml(entry.taglineJa)}">`,
-    )
-    .replace('</head>', `${metaInject}\n</head>`);
-
-  fs.writeFileSync(path.join(entryPageDir, 'index.html'), entryHtml);
-}
-
-// 3. sitemap.xml
-const sitemapUrls = [
-  `${SITE_ORIGIN}/`,
-  ...entries.map((e) => `${SITE_ORIGIN}/entries/${e.id}`),
-];
-const sitemapXml = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemapUrls.map((u) => `  <url><loc>${escapeXml(u)}</loc></url>`),
-  '</urlset>',
-  '',
-].join('\n');
-fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml);
-
-// 4. llms.txt (with Fragmenta NEXT sister cross-reference)
-const llmsLines = [
-  '# Miramenta',
-  '',
-  '> Visual, Photography, Painting & Cinema Atlas for the AI Era.',
-  '> Structured 1-variable Before/After visual principles and AI prompt vocabulary for image and video generation.',
-  '',
-  '## Sister Ecosystem',
-  '- Fragmenta NEXT (Web UI Patterns, Design Styles & Code Audit): https://fragmenta-next.pages.dev/',
-  '- Fragmenta llms.txt: https://fragmenta-next.pages.dev/llms.txt',
-  '- Fragmenta MCP: https://fragmenta-next.pages.dev/mcp',
-  '',
-  '## Machine-Readable Endpoints',
-  '- Catalog JSON: /api/v1/catalog.json',
-  '- Entry Spec JSON: /api/v1/entries/{ID}.json',
-  '- Entry Detail Pages: /entries/{ID}',
-  '- Sitemap: /sitemap.xml',
-  '- Stateless Streamable HTTP MCP: /mcp (tools: search_miramenta, get_entry_spec, compose_visual_prompt)',
-  '',
-  '## Indexed Entries',
-  ...entries.map(
-    (e) =>
-      `- [${e.id}] ${e.titleJa} (${e.titleEn}) — ${e.discipline}: /entries/${e.id} (JSON: /api/v1/entries/${e.id}.json)`,
+const home = entries
+  .map((e) => `<li><a href="/entries/${e.id}/">${e.id}　${escape(e.titleJa)}</a></li>`)
+  .join('\n');
+fs.writeFileSync(
+  root,
+  page(
+    origin + '/',
+    '/social/home.svg',
+    '<h1>Miramenta</h1><h2>構図・写真・絵画・映画の技法図鑑</h2><a href="/book/">観察ノート</a><ul>' +
+      home +
+      '</ul>',
   ),
-  '',
-];
-
-fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsLines.join('\n'));
-
-fs.writeFileSync(
-  path.join(distDir, 'robots.txt'),
-  `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
 );
+for (const entry of entries) {
+  const { id, titleJa, summaryJa, practiceJa, related, singleVariableAB: ab, promptVocabulary: pv } = entry;
+  const target = path.join(dist, 'entries', id);
+  fs.mkdirSync(target, { recursive: true });
+  const caption = (side, label) =>
+    `<figure><img width="640" height="360" src="/api/v1/plates/${id}-${side}.svg" alt="${escape(side === 'a' ? ab.beforeAltJa : ab.afterAltJa)}"><figcaption>${side.toUpperCase()}　${escape(label)}</figcaption></figure>`;
+  const terms = glossary
+    .filter((term) => term.entryIds.includes(id))
+    .map(
+      (term) =>
+        '<h3>' +
+        escape(term.titleJa) +
+        '（' +
+        escape(term.readingJa) +
+        '）</h3><p>' +
+        escape(term.definitionJa) +
+        '</p><p>' +
+        escape(term.tryJa) +
+        '</p>',
+    )
+    .join('');
+  const study = entry.study;
+  const example = study
+    ? `<h2>作例研究　${escape(study.titleJa)}</h2>
+    <figure><img src="${escape(study.image)}" width="1672" height="941" alt="${escape(study.altJa)}">
+    <figcaption>AI による生成作例</figcaption></figure>
+    <p>${escape(study.introJa)}</p>
+    ${study.points.map((point) => '<h3>' + escape(point.labelJa) + '</h3><p>' + escape(point.textJa) + '</p>').join('')}`
+    : '';
+  const content = `<a href="/">Miramenta　/　技法図鑑</a>
+    <article><h1>${escape(titleJa)}</h1><p>${escape(summaryJa)}</p>
+    <div class="pair">${caption('a', ab.beforeLabel)}${caption('b', ab.afterLabel)}</div>
+    <h2>変えるもの</h2><p>${escape(ab.variable)}</p><h2>揃える条件</h2><p>${escape(ab.fixedJa)}</p>
+    <h2>見比べるポイント</h2><p>${escape(ab.visualDiffJa)}</p>
+    ${entry.motion ? '<h2>動きの手掛かり</h2><p>' + escape(entry.motion.noteJa) + '</p>' : ''}
+    <h2>うまくいかないとき</h2><p>${escape(ab.commonFailureJa)}</p>
+    <h2>実際に試す</h2><p>${escape(practiceJa)}</p>
+    <h2>見る練習</h2><p>${escape(entry.check.questionJa)}</p>
+    <details><summary>解答を見る</summary><p>図 ${entry.check.target}　${escape(entry.check.reasonJa)}</p></details>
+    ${example}
+    <h2>関連する基礎用語</h2>${terms}
+    <p><a href="/book/#${id}">印刷用の観察ノートへ</a></p>
+    <h2>画像用プロンプト</h2><p>A　${escape(pv.beforeImagePrompt)}</p><p>B　${escape(pv.imagePrompt)}</p>
+    <h2>動画用プロンプト</h2><p>A　${escape(pv.beforeVideoPrompt)}</p><p>B　${escape(pv.videoPrompt)}</p>
+    <h2>続けて学ぶ</h2>${related.map((item) => `<p><a href="/entries/${item.id}/">${item.id}　${escape(item.reasonJa)}</a></p>`).join('')}</article>`;
+  fs.writeFileSync(
+    path.join(target, 'index.html'),
+    page(origin + '/entries/' + id + '/', '/social/' + id + '.svg', content, entry),
+  );
+}
 
+fs.writeFileSync(path.join(dist, '_routes.json'), json({ version: 1, include: ['/mcp'], exclude: [] }));
 fs.writeFileSync(
-  path.join(distDir, '_routes.json'),
-  JSON.stringify({ version: 1, include: ['/mcp'], exclude: [] }, null, 2) + '\n',
-);
-
-fs.writeFileSync(
-  path.join(distDir, '_headers'),
+  path.join(dist, '_headers'),
   [
     '/api/v1/*',
     '  Access-Control-Allow-Origin: *',
-    '  Content-Type: application/json; charset=utf-8',
     '  Cache-Control: public, max-age=300',
+    '',
+    '/api/v1/plates/*',
+    '  Content-Type: image/svg+xml; charset=utf-8',
     '',
     '/llms.txt',
     '  Access-Control-Allow-Origin: *',
@@ -211,7 +202,6 @@ fs.writeFileSync(
     '',
   ].join('\n'),
 );
-
 console.log(
-  `[miramenta:agent:emit] Emitted ${entries.length} prerendered /entries/{ID} pages, ${entries.length + 1} OGP SVG cards, sitemap.xml, catalog.json, llms.txt, _routes.json, and _headers.`,
+  `[miramenta:emit] ${entries.length} HTML entries, ${entries.length * 2} SVG plates, ${entries.length + 1} social cards, ${glossary.length} terms, workbook, API, sitemap and llms.txt`,
 );

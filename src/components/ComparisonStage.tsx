@@ -1,251 +1,152 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { MiramentaEntry } from '../data/schema';
-import { SchematicPlate } from './SchematicPlate';
+import { Icon } from './Controls';
+import { MotionComparison } from './MotionComparison';
+import { SchematicPlate, PlateDescriptions } from './SchematicPlate';
 
-export type XrayMode = 'off' | 'grid' | 'xray';
+type Guide = 'off' | 'grid' | 'xray';
 
-interface ComparisonStageProps {
-  entry: MiramentaEntry;
-}
-
-function PlateLayer({
-  entry,
-  side,
-}: {
-  entry: MiramentaEntry;
-  side: 'before' | 'after';
-}) {
-  const mediaUrl = side === 'before' ? entry.beforeMediaUrl : entry.afterMediaUrl;
-
-  if (mediaUrl && entry.mediaType === 'video') {
-    return (
-      <video
-        src={mediaUrl}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="h-full w-full object-cover block"
-      />
-    );
-  }
-
-  if (mediaUrl) {
-    return (
-      <img
-        src={mediaUrl}
-        alt={`${entry.titleJa} ${side}`}
-        className="h-full w-full object-cover block"
-      />
-    );
-  }
-
-  return <SchematicPlate diagramKey={entry.diagramKey} mode={side} />;
-}
-
-export function ComparisonStage({ entry }: ComparisonStageProps) {
-  const [split, setSplit] = useState<number>(58);
-  const [xray, setXray] = useState<XrayMode>('grid');
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const draggingRef = useRef(false);
-
-  const updateFromClientX = (clientX: number) => {
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setSplit(Math.max(0, Math.min(100, Math.round(pct))));
-  };
-
+function Layer({ entry, side }: { entry: MiramentaEntry; side: 'before' | 'after' }) {
+  const source = side === 'before' ? entry.beforeMediaUrl : entry.afterMediaUrl;
+  const label =
+    entry.titleJa + ' · ' + entry.singleVariableAB[side === 'before' ? 'beforeLabel' : 'afterLabel'];
+  if (source && entry.mediaType === 'video')
+    return <video aria-label={label} src={source} autoPlay muted playsInline loop />;
+  if (source) return <img src={source} alt={label} />;
   return (
-    <div className="border border-[var(--rule-strong)] bg-[var(--canvas)]">
-      {/* Top Control Bar: Quick Snap + 3-State X-RAY */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-strong)] bg-[var(--surface)] px-3 py-2 font-mono-code text-[11px]">
-        <div className="flex items-center gap-1">
-          <span className="mr-1 uppercase text-[var(--muted)]">Split</span>
-          {[
-            { label: '0% Before', value: 0 },
-            { label: '50 / 50', value: 50 },
-            { label: '100% After', value: 100 },
-          ].map((preset) => (
-            <button
-              key={preset.value}
-              type="button"
-              onClick={() => setSplit(preset.value)}
-              className={`border border-[var(--rule-strong)] px-2 py-0.5 transition-colors ${
-                split === preset.value
-                  ? 'bg-[var(--fg)] text-[var(--inverse)]'
-                  : 'bg-[var(--canvas)] text-[var(--muted)] hover:text-[var(--fg)]'
-              }`}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
+    <SchematicPlate
+      diagramKey={entry.diagramKey}
+      mode={side}
+      label={entry.singleVariableAB[side === 'before' ? 'beforeAltJa' : 'afterAltJa']}
+    />
+  );
+}
 
-        <div className="flex items-center gap-1" role="group" aria-label="X-RAY Overlay Mode">
-          <span className="mr-1 uppercase text-[var(--muted)]">Overlay</span>
-          {(['off', 'grid', 'xray'] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setXray(mode)}
-              className={`border border-[var(--rule-strong)] px-2 py-0.5 uppercase transition-colors ${
-                xray === mode
-                  ? mode === 'xray'
-                    ? 'bg-[var(--vermilion)] text-white border-[var(--vermilion)]'
-                    : 'bg-[var(--fg)] text-[var(--inverse)]'
-                  : 'bg-[var(--canvas)] text-[var(--muted)] hover:text-[var(--fg)]'
-              }`}
-            >
-              {mode}
+function Overlay({ guide }: { guide: Guide }) {
+  if (guide === 'off') return null;
+  return (
+    <div aria-hidden="true" className={'thirds-grid ' + guide}>
+      {guide === 'xray' && (
+        <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" strokeWidth=".8">
+          <rect x="16" y="9" width="288" height="162" />
+          <path d="M16 9L304 171M16 171L304 9" strokeDasharray="3 2" />
+          {[106.67, 213.33].map((x) =>
+            [60, 120].map((y) => <circle key={x + '-' + y} cx={x} cy={y} r="4" />),
+          )}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+export function ComparisonStage({ entry }: { entry: MiramentaEntry }) {
+  const [guide, setGuide] = useState<Guide>('off');
+  const [mode, setMode] = useState<'pair' | 'wipe' | 'motion'>('pair');
+  const [split, setSplit] = useState(50);
+  const ab = entry.singleVariableAB;
+
+  function adjust(el: HTMLDivElement, x: number) {
+    const rect = el.getBoundingClientRect();
+    setSplit(Math.max(0, Math.min(100, Math.round(((x - rect.left) / rect.width) * 100))));
+  }
+  return (
+    <section className="comparison" aria-label="図版を比較">
+      <div className="compare-bar">
+        <div className="segments" role="group" aria-label="比較方法">
+          <button aria-pressed={mode === 'pair'} onClick={() => setMode('pair')}>
+            <Icon name="side" size={16} />
+            並べる
+          </button>
+          <button aria-pressed={mode === 'wipe'} onClick={() => setMode('wipe')}>
+            <Icon name="wipe" size={16} />
+            重ねる
+          </button>
+          {entry.motion && (
+            <button aria-pressed={mode === 'motion'} onClick={() => setMode('motion')}>
+              <Icon name="play" size={15} />
+              時間で比較
+            </button>
+          )}
+        </div>
+        <div className="segments" role="group" aria-label="補助線">
+          {(['off', 'grid', 'xray'] as const).map((item, i) => (
+            <button key={item} aria-pressed={guide === item} onClick={() => setGuide(item)}>
+              {['線なし', '三分割', 'X-RAY'][i]}
             </button>
           ))}
         </div>
       </div>
-
-      {/* Interactive Wipe Comparison Stage */}
-      <div
-        ref={stageRef}
-        onPointerDown={(e) => {
-          draggingRef.current = true;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          updateFromClientX(e.clientX);
-        }}
-        onPointerMove={(e) => {
-          if (!draggingRef.current) return;
-          updateFromClientX(e.clientX);
-        }}
-        onPointerUp={() => {
-          draggingRef.current = false;
-        }}
-        onPointerCancel={() => {
-          draggingRef.current = false;
-        }}
-        className="relative aspect-[16/9] w-full overflow-hidden select-none touch-none cursor-ew-resize bg-[var(--plate-bg)]"
-      >
-        {/* Base Layer: Before */}
-        <div className="absolute inset-0">
-          <PlateLayer entry={entry} side="before" />
+      {mode === 'motion' && entry.motion ? (
+        <MotionComparison
+          motion={entry.motion}
+          diagramKey={entry.diagramKey}
+          overlay={<Overlay guide={guide} />}
+        />
+      ) : mode === 'pair' ? (
+        <div className="pair">
+          {(['before', 'after'] as const).map((side, i) => (
+            <figure key={side}>
+              <div className="plate-frame">
+                <Layer entry={entry} side={side} />
+                <Overlay guide={guide} />
+              </div>
+              <figcaption>
+                <b className={'letter ' + side}>{i ? 'B' : 'A'}</b>
+                {ab[side === 'before' ? 'beforeLabel' : 'afterLabel']}
+              </figcaption>
+            </figure>
+          ))}
         </div>
-
-        {/* Clipped Layer: After (revealed from left to split%) */}
-        <div
-          className="absolute inset-0"
-          style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
-        >
-          <PlateLayer entry={entry} side="after" />
-        </div>
-
-        {/* 3-State X-RAY / Drafting Grid Overlay */}
-        {xray !== 'off' && (
-          <svg
-            viewBox="0 0 320 180"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-            aria-hidden="true"
+      ) : (
+        <div className="wipe-box">
+          <div
+            className="plate-frame draggable"
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              adjust(event.currentTarget, event.clientX);
+            }}
+            onPointerMove={(event) => {
+              if (event.currentTarget.hasPointerCapture(event.pointerId))
+                adjust(event.currentTarget, event.clientX);
+            }}
           >
-            {/* Rule of thirds & center axis */}
-            <g
-              stroke={xray === 'xray' ? '#FF3B1D' : 'var(--fg)'}
-              strokeOpacity={xray === 'xray' ? 0.55 : 0.22}
-              strokeWidth="0.6"
-              strokeDasharray="3 3"
-            >
-              <line x1="106.7" y1="0" x2="106.7" y2="180" />
-              <line x1="213.3" y1="0" x2="213.3" y2="180" />
-              <line x1="0" y1="60" x2="320" y2="60" />
-              <line x1="0" y1="120" x2="320" y2="120" />
-            </g>
-
-            {xray === 'xray' && (
-              <g>
-                {/* Safe frame + diagonal sightline guides */}
-                <rect
-                  x="16"
-                  y="14"
-                  width="288"
-                  height="152"
-                  fill="none"
-                  stroke="#FF3B1D"
-                  strokeOpacity="0.65"
-                  strokeWidth="0.8"
-                />
-                <line
-                  x1="16"
-                  y1="166"
-                  x2="304"
-                  y2="14"
-                  stroke="#FF3B1D"
-                  strokeOpacity="0.3"
-                  strokeWidth="0.6"
-                />
-                {/* Power intersection crosshairs */}
-                {[
-                  [106.7, 60],
-                  [213.3, 60],
-                  [106.7, 120],
-                  [213.3, 120],
-                ].map(([cx, cy]) => (
-                  <g key={`${cx}-${cy}`} stroke="#FF3B1D" strokeWidth="0.9">
-                    <circle cx={cx} cy={cy} r="3" fill="none" />
-                    <line x1={cx - 5} y1={cy} x2={cx + 5} y2={cy} />
-                    <line x1={cx} y1={cy - 5} x2={cx} y2={cy + 5} />
-                  </g>
-                ))}
-                {/* Bottom X-RAY Telemetry Strip */}
-                <rect x="16" y="150" width="288" height="16" fill="#0B0C0E" fillOpacity="0.82" />
-                <text
-                  x="22"
-                  y="161"
-                  fill="#FF6B52"
-                  fontSize="7.5"
-                  fontFamily="var(--mono)"
-                >
-                  X-RAY · {entry.id} · 1-VAR: {entry.singleVariableAB.variable.slice(0, 42)}
-                </text>
-              </g>
-            )}
-          </svg>
-        )}
-
-        {/* Wipe Divider Line & Handle */}
-        <div
-          className="pointer-events-none absolute top-0 bottom-0 w-px bg-[var(--vermilion)]"
-          style={{ left: `${split}%` }}
-        >
-          <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 border border-[var(--vermilion)] bg-[var(--canvas)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--fg)] shadow-sm">
-            ◀ ▶
+            <Layer entry={entry} side="before" />
+            <div className="reveal" style={{ clipPath: `inset(0 0 0 ${split}%)` }}>
+              <Layer entry={entry} side="after" />
+            </div>
+            <Overlay guide={guide} />
+            <div className="divider" style={{ left: split + '%' }}>
+              <span>↔</span>
+            </div>
+          </div>
+          <div className="scrub">
+            <button onClick={() => setSplit(100)} aria-label={'A ' + ab.beforeLabel + ' だけを表示'}>
+              <b className="letter before">A</b>
+              {ab.beforeLabel}
+            </button>
+            <button onClick={() => setSplit(50)} aria-label="50 / 50 半分ずつ表示">
+              50 / 50
+            </button>
+            <button onClick={() => setSplit(0)} aria-label={ab.afterLabel + ' B だけを表示'}>
+              {ab.afterLabel}
+              <b className="letter after">B</b>
+            </button>
+            <input
+              type="range"
+              aria-label="比較の境界位置"
+              min="0"
+              max="100"
+              value={split}
+              aria-valuetext={`A ${split}%、B ${100 - split}%`}
+              onChange={(e) => setSplit(Number(e.target.value))}
+            />
           </div>
         </div>
-
-        {/* Corner Labels */}
-        <div className="pointer-events-none absolute top-2.5 left-2.5 border border-[var(--rule-strong)] bg-[var(--canvas)]/90 px-2 py-0.5 font-mono-code text-[10px] text-[var(--fg)]">
-          {entry.singleVariableAB.afterLabel}
-        </div>
-        <div className="pointer-events-none absolute top-2.5 right-2.5 border border-[var(--rule-strong)] bg-[var(--canvas)]/90 px-2 py-0.5 font-mono-code text-[10px] text-[var(--muted)]">
-          {entry.singleVariableAB.beforeLabel}
-        </div>
-      </div>
-
-      {/* Accessible Range Scrubber */}
-      <div className="flex items-center gap-3 border-t border-[var(--rule)] bg-[var(--surface)] px-3 py-2">
-        <span className="font-mono-code text-[10px] uppercase text-[var(--muted)]">
-          Before
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={split}
-          onChange={(e) => setSplit(Number(e.target.value))}
-          aria-label="Before and After wipe comparison slider"
-          className="miramenta-range flex-1"
-        />
-        <span className="font-mono-code text-[10px] uppercase text-[var(--accent)]">
-          After ({split}%)
-        </span>
-      </div>
-    </div>
+      )}
+      {mode !== 'motion' && !entry.mediaType && <PlateDescriptions ab={ab} />}
+      {guide === 'xray' && (
+        <p className="muted">X-RAY は三分割の交点、対角線、外周から 5% 内側の枠を表示します。</p>
+      )}
+    </section>
   );
 }

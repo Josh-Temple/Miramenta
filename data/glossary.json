@@ -1,0 +1,482 @@
+[
+  {
+    "id": "subject",
+    "discipline": "composition",
+    "titleJa": "主題と脇役",
+    "readingJa": "しゅだいとわきやく",
+    "titleEn": "Subject and supporting elements",
+    "definitionJa": "一枚を通して何を見せたいかが主題。脇役は、主役の置かれた場所や関係を知らせる。画面でいちばん大きい物が主役とは限らない。",
+    "tryJa": "風景の中の灯台を指で隠してみよう。人物が見ているものまで変わって感じられたら、灯台にも役割がある。",
+    "entryIds": ["CP-001", "CP-013", "CN-013"]
+  },
+  {
+    "id": "figure-ground",
+    "discipline": "composition",
+    "titleJa": "図と地",
+    "readingJa": "ずとじ",
+    "titleEn": "Figure and ground",
+    "definitionJa": "輪郭の内側に形として浮かぶ部分が図、その周囲に広がる面が地。同じ境界でも、どちらに注目するかで読み方が入れ替わる。",
+    "tryJa": "椅子の脚を描く代わりに、脚と脚の間の空間だけを黒く塗る。椅子の形は残るだろうか。",
+    "entryIds": ["CP-002", "PT-007", "PT-014"]
+  },
+  {
+    "id": "space",
+    "discipline": "composition",
+    "titleJa": "余白",
+    "readingJa": "よはく",
+    "titleEn": "Negative space",
+    "definitionJa": "主役の周りに残した空間。空や水のように色や模様があっても、主役と競う情報が少なければ余白として働く。",
+    "tryJa": "同じ大きさに描いた二つの顔のうち、一方だけ目の前を広く空ける。視線が止まる場所に点を打とう。",
+    "entryIds": ["CP-001", "CP-002", "CP-014", "CP-015"]
+  },
+  {
+    "id": "gaze",
+    "discipline": "composition",
+    "titleJa": "視線誘導",
+    "readingJa": "しせんゆうどう",
+    "titleEn": "Visual guidance",
+    "definitionJa": "線の向き、形の並び、明暗差などを手掛かりに、見る人の注意が次の場所へ向かいやすくなること。実際の順番は人や目的でも変わる。",
+    "tryJa": "写真を一秒だけ見て、最初に見た点と次に見た点を結ぶ。どんな形に沿って線が引けたか探そう。",
+    "entryIds": ["CP-003", "CP-008", "CP-016"]
+  },
+  {
+    "id": "weight",
+    "discipline": "composition",
+    "titleJa": "視覚的な重さ",
+    "readingJa": "しかくてきなおもさ",
+    "titleEn": "Visual weight",
+    "definitionJa": "見たときに存在を強く感じる度合い。面積、明暗差、色の強さ、周りからの離れ方などが重なる。小さな点でも広い面と釣り合うことがある。",
+    "tryJa": "紙の左に薄い大きな丸を一つ置く。右に黒い小さな丸を置き、左右が落ち着いて見える位置を探そう。",
+    "entryIds": ["CP-005", "CP-007", "CP-013"]
+  },
+  {
+    "id": "rhythm",
+    "discipline": "composition",
+    "titleJa": "反復とリズム",
+    "readingJa": "はんぷくとりずむ",
+    "titleEn": "Repetition and rhythm",
+    "definitionJa": "形が繰り返すと、間隔や大きさに規則を読み取りやすくなる。規則があると、一つだけ違うところに目が止まりやすい。",
+    "tryJa": "同じ長さの線を八本引く。四本目の後だけ隙間を広げると、八本は何組に見えるだろう。",
+    "entryIds": ["CP-006", "CP-009", "PT-015"]
+  },
+  {
+    "id": "perspective",
+    "discipline": "composition",
+    "titleJa": "消失点",
+    "readingJa": "しょうしつてん",
+    "titleEn": "Vanishing point",
+    "definitionJa": "奥へ延びる平行な直線が、透視図の中で集まる点。同じ方向の平行線は同じ点に向かう。画面の外にあることも多い。",
+    "tryJa": "長い廊下の写真で、左右の壁と床の境を定規で延ばす。天井の両端も同じ場所に集まるか確かめよう。",
+    "entryIds": ["CP-003", "CP-005", "CN-005"]
+  },
+  {
+    "id": "horizon",
+    "discipline": "composition",
+    "titleJa": "水平線と目の高さ",
+    "readingJa": "すいへいせんとめのたかさ",
+    "titleEn": "Horizon and eye level",
+    "definitionJa": "平らな地面を広く延ばしたときの地平線は、見る人の目の高さの目安。水平な平行線の消失点が並ぶ線でもある。カメラを傾けると画面内の位置や傾きが変わる。",
+    "tryJa": "同じ高さから海を撮り、レンズを少し下に向ける。水平線が上へ動いた分だけ、手前の海がどれだけ入るか見よう。",
+    "entryIds": ["CP-011", "CN-009"]
+  },
+  {
+    "id": "occlusion",
+    "discipline": "composition",
+    "titleJa": "遮蔽",
+    "readingJa": "しゃへい",
+    "titleEn": "Occlusion",
+    "definitionJa": "手前の物が奥の物の一部を隠すこと。一方の輪郭だけが途中で途切れると、奥行きを推測する手掛かりになる。",
+    "tryJa": "コップを二つ置き、横へ少し動いて片方の縁を隠す。どちらを手前と感じるか、切れた線を見て考えよう。",
+    "entryIds": ["CP-004", "CP-010", "PH-006", "CN-010"]
+  },
+  {
+    "id": "tangent",
+    "discipline": "composition",
+    "titleJa": "接線",
+    "readingJa": "せっせん",
+    "titleEn": "Tangency",
+    "definitionJa": "構図では、別々の物の縁が一点で触れたり、短い区間だけ重なったりする状態をいう。距離の違う物が一体に見える場合がある。",
+    "tryJa": "頭の真上に柱が重なったら、カメラを少し左右へ動かす。隙間を作る場合と、はっきり重ねる場合を見比べよう。",
+    "entryIds": ["CP-012", "CP-010"]
+  },
+  {
+    "id": "crop",
+    "discipline": "composition",
+    "titleJa": "トリミング",
+    "readingJa": "とりみんぐ",
+    "titleEn": "Cropping",
+    "definitionJa": "元の画面から使う範囲を切り出すこと。端に残る情報量や主役の位置を変えられる。撮影後の切り出しでは、物同士の重なり方は変わらない。",
+    "tryJa": "指で長方形を作り、写真にかざす。枠を小さくしたときに消えたものが、場所を伝えていたか振り返ろう。",
+    "entryIds": ["CP-014", "CN-007", "CP-015"]
+  },
+  {
+    "id": "frame",
+    "discipline": "composition",
+    "titleJa": "画面の縦横比",
+    "readingJa": "がめんのたてよこひ",
+    "titleEn": "Aspect ratio",
+    "definitionJa": "画面の横幅と高さの比。16対9なら横が16、縦が9。同じ被写体を同じ高さに収めても、横幅で隣の物との距離の見え方が変わる。",
+    "tryJa": "横長の写真から正方形を切り出す。左右のどちらを多く残すと、動く人の向かう先が読みやすいだろう。",
+    "entryIds": ["CP-001", "CP-015", "CN-007"]
+  },
+  {
+    "id": "focal-length",
+    "discipline": "photography",
+    "titleJa": "焦点距離と画角",
+    "readingJa": "しょうてんきょりとがかく",
+    "titleEn": "Focal length and angle of view",
+    "definitionJa": "焦点距離はレンズの特性を示す長さで、ふつうミリメートルで表す。画角は写る範囲の広さを角度で表したもの。同じ撮像面なら焦点距離が長いほど画角は狭い。",
+    "tryJa": "同じ場所でズームを動かす。広い画の中央だけを拡大すると、狭い画と何が重なるだろう。",
+    "entryIds": ["PH-001", "CN-001", "CN-007"]
+  },
+  {
+    "id": "aperture",
+    "discipline": "photography",
+    "titleJa": "絞りとF値",
+    "readingJa": "しぼりとえふち",
+    "titleEn": "Aperture and f-number",
+    "definitionJa": "絞りはレンズの中で光の通り道を調節する仕組み。F値は焦点距離を入り口から見た開口の直径で割った値。小さい値ほど開口は相対的に大きい。",
+    "tryJa": "同じ光で F4 から F5.6 に絞ると、通る光の量はおよそ半分。感度を固定し、露光時間を倍にしたときの明るさを比べよう。",
+    "entryIds": ["PH-007", "PH-013", "CN-002"]
+  },
+  {
+    "id": "depth-of-field",
+    "discipline": "photography",
+    "titleJa": "被写界深度",
+    "readingJa": "ひしゃかいしんど",
+    "titleEn": "Depth of field",
+    "definitionJa": "ピントを合わせた距離の前後で、十分くっきり見える範囲。絞り、撮影距離、焦点距離に加え、出来上がった画をどんな大きさで見るかにも左右される。",
+    "tryJa": "文字のある箱を三つ、前後にずらして並べる。真ん中にピントを固定し、絞りを変えながら前後の文字を読もう。",
+    "entryIds": ["PH-006", "PH-007", "PH-013", "CN-002"]
+  },
+  {
+    "id": "exposure",
+    "discipline": "photography",
+    "titleJa": "露出と段数",
+    "readingJa": "ろしゅつとだんすう",
+    "titleEn": "Exposure and stops",
+    "definitionJa": "露出は撮像面が受ける光の量。一段増えると二倍、一段減ると半分になる。写真の明るさは ISO 感度の設定や現像処理でも変わる。",
+    "tryJa": "光と絞りと ISO 感度を固定する。シャッターを 1/250 秒から 1/125 秒にした方が、露出は一段多い。",
+    "entryIds": ["PH-004", "PH-011", "PH-016"]
+  },
+  {
+    "id": "compensation",
+    "discipline": "photography",
+    "titleJa": "露出補正",
+    "readingJa": "ろしゅつほせい",
+    "titleEn": "Exposure compensation",
+    "definitionJa": "カメラが決めた基準から、仕上がりの明るさをどちらにどれだけ動かすかの指定。＋1 EV は一段明るい側を指す。どの設定が変わるかは撮影モードによる。",
+    "tryJa": "白い紙を画面いっぱいに写す。補正なしとプラス側を比べ、紙のしわが消える手前を探そう。",
+    "entryIds": ["PH-016", "PH-005"]
+  },
+  {
+    "id": "shutter",
+    "discipline": "photography",
+    "titleJa": "シャッター速度",
+    "readingJa": "しゃったーそくど",
+    "titleEn": "Shutter speed",
+    "definitionJa": "一枚を写すあいだ、光を受けている時間。1/30 秒は 1/500 秒より長く、同じ速さの動きなら像がより長い距離を通る。",
+    "tryJa": "同じ位置から蛇口の水を撮り、筋が一続きになる時間と、水滴に分かれて写る時間を比べよう。",
+    "entryIds": ["PH-004", "PH-011"]
+  },
+  {
+    "id": "neutral-density",
+    "discipline": "photography",
+    "titleJa": "NDフィルター",
+    "readingJa": "えぬでぃーふぃるたー",
+    "titleEn": "Neutral density filter",
+    "definitionJa": "レンズを通る光を、色のバランスをなるべく保って減らす減光フィルター。明るい場所で絞りを開けたり、長い時間をかけて写したりできる。",
+    "tryJa": "三脚で構図を固定し、三段減光する場合を考える。絞りと感度が同じなら、1/8 秒を 1 秒に延ばせる。",
+    "entryIds": ["PH-011", "PH-004"]
+  },
+  {
+    "id": "polarization",
+    "discipline": "photography",
+    "titleJa": "偏光",
+    "readingJa": "へんこう",
+    "titleEn": "Polarization",
+    "definitionJa": "光の振動の向きに偏りがある状態。水面やガラスに斜めに当たって反射した光では偏りが生じるため、偏光フィルターを回すと映り込みの強さを変えられる。",
+    "tryJa": "水を張った器を斜めから見てフィルターを回す。真上からも試し、映り込みの変化が小さくなる角度を探そう。",
+    "entryIds": ["PH-012", "PH-015"]
+  },
+  {
+    "id": "white-balance",
+    "discipline": "photography",
+    "titleJa": "ホワイトバランス",
+    "readingJa": "ほわいとばらんす",
+    "titleEn": "White balance",
+    "definitionJa": "何色の光を基準の白として扱うかを決める調整。色温度は青と黄の方向の目安で、緑とマゼンタの偏りは別に補正する。",
+    "tryJa": "昼の窓と室内灯が一緒に写る場所で白い紙を撮る。どちらの光を基準にしたとき、もう片方が何色に見えるだろう。",
+    "entryIds": ["PH-010", "PH-014", "CN-006"]
+  },
+  {
+    "id": "key-light",
+    "discipline": "photography",
+    "titleJa": "主光と補助光",
+    "readingJa": "しゅこうとほじょこう",
+    "titleEn": "Key light and fill light",
+    "definitionJa": "立体の明暗や影の向きを主に決めるのが主光。その影をどの程度明るくするかを調整するのが補助光。白い板から戻る光も補助光になる。",
+    "tryJa": "ライトを斜め上に固定し、影の側から白い厚紙を近づける。鼻の影の方向と濃さを別々に観察しよう。",
+    "entryIds": ["PH-002", "PH-005", "PH-009", "PT-001"]
+  },
+  {
+    "id": "penumbra",
+    "discipline": "photography",
+    "titleJa": "本影と半影",
+    "readingJa": "ほんえいとはんえい",
+    "titleEn": "Umbra and penumbra",
+    "definitionJa": "光源の全体が隠れて直接光が届かない部分が本影。一部だけが見えて光が少し届く部分が半影。半影の幅が広いほど影の縁は柔らかく見える。",
+    "tryJa": "机に落ちる手の影を見ながら、手を机から離していく。指先の影はいつ輪郭が分からなくなるだろう。",
+    "entryIds": ["PH-008", "PH-002"]
+  },
+  {
+    "id": "reflection",
+    "discipline": "photography",
+    "titleJa": "鏡面反射と拡散反射",
+    "readingJa": "きょうめんはんしゃとかくさんはんしゃ",
+    "titleEn": "Specular and diffuse reflection",
+    "definitionJa": "つるつるした面で決まった方向に強く光が返るのが鏡面反射。多くの方向へ広がって返るのが拡散反射。実物では二つが同時に見えることが多い。",
+    "tryJa": "スプーンと白い紙を窓の前に置き、顔の位置を変える。明るい部分が大きく動くのはどちらだろう。",
+    "entryIds": ["PH-003", "PH-012", "PH-015", "PT-016"]
+  },
+  {
+    "id": "value",
+    "discipline": "painting",
+    "titleJa": "明度",
+    "readingJa": "めいど",
+    "titleEn": "Value",
+    "definitionJa": "色の明るさを白に近い側から黒に近い側へ並べるための尺度。色みが違っても、同じくらい明るく見える色を見つけられる。",
+    "tryJa": "色紙を二枚並べて目を細め、境目が弱く見える組を探す。白黒写真にしたときも近い明るさか比べよう。",
+    "entryIds": ["PT-001", "PT-005", "PT-007"]
+  },
+  {
+    "id": "hue",
+    "discipline": "painting",
+    "titleJa": "色相",
+    "readingJa": "しきそう",
+    "titleEn": "Hue",
+    "definitionJa": "赤、黄、緑、青など、色みの種類を表す性質。似た色相を順につないで輪にしたものを色相環と呼ぶ。無彩色には色相がない。",
+    "tryJa": "紙の上に赤から黄までの混色を五段階で置き、まだ赤と感じる範囲と、橙に見え始める位置を記そう。",
+    "entryIds": ["PT-006", "PT-009", "PT-010"]
+  },
+  {
+    "id": "chroma",
+    "discipline": "painting",
+    "titleJa": "彩度",
+    "readingJa": "さいど",
+    "titleEn": "Chroma",
+    "definitionJa": "色みの鮮やかさの度合い。無彩色に近い色は彩度が低い。明るい水色と濃い青のように明度も違う組は、まず明るさを分けて考える。",
+    "tryJa": "鮮やかな色の隣に、明度の近い灰色を少しずつ混ぜた見本を置く。遠くから最初に色として見えるのはどれだろう。",
+    "entryIds": ["PT-006", "PT-010", "CP-009"]
+  },
+  {
+    "id": "complements",
+    "discipline": "painting",
+    "titleJa": "補色",
+    "readingJa": "ほしょく",
+    "titleEn": "Complementary colors",
+    "definitionJa": "色相環でおおよそ向かい合う二色。どの二色を指すかは、光の混色か絵具の混色か、使う色相環によって異なる。並べたときと混ぜたときの効果を分けて見る。",
+    "tryJa": "緑の隣に少量の赤を置く。次に別の緑へ赤を混ぜる。隣り合わせの緑と混ぜた緑のどちらが鮮やかに見えるだろう。",
+    "entryIds": ["PT-009", "PT-010", "PT-011"]
+  },
+  {
+    "id": "warm-cool",
+    "discipline": "painting",
+    "titleJa": "暖色と寒色",
+    "readingJa": "だんしょくとかんしょく",
+    "titleEn": "Warm and cool colors",
+    "definitionJa": "赤や橙のように暖かく感じる色と、青のように冷たく感じる色。周囲の色との関係で、同じ灰色でも暖かくも冷たくも見える。",
+    "tryJa": "一枚の灰色の紙を半分に切り、橙と青の紙に一片ずつ載せる。灰色を隣り合わせに戻して見え方を比べよう。",
+    "entryIds": ["PT-008", "PT-009", "PH-014"]
+  },
+  {
+    "id": "tone",
+    "discipline": "painting",
+    "titleJa": "階調",
+    "readingJa": "かいちょう",
+    "titleEn": "Tonal gradation",
+    "definitionJa": "最も暗いところから最も明るいところまでの、濃淡のつながり。中間の段階を増やせば丸みを、段階を絞れば大きな面の関係を捉えやすい。",
+    "tryJa": "鉛筆で白から黒まで五段階の帯を作り、卵を描く。次は同じ卵を白と黒だけで描いてみよう。",
+    "entryIds": ["PT-001", "PT-007", "PH-005"]
+  },
+  {
+    "id": "edges",
+    "discipline": "painting",
+    "titleJa": "エッジ",
+    "readingJa": "えっじ",
+    "titleEn": "Edges",
+    "definitionJa": "面と面の境界。色や明るさが急に切り替われば硬く、広い幅で徐々に移れば柔らかく見える。差が小さいと境そのものが消えて見える。",
+    "tryJa": "球の輪郭を目で一周し、線を引く位置に迷った場所だけ、鉛筆の線を途切れさせてみよう。",
+    "entryIds": ["PT-003", "PT-013", "PH-003"]
+  },
+  {
+    "id": "brushwork",
+    "discipline": "painting",
+    "titleJa": "筆触",
+    "readingJa": "ひっしょく",
+    "titleEn": "Brushwork",
+    "definitionJa": "筆先が画面に残す跡。太さ、向き、長さ、かすれや盛り上がりに、筆を動かした速さや力の違いが表れる。",
+    "tryJa": "同じ絵具と平筆で、寝かせて引く線と立てて引く線を並べる。横から光を当て、線の高さも見よう。",
+    "entryIds": ["PT-004", "PT-011", "PT-012", "PT-015"]
+  },
+  {
+    "id": "opacity",
+    "discipline": "painting",
+    "titleJa": "透明色と不透明色",
+    "readingJa": "とうめいしょくとふとうめいしょく",
+    "titleEn": "Transparent and opaque colors",
+    "definitionJa": "塗った層の下をどの程度見通せるかの違い。顔料の性質、量、層の厚みで変わる。絵具を水で薄めただけでは同じ透け方にならないことがある。",
+    "tryJa": "水に溶けない黒い線を引き、乾いたらその上を二色の絵具で横切る。乾燥後に下の線がどのくらい見えるか比べよう。",
+    "entryIds": ["PT-002", "PT-012", "PT-014"]
+  },
+  {
+    "id": "paper",
+    "discipline": "painting",
+    "titleJa": "紙の水分",
+    "readingJa": "かみのすいぶん",
+    "titleEn": "Paper wetness",
+    "definitionJa": "水彩では紙に残る水の量が、筆を離した後の絵具の広がり方に関わる。水が浮いた面と、光沢が引いて湿りだけ残る面でも結果が変わる。",
+    "tryJa": "同じ紙に三つの区画を作り、乾いた面、濡れて光る面、光沢が引いた面に同じ青を一滴ずつ置こう。",
+    "entryIds": ["PT-013", "PT-014"]
+  },
+  {
+    "id": "bounce",
+    "discipline": "painting",
+    "titleJa": "反射光",
+    "readingJa": "はんしゃこう",
+    "titleEn": "Reflected light",
+    "definitionJa": "光源からの光が周囲の面で跳ね返り、別の面を照らす光。陰の中にも届き、跳ね返した床や壁の色を帯びることがある。",
+    "tryJa": "白い卵のそばに赤い紙を置く。紙を近づけたとき、卵のどの面に赤みが移るか探そう。",
+    "entryIds": ["PT-016", "PT-008", "PH-009"]
+  },
+  {
+    "id": "aerial",
+    "discipline": "painting",
+    "titleJa": "空気遠近法",
+    "readingJa": "くうきえんきんほう",
+    "titleEn": "Atmospheric perspective",
+    "definitionJa": "遠い景色ほど、目との間にある空気や水滴などの影響で細かな明暗差が弱まりやすい。この差を絵に取り入れて距離を示す。霞の色は時刻や天候でも変わる。",
+    "tryJa": "重なる山を三枚の色紙で作る。輪郭を変えず、一番奥の山だけを空に近い色へ差し替えてみよう。",
+    "entryIds": ["PT-005", "CP-008"]
+  },
+  {
+    "id": "shot",
+    "discipline": "cinema",
+    "titleJa": "ショット",
+    "readingJa": "しょっと",
+    "titleEn": "Shot",
+    "definitionJa": "映像の中で、一つの視点から途切れずに続く画のまとまり。途中でカメラや人が動いても、切り替えがなければ一つのショットとして扱える。",
+    "tryJa": "一人が部屋に入って椅子に座るまでを一度で撮る。次に椅子へ座るところだけを近くから撮り、二つをつなごう。",
+    "entryIds": ["CN-007", "CN-010", "CN-013"]
+  },
+  {
+    "id": "fps",
+    "discipline": "cinema",
+    "titleJa": "フレームレート",
+    "readingJa": "ふれーむれーと",
+    "titleEn": "Frame rate",
+    "definitionJa": "一秒間に記録または表示するコマ数。単位は fps。毎秒24コマなら12コマで半秒になる。一コマに光を当てる時間はシャッター速度で決まる。",
+    "tryJa": "「時間で比較」を一時停止し、12コマ進める。表示が半秒動く間に被写体の位置がどれだけ変わったか見てみよう。",
+    "entryIds": ["CN-011", "CN-014", "PH-004"]
+  },
+  {
+    "id": "pan",
+    "discipline": "cinema",
+    "titleJa": "パンと移動撮影",
+    "readingJa": "ぱんといどうさつえい",
+    "titleEn": "Pan and tracking shot",
+    "definitionJa": "パンはカメラの向きを左右に振る動き。移動撮影ではカメラの位置そのものを動かす。二つを組み合わせて一人を追い続けることもできる。",
+    "tryJa": "柱を挟んで人を撮る。定位置から向きだけを変えた場合と、向きを保って横へ一歩動いた場合で、柱の裏に何が見えるか比べよう。",
+    "entryIds": ["CN-008", "CN-001", "PH-004"]
+  },
+  {
+    "id": "parallax",
+    "discipline": "cinema",
+    "titleJa": "運動視差",
+    "readingJa": "うんどうしさ",
+    "titleEn": "Motion parallax",
+    "definitionJa": "視点が移動すると、見るものまでの距離によって画面内の動き方に差が出ること。向きを保って横へ移動すると、近くの物ほど大きく動いて見える。",
+    "tryJa": "片目を閉じて指を遠くの柱に重ねる。頭を横へ少し動かし、指が柱からどちらへずれたか見よう。",
+    "entryIds": ["CN-008", "CN-001", "CP-012"]
+  },
+  {
+    "id": "angle",
+    "discipline": "cinema",
+    "titleJa": "カメラの高さと角度",
+    "readingJa": "かめらのたかさとかくど",
+    "titleEn": "Camera height and angle",
+    "definitionJa": "カメラの高さは地面からどこに置いたか。角度はどこへ向けたか、どれだけ傾けたか。低く置いて水平を向ける画と、そこから見上げる画は別に作れる。",
+    "tryJa": "机にカメラを置き、水平にしたままコップを写す。位置を動かさず、少し上に向けると背景のどこが入るだろう。",
+    "entryIds": ["CN-005", "CN-009", "CN-012"]
+  },
+  {
+    "id": "focus-mark",
+    "discipline": "cinema",
+    "titleJa": "ピント送り",
+    "readingJa": "ぴんとおくり",
+    "titleEn": "Focus pull",
+    "definitionJa": "撮影中にピントを合わせる距離を変える操作。人物を追い続ける使い方と、手前から奥へ注目先を替える使い方がある。",
+    "tryJa": "手前の文字から奥の顔にピントを移す。どこから動かし、どこで止めたら、両方を読む時間が残っただろう。",
+    "entryIds": ["CN-003", "CN-002", "PH-007"]
+  },
+  {
+    "id": "axis",
+    "discipline": "cinema",
+    "titleJa": "イマジナリーライン",
+    "readingJa": "いまじなりーらいん",
+    "titleEn": "Axis of action",
+    "definitionJa": "二人の視線や人物の進む方向に沿って想定する線。同じ側から撮ると、別のショットをつないだときに左右関係を保ちやすい。会話の途中で線が動くこともある。",
+    "tryJa": "向かい合う二人の位置を紙に描き、点線で結ぶ。カメラを置く位置を二つ決めて、どちらの人が画面の右を向くか予想しよう。",
+    "entryIds": ["CN-004", "CN-012", "CP-016"]
+  },
+  {
+    "id": "continuity",
+    "discipline": "cinema",
+    "titleJa": "連続性",
+    "readingJa": "れんぞくせい",
+    "titleEn": "Continuity",
+    "definitionJa": "別々に撮った画でも、向き、動作、道具の位置などがつながり、一つの出来事として追えること。つなぎ目では動く速さも手掛かりになる。",
+    "tryJa": "カップを持ち上げる手を二方向から撮る。手首の高さが近いコマを探し、つなぐ位置を一コマずつずらそう。",
+    "entryIds": ["CN-004", "CN-011", "CN-012"]
+  },
+  {
+    "id": "cut",
+    "discipline": "cinema",
+    "titleJa": "カットのつなぎ目",
+    "readingJa": "かっとのつなぎめ",
+    "titleEn": "Edit point",
+    "definitionJa": "編集で一つの画から次の画へ替わる位置。直前のコマのどこを見ていたかによって、次の画で形や動きの対応を見つけるまでの時間が変わる。",
+    "tryJa": "一枚目の丸い物に指を置いたまま次の画へ進む。次の丸い物は、指を動かさずに見つけられるだろうか。",
+    "entryIds": ["CN-011", "CN-013", "CN-014"]
+  },
+  {
+    "id": "grading",
+    "discipline": "cinema",
+    "titleJa": "色合わせとルック",
+    "readingJa": "いろあわせとるっく",
+    "titleEn": "Shot matching and look",
+    "definitionJa": "色合わせは、同じ場所や時間を示すショット間の不自然な明るさや色の差を整える作業。ルックは、作品を通して持たせたい色や明暗の表情をいう。",
+    "tryJa": "連続した三枚で同じ壁を探す。色を揃えてから全体を少し青くしたとき、切り替えで不自然に変わる一枚が残らないか見よう。",
+    "entryIds": ["CN-006", "PH-010", "PT-008"]
+  },
+  {
+    "id": "ambient",
+    "discipline": "cinema",
+    "titleJa": "環境音",
+    "readingJa": "かんきょうおん",
+    "titleEn": "Ambient sound",
+    "definitionJa": "その場所を感じさせる周囲の音。風や遠くの車、室内の低い響きなどが重なる。画が変わる前後のどちらで音を替えるかによって場所のつながり方が変わる。",
+    "tryJa": "窓を開けた部屋と閉めた部屋で十秒ずつ録音する。目を閉じて聞き、どの音で違いが分かったか確かめよう。",
+    "entryIds": ["CN-015", "CN-016"]
+  },
+  {
+    "id": "offscreen",
+    "discipline": "cinema",
+    "titleJa": "画面外空間",
+    "readingJa": "がめんがいくうかん",
+    "titleEn": "Offscreen space",
+    "definitionJa": "フレームの外にも続いていると感じる場所。人物の視線、床に伸びる影、聞こえてくる音から、映らない物や人の位置を想像できる。",
+    "tryJa": "画面には机だけを入れ、横から手の影を落とす。指の形と動きだけで、何をしようとしているように見えるだろう。",
+    "entryIds": ["CN-016", "CN-015", "CN-010"]
+  }
+]

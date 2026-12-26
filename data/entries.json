@@ -4,93 +4,904 @@
     "slug": "rule-of-thirds-off-center",
     "discipline": "composition",
     "status": "verified",
-    "titleJa": "三分割交点と視線余白",
+    "titleJa": "三分割構図と視線の余白",
+    "readingJa": "さんぶんかつこうずとしせんのよはく",
     "titleEn": "Rule of Thirds & Look Room",
-    "taglineJa": "主役を中央から外し、視線の先に呼吸空間を置く",
-    "summaryJa": "画面を縦横3分割した交点に主役を配置し、被写体が向く方向に広い余白（ルックルーム）を確保する基本構図。静止画でも動画の会話ショットでも視線の落ち着きと進行方向が一瞬で伝わる。",
+    "taglineJa": "顔を右へ寄せると、左の海が「見ているもの」になる",
+    "summaryJa": "左を向く人の目を、画面の上から 1/3、左から 2/3 の交点に置く。中央に近い配置では顔そのものに目が行き、横にずらすと、人物が何を眺めているかに関心が移る。視線の先に残す空間をルックルームと呼ぶ。",
     "diagramKey": "rule-of-thirds",
+    "keywords": ["三分割法", "ルックルーム", "視線誘導", "ポートレート", "余白"],
     "singleVariableAB": {
-      "variable": "主役の水平位置（中央固定 vs 右1/3交点＋左視線余白）",
-      "beforeLabel": "Before: 中央配置",
-      "afterLabel": "After: 三分割交点＋視線余白",
-      "visualDiffJa": "被写体の視線方向に余白が生まれ、画面が説明写真から物語のあるカットへ変わる。",
-      "commonFailureJa": "被写体が向いている側の端を詰めてしまい、壁にぶつかるような窮屈な印象になる。"
+      "variable": "目の水平位置",
+      "fixedJa": "顔の大きさ、目の高さ、向き、画面の縦横比",
+      "beforeLabel": "中央",
+      "afterLabel": "右の三分割線",
+      "beforeAltJa": "左向きの赤いコートの人。目は画面の左右中央、上から三分の一にあり、左端近くの海に白い灯台が立つ。",
+      "afterAltJa": "同じ大きさの横顔が右へ寄る。目は上から三分の一のまま、左の灯台から目までの海が広がる。",
+      "visualDiffJa": "左端から目までの距離が画面幅の 1/2 から 2/3 に広がる。右肩と端の距離は逆に短くなる。",
+      "commonFailureJa": "顔の向きを確かめずに三分割線に合わせると、鼻先が端に寄る。息苦しさを狙う場合は、あえてこちらを選べる。"
     },
+    "practiceJa": "横顔を少し引いて撮る。同じ写真から等倍で二つの横長の枠を切り出し、目の高さを合わせたまま左右に動かす。どちらで背景を長く見たか、言葉にしてみよう。",
     "promptVocabulary": {
-      "imagePrompt": "off-center rule of thirds composition, subject placed on right vertical third line, generous negative look room on the left following gaze direction",
-      "videoPrompt": "static medium shot framed on the right third line, ample look room in the direction of the subject's gaze, steady horizon",
-      "negativeHints": ["centered mugshot framing", "cramped edge margin in front of gaze"],
-      "keyParameters": ["aspect 16:9 or 3:2", "eye-line on upper third"]
+      "imagePrompt": "left-facing profile, eye at the upper right thirds intersection, open space ahead of the gaze",
+      "videoPrompt": "locked portrait, eyes held on the right third with quiet space to the left",
+      "beforeImagePrompt": "left-facing profile, eye centered horizontally on the upper third",
+      "beforeVideoPrompt": "locked portrait, leftward gaze held at frame center",
+      "negativeHints": ["cropped nose", "gaze facing the near edge"],
+      "keyParameters": ["eye height 1/3", "eye position 2/3 from left"]
     },
+    "related": [
+      {
+        "id": "CP-015",
+        "reasonJa": "動いている人では、視線の代わりに進行方向を基準にする。"
+      },
+      {
+        "id": "CN-012",
+        "reasonJa": "視線の先を別のカットで見せる方法も試せる。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: ヒーローセクションUI・レイアウト",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "Webの非対称ヒーロー配置と視線誘導の対応関係"
       }
-    ]
+    ],
+    "study": {
+      "image": "/plates/pier.webp",
+      "titleJa": "海を見つめる横顔",
+      "altJa": "朱色のコートを着た女性が、左の防波堤と灯台の方を見ている。",
+      "points": [
+        {
+          "x": 44.2,
+          "y": 30.3,
+          "markerX": 30,
+          "markerY": 16,
+          "labelJa": "目の高さ",
+          "textJa": "目は上の三分割線の近くにある。ここを上下させず、左右だけを動かしてみよう。"
+        },
+        {
+          "x": 7.5,
+          "y": 57.8,
+          "markerX": 20,
+          "markerY": 42,
+          "labelJa": "視線の受け皿",
+          "textJa": "左の余白に白い灯台が小さく残る。左端を手で隠すと、眺める対象のある風景が人物の肖像に近づく。"
+        },
+        {
+          "x": 54,
+          "y": 62,
+          "markerX": 69,
+          "markerY": 49,
+          "labelJa": "色の重さ",
+          "textJa": "冷たい海の中では朱色の面積が小さくても目立つ。人物を端に寄せても見失いにくい。"
+        }
+      ],
+      "headlineJa": ["視線の先に、", "余白をつくる。"],
+      "introJa": "横顔の位置をずらすと、海の見え方はどう変わるだろう。目の位置と小さな灯台を手がかりに、三分割構図を読み解く。",
+      "subject": "an adult in a vermilion raincoat looking left across the sea on an overcast pier",
+      "ids": ["CP-001"]
+    },
+    "check": {
+      "questionJa": "人物が何を眺めているのか、海の方へ目を誘いたい。視線の先が広いのはどちら？",
+      "target": "B",
+      "reasonJa": "目から左端までの長さを比べる。B は顔を右へ移した分だけ海が広がる。A では左右の空きが近づき、顔そのものを見せやすい。"
+    }
   },
   {
     "id": "CP-002",
     "slug": "negative-space-isolation",
     "discipline": "composition",
     "status": "verified",
-    "titleJa": "ネガティブスペースの孤立構図",
-    "titleEn": "Negative Space Isolation",
-    "taglineJa": "画面の7割以上を無音の空間にし、主題の輪郭を際立たせる",
-    "summaryJa": "情報密度を意図的に落とし、均質な空・壁・霧などの余白で被写体を包む構図。スケール感・静寂・孤独・高級感を少ない要素で演出でき、AI生成でも破綻しにくい。",
+    "titleJa": "ネガティブスペース",
+    "readingJa": "ねがてぃぶすぺーす",
+    "titleEn": "Negative Space",
+    "taglineJa": "小さな主役を残して、周囲の情報を引き算する",
+    "summaryJa": "余白は真っ白な面に限らない。水面の細かな波や薄く曇った空も、輪郭や明暗差が控えめなら一つの広い面として読める。孤立した一点がどの程度の広さを背負えるかを探す。",
     "diagramKey": "negative-space",
+    "keywords": ["余白", "引き算", "孤独", "ミニマル", "シルエット"],
     "singleVariableAB": {
-      "variable": "背景の情報密度（要素過多 vs 75%以上の均質余白）",
-      "beforeLabel": "Before: 情報過多な背景",
-      "afterLabel": "After: 75%ネガティブスペース",
-      "visualDiffJa": "主題のシルエットが即座に読めるようになり、緊張感と静謐さが生まれる。",
-      "commonFailureJa": "AIが余白を埋めようとして無関係な看板や小物を描き込んでしまう。"
+      "variable": "背景に入れる要素の数",
+      "fixedJa": "人物の位置と大きさ、岸壁の高さ、空の色",
+      "beforeLabel": "建物のある岸",
+      "afterLabel": "開けた岸",
+      "beforeAltJa": "岸壁の右寄りに立つ小さな人の背後に、窓が何列も並ぶ灰色のビルが画面の両端まで続く。",
+      "afterAltJa": "岸壁の同じ位置に赤い服の人が立つ。腰の高さから上には、淡い空だけが広がる。",
+      "visualDiffJa": "人物の背後にあった窓や屋根が消えると、岸壁に立つ輪郭と空の広さを同時に読める。",
+      "commonFailureJa": "小さくすることばかりに気を取られると主役まで見失う。まず輪郭の周囲に、背景と明度差のある範囲を残す。"
     },
+    "practiceJa": "紙に一本の水平線と小さな人物を描く。付箋に描いた建物を一枚ずつ外し、最後に残したい建物があるか確かめる。",
     "promptVocabulary": {
-      "imagePrompt": "minimalist negative space composition, over 75 percent uncluttered calm background, small isolated subject with crisp silhouette",
-      "videoPrompt": "wide locked-off shot dominated by vast uncluttered negative space, tiny subject moving slowly across lower frame",
-      "negativeHints": ["cluttered background", "busy visual noise", "extra background props"],
-      "keyParameters": ["subject area <= 15% of frame", "low-frequency background"]
+      "imagePrompt": "small solitary figure on a quay against an uninterrupted expanse of pale sky",
+      "videoPrompt": "locked wide view of a still figure framed by open sky, only subtle ripples moving",
+      "beforeImagePrompt": "small figure on a quay against layered buildings and window grids",
+      "beforeVideoPrompt": "locked wide view of a still figure backed by a busy skyline",
+      "negativeHints": ["competing signs", "extra figures", "busy edges"],
+      "keyParameters": ["fixed subject scale", "low background detail"]
     },
+    "related": [
+      {
+        "id": "CP-013",
+        "reasonJa": "余白の中に小さな重りを一つ戻すと、均衡が変わる。"
+      },
+      {
+        "id": "PT-007",
+        "reasonJa": "人物と空を白黒の面に分けて輪郭を点検する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Design Styles（Editorial / Minimal）",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "余白比率で格を作るエディトリアルデザインとの共通原理"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "人物の小ささを街の規模と比較したい。周囲に窓や建物の繰り返しが残るのは？",
+      "target": "A",
+      "reasonJa": "A は窓や屋上の形が何度も現れ、人物との縮尺を想像しやすい。B では背景が開け、人物を単独の形として見つけやすくなる。"
+    }
+  },
+  {
+    "id": "CP-003",
+    "slug": "leading-lines",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "リーディングライン",
+    "readingJa": "りーでぃんぐらいん",
+    "titleEn": "Leading Lines",
+    "taglineJa": "桟橋の両端を、目を運ぶレールにする",
+    "summaryJa": "画面の縁から奥へ伸びる線は、見る人がたどれる道になる。桟橋の板や手すりが集まる方向に主役を置くと、近くの太い線から遠くの小さなものへ視線が渡りやすい。",
+    "diagramKey": "leading-lines",
+    "keywords": ["導線", "視線誘導", "消失点", "一点透視", "桟橋"],
+    "singleVariableAB": {
+      "variable": "桟橋の奥行き方向",
+      "fixedJa": "灯台の位置と大きさ、水平線、板の幅",
+      "beforeLabel": "灯台の脇へ",
+      "afterLabel": "灯台の足元へ",
+      "beforeAltJa": "手前いっぱいの桟橋が、奥に向かって左へ細くなる。左右の手すりの先は、右奥にある灯台から離れた海に集まる。",
+      "afterAltJa": "桟橋が右奥へ細くなり、左右の手すりの先をたどると、どちらも白い灯台の土台に行き着く。",
+      "visualDiffJa": "手前から左右の縁を指でなぞると、延長線が何もない海から灯台の足元へ移る。",
+      "commonFailureJa": "線を増やしすぎると行き先が割れる。最も太い一本を指で隠し、残った線がどこへ向かうかを見る。"
+    },
+    "practiceJa": "道の先にある建物を一つ決める。水平を保って半歩ずつ横に移動し、縁石の延長が入口を通る場所でシャッターを切る。",
+    "promptVocabulary": {
+      "imagePrompt": "strong converging pier edges leading directly to the foot of the lighthouse",
+      "videoPrompt": "steady view along two rails converging on a distant lighthouse, waves passing below",
+      "beforeImagePrompt": "pier edges receding toward empty water beside the lighthouse",
+      "beforeVideoPrompt": "fixed view down a pier with rails pointing away from the subject",
+      "negativeHints": ["diverging rails", "competing vanishing points"],
+      "keyParameters": ["one destination", "lines enter from lower edge"]
+    },
+    "related": [
+      {
+        "id": "CP-008",
+        "reasonJa": "直線を曲線にすると、主役までの道のりが長くなる。"
+      },
+      {
+        "id": "PT-005",
+        "reasonJa": "線を描けない遠景では、明暗差を使って距離を分ける。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "桟橋に一歩踏み出すと、そのまま灯台に着きそうに見えるのはどちら？",
+      "target": "B",
+      "reasonJa": "B は板の両端と手すりを伸ばした先に灯台が立つ。A は線の行き先が海へ外れ、目が灯台の脇で止まりやすい。"
+    }
+  },
+  {
+    "id": "CP-004",
+    "slug": "frame-within-frame",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "額縁構図",
+    "readingJa": "がくぶちこうず",
+    "titleEn": "Frame Within a Frame",
+    "taglineJa": "アーチの内側に、もう一つの画面をつくる",
+    "summaryJa": "窓、木立、門を手前に入れて、見せたい景色の範囲を限定する。暗い手前と明るい奥の二つの面を分けると、見る人の立ち位置も伝えられる。",
+    "diagramKey": "frame-within-frame",
+    "keywords": ["フレーム内フレーム", "奥行き", "窓", "開口部"],
+    "singleVariableAB": {
+      "variable": "手前の開口部の有無",
+      "fixedJa": "岬と小舟の位置、水平線、遠景の明るさ",
+      "beforeLabel": "海を直接見る",
+      "afterLabel": "アーチ越しに見る",
+      "beforeAltJa": "山を背景に白と赤の帆の小舟が浮かぶ。青緑の海は画面の左端から右端まで途切れない。",
+      "afterAltJa": "暗いアーチの開口部から同じ帆船と山が見える。手前の壁と窓台が海と空を囲む。",
+      "visualDiffJa": "開口部の内縁が海を囲み、舟の大きさを変えなくても、屋内から外を眺める距離が生まれる。",
+      "commonFailureJa": "アーチの縁が帆の先に触れると舟が窮屈になる。内側の余白を先に確保してから枠の太さを決める。"
+    },
+    "practiceJa": "海や公園を一枚撮り、黒い厚紙を門の形に切り抜いて写真に重ねる。枠を少しずつ下げ、景色と枠のどちらが先に目に入るか比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "a distant boat enclosed by the dark silhouette of a stone arch, clear inner margins",
+      "videoPrompt": "static view from inside a dark arch framing a boat rocking in the opening",
+      "beforeImagePrompt": "unobstructed coastal view with one boat",
+      "beforeVideoPrompt": "static open view of a boat at anchor",
+      "negativeHints": ["arch cutting through mast", "bright distracting frame"],
+      "keyParameters": ["dark foreground", "unbroken opening"]
+    },
+    "related": [
+      {
+        "id": "PH-006",
+        "reasonJa": "硬い枠をぼかすと、同じ囲みでも存在感が変わる。"
+      },
+      {
+        "id": "CN-010",
+        "reasonJa": "枠の陰から人物が現れる瞬間を演出する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "建物の中から眺めた気配を消して、海が画面の左右に続く広がりを見せたい。どちら？",
+      "target": "A",
+      "reasonJa": "A では波が両端まで続く。B は近いアーチが舟の周りを囲み、近くの建物と遠くの海の二層で距離を感じさせる。"
+    }
+  },
+  {
+    "id": "CP-005",
+    "slug": "axial-symmetry",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "左右対称と中心軸",
+    "readingJa": "さゆうたいしょうとちゅうしんじく",
+    "titleEn": "Axial Symmetry",
+    "taglineJa": "奥の扉と手前の床目地を、一本の軸で結ぶ",
+    "summaryJa": "左右対称の回廊では、消失点と画面の中心が揃うと、左右の柱の間隔を比べやすい。中央に置くことで生まれる静けさは、わずかなずれも目立たせる。",
+    "diagramKey": "axial-symmetry",
+    "keywords": ["シンメトリー", "日の丸構図", "建築", "一点透視", "静けさ"],
+    "singleVariableAB": {
+      "variable": "画面内の対称軸の位置",
+      "fixedJa": "回廊の形、カメラの水平、倍率",
+      "beforeLabel": "軸が左にずれる",
+      "afterLabel": "軸が中央に揃う",
+      "beforeAltJa": "アーチの続く廊下。突き当たりの赤い扉は中央より左にあり、右側の壁が広く見える。",
+      "afterAltJa": "赤い扉は画面の中央。左右の柱が対をなし、床の中央の目地がまっすぐ扉に続く。",
+      "visualDiffJa": "左右の端で見切れる柱の幅が同じになり、床の線と扉の中心を縦にたどれる。",
+      "commonFailureJa": "左右の端だけを合わせても、斜めから撮っていると柱の太さが揃わない。手前と奥の中心を重ねる位置を探す。"
+    },
+    "practiceJa": "廊下の真ん中で、床の目地をファインダーの縦線に合わせる。左右を等しく切った写真と、片側にずらして切った写真を交互に見る。",
+    "promptVocabulary": {
+      "imagePrompt": "perfectly centered colonnade, floor seam and doorway sharing a vertical axis",
+      "videoPrompt": "locked centered corridor shot, matching columns on either side and a steady horizon",
+      "beforeImagePrompt": "symmetrical colonnade cropped with its central doorway left of center",
+      "beforeVideoPrompt": "static view of the corridor with its axis shifted left",
+      "negativeHints": ["tilted verticals", "unequal edge crops"],
+      "keyParameters": ["centerline x 50%", "level camera"]
+    },
+    "related": [
+      {
+        "id": "CP-003",
+        "reasonJa": "床や柱を延長した先に、視線を運ぶ仕組みを確かめる。"
+      },
+      {
+        "id": "CN-009",
+        "reasonJa": "軸を傾けたときの落ち着かなさを調べる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "長い廊下を正面から見ている感覚を出したい。左右に見切れる柱の幅が等しく、扉が画面の軸に乗るのは？",
+      "target": "B",
+      "reasonJa": "B は扉の中心から下ろした線が画面を二等分する。A は奥の扉が左に寄り、左右の柱の見える幅が違う。"
+    }
+  },
+  {
+    "id": "CP-006",
+    "slug": "diagonal-rhythm",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "対角線構図",
+    "readingJa": "たいかくせんこうず",
+    "titleEn": "Diagonal Composition",
+    "taglineJa": "横一列の灯りに、上り坂のような向きを与える",
+    "summaryJa": "同じ大きさのものが斜めに並ぶと、離れた点の間にも傾きを感じる。画面の両隅を厳密に結ぶ必要はない。つながりを作るのは、点の中心を通る見えない線だ。",
+    "diagramKey": "diagonal-rhythm",
+    "keywords": ["斜線", "リズム", "動勢", "配置"],
+    "singleVariableAB": {
+      "variable": "灯りの列の傾き",
+      "fixedJa": "灯りの数、間隔、明るさ、列の中心",
+      "beforeLabel": "水平の列",
+      "afterLabel": "右上がりの列",
+      "beforeAltJa": "濃紺の空の下、黄色い提灯が五つ並ぶ。中央の一つと両端の二つが同じ高さにある。",
+      "afterAltJa": "黄色い提灯が五つ並ぶ。左端は低く、中央の一つを通り、右端に向かって一つずつ高くなる。",
+      "visualDiffJa": "両端の灯りに高低差が生まれ、目を左右に往復させると上り下りの違いを感じる。",
+      "commonFailureJa": "傾きをつけるために画面全体を回すと、背景の水平まで変わってしまう。並べる対象だけを動かす。"
+    },
+    "practiceJa": "机に五枚の硬貨を等間隔で並べ、真上から撮る。中央の硬貨を軸に列を斜めに組み直し、机の縁は水平のまま写す。",
+    "promptVocabulary": {
+      "imagePrompt": "five evenly spaced lights arranged along a rising diagonal from lower left to upper right",
+      "videoPrompt": "level locked camera, light travels up a diagonal row of five lanterns",
+      "beforeImagePrompt": "a level row of five evenly spaced warm lights",
+      "beforeVideoPrompt": "fixed camera, five lights flicker in a horizontal line",
+      "negativeHints": ["tilted horizon", "irregular spacing"],
+      "keyParameters": ["rotate the arrangement", "fixed frame"]
+    },
+    "related": [
+      {
+        "id": "CP-009",
+        "reasonJa": "同じ間隔の並びを一か所だけ崩すと、注目点が生まれる。"
+      },
+      {
+        "id": "CN-009",
+        "reasonJa": "被写体を傾ける場合とカメラを傾ける場合の違いを見る。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "灯りの列を水平に保ち、両端に上り下りの方向をつけたくない。どちらを選ぶ？",
+      "target": "A",
+      "reasonJa": "A の灯りの中心を結ぶと、画面の下辺と平行になる。B のように高さを変えると、同じ間隔の灯りにも斜めの動きが生まれる。"
+    }
+  },
+  {
+    "id": "CP-007",
+    "slug": "triangle-group",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "三角構図",
+    "readingJa": "さんかくこうず",
+    "titleEn": "Triangular Grouping",
+    "taglineJa": "三つの果実の頂点と底辺を決める",
+    "summaryJa": "三つの見どころを結んだとき、広い底辺と一つの頂点ができるよう配置する。横並びに比べ、頂点から左右へ目を移し、また戻ってこられるまとまりを作りやすい。",
+    "diagramKey": "triangle-group",
+    "keywords": ["三角形", "静物", "集合写真", "安定感"],
+    "singleVariableAB": {
+      "variable": "中央の果実の高さ",
+      "fixedJa": "左右の果実、三つの大きさと色、光の方向",
+      "beforeLabel": "横一列",
+      "afterLabel": "三角形",
+      "beforeAltJa": "緑色の面にオレンジ色の実が三つ。中心の高さが同じで、隣同士の皮が近い。",
+      "afterAltJa": "左と右の実の高さは同じ。真ん中の実だけが上にあり、その下には緑色の地がのぞく。",
+      "visualDiffJa": "中央の実が上がると左右の間に空間ができ、三つの実の間の余白まで三角形に見える。",
+      "commonFailureJa": "頂点だけ離しすぎると一つと二つの別々の組に見える。三辺の長さを見比べて間隔を詰める。"
+    },
+    "practiceJa": "果実を三つ、机の上に並べて真上から見る。中央の一つだけを奥に動かし、三つの中心を指で結んで収まりを確かめる。",
+    "promptVocabulary": {
+      "imagePrompt": "three oranges grouped as a broad stable triangle viewed from above",
+      "videoPrompt": "overhead locked shot of three fruits forming a triangle with a broad base",
+      "beforeImagePrompt": "three oranges arranged in one horizontal row from above",
+      "beforeVideoPrompt": "overhead static shot of three fruits aligned side by side",
+      "negativeHints": ["isolated third object", "crowded overlaps"],
+      "keyParameters": ["three anchors", "wide base"]
+    },
+    "related": [
+      {
+        "id": "CP-010",
+        "reasonJa": "奥へ動かす代わりに重ね、前後の順序を作る。"
+      },
+      {
+        "id": "PT-001",
+        "reasonJa": "三つの実の明暗の向きを揃え、まとまりを強める。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "三つの実のうち二つを底辺に、一つを頂点にして、まとまった山の形をつくるには？",
+      "target": "B",
+      "reasonJa": "B の三つの中心を結ぶと、実の間の空白まで三角形になる。A の横一列は三つを同じ重みで見比べる配置に向いている。"
+    }
+  },
+  {
+    "id": "CP-008",
+    "slug": "s-curve",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "S字構図",
+    "readingJa": "えすじこうず",
+    "titleEn": "S-Curve",
+    "taglineJa": "川の二つの曲がり角に、遠くまで目を運ばせる",
+    "summaryJa": "近くで大きく、奥で小さく曲がる道や川を探す。最初の曲がり角で視線がいったん横に向き、次の角で目的地に戻る。直線とは違う速度で奥行きを読める。",
+    "diagramKey": "s-curve",
+    "keywords": ["曲線", "蛇行", "視線誘導", "風景", "遠近感"],
+    "singleVariableAB": {
+      "variable": "川の蛇行",
+      "fixedJa": "手前の入口、奥の出口、川幅の変化、山の形",
+      "beforeLabel": "直線の川",
+      "afterLabel": "二度曲がる川",
+      "beforeAltJa": "赤い太陽と山が見える平野。手前の下辺から奥の谷まで、青い川がまっすぐ細くなる。",
+      "afterAltJa": "手前の下辺から入った青い川が、左の岸、右の岸、奥の谷へと向きを変えながら細くなる。",
+      "visualDiffJa": "始点と終点は同じでも、中央の曲がりで両岸の形が交互に入り込み、間の距離が長く見える。",
+      "commonFailureJa": "曲がりの頂点が画面の外へ出ると、川を目でたどれない。両端に細く岸を残す。"
+    },
+    "practiceJa": "同じ山の下に、手前の幅と奥の幅を揃えた川を二通り描く。遠い方の曲がりを小さくし、視線が岸で途切れないか調べる。",
+    "promptVocabulary": {
+      "imagePrompt": "a reflective S-shaped river with a broad near bend and a tighter distant bend",
+      "videoPrompt": "static valley shot with glints tracing two narrowing bends into the distance",
+      "beforeImagePrompt": "a straight river receding from the bottom edge toward a mountain pass",
+      "beforeVideoPrompt": "static landscape with a straight watercourse to the horizon",
+      "negativeHints": ["curve exiting frame", "equal widths at all depths"],
+      "keyParameters": ["two visible bends", "narrowing river"]
+    },
+    "related": [
+      {
+        "id": "CP-011",
+        "reasonJa": "川と山を画面にどれだけ残すか、水平線の高さで考える。"
+      },
+      {
+        "id": "PT-005",
+        "reasonJa": "遠い岸のコントラストを落とし、曲がりの前後を描き分ける。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "川を目でたどる途中、左岸と右岸を交互に見せてから遠くの山に着きたい。どちらの流れならできる？",
+      "target": "B",
+      "reasonJa": "B の川は左右に折り返し、目が途中の斜面にも立ち寄る。A の直線は河口と山を短い経路で結ぶ。"
+    }
+  },
+  {
+    "id": "CP-009",
+    "slug": "break-the-pattern",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "反復と破調",
+    "readingJa": "はんぷくとはちょう",
+    "titleEn": "Breaking the Pattern",
+    "taglineJa": "同じ傘の列に、一本だけ違う色を差す",
+    "summaryJa": "等間隔の反復は、次も同じものが続くという予想を生む。そこで一つだけ性質を変えると、小さな違いが目印になる。色、角度、間隔のうち、今回は色だけで試す。",
+    "diagramKey": "break-the-pattern",
+    "keywords": ["パターン", "繰り返し", "アクセント", "色相", "目印"],
+    "singleVariableAB": {
+      "variable": "一本の傘の色",
+      "fixedJa": "傘の数と間隔、向き、背景",
+      "beforeLabel": "すべて青い傘",
+      "afterLabel": "一つだけ朱色",
+      "beforeAltJa": "真上から見た傘が横に六本、縦に四列並ぶ。どの傘も濃淡の違う青い布でできている。",
+      "afterAltJa": "真上から見た青い傘の列。上から二列目、左から四本目だけが朱色に変わる。",
+      "visualDiffJa": "同じ形の集まりから、朱色の一つを起点に周りの規則が見えてくる。",
+      "commonFailureJa": "目印を増やすほど例外の力は弱くなる。背景にも同じ朱色が散っていないか確かめる。"
+    },
+    "practiceJa": "方眼紙に同じ丸を四列描く。中の一つだけを朱色、残りを青で塗り、紙を離したときにどこを最初に見たか記録する。",
+    "promptVocabulary": {
+      "imagePrompt": "one vermilion umbrella interrupting a regular field of identical blue umbrellas",
+      "videoPrompt": "fixed overhead shot, one red umbrella stands out among blue umbrellas swaying together",
+      "beforeImagePrompt": "an orderly array of identical blue umbrellas seen from above",
+      "beforeVideoPrompt": "locked overhead view of a grid of blue umbrellas",
+      "negativeHints": ["multiple accent colors", "uneven grid"],
+      "keyParameters": ["identical silhouettes", "one color exception"]
+    },
+    "related": [
+      {
+        "id": "PT-006",
+        "reasonJa": "色数を絞った画面で、わずかな朱色をどこに置くか考える。"
+      },
+      {
+        "id": "CN-014",
+        "reasonJa": "同じ形を次のカットにも残すと、場面を越える接点になる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "傘の群れを一枚の模様として見せたい。特定の一本だけに色で目を引かせないのは？",
+      "target": "A",
+      "reasonJa": "A は傘の色が揃い、形と間隔の反復が残る。B は一つの朱色が視線の出発点になり、規則から外れた一本に目が止まる。"
+    },
+    "study": {
+      "image": "/plates/umbrellas.webp",
+      "titleJa": "雨の広場に、赤い傘が一本",
+      "altJa": "濡れた石畳を真上から見下ろした図。青い傘の集まりの右寄りに、赤い傘が一本開いている。",
+      "points": [
+        {
+          "x": 78.3,
+          "y": 56.6,
+          "markerX": 64,
+          "markerY": 45,
+          "labelJa": "色だけが外れる",
+          "textJa": "赤い傘も、隣の青い傘とほぼ同じ大きさだ。形を揃えておくと、色の違いがはっきり見える。"
+        },
+        {
+          "x": 32.8,
+          "y": 34.5,
+          "markerX": 20,
+          "markerY": 20,
+          "labelJa": "繰り返しの単位",
+          "textJa": "傘の中心から伸びる骨に注目しよう。一本の中にある放射状の反復が、広場全体では丸い形の反復になる。"
+        },
+        {
+          "x": 35.4,
+          "y": 53.6,
+          "markerX": 47,
+          "markerY": 68,
+          "labelJa": "隙間がつくる拍子",
+          "textJa": "傘と傘の間に靴や石畳が見える。間隔が少しずつ違うので、整った模様の中にも歩く人の気配が残る。"
+        }
+      ],
+      "headlineJa": ["青にまじる、", "赤い傘が一本。"],
+      "introJa": "真上から見ると、雨の広場は傘の模様になる。形が揃った中で、一本の色だけが違う。色みを弱めたら、最初に見る場所も変わるだろうか。",
+      "subject": "a rainy plaza paved with wet stone, photographed vertically from above, a crowd under round open umbrellas",
+      "ids": ["CP-009"]
+    }
+  },
+  {
+    "id": "CP-010",
+    "slug": "overlap-depth",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "重なりと前後関係",
+    "readingJa": "かさなりとぜんごかんけい",
+    "titleEn": "Depth by Overlap",
+    "taglineJa": "輪郭の途切れる方が、奥に回る",
+    "summaryJa": "奥行きを感じる手掛かりの一つが、手前のものが奥の一部を隠す遮蔽。輪郭の一方がもう一方で止まる T 字の接点を見つけると、大小や遠近線に頼らず順序を読める。",
+    "diagramKey": "overlap-depth",
+    "keywords": ["遮蔽", "オクルージョン", "T字", "奥行き", "静物"],
+    "singleVariableAB": {
+      "variable": "二つの器の重なり幅",
+      "fixedJa": "器の大きさ、底の高さ、色、右の器の位置",
+      "beforeLabel": "間を空ける",
+      "afterLabel": "左の器が手前",
+      "beforeAltJa": "左に丸い橙色の花器、右に背の高い青緑の花器。胴の間から後ろの壁と台の境目が見える。",
+      "afterAltJa": "橙色の花器の右肩が青緑の花器に重なる。青緑の胴の左縁が途中で見えなくなる。",
+      "visualDiffJa": "右の器の輪郭だけが途中で切れる。底面を揃えていても、左の器が手前に見えやすい。",
+      "commonFailureJa": "片方を隠しすぎると形を想像しにくい。取っ手や口など、その物に固有の部分を残す。"
+    },
+    "practiceJa": "紙で二つの壺を切り抜き、離す、触れさせる、少し重ねるの順で並べる。輪郭が T 字になる位置を指先で追う。",
+    "promptVocabulary": {
+      "imagePrompt": "left ceramic vessel partly obscuring the right vessel with a clean T junction",
+      "videoPrompt": "stationary overlapping vessels, the left contour stays continuous in front of the right",
+      "beforeImagePrompt": "two ceramic vessels separated by a visible gap",
+      "beforeVideoPrompt": "static view of separated ceramic vessels",
+      "negativeHints": ["ambiguous edge contact", "fully hidden object"],
+      "keyParameters": ["partial occlusion", "continuous near edge"]
+    },
+    "related": [
+      {
+        "id": "CP-012",
+        "reasonJa": "接するだけで前後が読めなくなる境界を確認する。"
+      },
+      {
+        "id": "CN-008",
+        "reasonJa": "カメラを横に動かすと、重なり幅が変わる様子を観察できる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "二つの花器を商品として紹介する。どちらの外形も底まで省略せずに見せられる配置は？",
+      "target": "A",
+      "reasonJa": "A は器の間に背景が見え、どちらも輪郭が切れない。B では右の器が少し隠れ、その分だけ左右の前後関係が伝わる。"
+    }
+  },
+  {
+    "id": "CP-011",
+    "slug": "horizon-height",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "水平線の高さ",
+    "readingJa": "すいへいせんのたかさ",
+    "titleEn": "Horizon Placement",
+    "taglineJa": "海の表情を見せるか、雲の広がりを見せるか",
+    "summaryJa": "海と空を分ける一本の線を上下させると、見せたい面の割合が変わる。波の模様を追いたいなら水平線を高く、雲の動きを追いたいなら低くと、観察の対象から決める。",
+    "diagramKey": "horizon-height",
+    "keywords": ["地平線", "風景", "画面比率", "空", "海"],
+    "singleVariableAB": {
+      "variable": "水平線の高さ",
+      "fixedJa": "海と空の色、画角、帆船の縮尺、水平",
+      "beforeLabel": "上から 1/3",
+      "afterLabel": "上から 2/3",
+      "beforeAltJa": "山と海の境目が上から三分の一にある。帆船の下に波の線が何段も並び、空は細く見える。",
+      "afterAltJa": "山と海の境目が上から三分の二に下がる。帆船の下の波は少なく、上には雲が広く見える。",
+      "visualDiffJa": "水平線を下げると手前の波が枠から外れ、上にあった雲の層が広く見える。",
+      "commonFailureJa": "水平線を移すときにカメラを左右にも傾けてしまう。水準器かグリッドで左右の高さを合わせる。"
+    },
+    "practiceJa": "海辺の縦長の写真に、同じ大きさの横長の窓を二つ想像する。窓を上下して「風」と「うねり」をそれぞれ一枚にする。",
+    "promptVocabulary": {
+      "imagePrompt": "low level horizon at the lower third with a broad sky above a small sailboat",
+      "videoPrompt": "steady seascape with a low horizon letting the clouds travel through open sky",
+      "beforeImagePrompt": "high level horizon at the upper third with foreground waves filling the frame",
+      "beforeVideoPrompt": "steady seascape with a high horizon emphasizing the rippling water",
+      "negativeHints": ["slanted sea", "cropped mast"],
+      "keyParameters": ["level horizon", "sky share 2/3"]
+    },
+    "related": [
+      {
+        "id": "CP-002",
+        "reasonJa": "空の広い面が余白になる条件を確かめる。"
+      },
+      {
+        "id": "PH-011",
+        "reasonJa": "海に面積を与えたまま、波の細かさを露光時間で変える。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "波の動きに注目してほしい。画面の下から水平線までを広く取り、水面を多く入れたのは？",
+      "target": "A",
+      "reasonJa": "A の水平線は上から三分の一で、画面のおよそ三分の二を水面に使える。B は雲の形を広く収めたいときに使える。"
+    }
+  },
+  {
+    "id": "CP-012",
+    "slug": "avoid-tangents",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "輪郭の接線をほどく",
+    "readingJa": "りんかくのせっせんをほどく",
+    "titleEn": "Avoiding Tangents",
+    "taglineJa": "頭のすぐ上にある街灯を、少しだけ横へ逃がす",
+    "summaryJa": "前景の輪郭と遠い柱や枝が接すると、本来無関係のものがつながって見えることがある。撮影前に輪郭を一周し、わずかな隙間を確かめる習慣が役に立つ。",
+    "diagramKey": "avoid-tangents",
+    "keywords": ["串刺し", "タンジェント", "背景整理", "ポートレート"],
+    "singleVariableAB": {
+      "variable": "背景の柱と頭の横方向の間隔",
+      "fixedJa": "人物の位置と姿勢、柱の太さ、画角",
+      "beforeLabel": "頭の真上に柱",
+      "afterLabel": "輪郭の脇に隙間",
+      "beforeAltJa": "左を向く人物の頭のすぐ上に街灯がある。黒い支柱の下端は髪の黒と一続きに見える。",
+      "afterAltJa": "街灯は顔の左側に離れて立つ。支柱と頭の間から明るい空と遠くの建物が見える。",
+      "visualDiffJa": "髪の線を一周できるようになり、柱と人を別々の距離にあるものとして読める。",
+      "commonFailureJa": "ほんのわずかに離しただけでは、小さなサムネイルにしたとき再び重なって見える。縮小して隙間を見る。"
+    },
+    "practiceJa": "人形をペンの手前に置き、ペンが頭から伸びる位置を探す。人形を同じ大きさに保ちながら視点を横に動かして分離する。",
+    "promptVocabulary": {
+      "imagePrompt": "clean sky gap between the head and the offset lamppost",
+      "videoPrompt": "locked portrait with clear uninterrupted space around the hair as the head turns slightly",
+      "beforeImagePrompt": "a vertical lamppost aligned directly above the head in silhouette",
+      "beforeVideoPrompt": "locked portrait with a background pole tangent to the hair",
+      "negativeHints": ["pole growing from head", "touching contours"],
+      "keyParameters": ["inspect silhouette", "check at thumbnail size"]
+    },
+    "related": [
+      {
+        "id": "CP-010",
+        "reasonJa": "意図して重ね、前後を示す場合との違いを見る。"
+      },
+      {
+        "id": "PH-003",
+        "reasonJa": "背景との明度差が足りないときは、光で縁を分けられる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "人物と街灯が別々の距離にあると、すぐ分かるようにしたい。髪の輪郭を一周できるのは？",
+      "target": "B",
+      "reasonJa": "B は頭の横に空の色が続く。A の街灯は髪の頂点と接し、頭から柱が伸びているようにも読める。"
+    }
+  },
+  {
+    "id": "CP-013",
+    "slug": "visual-counterweight",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "非対称のバランス",
+    "readingJa": "ひたいしょうのばらんす",
+    "titleEn": "Visual Counterweight",
+    "taglineJa": "大きな岩に、小さな赤い浮標を釣り合わせる",
+    "summaryJa": "視覚的な重さは面積のほか、色の強さや周囲との明度差にも左右される。片側に重い形があるとき、反対側の離れた位置に小さな目印を置くと、視線が両側を行き来する。",
+    "diagramKey": "visual-counterweight",
+    "keywords": ["非対称", "均衡", "視覚的重心", "バランス", "配色"],
+    "singleVariableAB": {
+      "variable": "右側の浮標の有無",
+      "fixedJa": "左の岩、海面、空、水平線の位置",
+      "beforeLabel": "左に岩だけ",
+      "afterLabel": "右に赤い浮標",
+      "beforeAltJa": "左端の大きな黒い岩が海へ張り出す。岩から右端までは、細い波の線を除いて海が続く。",
+      "afterAltJa": "左端に大きな黒い岩がある。海を隔てた右下に小さな赤と白の浮標が浮かぶ。",
+      "visualDiffJa": "左の暗い面で止まっていた目が、離れた小さな点へ渡る。間にある海の広さも意識しやすくなる。",
+      "commonFailureJa": "浮標が大きすぎたり鮮やかすぎたりすると主役が逆転する。点を小さくして、どちらが先に見えるか試す。"
+    },
+    "practiceJa": "はがきの左端に大きな黒い紙片を置く。右端に小さな赤い紙片を足し、指で隠したり戻したりして、視線の往復を確かめる。",
+    "promptVocabulary": {
+      "imagePrompt": "a tiny red buoy on the far right counterbalancing a large dark headland on the left",
+      "videoPrompt": "locked wide shot, a small red buoy bobs opposite the still headland",
+      "beforeImagePrompt": "one large dark headland on the left and open sea to the right",
+      "beforeVideoPrompt": "still wide shot holding on a lone headland",
+      "negativeHints": ["equally large competing shapes", "scattered red details"],
+      "keyParameters": ["one counterweight", "wide separation"]
+    },
+    "related": [
+      {
+        "id": "CP-005",
+        "reasonJa": "左右の形を揃えて釣り合わせる場合と比べる。"
+      },
+      {
+        "id": "PT-009",
+        "reasonJa": "周囲の色を変えて、小さな点の強さを調整する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "左の大きな岩から右側へ視線を渡したい。小さくても色の強い重しがある方を選ぶと？",
+      "target": "B",
+      "reasonJa": "B の赤い点は青い海と色の差が大きく、離れた岩と釣り合う。A の右側は広い海のままで、視線を止める物が少ない。"
+    }
+  },
+  {
+    "id": "CP-014",
+    "slug": "headroom",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "ヘッドルーム",
+    "readingJa": "へっどるーむ",
+    "titleEn": "Headroom",
+    "taglineJa": "頭上の空きで、顔と空間の比率を整える",
+    "summaryJa": "頭頂から画面上端までの距離がヘッドルーム。顔の大きさを保ったまま上下の切り取り位置を変えると、上の空間と肩から下に残る情報の釣り合いが変わる。",
+    "diagramKey": "headroom",
+    "keywords": ["頭上", "余白", "バストショット", "人物", "切り取り"],
+    "singleVariableAB": {
+      "variable": "頭頂から上端までの空き",
+      "fixedJa": "顔の倍率、横位置、背景、姿勢",
+      "beforeLabel": "頭上を広く取る",
+      "afterLabel": "頭上を詰める",
+      "beforeAltJa": "右向きの人物の頭上に、画面の高さの三分の一ほどの空がある。下端は襟で切れている。",
+      "afterAltJa": "同じ大きさの横顔が上に移り、頭と上端の間はわずか。襟の下に肩まで見える。",
+      "visualDiffJa": "空きが減ると目の位置が上がり、下端には襟や肩が多く入る。天井の高さを見せたいなら広い方にも意味がある。",
+      "commonFailureJa": "髪の先が枠にぎりぎり触れると、少しの動きでも切れたり戻ったりする。動ける幅を見込む。"
+    },
+    "practiceJa": "肩まで入る人物写真を一枚用意する。横幅を変えずに上下を切り取り、頭上を指一本ぶん残したものと、手のひらぶん残したものを比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "portrait with a slim clear margin above the hair and both shoulders in frame",
+      "videoPrompt": "steady portrait maintaining a small consistent margin above the head through a slight nod",
+      "beforeImagePrompt": "portrait with a wide empty band above the head",
+      "beforeVideoPrompt": "stationary portrait with excess space above the hair",
+      "negativeHints": ["hair grazing frame", "changing portrait scale"],
+      "keyParameters": ["constant face size", "check top margin"]
+    },
+    "related": [
+      {
+        "id": "CP-001",
+        "reasonJa": "縦の空きが決まったら、左右の視線余白を点検する。"
+      },
+      {
+        "id": "CN-007",
+        "reasonJa": "顔の倍率そのものが変わるショットサイズとの違いを見る。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "このあと、頭上に短い題名を入れる。顔に文字がかからない空きを残しているのは？",
+      "target": "A",
+      "reasonJa": "頭のいちばん高いところと枠の距離を見る。A には文字を置く余地がある。B では肩や襟を画面に多く残せる。"
+    }
+  },
+  {
+    "id": "CP-015",
+    "slug": "lead-room",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "進行方向の余白",
+    "readingJa": "しんこうほうこうのよはく",
+    "titleEn": "Lead Room",
+    "taglineJa": "自転車の前輪から画面端まで、次の一秒を空ける",
+    "summaryJa": "動いているものを見ると、次に来る位置を予測しやすい。前方を広く取ると進路が読みやすく、逆に進行側を狭くすると画面から出ていく直前の感じが強まる。",
+    "diagramKey": "lead-room",
+    "keywords": ["リードルーム", "ノーズルーム", "動体", "スポーツ", "自転車"],
+    "singleVariableAB": {
+      "variable": "右へ進む自転車の水平位置",
+      "fixedJa": "進む向き、車体の大きさ、地面の高さ",
+      "beforeLabel": "前方が狭い",
+      "afterLabel": "前方が広い",
+      "beforeAltJa": "右向きの自転車が画面の右側を走る。前輪の先から画面の端までは車輪一つ分よりも短い。",
+      "afterAltJa": "右向きの自転車が画面の左側を走る。前輪の先に、画面の半分以上の道が見える。",
+      "visualDiffJa": "自転車の前に道が伸び、後輪の後ろにあった空間が進路に変わる。",
+      "commonFailureJa": "カメラで追ううちに車体が左右に泳ぐと、前方の空きが安定しない。前輪を置く目安を決める。"
+    },
+    "practiceJa": "横切る自転車を固定カメラで連写する。背景の変化が小さい道を選び、左側と右側に写った二枚を見て、登場と退場に一枚ずつ割り当てる。",
+    "promptVocabulary": {
+      "imagePrompt": "rightward bicycle on the left third with ample open road ahead",
+      "videoPrompt": "smooth lateral tracking holding a rightward cyclist on the left with consistent lead room",
+      "beforeImagePrompt": "rightward bicycle near the right edge with open road behind",
+      "beforeVideoPrompt": "tracking a cyclist close to the leading edge",
+      "negativeHints": ["clipped front wheel", "drifting lead margin"],
+      "keyParameters": ["same travel direction", "watch front wheel"]
+    },
+    "related": [
+      {
+        "id": "PH-004",
+        "reasonJa": "前輪の位置を保ちながら、背景の流れを加える。"
+      },
+      {
+        "id": "CN-008",
+        "reasonJa": "横移動で道の手前と奥の速さが変わる様子を観察する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "自転車がこの先も右へ走り続けると想像させたい。前輪の先に次の一秒を入れる余白があるのは？",
+      "target": "B",
+      "reasonJa": "B は画面の右に長く道が続く。A の前輪は端に近く、まもなく自転車が枠の外へ出ていく印象をつくる。"
+    }
+  },
+  {
+    "id": "CP-016",
+    "slug": "implied-gaze",
+    "discipline": "composition",
+    "status": "verified",
+    "titleJa": "視線がつくる見えない線",
+    "readingJa": "しせんがつくるみえないせん",
+    "titleEn": "Implied Lines of Sight",
+    "taglineJa": "二人の顔の向きだけで、卓上の一点を指し示す",
+    "summaryJa": "人が何かを見ていると、その先を追ってしまう。複数の視線が一つの場所で交われば、矢印や強い色がなくても、そこにある小さな物を発見しやすくなる。",
+    "diagramKey": "implied-gaze",
+    "keywords": ["視線誘導", "暗示線", "会話", "人物", "群像"],
+    "singleVariableAB": {
+      "variable": "二人の視線が向かう先",
+      "fixedJa": "顔の位置、机の高さ、小箱の色と大きさ",
+      "beforeLabel": "互いの顔を見る",
+      "afterLabel": "二人で小箱を見る",
+      "beforeAltJa": "机を挟んだ二人が顔を上げ、目と目が水平な点線で結ばれている。机の中央には紺色の小箱がある。",
+      "afterAltJa": "二人は顔を下に傾ける。それぞれの目から伸びる斜めの点線は、机の中央の小箱に向かう。",
+      "visualDiffJa": "会話に見えた配置が、小箱をめぐる場面に見える。机の上の物は一つも動いていない。",
+      "commonFailureJa": "瞳だけを動かすと小さな画面では伝わりにくい。鼻先と顎の角度でも目標を指す。"
+    },
+    "practiceJa": "二人の横顔と机の上の封筒を描く。顔の位置は動かさず、互いを見る版と封筒を見る版を描き、最初に気づく物を比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "two seated figures both looking down toward the same small box between them",
+      "videoPrompt": "both people lower their gaze toward a small box, camera stays still",
+      "beforeImagePrompt": "two people facing each other across a table, looking into each other's eyes",
+      "beforeVideoPrompt": "two people hold eye contact in a steady two-shot",
+      "negativeHints": ["divergent gaze", "oversized prop"],
+      "keyParameters": ["shared gaze target", "fixed two-shot"]
+    },
+    "related": [
+      {
+        "id": "CP-007",
+        "reasonJa": "頭二つと小箱を三つの頂点としても読んでみる。"
+      },
+      {
+        "id": "CN-012",
+        "reasonJa": "見ている物を一度隠し、次のカットで明かす。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "まだ箱を開けないまま、二人が同じ秘密を気にしていると示したい。二人の視線が箱に集まるのは？",
+      "target": "B",
+      "reasonJa": "B の顔の傾きをそのまま延長すると卓上で交わる。A では二人の目が互いを向き、話し相手に注意が集まる。"
+    }
   },
   {
     "id": "PH-001",
     "slug": "focal-length-compression-35-vs-85",
     "discipline": "photography",
     "status": "verified",
-    "titleJa": "焦点距離による空間圧縮（35mm vs 85mm）",
-    "titleEn": "Focal Length Compression (35mm vs 85mm)",
-    "taglineJa": "被写体の大きさを揃えたまま、背景の距離感だけを変える",
-    "summaryJa": "カメラ距離を調整して被写体の画面内サイズを一定に保つと、広角（35mm）は奥行きが強調され環境と同居し、中望遠（85mm）は背景が大きく引き寄せられて圧縮される。",
+    "titleJa": "撮影距離と望遠の圧縮効果",
+    "readingJa": "さつえいきょりとぼうえんのあっしゅくこうか",
+    "titleEn": "Camera Distance & Perspective Compression",
+    "taglineJa": "顔の大きさを揃えて、背後の建物を見比べる",
+    "summaryJa": "遠近関係を変えるのは撮影位置。人物から離れると、カメラから人物までの距離と背景までの距離の比が 1 に近づく。そこで長い焦点距離を使って人物の大きさを戻すと、背景が相対的に大きく写る。",
     "diagramKey": "focal-compression",
+    "keywords": ["焦点距離", "望遠", "圧縮効果", "パース", "35mm", "85mm"],
     "singleVariableAB": {
-      "variable": "焦点距離＋撮影距離（被写体サイズ一定で 35mm vs 85mm）",
-      "beforeLabel": "Before: 35mm 広角（環境重視）",
-      "afterLabel": "After: 85mm 中望遠（背景圧縮）",
-      "visualDiffJa": "顔の立体感の歪みが減り、背景の建築や街灯が大きくボケて被写体の背後に迫る。",
-      "commonFailureJa": "レンズ焦点距離だけ書いてカメラ距離を指定せず、単なるトリミング差になってしまう。"
+      "variable": "撮影距離（画角で人物の倍率を補正）",
+      "fixedJa": "人物と建物の間隔、顔の画面内サイズ、カメラ高",
+      "beforeLabel": "近くから 35 mm",
+      "afterLabel": "離れて 85 mm",
+      "beforeAltJa": "左を向く人の背後にレンガ色の建物がある。横顔の幅の中に、小さな窓が横に何枚も入る。",
+      "afterAltJa": "横顔の大きさは同じ。背後の窓一枚が大きくなり、画面に入る窓の数が減る。",
+      "visualDiffJa": "人物の頭幅を基準にすると、背後の窓一枚が占める幅が増え、写る窓の数が少なくなる。",
+      "commonFailureJa": "同じ位置からレンズだけを替えても、歪曲などを除けば重なる部分の遠近関係は同じ。ボケの大きさと圧縮を分けて観察する。"
     },
+    "practiceJa": "人形の後ろに方眼紙を立てる。近くと遠くから撮り、後で人形の高さが同じになるよう切り抜く。肩幅の中に方眼が何マス入るか数える。",
     "promptVocabulary": {
-      "imagePrompt": "shot on 85mm prime lens f/2.0, strong telephoto perspective compression, distant background pulled close and softly separated, natural facial proportions",
-      "videoPrompt": "85mm telephoto lens portrait shot, compressed urban background gliding smoothly behind the subject with gentle parallax",
-      "negativeHints": ["wide-angle facial distortion", "fisheye", "flat smartphone deep focus"],
-      "keyParameters": ["35mm = environmental context", "85mm = compressed background & portrait"]
+      "imagePrompt": "camera set farther back with an 85mm lens, matched subject size and enlarged background windows",
+      "videoPrompt": "static portrait from farther away, longer lens matching the portrait scale, larger distant facade",
+      "beforeImagePrompt": "close camera position with a 35mm lens, small distant windows behind the subject",
+      "beforeVideoPrompt": "static environmental portrait from nearby with small background features",
+      "negativeHints": ["unchanged camera position", "changing subject scale"],
+      "keyParameters": ["match subject height", "fixed subject-to-background gap"]
     },
+    "related": [
+      {
+        "id": "CN-001",
+        "reasonJa": "同じ関係を、移動するカメラとズームの終点で確かめる。"
+      },
+      {
+        "id": "PH-007",
+        "reasonJa": "背景の見かけの大きさを保って、ボケだけを変える。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Design Styles（トーンと空間深度）",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "奥行き表現と視覚的ヒエラルキーの対比"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "顔の大きさを保ち、背後の建物に並ぶ窓をより多く画面に入れたい。どちら？",
+      "target": "A",
+      "reasonJa": "A の近い撮影位置では、人物に対して窓が小さく写る。離れて長いレンズで顔の大きさを戻した B では、窓一枚が大きい。"
+    }
   },
   {
     "id": "PH-002",
@@ -98,154 +909,819 @@
     "discipline": "photography",
     "status": "verified",
     "titleJa": "レンブラント・ライティング",
+    "readingJa": "れんぶらんとらいてぃんぐ",
     "titleEn": "Rembrandt Lighting",
-    "taglineJa": "影側の頬に逆三角形の光を残す45度キーライト",
-    "summaryJa": "被写体の斜め45度・やや上方から単一キーライトを当て、影側の頬に目の幅以下の逆三角形ハイライトを作る古典的ライティング。写真・絵画・映画のすべてでドラマと立体感を生む。",
+    "taglineJa": "鼻の影と頬の影がつながる角度を探す",
+    "summaryJa": "顔の斜め上から光を当てると、鼻の落とす影が横へ伸びる。影側の頬とつながり、目の下に小さな逆三角形の光が残るところが目印。顔立ちによって位置は変わるので、斜め 45 度は出発点と考える。",
     "diagramKey": "rembrandt-lighting",
+    "keywords": ["ライティング", "肖像", "斜光", "三角光", "ポートレート"],
     "singleVariableAB": {
-      "variable": "キーライト角度（正面フラット光 vs 斜め45度上方キーライト）",
-      "beforeLabel": "Before: 正面フラット光",
-      "afterLabel": "After: 45度レンブラント光",
-      "visualDiffJa": "顔の片側が深い陰影に沈み、影側の頬の小さな光三角が視線を顔の中心へ固定する。",
-      "commonFailureJa": "環境光（アンビエント）が強すぎて影側が潰れず、ただの片側順光になる。"
+      "variable": "主光の水平方向",
+      "fixedJa": "顔の向き、光源の高さと距離、大きさ、補助光",
+      "beforeLabel": "正面上から",
+      "afterLabel": "斜め上から",
+      "beforeAltJa": "正面を向いた顔の両頬に光が当たる。鼻のすぐ下に下向きの短い影がある。",
+      "afterAltJa": "向かって右の頬の大部分は影。目のすぐ下だけに下向きの小さな三角の光が残る。",
+      "visualDiffJa": "正面では鼻の真下にあった影が、頬へ斜めにつながる。暗い側の目の下に明るい面が一つ残る。",
+      "commonFailureJa": "真横まで回すと頬の光が消えやすい。光を正面に少し戻し、目にも光が届くか確認する。"
     },
+    "practiceJa": "石膏像か人形を固定し、卓上ライトを少し高い位置に置く。同じ半径の円を描いて横へずらし、鼻の影が頬の影につながる前後を撮る。",
     "promptVocabulary": {
-      "imagePrompt": "classic Rembrandt lighting, single 45-degree overhead key light, distinct inverted triangle of light on shadow-side cheek, deep moody falloff",
-      "videoPrompt": "dramatic Rembrandt studio lighting, subtle dust motes in the 45-degree key beam, deep shadow side with controlled eye catchlight",
-      "negativeHints": ["flat front flash", "overlit shadow side", "ring light"],
-      "keyParameters": ["key angle 45deg horizontal / 30-45deg elevation", "high key-to-fill ratio"]
+      "imagePrompt": "Rembrandt portrait lighting, elevated side key leaving a small inverted triangle of light on the shadow cheek",
+      "videoPrompt": "steady portrait under an elevated side key, cheek triangle remains visible while the subject blinks",
+      "beforeImagePrompt": "portrait lit by a frontal elevated key, short centered nose shadow",
+      "beforeVideoPrompt": "steady frontal portrait under a centered elevated key",
+      "negativeHints": ["black eye sockets", "ring flash", "split face without cheek light"],
+      "keyParameters": ["start near 45 degrees", "watch the nose shadow"]
     },
+    "related": [
+      {
+        "id": "PT-001",
+        "reasonJa": "影のまとまりで立体を表す方法を絵画に移す。"
+      },
+      {
+        "id": "PH-009",
+        "reasonJa": "暗い頬の情報をどこまで戻すか調整する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Dark Theme / 高コントラストUI",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "暗部ベースに1点ハイライトを置くコントラスト設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "斜め上から顔を照らし、暗い側の目の下に小さな三角形の光を残したい。どちら？",
+      "target": "B",
+      "reasonJa": "B は鼻の影と頬の影がつながり、その上に明るい三角形が残る。A の光は正面に近く、左右の頬に広く回っている。"
+    }
   },
   {
     "id": "PH-003",
     "slug": "backlit-rim-separation",
     "discipline": "photography",
     "status": "verified",
-    "titleJa": "逆光リムライト（輪郭分離）",
-    "titleEn": "Backlit Rim Separation",
-    "taglineJa": "背後からの細い縁取り光で、暗い背景からシルエットを切り離す",
-    "summaryJa": "被写体の後方斜め上から強いバックライトを当て、髪・肩・衣装の縁だけに細い光のエッジ（リム）を走らせる技法。暗い背景に黒髪や暗色衣装が溶け込むのを防ぎ、立体的な分離感を生む。",
+    "titleJa": "逆光のリムライト",
+    "readingJa": "ぎゃっこうのりむらいと",
+    "titleEn": "Rim Lighting",
+    "taglineJa": "暗い服を、細い光で背景から離す",
+    "summaryJa": "人物の斜め後ろに置いた光が、髪や服の縁をかすめる。正面の明るさを保ったまま、背景に溶けた輪郭の一部だけを起こせる。髪の細い毛と厚い布では、光の透け方が違う。",
     "diagramKey": "rim-light",
+    "keywords": ["輪郭光", "バックライト", "逆光", "背景分離", "黒"],
     "singleVariableAB": {
-      "variable": "バックライトの有無（正面光のみで背景と同化 vs 背後リムライトで輪郭分離）",
-      "beforeLabel": "Before: 輪郭が背景に沈む",
-      "afterLabel": "After: 逆光リムライト分離",
-      "visualDiffJa": "被写体の輪郭に1本の光線が走り、暗所でも前後の距離感と質感（髪・布の毛羽立ち）が一気に立つ。",
-      "commonFailureJa": "逆光が強すぎて被写体の正面まで白飛び（フレア過多）し、コントラストが抜けてしまう。"
+      "variable": "斜め後ろの照明の点灯",
+      "fixedJa": "正面の光、背景、露出、顔の向き",
+      "beforeLabel": "補助の逆光なし",
+      "afterLabel": "逆光を加える",
+      "beforeAltJa": "暗い背景に右向きの横顔がうっすらと浮かぶ。髪や肩は背景とほぼ同じ黒に見える。",
+      "afterAltJa": "暗い背景を背に、頭のてっぺん、額、鼻先、あご、右下へ続く肩の縁に細い金色の光が走る。",
+      "visualDiffJa": "頭頂や鼻先、肩の縁に細い光が走る。全周を囲まなくても顔の向きと布の厚みが読み取れる。",
+      "commonFailureJa": "光源がレンズを直接照らすと、画面全体に白いかぶりが出る。光源の位置を少し外し、黒い紙でレンズ側だけを遮る。"
     },
+    "practiceJa": "黒い布の前に毛糸の帽子を置く。露出を固定し、画面外の斜め後ろからライトを当てる。縁の糸を一本ずつ読める明るさを探す。",
     "promptVocabulary": {
-      "imagePrompt": "crisp backlit rim lighting tracing shoulders and hair edge, strong figure-ground separation against dark atmospheric background, controlled soft front fill",
-      "videoPrompt": "moody backlit rim light outlining the moving silhouette, subtle floating haze catching the rear beam while keeping front shadow detail readable",
-      "negativeHints": ["muddy merged silhouette", "blown-out lens flare wash", "flat frontal lighting"],
-      "keyParameters": ["rear light 135-160deg off camera axis", "rim intensity +1.5 to +2 stops over key"]
+      "imagePrompt": "thin warm rim light along hair and shoulder from a flagged rear source, dim front fill",
+      "videoPrompt": "fine rim light catches individual hairs as the subject slowly turns against a dark backdrop",
+      "beforeImagePrompt": "dark profile in front of a dark backdrop, dim front fill only",
+      "beforeVideoPrompt": "static dark profile with the outline merging into the background",
+      "negativeHints": ["uniform glowing outline", "veiling flare", "clipped hair detail"],
+      "keyParameters": ["rear side light", "fixed front exposure"]
     },
+    "related": [
+      {
+        "id": "CP-012",
+        "reasonJa": "背景をずらして輪郭を分ける方法と比較する。"
+      },
+      {
+        "id": "PT-003",
+        "reasonJa": "輪郭をあえて消して、残した部分に視線を集める。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Dark Surface ボーダー分離",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "ダークUIで1pxのハイライト境界線によって要素を浮かせる発想"
       }
-    ]
+    ],
+    "study": {
+      "image": "/plates/rim.webp",
+      "titleJa": "輪郭をすくう光",
+      "altJa": "黒い背景に、男性の横顔と髪の先が琥珀色の逆光で浮かぶ。",
+      "points": [
+        {
+          "x": 43,
+          "y": 14,
+          "markerX": 58,
+          "markerY": 21,
+          "labelJa": "髪の透け",
+          "textJa": "細い毛が集まった場所と、一本ずつ透けて見える場所を比べよう。縁の明るさが一様ではない。"
+        },
+        {
+          "x": 47.5,
+          "y": 46,
+          "markerX": 63,
+          "markerY": 42,
+          "labelJa": "鼻先の細い線",
+          "textJa": "鼻の稜線では光がごく細くなり、暗い背景との境目がくっきりする。"
+        },
+        {
+          "x": 35.3,
+          "y": 64.8,
+          "markerX": 21,
+          "markerY": 75,
+          "labelJa": "消える輪郭",
+          "textJa": "襟の内側では光が途切れ、顎の下が深く沈む。縁をすべて描かずに形を伝えている。"
+        }
+      ],
+      "headlineJa": ["暗がりに、", "輪郭を描く。"],
+      "introJa": "髪の先から鼻筋、襟の縁へ。細い光が途切れる場所を追いながら、逆光で横顔を浮かび上がらせる方法を探る。",
+      "subject": "an adult man in a dark wool coat facing right in a quiet studio",
+      "ids": ["PH-003", "PT-001"]
+    },
+    "check": {
+      "questionJa": "黒い服を明るく塗りつぶさずに、背景から肩だけを浮かせたい。後方の光が届いているのは？",
+      "target": "B",
+      "reasonJa": "B では鼻先や肩の縁に細い線が生まれ、服の内側は暗いまま。A のように背景と輪郭を溶かすと、形を隠す演出もできる。"
+    }
   },
   {
     "id": "PH-004",
     "slug": "shutter-speed-motion-blur-vs-freeze",
     "discipline": "photography",
     "status": "verified",
-    "titleJa": "シャッター速度と動感（凍結 vs 流し撮り）",
-    "titleEn": "Shutter Speed: Freeze vs Panning Blur",
-    "taglineJa": "時間を止めるか、流れを残すかで「速度と重さ」が変わる",
-    "summaryJa": "高速シャッター（1/1000秒以上）は水滴や跳躍を彫刻のように凍結させ、低速シャッター（1/15秒前後の流し撮り）は被写体を止めつつ背景を線状に流して強烈なスピード感を生む。",
+    "titleJa": "シャッター速度と流し撮り",
+    "readingJa": "しゃったーそくどとながしどり",
+    "titleEn": "Shutter Speed & Panning",
+    "taglineJa": "追い方を揃えて、背景が線になる時間を探す",
+    "summaryJa": "横に動く被写体を追いながら撮ると、カメラに対して静止した部分は比較的くっきり残り、背景は露光中に移動した長さだけ流れる。必要な時間は被写体の速さや距離、画角で変わる。",
     "diagramKey": "shutter-motion",
+    "keywords": ["流し撮り", "動体", "シャッタースピード", "モーションブラー", "スピード感"],
     "singleVariableAB": {
-      "variable": "シャッタースピード（1/1000秒の完全静止 vs 1/15秒の流し撮りモーションブラー）",
-      "beforeLabel": "Before: 1/1000s 凍結",
-      "afterLabel": "After: 1/15s 流し撮り動感",
-      "visualDiffJa": "背景が水平の光の筋へ溶けることで、同じ1枚の静止画でも時速や風圧が視覚的に伝わる。",
-      "commonFailureJa": "被写体本体までぶれて輪郭が崩れ、単なるピンボケ写真に見えてしまう。"
+      "variable": "一枚あたりの露光時間",
+      "fixedJa": "追い方、通過速度、距離、画角。明るさは感度や ND で揃える",
+      "beforeLabel": "1/1000 秒",
+      "afterLabel": "1/30 秒",
+      "beforeAltJa": "横から見た赤い車。二つの車輪のスポークや、背後の建物の縦の柱が一本ずつ分かれて見える。",
+      "afterAltJa": "赤い車の輪郭ははっきり残る。背景の柱と路面の白線は横ににじみ、車輪の中心は灰色の円に見える。",
+      "visualDiffJa": "背景の縦の柱が横に伸びる。車体を追えていても、回転する車輪などは別の方向にぶれる。",
+      "commonFailureJa": "シャッターを押す瞬間に追う動きを止めると車体も流れる。通過前から追い始め、撮り終わった後まで動きを続ける。"
     },
+    "practiceJa": "一定速度で走るおもちゃの車を横から追う。車の窓に目印を貼り、1/1000 秒と 1/30 秒を試す。窓枠の輪郭と背景の線の長さを別々に見る。",
     "promptVocabulary": {
-      "imagePrompt": "1/15s panning photography, sharp locked-on moving subject with strong horizontal directional motion blur streaking across the background",
-      "videoPrompt": "180-degree shutter natural cinematic motion blur, tracking camera panning smoothly at subject speed as background streaks past",
-      "negativeHints": ["frozen static look", "subject out of focus", "artificial radial blur filter"],
-      "keyParameters": ["freeze >= 1/1000s", "panning 1/15s-1/30s", "cinema standard 180deg shutter"]
+      "imagePrompt": "1/30 second panning photograph, crisp tracked vehicle body and horizontal streaks behind it",
+      "videoPrompt": "longer exposure per frame at the same frame rate, pan following the vehicle with soft background streaks",
+      "beforeImagePrompt": "1/1000 second panning photograph with sharply defined background posts",
+      "beforeVideoPrompt": "short exposure per frame at a fixed frame rate, crisp staccato background during a pan",
+      "negativeHints": ["radial zoom blur", "unreadable vehicle body"],
+      "keyParameters": ["same tracking speed", "balance exposure with ND or ISO"]
     },
+    "related": [
+      {
+        "id": "CP-015",
+        "reasonJa": "動く方向の余白を調整し、出発か到着かを描き分ける。"
+      },
+      {
+        "id": "PH-011",
+        "reasonJa": "カメラを止めた場合に流れる部分を比較する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: UIモーション・トランジション",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "静止と速度感のコントラストで方向性を伝えるUI動き設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "走る車を追って撮る。背景の柱や車輪の形も瞬間として止めたい。短いシャッター時間の方は？",
+      "target": "A",
+      "reasonJa": "A は柱の幅も車輪の細部も残っている。B は長く光を取り込む間に背景が横へ流れ、車体の速度を感じさせる。"
+    }
   },
   {
     "id": "PH-005",
     "slug": "high-key-vs-low-key-exposure",
     "discipline": "photography",
     "status": "verified",
-    "titleJa": "ハイキー vs ローキー露出設計",
-    "titleEn": "High-Key vs Low-Key Exposure",
-    "taglineJa": "ヒストグラムの重心を右に振るか左に振るかで感情が決まる",
-    "summaryJa": "画面全体を明るい中間調〜白寄りで構成するハイキーは清潔感・軽やかさ・希望を伝え、暗部を主役にして必要最小限だけ照らすローキーは重厚・緊張・内省を演出する。",
+    "titleJa": "ハイキーとローキー",
+    "readingJa": "はいきーとろーきー",
+    "titleEn": "High Key & Low Key",
+    "taglineJa": "白い器の明るさを保って、明部と暗部の面積を変える",
+    "summaryJa": "明るい調子が画面の多くを占めるのがハイキー、暗い調子が占めるのがローキー。ここでは背景だけを変え、分布の違いを取り出す。実際の撮影では衣装や光の回り方でも調整できる。",
     "diagramKey": "high-vs-low-key",
+    "keywords": ["明度分布", "白", "黒", "ヒストグラム", "トーン"],
     "singleVariableAB": {
-      "variable": "露出とフィル光比率（明部主体のハイキー vs 暗部主体のローキー）",
-      "beforeLabel": "Before: ハイキー（明部主体）",
-      "afterLabel": "After: ローキー（暗部主体）",
-      "visualDiffJa": "被写体や構図が全く同じでも、明度分布の重心移動だけでジャンルと心理温度が反転する。",
-      "commonFailureJa": "ローキーを狙って全体を一律に暗くしただけで、ハイライトの抜けがなく眠い絵になる。"
+      "variable": "背景の明度",
+      "fixedJa": "器の露出、光の方向、画面内の面積",
+      "beforeLabel": "明るい背景",
+      "afterLabel": "暗い背景",
+      "beforeAltJa": "白いカップと受け皿が茶色い台に置かれている。取っ手の上側は薄いクリーム色の背景と溶け合う。",
+      "afterAltJa": "台の上のカップの明るさは同じ。濃い紺色の背景に白い取っ手と飲み口がくっきり見える。",
+      "visualDiffJa": "白い縁と背景の境目がくっきりする。ヒストグラムでは、大きな背景の山が右の明部から左の暗部へ移る。",
+      "commonFailureJa": "全体の露出を下げると白い器まで灰色になる。明るく残したい部分を決め、背景が主役へ光を返さない距離を取る。"
     },
+    "practiceJa": "白いカップを窓際で撮り、離れた背後に白い紙と黒い紙を交互に置く。手動露出で撮り、カップの縁の明るさとヒストグラムの山を見比べる。",
     "promptVocabulary": {
-      "imagePrompt": "intentional low-key photography, deep shadow-dominant tonal histogram with crisp selective highlights, rich dark texture without crushed blacks",
-      "videoPrompt": "low-key moody cinematography, controlled pool of practical light surrounded by deep atmospheric shadows, steady exposure",
-      "negativeHints": ["muddy underexposed gray", "blown-out flat brightness", "HDR over-lifted shadows"],
-      "keyParameters": ["high-key = low contrast + bright fill", "low-key = selective key + dark negative space"]
+      "imagePrompt": "low-key field of deep charcoal around a correctly exposed white ceramic cup",
+      "videoPrompt": "locked low-key still life with a dark background, fine highlights held on the ceramic rim",
+      "beforeImagePrompt": "high-key white ceramic cup against a luminous pale background with retained detail",
+      "beforeVideoPrompt": "locked high-key still life with a luminous background and stable highlights",
+      "negativeHints": ["uniform underexposure", "clipped white glaze"],
+      "keyParameters": ["protect cup highlights", "change background value"]
     },
+    "related": [
+      {
+        "id": "PT-007",
+        "reasonJa": "面積を白と黒だけに置き換え、明度分布を整理する。"
+      },
+      {
+        "id": "PH-016",
+        "reasonJa": "明るい背景でカメラの自動露出がどう働くかを試す。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Light / Dark テーマ設計",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "ライトテーマ（ハイキー）とダークテーマ（ローキー）の明度配分"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "白いカップを明るい背景になじませて、画面の大部分を淡い色にしたい。どちらの背景を選ぶ？",
+      "target": "A",
+      "reasonJa": "器の白は共通。A は背後まで明るく、輪郭の一部が背景と近い明度になる。B の暗い面は白い縁を強く引き立てる。"
+    }
   },
   {
     "id": "PH-006",
     "slug": "foreground-bokeh-framing",
     "discipline": "photography",
     "status": "verified",
-    "titleJa": "前景ボケと額縁効果（フレーム内フレーム）",
-    "titleEn": "Foreground Bokeh Occlusion",
-    "taglineJa": "レンズのすぐ手前に遮蔽物を置き、覗き込む奥行きを作る",
-    "summaryJa": "被写体の手前にある葉・柱・窓枠・人の肩などを画面端に大きくぼかして配置する撮影技法。画面に3層（前景ボケ・主役・背景）の奥行きが生まれ、カメラが空間の内部にいる実在感が出る。",
+    "titleJa": "前景ボケの額縁",
+    "readingJa": "ぜんけいぼけのがくぶち",
+    "titleEn": "Foreground Bokeh",
+    "taglineJa": "レンズの近くに葉を差し込み、景色に手前の層を足す",
+    "summaryJa": "主役にピントを固定したまま、レンズに近いものを画面の端に入れる。葉の具体的な形が消えて色の面になると、向こう側の景色をのぞく感覚が生まれる。",
     "diagramKey": "foreground-bokeh",
+    "keywords": ["前ボケ", "額縁効果", "フレーム", "奥行き", "被写界深度"],
     "singleVariableAB": {
-      "variable": "前景遮蔽物の有無（開けた正面撮影 vs レンズ近接の前景ボケ額縁）",
-      "beforeLabel": "Before: 遮蔽物なし（平面）",
-      "afterLabel": "After: 前景ボケ額縁（3層深度）",
-      "visualDiffJa": "端の柔らかいボケが視線を中央の主役へ絞り込み、ドキュメンタリー的な臨場感が一気に高まる。",
-      "commonFailureJa": "前景の遮蔽物にまでピントが合ってしまい、主役と視線を奪い合う邪魔な障害物になる。"
+      "variable": "レンズに近い葉の有無",
+      "fixedJa": "合焦位置、絞り、主役と背景、画角",
+      "beforeLabel": "遮るものなし",
+      "afterLabel": "葉越し",
+      "beforeAltJa": "岸に立つ赤い服の人の後ろ姿。両側には、海と山と手すりが画面の端まで見える。",
+      "afterAltJa": "左と右の端を、緑色のぼやけた葉が覆う。中央に立つ人とその周囲の海が隙間から見える。",
+      "visualDiffJa": "画面の端に輪郭の柔らかい緑が入り、その奥の人物や手すりの線の鋭さが際立つ。",
+      "commonFailureJa": "手前の葉に自動でピントが移ると主役がぼける。先に主役へ合焦して固定し、葉を後から入れる。"
     },
+    "practiceJa": "窓から遠くの建物にピントを合わせる。鉢植えの葉をレンズの脇から少しずつ入れ、建物の窓が隠れ始める直前で一枚撮る。",
     "promptVocabulary": {
-      "imagePrompt": "intimate shoot-through foreground framing, soft out-of-focus foliage and doorway edge framing the crisp midground subject, layered depth",
-      "videoPrompt": "handheld-subtle shot peeking past out-of-focus foreground architectural pillar toward the sharp subject, natural foreground occlusion",
-      "negativeHints": ["sharp distracting foreground", "flat unobstructed studio wall", "fake vignette border"],
-      "keyParameters": ["f/1.8-f/2.8", "foreground element within 0.3-0.8m of lens"]
+      "imagePrompt": "soft out-of-focus foliage at the frame edges surrounding a crisp midground subject",
+      "videoPrompt": "locked midground focus, nearby blurred leaves gently sway at the edge of the frame",
+      "beforeImagePrompt": "clear unobstructed view of a sharp subject at middle distance",
+      "beforeVideoPrompt": "locked unobstructed shot focused on the midground",
+      "negativeHints": ["autofocus on leaves", "opaque vignette", "covered face"],
+      "keyParameters": ["lock focus first", "foreground inside near focus limit"]
     },
+    "related": [
+      {
+        "id": "CP-004",
+        "reasonJa": "同じ囲みを硬い輪郭で作る場合と比較する。"
+      },
+      {
+        "id": "CN-003",
+        "reasonJa": "ピントを葉の側から奥へ送れば、見る順番も変えられる。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: モーダル・ドロワーの前景レイヤー",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "背景をぼかして主題へフォーカスを絞るレイヤー構造"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "海辺の人物を、遮るもののない開けた場所から眺めたい。撮影者の足元の植え込みが画面に入っていないのは？",
+      "target": "A",
+      "reasonJa": "A は端まで海と空が続く。B は近い葉が大きくぼけて視点を囲み、物陰から見る距離が加わる。"
+    }
+  },
+  {
+    "id": "PH-007",
+    "slug": "aperture-depth",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "絞りと被写界深度",
+    "readingJa": "しぼりとひしゃかいしんど",
+    "titleEn": "Aperture & Depth of Field",
+    "taglineJa": "真ん中の瓶に合わせたまま、前後のラベルを読む",
+    "summaryJa": "ピントを合わせた距離の前後で、十分鮮明に見える範囲が被写界深度。同じレンズと距離なら、絞りを開くほどこの範囲は浅くなる。どこまで鮮明と感じるかは表示サイズにもよる。",
+    "diagramKey": "aperture-depth",
+    "keywords": ["F値", "絞り開放", "背景ボケ", "ピント", "被写界深度"],
+    "singleVariableAB": {
+      "variable": "絞り値",
+      "fixedJa": "レンズ、撮影位置、中央の瓶への合焦。露光時間で明るさを揃える",
+      "beforeLabel": "f/11",
+      "afterLabel": "f/2.8",
+      "beforeAltJa": "左手前に大きな青い瓶、中央に茶色、右奥に小さな緑の瓶。三本とも白いラベルの細い横線が見える。",
+      "afterAltJa": "中央の茶色い瓶の横線が一つずつ分かれる一方、手前の青い瓶と奥の緑の瓶では線がぼやけて重なる。",
+      "visualDiffJa": "中央のラベルは読めたまま、前後の細い線が混ざっていく。瓶そのものの大きさは変わらない。",
+      "commonFailureJa": "どちらも同じに見えるときは、瓶同士の奥行きが足りないかもしれない。間隔を広げて同じ条件でやり直す。"
+    },
+    "practiceJa": "目印の縞を貼った三本の瓶を斜めに並べ、三脚から中央に合焦する。絞り優先で二枚撮り、どの瓶まで縞が分かれるか同じ倍率で比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "three staggered bottles at f/2.8, middle label sharp with soft foreground and background",
+      "videoPrompt": "locked shallow field with the middle bottle held sharp throughout, soft near and far labels",
+      "beforeImagePrompt": "three staggered bottles at f/11, a broad zone of readable detail",
+      "beforeVideoPrompt": "static deep field with three bottles readable at different distances",
+      "negativeHints": ["focus hunting", "global blur", "altered perspective"],
+      "keyParameters": ["constant focus distance", "same focal length"]
+    },
+    "related": [
+      {
+        "id": "PH-013",
+        "reasonJa": "接写で鮮明な範囲が狭いときは、被写体の角度を見直す。"
+      },
+      {
+        "id": "CN-002",
+        "reasonJa": "鮮明な範囲を広く保つ演出上の理由を探る。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "棚の三つの瓶を一覧にしたい。中央にピントを合わせたまま、前後のラベルの線まで見分けやすいのは？",
+      "target": "A",
+      "reasonJa": "A は絞りを絞った分、鮮明に見える距離の幅が広い。B の浅いピントは中央の一本を主役にしたいときに向く。"
+    }
+  },
+  {
+    "id": "PH-008",
+    "slug": "source-size",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "光源の大きさと影の硬さ",
+    "readingJa": "こうげんのおおきさとかげのかたさ",
+    "titleEn": "Apparent Light Size",
+    "taglineJa": "被写体から見た光源を大きくして、影の縁をほどく",
+    "summaryJa": "小さく見える光源は影の境界をくっきりさせる。広い発光面の一部だけが隠れる場所では、明るさが段階的に変わる半影ができる。大きさは被写体から見た角度で考える。",
+    "diagramKey": "source-size",
+    "keywords": ["硬い光", "柔らかい光", "ソフトボックス", "半影", "拡散光"],
+    "singleVariableAB": {
+      "variable": "光る面の見かけの大きさ",
+      "fixedJa": "光の中心方向、球と床の距離、明部の明るさ",
+      "beforeLabel": "小さな光源",
+      "afterLabel": "広い光源",
+      "beforeAltJa": "明るい球の右側に、くっきりした細長い楕円の影が伸びる。影は先の方まで同じ濃さ。",
+      "afterAltJa": "球の真下には短い濃い影がある。右へ伸びた部分では、影と床の色が少しずつ混ざり合う。",
+      "visualDiffJa": "球から離れた側で落ち影の境界が広がる。床に触れる真下では、広い光源でも影の芯が残る。",
+      "commonFailureJa": "拡散材の中央しか光っていないと、有効な面は小さい。発光面全体に光が回る位置を探す。"
+    },
+    "practiceJa": "窓際に球を置き、カーテンの隙間を細くした場合と広くした場合を撮る。明部の明るさを合わせ、落ち影の先端で暗部から明部までの幅を見る。",
+    "promptVocabulary": {
+      "imagePrompt": "large diffuse source, broad penumbra at the far end of the cast shadow and a tight contact shadow",
+      "videoPrompt": "static sphere lit by a broad softbox with a feathered cast shadow and clear contact",
+      "beforeImagePrompt": "small directional source casting a crisp-edged shadow from a sphere",
+      "beforeVideoPrompt": "static sphere under a small hard source with a clean shadow edge",
+      "negativeHints": ["floating object", "blurred subject outline"],
+      "keyParameters": ["fixed source direction", "compare penumbra width"]
+    },
+    "related": [
+      {
+        "id": "PH-009",
+        "reasonJa": "影の縁の柔らかさと、影そのものの明るさを別々に扱う。"
+      },
+      {
+        "id": "PT-001",
+        "reasonJa": "球の上の陰と、床に落ちる影を描き分ける。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "曇り空の下のように、球から離れるほど影の境界が柔らかくなるのは？",
+      "target": "B",
+      "reasonJa": "B の落ち影は、球の真下では締まり、右端で広くぼける。被写体から見た光源が広いと、光の一部が届く半影の幅も広くなる。"
+    }
+  },
+  {
+    "id": "PH-009",
+    "slug": "bounce-fill",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "レフ板で影を起こす",
+    "readingJa": "れふばんでかげをおこす",
+    "titleEn": "Bounce Fill",
+    "taglineJa": "光の向きは残したまま、暗い側の質感を戻す",
+    "summaryJa": "主光の反対側に白い面を置くと、そこから返った光が陰に届く。頬の暗い側に質感を残したいとき、主光の向きやカメラの露出を保ったまま明暗差を小さくできる。",
+    "diagramKey": "bounce-fill",
+    "keywords": ["フィルライト", "補助光", "レフ板", "光比", "反射"],
+    "singleVariableAB": {
+      "variable": "白いレフ板の有無",
+      "fixedJa": "窓の方向、人物の位置、露出、ホワイトバランス",
+      "beforeLabel": "窓の光だけ",
+      "afterLabel": "白い板で反射",
+      "beforeAltJa": "向かって左から光が当たる顔。右の頬と首は暗い赤茶色で、目の下に小さな光がある。",
+      "afterAltJa": "同じ向きから光が当たる。頬に落ちる影の形は変わらず、暗い側の頬と首まで明るい茶色になる。",
+      "visualDiffJa": "窓側の明るさはほぼそのまま、反対側の頬や首に階調が戻る。鼻の影の方向は変わらない。",
+      "commonFailureJa": "板が近すぎると左右の差がなくなり、顔が平らに見える。板を少しずつ離し、暗い側がひと目で分かる位置まで戻す。"
+    },
+    "practiceJa": "横から窓の光が当たる人形を撮る。反対側に白い厚紙を立て、明るい頬を基準にして暗い頬の模様がどこまで読めるかを見る。",
+    "promptVocabulary": {
+      "imagePrompt": "window-lit portrait with gentle white bounce lifting shadow detail while retaining modeling",
+      "videoPrompt": "fixed window light with soft reflected fill keeping the far eye readable during a turn",
+      "beforeImagePrompt": "window-lit portrait with a deep unfilled shadow cheek",
+      "beforeVideoPrompt": "still side-lit portrait with deep shadows and fixed window light",
+      "negativeHints": ["flat equal lighting", "second hard nose shadow"],
+      "keyParameters": ["white bounce on shadow side", "fixed key light"]
+    },
+    "related": [
+      {
+        "id": "PH-002",
+        "reasonJa": "鼻と頬の影が作る三角形を崩さずに影を起こす。"
+      },
+      {
+        "id": "PT-016",
+        "reasonJa": "色のついた面から返る反射光を絵に取り入れる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "同じ窓の光で撮る二枚。影側の頬に反射板の光を足す前の状態は？",
+      "target": "A",
+      "reasonJa": "A の影側の頬は、明るい側に比べて深く沈む。B では鼻の影の向きを保ったまま、頬と首に明るさが戻っている。"
+    }
+  },
+  {
+    "id": "PH-010",
+    "slug": "white-balance",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "ホワイトバランスと色温度",
+    "readingJa": "ほわいとばらんすといろおんど",
+    "titleEn": "White Balance",
+    "taglineJa": "同じ朝の光を、青くも暖かくも記録できる",
+    "summaryJa": "カメラのケルビン設定は、どんな色の光を白として扱うかを指定するもの。同じ光の写真なら、設定値を低くすると青寄り、高くすると黄赤寄りになる。光源そのものの色温度を変える場合とは向きが逆になる。",
+    "diagramKey": "white-balance",
+    "keywords": ["WB", "ケルビン", "色かぶり", "RAW", "暖色", "寒色"],
+    "singleVariableAB": {
+      "variable": "カメラ側の色温度設定",
+      "fixedJa": "同じ RAW 画像、露出、緑とマゼンタの補正",
+      "beforeLabel": "設定 3500 K",
+      "afterLabel": "設定 6500 K",
+      "beforeAltJa": "斜めに光が射す台の上にコーヒーカップがある。白い器も受け皿も青みを帯び、壁は水色に見える。",
+      "afterAltJa": "斜めに差す光の位置は同じ。器と受け皿はクリーム色になり、壁は薄い橙色に見える。",
+      "visualDiffJa": "白い紙や灰色の面で色の移動がよく分かる。明暗の境界や物の位置は変化しない。",
+      "commonFailureJa": "光の色が混ざっている場面では、一つの設定で全部を無彩色にできない。どの光の下の白を基準にするか先に選ぶ。"
+    },
+    "practiceJa": "昼光下で白いカップと灰色の紙を一緒に撮る。同じ RAW を二つの設定で現像し、白いカップに残したい色を選んでから背景を見る。",
+    "promptVocabulary": {
+      "imagePrompt": "a white ceramic cup in warm daylight tones, camera white balance set to 6500 K",
+      "videoPrompt": "fixed 6500 K white balance across a daylight still life, warm white ceramic cup, no automatic drift",
+      "beforeImagePrompt": "cool blue cast on daylight ceramics, camera white balance set to 3500 K",
+      "beforeVideoPrompt": "fixed cool white balance across a static daylight still life",
+      "negativeHints": ["auto white balance drift", "changing light sources"],
+      "keyParameters": ["same daylight source", "fixed tint"]
+    },
+    "related": [
+      {
+        "id": "PH-014",
+        "reasonJa": "屋外と窓の光が混ざる時間に、固定した白の基準を使う。"
+      },
+      {
+        "id": "CN-006",
+        "reasonJa": "カットをまたぐときに灰色の基準をどう使うかを見る。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "同じ朝の光を青く記録したい。カメラのホワイトバランスで、低い方のケルビン値を選んだ画は？",
+      "target": "A",
+      "reasonJa": "A はカップの白にも青みが乗る。光源が同じなら、カメラは低い色温度の照明を想定するほど、青みを加えて補正する。"
+    }
+  },
+  {
+    "id": "PH-011",
+    "slug": "long-exposure",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "水面の長時間露光",
+    "readingJa": "すいめんのちょうじかんろこう",
+    "titleEn": "Long Exposure",
+    "taglineJa": "動かない岩を残し、波の通った場所を描く",
+    "summaryJa": "固定カメラで長く光を受けると、変化の速い水面は時間を通して平均化される。波頭が砕け続ける場所は白い帯になり、動かない石の形は残る。",
+    "diagramKey": "long-exposure",
+    "keywords": ["スローシャッター", "水流", "NDフィルター", "三脚", "波"],
+    "singleVariableAB": {
+      "variable": "露光時間",
+      "fixedJa": "三脚の位置、焦点、絞り。減光フィルターで明るさを揃える",
+      "beforeLabel": "1/500 秒",
+      "afterLabel": "2 秒",
+      "beforeAltJa": "海に黒い岩が三つ出ている。岩の周囲では小さな白い波が何度も折れ曲がり、山形の線が重なる。",
+      "afterAltJa": "同じ三つの岩の周りを、白く長い筋がなぞるように流れる。細かな波の山は見えない。",
+      "visualDiffJa": "短い露光で見えた波の細かい頂点が消え、岩を回り込む流れの筋がつながる。",
+      "commonFailureJa": "風で三脚が揺れると岩の縁まで二重になる。撮影後は水より先に固定物を拡大して確かめる。"
+    },
+    "practiceJa": "安全な場所から噴水を望み、台にカメラを固定する。短い露光と数秒の露光で、水の線がどこからどこまでつながるか比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "two-second long exposure, silky white currents wrapping around crisp unmoving rocks",
+      "videoPrompt": "locked time-lapse using long individual exposures, smooth currents threading around motionless rocks",
+      "beforeImagePrompt": "short exposure freezing individual water crests around sharp rocks",
+      "beforeVideoPrompt": "locked shot with short exposures preserving individual splashes",
+      "negativeHints": ["blurred rocks", "camera drift", "clipped foam"],
+      "keyParameters": ["tripod", "ND as needed", "time-lapse for multisecond frames"]
+    },
+    "related": [
+      {
+        "id": "PH-004",
+        "reasonJa": "カメラで追ったとき、止まって写るものがどう入れ替わるかを見る。"
+      },
+      {
+        "id": "CP-008",
+        "reasonJa": "流れが描く曲線を風景の導線にする。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "岩にぶつかる波の頂点を、一つずつ見分けられる状態で残したい。どちらの露光を選ぶ？",
+      "target": "A",
+      "reasonJa": "A では波の鋭い起伏が残る。B は長い露光の間に変化した水の位置が重なり、岩の周りに筋のような形が現れる。"
+    }
+  },
+  {
+    "id": "PH-012",
+    "slug": "polarizing-filter",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "偏光フィルターと水面反射",
+    "readingJa": "へんこうふぃるたーとすいめんはんしゃ",
+    "titleEn": "Polarizing Filter",
+    "taglineJa": "水面に映る空と、底にある石を見分ける",
+    "summaryJa": "斜めから見た水面の反射には偏りがある。レンズの前の円偏光フィルター（CPL）を回すと、反射の一部が弱まり、水中から届く光が相対的に見えやすくなる。効き方は角度や材質で変わる。",
+    "diagramKey": "polarizing-filter",
+    "keywords": ["CPL", "PLフィルター", "反射除去", "映り込み", "水面"],
+    "singleVariableAB": {
+      "variable": "偏光フィルターの回転角",
+      "fixedJa": "水面を見る角度、構図、ピント、反射していない岸の明るさ",
+      "beforeLabel": "映り込みが強い",
+      "afterLabel": "映り込みを抑える",
+      "beforeAltJa": "細かな石の並ぶ水底。白と水色の太い帯が表面を覆い、水底の石の色は下端にだけはっきり見える。",
+      "afterAltJa": "水面の白い帯はほとんど見えない。青緑や赤茶色の丸い石が画面の上から下まで並ぶ。",
+      "visualDiffJa": "水面の白い光が弱まり、下にある石の模様が現れる。水の表面を描きたい場合は、少し反射を残すとよい。",
+      "commonFailureJa": "水面を真上から見ると変化が小さい。斜めから試し、反射がすべて消えると決めつけずに最も読みやすい位置を探す。"
+    },
+    "practiceJa": "水を張ったボウルに色の違う小石を沈め、窓を映し込む。斜めから CPL を半回転させ、窓枠が強く映る角度と石がよく見える角度を記録する。",
+    "promptVocabulary": {
+      "imagePrompt": "polarized view into shallow water, reduced surface glare revealing colored pebbles",
+      "videoPrompt": "fixed polarizer reducing the sky reflection while submerged stones remain visible through ripples",
+      "beforeImagePrompt": "bright sky reflection on shallow water partially hiding submerged pebbles",
+      "beforeVideoPrompt": "locked rippling water surface dominated by sky reflections",
+      "negativeHints": ["featureless water", "artificially invisible surface"],
+      "keyParameters": ["oblique view", "rotate CPL to taste"]
+    },
+    "related": [
+      {
+        "id": "PH-015",
+        "reasonJa": "金属では、反射する周囲の形を設計する。"
+      },
+      {
+        "id": "PT-014",
+        "reasonJa": "水面の光を紙の白で残す方法を試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "水底の石を隠して、水面に空の明るい色を残したい。反射が強く見えるのは？",
+      "target": "A",
+      "reasonJa": "A では水面の白い映り込みが石の輪郭を覆う。B は反射が弱く、底の石の形と色が分かりやすい。"
+    }
+  },
+  {
+    "id": "PH-013",
+    "slug": "macro-plane",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "マクロ撮影とピント面",
+    "readingJa": "まくろさつえいとぴんとめん",
+    "titleEn": "Macro Focus Plane",
+    "taglineJa": "小さな切手の四隅を、レンズから同じ距離に置く",
+    "summaryJa": "接写では鮮明に見える奥行きが薄い。平らな被写体を隅まで写したいときは、カメラの撮像面と被写体の面を平行に近づける。絞りを変える前に試せる方法だ。",
+    "diagramKey": "macro-plane",
+    "keywords": ["マクロ", "接写", "複写", "ピント面", "平行"],
+    "singleVariableAB": {
+      "variable": "被写体の面の傾き",
+      "fixedJa": "カメラ位置、絞り、切手中央までの距離、中央の合焦",
+      "beforeLabel": "斜めに置く",
+      "afterLabel": "平行に置く",
+      "beforeAltJa": "山と太陽を描いた横長の切手。中央の帯は鮮明だが、上と下の細い横線や縁のぎざぎざはぼやける。",
+      "afterAltJa": "切手が縦に広がり、上下の縁がはっきりする。山の上と下にある細い横線を一本ずつたどれる。",
+      "visualDiffJa": "中央の帯だけで読めた細い線が、上端や下端まで続いて見える。斜めに置いたときに縮んで見えた縦方向の長さも戻る。",
+      "commonFailureJa": "一方の端にピントを移すだけでは反対側がぼける。四隅を順に拡大し、対辺の鮮明さを比べる。"
+    },
+    "practiceJa": "細かな模様のある切手を厚紙に貼り、中央を軸に傾ける。接写で中心に合焦したまま、四隅の目打ちが同じように見える角度に戻す。",
+    "promptVocabulary": {
+      "imagePrompt": "macro reproduction of a flat stamp parallel to the sensor, detail readable across all four corners",
+      "videoPrompt": "steady front-on macro shot of a stamp aligned with the sensor, fine perforations visible throughout",
+      "beforeImagePrompt": "tilted postage stamp in macro view, only a narrow central band in focus",
+      "beforeVideoPrompt": "fixed macro shot with only a central strip of the tilted stamp sharp",
+      "negativeHints": ["tilted corners", "unnecessary focus shift"],
+      "keyParameters": ["constant magnification at center", "compare opposite edges"]
+    },
+    "related": [
+      {
+        "id": "PH-007",
+        "reasonJa": "絞りを変える場合との違いを見比べる。"
+      },
+      {
+        "id": "PT-015",
+        "reasonJa": "小さな平行線が再現できているかを点検する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "古い切手の四辺にある細い模様を、一枚の写真ですべて読み取りたい。ピント面と切手が平行に近いのは？",
+      "target": "B",
+      "reasonJa": "B は上と下の目打ちまで細部が残る。A では中央付近を外れるほど、線が隣の線と混ざって見える。"
+    }
+  },
+  {
+    "id": "PH-014",
+    "slug": "blue-hour",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "ブルーアワーと窓明かり",
+    "readingJa": "ぶるーあわーとまどあかり",
+    "titleEn": "Blue Hour",
+    "taglineJa": "空と家の明かりが、どちらも読める時間を待つ",
+    "summaryJa": "日没後、空から来る光が弱まると、一定の明るさで灯っている窓が目立ち始める。ここでの主役は外光と室内光の明るさの比。地形や雲で変わるため、時計より窓と空を見て選ぶ。",
+    "diagramKey": "blue-hour",
+    "keywords": ["薄暮", "マジックアワー", "夕景", "混色光", "夜景"],
+    "singleVariableAB": {
+      "variable": "日没後の撮影時刻",
+      "fixedJa": "建物の位置、窓の点灯、手動露出、ホワイトバランス",
+      "beforeLabel": "外がまだ明るい",
+      "afterLabel": "空が青く沈む",
+      "beforeAltJa": "山の前に立つ一軒家。水色から薄い黄へ変わる空を背景に、茶色い壁と四つの橙色の窓が見える。",
+      "afterAltJa": "同じ家を囲む空が深い青に沈む。壁と屋根は黒に近く、並んだ四つの橙色の窓が浮かぶ。",
+      "visualDiffJa": "ほとんど目立たなかった橙色の窓が空の青から浮かぶ。さらに待つと屋根と空の境が見えにくくなる。",
+      "commonFailureJa": "自動露出では空が暗くなるたびに窓が白く飛びやすい。最初に窓の色が残る露出を決めておく。"
+    },
+    "practiceJa": "同じ建物を日没前後に数分おきに撮る。三枚を並べ、空の色、屋根の輪郭、室内の暖色を同時に読める一枚を選ぶ。",
+    "promptVocabulary": {
+      "imagePrompt": "glowing amber windows balanced against a cobalt blue twilight sky with roof detail",
+      "videoPrompt": "locked blue hour view of steady amber windows against a slowly darkening blue sky",
+      "beforeImagePrompt": "lit amber windows barely visible against the bright evening sky",
+      "beforeVideoPrompt": "fixed early evening view of a house with faint warm windows",
+      "negativeHints": ["blown white windows", "black featureless sky"],
+      "keyParameters": ["fixed white balance", "monitor exterior to interior ratio"]
+    },
+    "related": [
+      {
+        "id": "PH-010",
+        "reasonJa": "光が変わる時間帯に、白の基準まで変えない理由を確認する。"
+      },
+      {
+        "id": "PT-008",
+        "reasonJa": "窓の暖色が周囲の寒色でどう見えるか試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "室内の照明を変えず、窓の暖かさを青い外光から際立たせたい。日が沈んでからの画は？",
+      "target": "B",
+      "reasonJa": "B は窓の色に対して屋根と空が深い青になり、明るさの差も広がる。A では周囲がまだ明るく、窓が外の明るさになじむ。"
+    },
+    "study": {
+      "image": "/plates/evening.webp",
+      "titleJa": "青い入江に灯る窓",
+      "altJa": "日没後の雪に覆われた入江。左の木造家屋に橙色の窓が光り、右に青い海と遠い岬が続く。",
+      "points": [
+        {
+          "x": 65,
+          "y": 32,
+          "markerX": 78,
+          "markerY": 17,
+          "labelJa": "空の青",
+          "textJa": "空は天頂に近いほど濃く、水平線に近づくと淡くなる。屋根や岬の輪郭をたどれる明るさがまだ残っている。"
+        },
+        {
+          "x": 19.3,
+          "y": 56.2,
+          "markerX": 33,
+          "markerY": 43,
+          "labelJa": "窓の橙",
+          "textJa": "小さな明るい色が、広い青い面の中で目を引く。窓枠の細い桟とガラスの濃淡が残っているか確かめよう。"
+        },
+        {
+          "x": 64,
+          "y": 84,
+          "markerX": 51,
+          "markerY": 70,
+          "labelJa": "日陰の雪",
+          "textJa": "白いはずの雪が空の色を受けて青く見える。空と雪の色を比べると、青みと明るさの違いを切り分けられる。"
+        }
+      ],
+      "headlineJa": ["青が深まり、", "窓が灯る。"],
+      "introJa": "日が落ちて、窓の灯りが目立ち始める。空と雪がまだ青く見える短い時間に、外の光と室内の光の釣り合いを探る。",
+      "subject": "a small wooden home beside a snowy inlet in northern Japan after sunset, snow-covered roof, still water",
+      "ids": ["PH-014"]
+    }
+  },
+  {
+    "id": "PH-015",
+    "slug": "specular-strip",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "金属の映り込みを整える",
+    "readingJa": "きんぞくのうつりこみをととのえる",
+    "titleEn": "Shaping Specular Reflections",
+    "taglineJa": "磨いた金属に、光の帯を一本写す",
+    "summaryJa": "鏡面に近い金属の表面には、周囲の明るい面と暗い面が映る。円筒に白い板を映し込むと、帯の幅や途切れ方から表面の曲がり具合を読める。光源を増やす前に、何が映っているかを見る。",
+    "diagramKey": "specular-strip",
+    "keywords": ["商品撮影", "ハイライト", "鏡面反射", "金属", "質感"],
+    "singleVariableAB": {
+      "variable": "映り込む白い板の幅",
+      "fixedJa": "円筒の向き、光の強さ、板の中心位置と高さ、露出",
+      "beforeLabel": "幅の狭い板",
+      "afterLabel": "幅の広い板",
+      "beforeAltJa": "光沢のある円筒を正面から見ている。中央より左に一本の細い白い筋が上から下まで続く。",
+      "afterAltJa": "円筒の左寄りに、縦に長い白い帯が映る。その右に黒い帯と銀色の光が続く。",
+      "visualDiffJa": "針のような細い筋が幅のある帯になる。隣に暗い帯が残っていると、金属の光沢を見分けやすい。",
+      "commonFailureJa": "周囲を白だけで囲むと曲面の形が平坦になる。黒い紙を一枚立て、境目を作る。"
+    },
+    "practiceJa": "磨いたスプーンの背に白い紙を映す。紙を縦に折って細くし、同じ位置で開き直す。ハイライトの形がどのように変わるか観察する。",
+    "promptVocabulary": {
+      "imagePrompt": "polished metal cylinder with a wide continuous white strip reflection next to a dark band",
+      "videoPrompt": "static close-up of metal with a broad controlled strip reflection describing the curvature",
+      "beforeImagePrompt": "polished metal cylinder with a hairline vertical reflection",
+      "beforeVideoPrompt": "static metal surface reflecting a narrow strip of light",
+      "negativeHints": ["flat white metal", "clipped glare", "random room reflections"],
+      "keyParameters": ["shape reflected card", "preserve dark band"]
+    },
+    "related": [
+      {
+        "id": "PH-008",
+        "reasonJa": "影の硬さと鏡面に映る光源の形を区別する。"
+      },
+      {
+        "id": "PT-004",
+        "reasonJa": "絵具の隆起を横切る細い反射も観察する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "磨いた金属の丸みを、幅のある白い帯で説明したい。広い反射板が映っているのは？",
+      "target": "B",
+      "reasonJa": "B の明るい帯は太く、隣の暗い筋まで残っている。A では明るい部分が細く、金属の曲面をたどれる幅が狭い。"
+    }
+  },
+  {
+    "id": "PH-016",
+    "slug": "snow-metering",
+    "discipline": "photography",
+    "status": "verified",
+    "titleJa": "雪景色の露出補正",
+    "readingJa": "ゆきげしきのろしゅつほせい",
+    "titleEn": "Exposure Compensation in Snow",
+    "taglineJa": "雪を白く見せながら、足跡の陰を残す",
+    "summaryJa": "画面の大半が明るい雪だと、反射光を測る自動露出が雪を灰色寄りに写すことがある。そんなときはプラス側へ少しずつ補正する。カメラの測光方式や光の状況によって、必要な量は変わる。",
+    "diagramKey": "snow-metering",
+    "keywords": ["雪", "白飛び", "EV", "露出補正", "測光"],
+    "singleVariableAB": {
+      "variable": "自動露出に対する補正量",
+      "fixedJa": "構図、測光範囲、雪の状態、色温度",
+      "beforeLabel": "補正なし",
+      "afterLabel": "例として ＋1 EV",
+      "beforeAltJa": "手前から遠い山へ足跡が続く。雪の広い面が灰色で、くぼみと斜めに伸びる影は青みのある灰色。",
+      "afterAltJa": "足跡と影の形は同じ。雪の広い面が白に近づき、足跡の青いくぼみは薄く残る。",
+      "visualDiffJa": "灰色だった雪が明るくなり、足跡のくぼみには青灰色の陰が残る。白く飛ぶ直前ではこの差が消える。",
+      "commonFailureJa": "雪だからと毎回同じ補正量にすると、晴れた斜面の模様を失う。ハイライト警告と実際の質感を併せて見る。"
+    },
+    "practiceJa": "白いタオルを画面いっぱいに写し、補正なしから 1/3 段ずつ明るくする。布目を残したまま白く感じられる一枚を選ぶ。",
+    "promptVocabulary": {
+      "imagePrompt": "luminous white snow with preserved granular texture and pale blue shadows inside footprints",
+      "videoPrompt": "brighter locked snow exposure retaining subtle footprint shadows as flakes fall",
+      "beforeImagePrompt": "snow rendered middle gray by reflective metering, visible footprints",
+      "beforeVideoPrompt": "fixed exposure rendering a snowfield dull gray",
+      "negativeHints": ["featureless white clipping", "automatic exposure pumping"],
+      "keyParameters": ["bracket in 1/3 stops", "check brightest texture"]
+    },
+    "related": [
+      {
+        "id": "PH-005",
+        "reasonJa": "背景を変えるハイキーと、露出補正による全体の移動を比べる。"
+      },
+      {
+        "id": "PT-014",
+        "reasonJa": "紙の白を残し、隣の陰で雪を見せる方法を試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "朝の雪に残る足跡を撮った。雪の広い面に露出が引っ張られ、全体が灰色に沈んでいるのは？",
+      "target": "A",
+      "reasonJa": "A は白いはずの雪が中間の明るさに寄っている。B は露出を一段明るくした例。実際の補正量は足跡の陰や雪面の白飛びを確認して決める。"
+    }
   },
   {
     "id": "PT-001",
@@ -253,370 +1729,1969 @@
     "discipline": "painting",
     "status": "verified",
     "titleJa": "キアロスクーロ（明暗法）",
+    "readingJa": "きあろすくーろめいあんほう",
     "titleEn": "Chiaroscuro",
-    "taglineJa": "線ではなく「光の面と影の塊」だけで立体を彫刻する",
-    "summaryJa": "ルネサンス〜バロック絵画（カラヴァッジョ等）で確立された強い明暗対比手法。中間調を整理し、暗い背景から明るい主題だけを浮き上がらせることで演劇的な存在感を生む。",
+    "taglineJa": "輪郭をなぞらず、光と陰で球を立ち上げる",
+    "summaryJa": "明暗を組み立てて立体や空間を表す方法。球そのものの暗い側が「陰」、球が光を遮って台にできるのが「影」。二つを区別すると、光源の位置や床に接する部分を説明できる。暗部の面積に決まった比率はない。",
     "diagramKey": "chiaroscuro",
+    "keywords": ["明暗法", "量感", "立体", "光と影", "バリュー"],
     "singleVariableAB": {
-      "variable": "明度レンジの配分（均等な中間調 vs 暗部7割・明部集中）",
-      "beforeLabel": "Before: 均等な中間調",
-      "afterLabel": "After: 明暗法（暗部圧縮＋主題発光）",
-      "visualDiffJa": "輪郭線に頼らず明暗の境界（ターミネーター）だけで量感と緊張感が立ち上がる。",
-      "commonFailureJa": "黒をただ塗り潰してしまい、暗部の中の反射光や質感まで消えてしまう。"
+      "variable": "球の明部と陰の明度差",
+      "fixedJa": "球の輪郭、背景、光の方向、落ち影の位置",
+      "beforeLabel": "狭い明度幅",
+      "afterLabel": "広い明度幅",
+      "beforeAltJa": "茶色い台の上の球。左上は少し明るく、右下へゆるやかに暗くなる。どの部分も中間の茶色に近い。",
+      "afterAltJa": "球の左上に白く光る点があり、右下に濃い褐色の帯が回り込む。台に近い縁は少し明るくなる。",
+      "visualDiffJa": "光を向いた面と背を向けた面が分かれ、輪郭線を足さなくても膨らみを追える。陰の下端には床からの反射が残る。",
+      "commonFailureJa": "陰のすべてを同じ黒にすると、球の内側の丸みが消える。最暗部と、その脇で少し明るさを戻す場所を分ける。"
     },
+    "practiceJa": "白い卵に横から光を当て、同じ輪郭を二つ描く。片方は中間の灰色二段階、もう片方は明暗の幅を広げて描き、目を細めて丸みを比べる。",
     "promptVocabulary": {
-      "imagePrompt": "Baroque chiaroscuro oil painting aesthetic, dramatic tenebrism contrast, luminous subject emerging from deep umber shadow, sculpted light-and-shadow planes",
-      "videoPrompt": "painterly chiaroscuro cinematography, candlelit warm highlights against deep velvet shadows, slow atmospheric drift",
-      "negativeHints": ["flat cel shading", "even daylight exposure", "washed-out gray shadows"],
-      "keyParameters": ["70% low-key value mass", "preserved shadow edge detail"]
+      "imagePrompt": "chiaroscuro study of a sphere, luminous plane turning into a deep core shadow with faint bounced light",
+      "videoPrompt": "fixed directional light sculpting a broad range of values across a rounded form",
+      "beforeImagePrompt": "sphere modeled with closely spaced middle values",
+      "beforeVideoPrompt": "narrow tonal range over a still rounded form",
+      "negativeHints": ["black outline", "uniformly crushed shadow", "self-lit sphere"],
+      "keyParameters": ["single light direction", "separate form and cast shadows"]
     },
+    "related": [
+      {
+        "id": "PT-016",
+        "reasonJa": "陰の中で明るさを少し戻す場所に、床の色を加える。"
+      },
+      {
+        "id": "PH-002",
+        "reasonJa": "顔の鼻と頬でも、光がどこで遮られるかを観察する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Design Styles（Editorial Dark）",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "低明度キャンバスに主情報だけを浮かせる明度設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "一番明るい部分から、球の裏側の陰までの明度の幅が大きい方を選ぶと？",
+      "target": "B",
+      "reasonJa": "B は光を受ける面が明るく、反対側の陰が深い。背景と机は共通なので、球の内部の明度差に絞って比べられる。"
+    }
   },
   {
     "id": "PT-002",
     "slug": "velatura-optical-glazing",
     "discipline": "painting",
     "status": "verified",
-    "titleJa": "ヴェラトゥーラ（透明層の重ね塗り）",
-    "titleEn": "Velatura / Optical Glazing",
-    "taglineJa": "絵具を混ぜず、半透明の層を通して奥から発光させる",
-    "summaryJa": "下層（グリザイユ等）の明暗設計の上に、極薄の半透明絵具を何層も重ねる古典油彩技法。パレット上で混ぜるよりも濁りが少なく、肌や布・大気に内側から光るような奥行きが出る。",
+    "titleJa": "ヴェラトゥーラ（グレーズ）",
+    "readingJa": "ゔぇらとぅーらぐれーず",
+    "titleEn": "Velatura & Glazing",
+    "taglineJa": "乾いた下絵の濃淡を、薄い色の下に残す",
+    "summaryJa": "乾いた下層の上に透ける色を薄くのせる技法。下の明暗が見えるので、形を保ったまま色味を重ねられる。図は透け方を示す模式図で、実際の顔料による吸収や散乱は絵具によって異なる。",
     "diagramKey": "velatura",
+    "keywords": ["グレージング", "透明色", "油彩", "下塗り", "グリザイユ"],
     "singleVariableAB": {
-      "variable": "色彩の作り方（不透明な単層混色 vs 下地明暗＋半透明グレーズ層）",
-      "beforeLabel": "Before: 不透明な単層塗り",
-      "afterLabel": "After: 透明グレーズ多層発光",
-      "visualDiffJa": "表面のベタつきが消え、下層の温色・寒色が透けて宝石や肌のような光学的深みが出る。",
-      "commonFailureJa": "単にコントラストや彩度を上げる指示になり、デジタルな派手さになってしまう。"
+      "variable": "上から塗る層の透明度",
+      "fixedJa": "下絵の明暗、上層の色相、塗る範囲",
+      "beforeLabel": "不透明な層",
+      "afterLabel": "透ける層",
+      "beforeAltJa": "縦に深いひだがある布。中央を横切る赤い帯の中は、端から端までほぼ同じ色に見える。",
+      "afterAltJa": "赤い帯の中でも、布のひだの明るい縦筋と暗い縦筋が上下につながって見える。",
+      "visualDiffJa": "下絵の襞が赤みを帯びながら残る。白く明るかった面と深い影の差を、上から描き直さずに生かせる。",
+      "commonFailureJa": "下層が乾く前にこすると、絵具が混ざって濃淡を壊す。端で乾きを確かめ、一度に濃くせず薄い層で試す。"
     },
+    "practiceJa": "耐水性の灰色のマーカーで濃淡の帯を作る。乾いてから同系色の不透明水彩と透明水彩を別々の帯に重ね、下の境界が何本見えるか比べる。",
     "promptVocabulary": {
-      "imagePrompt": "classical oil glazing velatura technique, translucent layered pigments over luminous underpainting, subtle subsurface warmth, fine linen canvas tooth",
-      "videoPrompt": "soft painterly translucent glazed color layers, warm inner luminosity shifting gently as light grazes textured oil surface",
-      "negativeHints": ["flat digital airbrush", "neon oversaturation", "opaque plastic finish"],
-      "keyParameters": ["grisaille underlayer + translucent warm/cool glazes"]
+      "imagePrompt": "thin translucent madder glaze over a dry tonal underpainting with visible folds",
+      "videoPrompt": "a translucent warm glaze laid over dry painted folds, underlying values remain visible",
+      "beforeImagePrompt": "opaque red layer obscuring the tonal underpainting",
+      "beforeVideoPrompt": "opaque top coat covering the cloth study",
+      "negativeHints": ["opaque white in glaze", "disturbed underpainting", "neon glow"],
+      "keyParameters": ["dry underlayer", "transparent pigment"]
     },
+    "related": [
+      {
+        "id": "PT-012",
+        "reasonJa": "透ける色を重ねる方法と、かすれた不透明色をのせる方法を比較する。"
+      },
+      {
+        "id": "PT-013",
+        "reasonJa": "濡れた紙を使って、あえて境界をにじませる技法もある。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: サーフェス・透過トークン",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "不透明ベタ塗りと透過レイヤー重ねの違い"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "布のひだを隠して、赤い帯を一続きの平らな形にしたい。下の明暗を覆っているのは？",
+      "target": "A",
+      "reasonJa": "A は帯の中が均一で、背後のひだの明暗が途切れる。B の透ける赤では、下塗りの明暗を残して色を重ねられる。"
+    }
   },
   {
     "id": "PT-003",
     "slug": "sfumato-lost-edges",
     "discipline": "painting",
     "status": "verified",
-    "titleJa": "スフマート（輪郭の溶融・ロストエッジ）",
+    "titleJa": "スフマートと輪郭の溶け込み",
+    "readingJa": "すふまーととりんかくのとけこみ",
     "titleEn": "Sfumato & Lost Edges",
-    "taglineJa": "見せたい場所だけ硬く描き、影側の輪郭を煙のように溶かす",
-    "summaryJa": "レオナルド・ダ・ヴィンチに代表される、明暗の境界や影側の輪郭線を大気へ溶け込ませる技法。全部を均一にくっきり描かず「硬いエッジと消えるエッジ」を使い分けることで、AI画像特有の切り抜き感を消せる。",
+    "taglineJa": "輪郭の一部を、背景と同じ調子に近づける",
+    "summaryJa": "スフマートは隣り合う色や明暗を煙のように徐々に移行させる描法。特に陰と背景の明度が近いところでは、境界が見えなくなるロストエッジを作れる。二つは関連するが、すべての柔らかい境界が消えるわけではない。",
     "diagramKey": "sfumato",
+    "keywords": ["ぼかし", "エッジ", "ロストエッジ", "肖像", "陰影"],
     "singleVariableAB": {
-      "variable": "輪郭エッジの硬さ（全周くっきり輪郭 vs 焦点のみ硬く影側を溶かす）",
-      "beforeLabel": "Before: 全周ハードエッジ",
-      "afterLabel": "After: スフマート（ロストエッジ）",
-      "visualDiffJa": "人物や物体が背景の空気と同じ空間に馴染み、視線が自然と最も硬い焦点（目元等）へ吸い込まれる。",
-      "commonFailureJa": "画面全体を均等にぼかしてしまい、焦点の締まりまで失われてピンボケになる。"
+      "variable": "陰側の境界が移り変わる幅",
+      "fixedJa": "顔の位置、目の描写、明るい側の輪郭、背景色",
+      "beforeLabel": "急な境界",
+      "afterLabel": "緩やかな移行",
+      "beforeAltJa": "右向きの人物。暗い茶色の背景との境で、後頭部から風になびく髪の一本一本まで線を追える。",
+      "afterAltJa": "目と眉はくっきりしている。頭の後ろでは髪の黒が茶色の背景へ少しずつ溶け込む。",
+      "visualDiffJa": "髪の暗い側の終わりを一点で示しにくくなる。目元の鋭い線との対比が残り、顔全体の向きは読める。",
+      "commonFailureJa": "全体を均一にぼかすと、目の光や鼻先まで消えてしまう。残す硬い縁を一つ決めておく。"
     },
+    "practiceJa": "鉛筆で暗い背景と横顔を描く。片方の頬と背景の境だけを近い濃さで往復してつなぎ、目元を触らずに少し離れて見る。",
     "promptVocabulary": {
-      "imagePrompt": "Renaissance sfumato painting technique, smoky seamless tonal transitions, lost edges melting shadow contours into the background while keeping eyes crisp",
-      "videoPrompt": "soft atmospheric sfumato visual tone, shadowed edges gently dissolving into ambient air while focal features remain finely resolved",
-      "negativeHints": ["harsh black outline", "sticker cutout look", "uniform Gaussian blur"],
-      "keyParameters": ["hard edge only at focal point", "lost edge on shadow side"]
+      "imagePrompt": "smoky sfumato transitions at the shadow cheek, sharply resolved eye against a soft contour",
+      "videoPrompt": "quiet portrait with the shadow edge dissolving into the ground while the eye stays crisp",
+      "beforeImagePrompt": "hard cutout edge along the entire shadow cheek",
+      "beforeVideoPrompt": "hard contour separating the face from the dark backdrop",
+      "negativeHints": ["uniform Gaussian blur", "outlined shadow edge", "soft pupils"],
+      "keyParameters": ["preserve focal edge", "gradual shadow transition"]
     },
+    "related": [
+      {
+        "id": "PH-003",
+        "reasonJa": "逆光で輪郭を浮かせる選択と対照させる。"
+      },
+      {
+        "id": "PT-013",
+        "reasonJa": "湿った紙が作る柔らかい境界と比較する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: ボーダーレス・ソフトエレベーション",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "硬い枠線に頼らず明度差で領域を区切るデザイン原則"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "この横顔を木版のように切り出す下絵にしたい。後頭部の境界を明瞭にたどれるのは？",
+      "target": "A",
+      "reasonJa": "A の髪と背景は短い距離で明暗が切り替わる。B は髪の外側で段階的に色が変わり、輪郭を一本の線に決めにくい。"
+    }
   },
   {
     "id": "PT-004",
     "slug": "impasto-sculptural-brushwork",
     "discipline": "painting",
     "status": "verified",
-    "titleJa": "インパスト（厚塗りと筆致の物理立体）",
-    "titleEn": "Impasto & Directional Brushwork",
-    "taglineJa": "絵具の厚みと筆の方向そのものを、光の反射面にする",
-    "summaryJa": "油絵具やアクリルをパレットナイフや剛毛筆で厚く盛り上げる技法。特にハイライト側に厚塗りを集中させ、暗部は薄く保つことで、実物の光が絵具の隆起に引っかかる力強い質感と視線誘導を生む。",
+    "titleJa": "インパスト（厚塗り）",
+    "readingJa": "いんぱすとあつぬり",
+    "titleEn": "Impasto",
+    "taglineJa": "絵具の山に、部屋の光を引っかける",
+    "summaryJa": "絵具の厚みそのものが表面に凹凸を作る。斜めから照らすと、盛り上がった縁には光が当たり、その脇に小さな影が落ちる。描いた明暗と、立体の絵肌が実際に作る明暗を見分けよう。",
     "diagramKey": "impasto",
+    "keywords": ["マチエール", "絵肌", "油彩", "パレットナイフ", "筆致"],
     "singleVariableAB": {
-      "variable": "絵肌の物理テクスチャ（平滑なデジタル塗り vs ハイライト集中インパスト）",
-      "beforeLabel": "Before: 平滑なフラット面",
-      "afterLabel": "After: 厚塗りインパスト筆致",
-      "visualDiffJa": "筆のストローク方向が形態の流れを強調し、触覚的なエネルギーと手仕事の密度が立ち上がる。",
-      "commonFailureJa": "暗部まで無差別にデコボコさせてしまい、画面全体がノイズだらけでうるさくなる。"
+      "variable": "筆跡の盛り上がり",
+      "fixedJa": "色、筆の通り道、下地、照明方向",
+      "beforeLabel": "薄く平らに塗る",
+      "afterLabel": "稜線を残して盛る",
+      "beforeAltJa": "濃紺の地に、黄土色やクリーム色の太い筆跡が五本ある。どの筆跡も一つの色で平らに塗られている。",
+      "afterAltJa": "同じ五本の筆跡。盛り上がりに沿った細い白い線と、その下に落ちる黒い影が見える。",
+      "visualDiffJa": "同じ色の筆跡の両側に細い明部と暗部が現れる。光が横から来ていることを小さな影が伝える。",
+      "commonFailureJa": "画面全体を同じ厚さで埋めると、質感の差を使えなくなる。光を集めたい場所だけを選んで盛る。"
     },
+    "practiceJa": "厚塗りに適したアクリル絵具で二本の線を引く。一方だけナイフで山を残し、乾燥後に照明を左右から当て替える。移動する影を探す。",
     "promptVocabulary": {
-      "imagePrompt": "expressive impasto oil painting, thick sculptural palette-knife ridges concentrated on highlights, directional bristle strokes following form, thinner quiet shadows",
-      "videoPrompt": "animated oil-on-canvas impasto aesthetic, subtle raking light grazing raised paint ridges and deliberate directional brushwork",
-      "negativeHints": ["smooth plastic CGI", "uniform noisy bump filter", "airbrushed gradient"],
-      "keyParameters": ["thick opaque lights", "thin calm shadows", "form-following strokes"]
+      "imagePrompt": "raised impasto ridges on highlights, narrow cast shadows from palette knife marks",
+      "videoPrompt": "raking light moves across raised paint ridges, tiny shadows change sides",
+      "beforeImagePrompt": "flat thin paint strokes on a dark ground",
+      "beforeVideoPrompt": "smooth flat paint surface under raking light",
+      "negativeHints": ["uniform bump texture", "plastic gloss", "flat airbrush"],
+      "keyParameters": ["raking light", "raised lights and thin ground"]
     },
+    "related": [
+      {
+        "id": "PH-015",
+        "reasonJa": "絵具の山と金属の曲面で、どこに光が映るかを比べる。"
+      },
+      {
+        "id": "PT-012",
+        "reasonJa": "下地の凹凸を拾う軽い筆運びも試す。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Design Styles（Tactile / Craft）",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "均一なフラットUIに質感のコントラストを与える設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "展示室の横からの光で、盛り上げた筆跡に細い影が生まれているのは？",
+      "target": "B",
+      "reasonJa": "B は筆の走った方向に明るい筋が並び、その脇に暗い筋がある。A は塗膜が平らで、色面の形がそのまま読める。"
+    }
   },
   {
     "id": "PT-005",
     "slug": "aerial-atmospheric-perspective",
     "discipline": "painting",
     "status": "verified",
-    "titleJa": "大気遠近法（空気遠近法）",
-    "titleEn": "Aerial / Atmospheric Perspective",
-    "taglineJa": "遠くへ行くほど、彩度・コントラスト・暗部の黒を空の色へ寄せる",
-    "summaryJa": "距離が増すにつれて空気中の微粒子が光を散乱させる現象を利用し、遠景ほどコントラストを下げて青み・霞方向へ寄せる風景画・コンセプトアートの鉄則。パース線だけでは出ない雄大なスケール感を生む。",
+    "titleJa": "空気遠近法（大気遠近法）",
+    "readingJa": "くうきえんきんほうたいきえんきんほう",
+    "titleEn": "Atmospheric Perspective",
+    "taglineJa": "遠い山のいちばん暗い色を、空の色に寄せる",
+    "summaryJa": "遠くの景色ほど、間にある空気や微粒子の影響を受ける。遠い尾根の暗部を周囲の霞の色に近づけると、同じ画面の中で距離の差が生まれる。朝焼けなら薄い桃色になることもある。",
     "diagramKey": "aerial-perspective",
+    "keywords": ["大気遠近法", "空気遠近法", "霞", "風景", "山", "奥行き"],
     "singleVariableAB": {
-      "variable": "距離に応じたコントラスト減衰（遠景も高コントラスト vs 遠景ほど霞み・彩度低下）",
-      "beforeLabel": "Before: 距離差なし（書き割感）",
-      "afterLabel": "After: 大気遠近法（3段減衰）",
-      "visualDiffJa": "近景の濃い黒と遠景の淡い青灰の対比だけで、数キロ先の空気の厚みと奥行きが一瞬で伝わる。",
-      "commonFailureJa": "遠景の山や建物にも近景と同じ真っ黒な影を入れてしまい、ミニチュア模型のように見える。"
+      "variable": "距離ごとに重ねる霞の量",
+      "fixedJa": "山の輪郭と重なり、空の色、最前景の黒",
+      "beforeLabel": "どの尾根も同じ濃さ",
+      "afterLabel": "遠いほど霞を増やす",
+      "beforeAltJa": "手前の木や小屋から奥の山まで、重なる尾根はどれも濃い青緑で、空との境がはっきりしている。",
+      "afterAltJa": "手前の木は黒に近く、次の尾根は青緑。山が遠くなるごとに灰色に近づき、奥の峰は空と似た明るさ。",
+      "visualDiffJa": "手前の木と奥の稜線で、空に対する明暗差が変わる。山の輪郭をぼかさなくても奥行きを感じられる。",
+      "commonFailureJa": "遠くの山の谷だけに手前と同じ黒を置くと、その部分だけ飛び出して見える。最暗部を並べて点検する。"
     },
+    "practiceJa": "同じ濃い緑の紙を山形に三枚切り、ずらして重ねる。中景に薄紙を一枚、遠景に二枚かぶせ、遠い山から順に取り外してみる。",
     "promptVocabulary": {
-      "imagePrompt": "strong atmospheric aerial perspective, crisp high-contrast dark foreground silhouettes fading progressively into cool desaturated misty blue distant ridges",
-      "videoPrompt": "sweeping landscape shot with layered atmospheric haze, foreground dark detail sharply separated from pale blue-gray receding mountain planes",
-      "negativeHints": ["crisp black distant shadows", "equal saturation across all depths", "flat cutout layers"],
-      "keyParameters": ["contrast drops with distance", "blacks shift toward sky hue"]
+      "imagePrompt": "atmospheric perspective, darker near pines and successive ridges approaching the pale sky color",
+      "videoPrompt": "layered mountain view with increasing veils of haze, dark near pines and pale distant ridges",
+      "beforeImagePrompt": "equally dark sharply silhouetted mountain layers",
+      "beforeVideoPrompt": "distant ridges as dark as the foreground in a steady landscape",
+      "negativeHints": ["black distant shadows", "uniform fog over foreground"],
+      "keyParameters": ["progressive contrast loss", "sample local haze color"]
     },
+    "related": [
+      {
+        "id": "CP-008",
+        "reasonJa": "川の曲線と明暗の減衰を組み合わせて距離を見せる。"
+      },
+      {
+        "id": "CN-005",
+        "reasonJa": "近くの建物を大きさの目安として配置する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: 階層コントラスト（Primary / Muted）",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "手前（主情報）を高コントラストにし背景を弱める階層化"
       }
-    ]
+    ],
+    "study": {
+      "image": "/plates/ridges.webp",
+      "titleJa": "朝霧に沈む山の稜線",
+      "altJa": "手前の松と山小屋、青緑の尾根、桃色の朝空に溶ける遠い山が幾重にも重なる油彩風の風景。",
+      "points": [
+        {
+          "x": 6.4,
+          "y": 26.5,
+          "markerX": 20,
+          "markerY": 34,
+          "labelJa": "手前の黒",
+          "textJa": "暗い松の幹と、そのすぐ後ろの明るい空を見比べよう。明度差が大きく、枝先の細い形まで読み取れる。"
+        },
+        {
+          "x": 48,
+          "y": 53,
+          "markerX": 35,
+          "markerY": 40,
+          "labelJa": "中景の青緑",
+          "textJa": "真ん中の尾根では暗い部分にすでに青緑が混じる。木の一本ずつより、斜面のまとまりが見えてくる。"
+        },
+        {
+          "x": 81.4,
+          "y": 19.6,
+          "markerX": 68,
+          "markerY": 34,
+          "labelJa": "空に近い色",
+          "textJa": "最も遠い峰の影は、空の薄紫に近い。山頂の形を残したままコントラストが小さくなる。"
+        }
+      ],
+      "headlineJa": ["遠い山ほど、", "空の色に。"],
+      "introJa": "手前の松から遠くの峰へ、それぞれの影の色を拾っていく。山の重なりから空気の厚みを読み取る。",
+      "subject": "a mountain valley at dawn with a silver river below a pine-covered cliff, oil on canvas",
+      "ids": ["CP-008", "PT-005"]
+    },
+    "check": {
+      "questionJa": "遠い峰に朝霧がかかり、近い山ほど濃く見えるのはどちら？",
+      "target": "B",
+      "reasonJa": "B の一番奥の影は空の明るさに近い。A は複数の山肌が近い濃さにまとまり、手前と奥の分かれ目を見つけにくい。"
+    }
   },
   {
     "id": "PT-006",
     "slug": "limited-zorn-palette",
     "discipline": "painting",
     "status": "verified",
-    "titleJa": "限定パレットと主従配色（Zorn Palette）",
-    "titleEn": "Limited Palette & Dominant Harmony",
-    "taglineJa": "色数を3〜4色に絞ることで、かえって豊かな色彩と統一感が生まれる",
-    "summaryJa": "白・黒（青の代用）・黄土・朱の4色だけで描くソーン・パレットのように、あえて色相を制限する配色技法。彩度の高い色を画面の5〜10%のアクセントに限定すると、AI生成特有のガチャガチャした安っぽさが消える。",
+    "titleJa": "ソーン・パレットと限定色",
+    "readingJa": "そーんぱれっととげんていしょく",
+    "titleEn": "Zorn Palette",
+    "taglineJa": "白、黒、黄土、朱から、暖かい灰色と冷たい灰色を作る",
+    "summaryJa": "ソーン・パレットとして知られる四つの基本色を使う練習。暖かい黄土の隣では、白と黒の灰色も相対的に青みを感じさせる。鮮やかな青を作るのは難しいが、その制約を色のまとまりに利用できる。",
     "diagramKey": "limited-palette",
+    "keywords": ["限定パレット", "ゾーンパレット", "配色", "混色", "朱色"],
     "singleVariableAB": {
-      "variable": "使用色相数と彩度配分（全色相フル彩度 vs 4色限定＋1点アクセント）",
-      "beforeLabel": "Before: 多色・高彩度混在",
-      "afterLabel": "After: 限定パレット＋1点朱",
-      "visualDiffJa": "画面全体が同じ光の下にある統一感が生まれ、わずかな朱や金のアクセントが宝石のように効く。",
-      "commonFailureJa": "色数を絞ったつもりが完全なモノクロになり、温度差（暖色 vs 寒色）の対比まで消えてしまう。"
+      "variable": "使える絵具の範囲",
+      "fixedJa": "静物の配置、明暗の序列、色面の大きさ",
+      "beforeLabel": "多色の静物",
+      "afterLabel": "四つの基本色から混色",
+      "beforeAltJa": "静物の中央に鮮やかな青い瓶がある。緑の布に橙色と朱色の果物がのり、後ろの壁は薄紫色。",
+      "afterAltJa": "同じ形の瓶が濃い灰色になり、布と壁は砂色に近づく。瓶の右手前には朱色の実が残る。",
+      "visualDiffJa": "緑や青の強さが抑えられ、土色の中で一か所の朱色が際立つ。灰色の器も、隣の布との比較で冷たく見える。",
+      "commonFailureJa": "基本色をそのまま四つ並べるだけでは、微妙な温度差が生まれない。同じ明るさの灰色を三種類混ぜてから塗る。"
     },
+    "practiceJa": "白と黒で灰色を作って三つに分ける。二つにそれぞれ黄土と朱を少量混ぜ、白で明度を揃える。残した灰色を間に置いて見比べる。",
     "promptVocabulary": {
-      "imagePrompt": "restrained Zorn limited color palette of warm ochre, ivory, charcoal slate, and a single vermilion accent, cohesive muted harmony",
-      "videoPrompt": "cohesive limited-palette cinematography, restrained earthy neutrals with one recurring crimson accent guiding the eye across the scene",
-      "negativeHints": ["rainbow oversaturated clutter", "competing neon hues", "muddy uncoordinated colors"],
-      "keyParameters": ["70% muted neutral / 25% secondary / 5% saturated accent"]
+      "imagePrompt": "restrained Zorn palette mixed from white, ivory black, yellow ochre and vermilion, cool grays beside warm earths",
+      "videoPrompt": "consistent earth palette with subdued neutral grays and a single vermilion accent throughout",
+      "beforeImagePrompt": "still life with vivid green blue and red objects",
+      "beforeVideoPrompt": "multi-hued still life with bright cool and warm accents",
+      "negativeHints": ["saturated cyan", "rainbow accents", "uniform sepia"],
+      "keyParameters": ["four base pigments", "mix intermediate neutrals"]
     },
+    "related": [
+      {
+        "id": "PT-008",
+        "reasonJa": "灰色の温度差を、光と陰に割り振る。"
+      },
+      {
+        "id": "CP-009",
+        "reasonJa": "朱色を一か所に置くときは、周囲の反復が手掛かりになる。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: Design Styles カラートークン",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "ベース・サーフェス・1点アクセントで構成するUI配色設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "瓶の青と布の緑を強く残したい。白、黒、黄土、朱の四色に絞る前の画は？",
+      "target": "A",
+      "reasonJa": "A は鮮やかな青と緑を大きな面に使う。B の限られた色の中では、黄土と並んだ灰色が青みを感じさせる。"
+    }
+  },
+  {
+    "id": "PT-007",
+    "slug": "notan",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "ノータンと二値の設計",
+    "readingJa": "のーたんとにちのせっけい",
+    "titleEn": "Notan & Value Grouping",
+    "taglineJa": "白と黒の二つに分けて、絵の骨格を見る",
+    "summaryJa": "濃淡を大きな面として捉える練習。ここでは灰色を使わず、明るい側か暗い側にまとめる。細部がなくなったとき、屋根と空の間の抜けや、地面につながる影の形が見えやすくなる。",
+    "diagramKey": "notan",
+    "keywords": ["濃淡", "明度", "二値化", "白黒", "サムネイル"],
+    "singleVariableAB": {
+      "variable": "明度の段階数",
+      "fixedJa": "建物と木の輪郭、光の方向、画面の比率",
+      "beforeLabel": "五段階の濃淡",
+      "afterLabel": "二つの明暗群",
+      "beforeAltJa": "左右の木と屋根は暗く、家の側面と草地は灰色。手前から家まで薄い灰色の道が曲がっている。",
+      "afterAltJa": "左の木、屋根、家の側面、地面が一つの濃紺の形につながる。明るい道が家の正面に続く。",
+      "visualDiffJa": "木陰と建物の暗い面が一つの黒につながり、間に残った白い道が大きな形として読める。",
+      "commonFailureJa": "物の名前で分けると、同じ壁の光と影を同じ側に入れてしまう。境目をまたいででも、実際に近い明るさをまとめる。"
+    },
+    "practiceJa": "風景を親指ほどの大きさで描き、黒ペン一本で暗い場所を埋める。窓などの小さな穴を三つ減らし、道がまだ読めるか確かめる。",
+    "promptVocabulary": {
+      "imagePrompt": "bold two-value notan study, connected dark masses cut by a single light path",
+      "videoPrompt": "two-tone silhouette landscape with a continuous bright path and stable dark masses",
+      "beforeImagePrompt": "landscape broken into five distinct value steps",
+      "beforeVideoPrompt": "five-tone landscape held in a static composition",
+      "negativeHints": ["isolated speckles", "unintentional gray patches"],
+      "keyParameters": ["two value groups", "read at small size"]
+    },
+    "related": [
+      {
+        "id": "CP-002",
+        "reasonJa": "白い部分を、主役の形を支える余白として読む。"
+      },
+      {
+        "id": "PH-005",
+        "reasonJa": "暗い面と明るい面の比率を写真に持ち込む。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "道の白い形が遠くの建物までつながるか確かめたい。中間の明るさを取り去り、二つの明暗群に整理した図は？",
+      "target": "B",
+      "reasonJa": "B では木の陰や壁が一つの暗い面につながり、明るい道の輪郭が残る。A は地面や遠い山の段階的な濃淡も伝える。"
+    }
+  },
+  {
+    "id": "PT-008",
+    "slug": "warm-cool",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "光と陰の色温度",
+    "readingJa": "ひかりとかげのいろおんど",
+    "titleEn": "Warm & Cool Color",
+    "taglineJa": "明るさを保ったまま、陰に空の色を差す",
+    "summaryJa": "夕方の暖かい光を受けた白い壁でも、直射が届かない部分は青空の光を受けて冷たく見えることがある。陰の色は周囲から来る光で変わる。暖色の光には必ず寒色の陰、という決まりはない。",
+    "diagramKey": "warm-cool",
+    "keywords": ["暖色", "寒色", "色温度", "環境光", "陰色"],
+    "singleVariableAB": {
+      "variable": "陰の色相",
+      "fixedJa": "壁の明部、陰の明るさ、影の形、構図",
+      "beforeLabel": "暖色寄りの陰",
+      "afterLabel": "青みのある陰",
+      "beforeAltJa": "箱形の建物の上面は淡い黄色。小さな戸口のある壁は薄い茶色で、地面の影も茶色に見える。",
+      "afterAltJa": "上面と左の壁は黄色いまま。戸口のある壁と、右に伸びた地面の影は青みを帯びた灰色。",
+      "visualDiffJa": "同じ明暗の配置に、日なたと日陰で異なる光の色が加わる。日なたの黄みがいっそう分かりやすくなる。",
+      "commonFailureJa": "陰に彩度の高い青をそのまま塗ると、白い壁が青い壁に変わって見える。下地の色を混ぜて彩度を調整する。"
+    },
+    "practiceJa": "白い箱の明るい面を同じ黄土色で二つ描く。陰だけを暖かい灰色と青灰色で描き分け、白黒表示にして明度が近いか確認する。",
+    "promptVocabulary": {
+      "imagePrompt": "sunlit ochre plaster walls with cool skylight in the shade, matched shadow values",
+      "videoPrompt": "warm sun and cool skylight remain distinct as a shadow crosses the plaster",
+      "beforeImagePrompt": "warm sunlit plaster walls with warm neutral shadow planes",
+      "beforeVideoPrompt": "warm light and neutral warm shade on a stationary facade",
+      "negativeHints": ["pure saturated blue shadows", "darkening instead of hue shift"],
+      "keyParameters": ["compare in grayscale", "preserve local color"]
+    },
+    "related": [
+      {
+        "id": "PT-016",
+        "reasonJa": "足元の反射光で陰の中にも温度差ができる。"
+      },
+      {
+        "id": "PH-014",
+        "reasonJa": "夕暮れの屋外と室内の光を、二つの色として観察する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "黄色い日なたに対して、陰に青空からの光を感じさせたい。壁の暗い面に青みを入れたのは？",
+      "target": "B",
+      "reasonJa": "B では壁の側面と落ち影に青が入り、日なたとの温度差が生まれる。A は陰まで褐色寄りで、全体に暖かい。"
+    }
+  },
+  {
+    "id": "PT-009",
+    "slug": "simultaneous-contrast",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "同時対比",
+    "readingJa": "どうじたいひ",
+    "titleEn": "Simultaneous Contrast",
+    "taglineJa": "同じ灰色を、違う色に見せる",
+    "summaryJa": "色は周囲の色との関係で見え方が変わる。暖かい橙色の中にある灰色が青みを帯び、冷たい青の中では暖かく感じられることがある。中央の色を固定して、周囲の働きだけを比べてみる。",
+    "diagramKey": "simultaneous-contrast",
+    "keywords": ["色彩対比", "補色", "錯視", "知覚", "グレー"],
+    "singleVariableAB": {
+      "variable": "灰色を囲む面の色",
+      "fixedJa": "中央の灰色の値と面積、形、観察する明るさ",
+      "beforeLabel": "橙色で囲む",
+      "afterLabel": "青色で囲む",
+      "beforeAltJa": "画面の中央に灰色の正方形が一つある。その四辺を鮮やかな橙色の面が囲んでいる。",
+      "afterAltJa": "同じ大きさで同じ灰色の正方形が、今度は青い面に囲まれている。",
+      "visualDiffJa": "図の中央は両方とも同じ灰色。境界線を中央に置くと一枚の灰色としてつながるのに、両端で色味が違って感じられることがある。",
+      "commonFailureJa": "別々に灰色を作ると、本当に色が違っている可能性がある。一枚の紙から二つ切り出し、照明も揃える。"
+    },
+    "practiceJa": "灰色の細長い紙を、隣り合わせに置いた青と橙の紙にまたがせる。両端を見た後、周囲を手で隠して色を確かめる。",
+    "promptVocabulary": {
+      "imagePrompt": "the identical neutral gray square surrounded by cool blue, flat even illumination",
+      "videoPrompt": "the surrounding field changes from orange to blue, central gray patch stays exactly constant",
+      "beforeImagePrompt": "one neutral gray square surrounded by warm orange",
+      "beforeVideoPrompt": "static neutral gray patch on a uniform orange field",
+      "negativeHints": ["changed center swatch", "gradient on the gray", "drop shadow"],
+      "keyParameters": ["identical central swatch", "change surround only"]
+    },
+    "related": [
+      {
+        "id": "PT-010",
+        "reasonJa": "周りに並べる効果と、絵具を実際に混ぜる効果を分けて見る。"
+      },
+      {
+        "id": "CP-013",
+        "reasonJa": "小さな色の面がどれだけ重く感じられるかを調べる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "中央の灰色は二枚とも同じ。暖色の囲みによって、灰色が相対的に冷たく感じられることがある配置は？",
+      "target": "A",
+      "reasonJa": "A の囲みは橙色。隣の色の影響で中央に青みを感じる人もいる。周囲を隠して比較すると、灰色そのものは等しいと確かめられる。"
+    }
+  },
+  {
+    "id": "PT-010",
+    "slug": "complement-mixing",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "補色を使った彩度の調整",
+    "readingJa": "ほしょくをつかったさいどのちょうせい",
+    "titleEn": "Mixing Near Complements",
+    "taglineJa": "鮮やかな緑に、赤をほんの少し混ぜる",
+    "summaryJa": "色相環で反対側に近い色を混ぜると、彩度を抑えられる組み合わせがある。緑の葉を渋くしたいときは、赤系の絵具を少しずつ加えてみる。必ず中性の灰色になるわけではなく、顔料次第で明度も動く。",
+    "diagramKey": "complement-mixing",
+    "keywords": ["補色", "混色", "彩度", "中間色", "オリーブ"],
+    "singleVariableAB": {
+      "variable": "緑に混ぜる赤系顔料の量",
+      "fixedJa": "元の緑、紙、塗り方、葉の輪郭",
+      "beforeLabel": "緑だけ",
+      "afterLabel": "赤を少量混ぜる",
+      "beforeAltJa": "斜め上へ伸びる枝に葉が六枚つく。葉の面は鮮やかな緑で、細い黄緑の葉脈が通っている。",
+      "afterAltJa": "枝の角度と葉の形は同じ。葉の色が、茶色を少し含んだ落ち着いたオリーブ色に変わる。",
+      "visualDiffJa": "鮮やかな緑が低彩度のオリーブ寄りに変わり、隣の緑との違いが見える。図では一つの混色例を示す。",
+      "commonFailureJa": "着色力の強い赤を一度に加えると戻しにくい。元の緑を別に残し、筆の先ほどの量から試す。"
+    },
+    "practiceJa": "同じ緑を四つに分ける。一つはそのまま、残りには赤を少しずつ増やして混ぜる。紙に並べ、乾いてから葉の陰に使いたい色を選ぶ。",
+    "promptVocabulary": {
+      "imagePrompt": "leaves painted in muted olive green mixed with a trace of red earth",
+      "videoPrompt": "restrained olive foliage with a trace of red in the green mixture under the same light",
+      "beforeImagePrompt": "leaves painted in clean high-chroma green",
+      "beforeVideoPrompt": "saturated green foliage under constant neutral light",
+      "negativeHints": ["red streaks instead of mixture", "uniform black shading"],
+      "keyParameters": ["add pigment gradually", "compare dry swatches"]
+    },
+    "related": [
+      {
+        "id": "PT-009",
+        "reasonJa": "隣同士に置くだけで変わる色と、混ぜてできた色を区別する。"
+      },
+      {
+        "id": "PT-011",
+        "reasonJa": "筆跡を混ぜずに並べ、離れて見た場合も試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "奥まった場所の葉を描くため、緑の鮮やかさを穏やかにしたい。少量の赤を混ぜた例は？",
+      "target": "B",
+      "reasonJa": "B は緑がオリーブ色に寄っている。補い合う色を少し混ぜると、鮮やかさを抑えられる。色の変わり方は絵具によって異なる。"
+    }
+  },
+  {
+    "id": "PT-011",
+    "slug": "broken-color",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "筆触分割と色の並置",
+    "readingJa": "ひっしょくぶんかつといろのへいち",
+    "titleEn": "Broken Color",
+    "taglineJa": "二色の筆跡を残して、離れたところで一面に見せる",
+    "summaryJa": "絵具を練り合わせず、隣り合う小さな色面に分けて置く。近くでは筆跡を一つずつ読めても、離れるとまとまった色の印象になる。網膜上の見え方とパレット上の混色は同じ結果にはならない。",
+    "diagramKey": "broken-color",
+    "keywords": ["点描", "並置混色", "筆触分割", "光学混色", "印象派"],
+    "singleVariableAB": {
+      "variable": "二色を置く単位の細かさ",
+      "fixedJa": "二つの色、面積の比率、画面の大きさ",
+      "beforeLabel": "大きな二色の面",
+      "afterLabel": "小さな色点の集まり",
+      "beforeAltJa": "左半分は黄土色、右半分は青い色面。二つの色は画面中央の縦線を境にくっきり分かれる。",
+      "afterAltJa": "黄土色と青の小さな四角が、隣り合う色を交互に替えながら画面全体を埋めている。",
+      "visualDiffJa": "大きな境界が消え、距離によって色の粒と面が行き来する。点の隙間の地色も見え方に影響する。",
+      "commonFailureJa": "粒がすべて同じ大きさで同じ方向だと、機械的な模様に見える。まず規則的に試し、次に対象の流れに沿って筆跡を変える。"
+    },
+    "practiceJa": "青と黄土の紙片を同じ面積ずつ用意し、半分ずつ並べた版と小さく交互に並べた版を作る。近くと数歩離れた位置で色のまとまりを見る。",
+    "promptVocabulary": {
+      "imagePrompt": "small alternating dabs of blue and ochre in equal areas, distinct up close and unified at a distance",
+      "videoPrompt": "fine juxtaposed blue and ochre marks read as a single field as the view recedes",
+      "beforeImagePrompt": "two broad adjoining fields of blue and ochre in equal areas",
+      "beforeVideoPrompt": "two large blocks of blue and ochre held in frame",
+      "negativeHints": ["premixed uniform paint", "third dominant color"],
+      "keyParameters": ["two unmixed colors", "vary mark size"]
+    },
+    "related": [
+      {
+        "id": "PT-010",
+        "reasonJa": "物理的に混ぜた色との違いに注目する。"
+      },
+      {
+        "id": "CP-009",
+        "reasonJa": "規則的な色点を並べた後、一点だけ性質を変える。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "青と黄土色を遠くからも二つの面として見分けたい。どちらなら境目が残りやすい？",
+      "target": "A",
+      "reasonJa": "A は二色の間に長い境界線がある。B の小さな色面は、離れると一つのまとまりに見えやすい。"
+    }
+  },
+  {
+    "id": "PT-012",
+    "slug": "scumbling",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "スカンブリング（かすれ塗り）",
+    "readingJa": "すかんぶりんぐかすれぬり",
+    "titleEn": "Scumbling",
+    "taglineJa": "暗い下地の山だけに、明るい絵具を引っかける",
+    "summaryJa": "乾いた下層の上を、絵具を少しだけ含ませた筆で軽くこする。凹んだ部分に暗い色が残ると、薄い霧や古い壁のように、色が途切れながら重なる。明るい不透明色で下層を部分的に覆う例だ。",
+    "diagramKey": "scumbling",
+    "keywords": ["ドライブラシ", "乾筆", "擦り塗り", "絵肌", "かすれ"],
+    "singleVariableAB": {
+      "variable": "筆に含ませる絵具の量",
+      "fixedJa": "乾いた凹凸のある下地、色、筆圧、筆の方向",
+      "beforeLabel": "十分に含ませる",
+      "afterLabel": "余分を拭き取る",
+      "beforeAltJa": "暗い地の上に、少し右上がりの明るい筆跡がある。内側はクリーム色で隙間なく埋まっている。",
+      "afterAltJa": "同じ範囲に短く細いクリーム色の筆跡がいくつも重なる。線の間に暗い地が点々とのぞく。",
+      "visualDiffJa": "一続きだった明るい帯が細かく切れ、隙間から暗い地が見える。全体としては明るさが少し持ち上がる。",
+      "commonFailureJa": "何度も強く往復すると谷まで埋まる。別紙で余分な絵具を落とし、一度引いたら離れて確認する。"
+    },
+    "practiceJa": "粗い紙に暗い色を塗って乾かす。平筆に明るい色を含ませ、一筋引く。筆の余分を紙で拭い、同じ力で隣にもう一筋引く。",
+    "promptVocabulary": {
+      "imagePrompt": "dry scumbled pale paint catching just the tooth of a dark ground, broken coverage",
+      "videoPrompt": "a nearly dry brush skims the grain leaving small flecks of dark paint visible",
+      "beforeImagePrompt": "continuous opaque pale stroke covering a dark textured ground",
+      "beforeVideoPrompt": "a loaded flat brush deposits an opaque continuous band",
+      "negativeHints": ["transparent smooth wash", "uniform opaque coverage"],
+      "keyParameters": ["dry textured ground", "light opaque pigment"]
+    },
+    "related": [
+      {
+        "id": "PT-002",
+        "reasonJa": "透明層を通して下が見える場合との違いを観察する。"
+      },
+      {
+        "id": "PT-004",
+        "reasonJa": "厚く盛った筆跡の頂点だけに別の色を乗せてみる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "暗い下地を見せず、一度の筆運びで明るい面を覆いたい。絵具を多く含ませたのは？",
+      "target": "A",
+      "reasonJa": "A の帯は端から端まで明るい面が続く。余分な絵具を拭った B では、筆が下地の凸部を拾い、暗い隙間が残る。"
+    }
+  },
+  {
+    "id": "PT-013",
+    "slug": "wet-on-wet",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "水彩のにじみ",
+    "readingJa": "すいさいのにじみ",
+    "titleEn": "Wet-on-Wet",
+    "taglineJa": "紙の水分で、雲の輪郭を描き分ける",
+    "summaryJa": "湿った紙の上では、置いた絵具が水のある範囲に広がりやすい。乾いた紙に塗るウェット・オン・ドライと、湿った紙に塗るウェット・オン・ウェットを、同じ一筆で比べる。",
+    "diagramKey": "wet-on-wet",
+    "keywords": ["水彩", "ウェットオンウェット", "雲", "ぼかし", "湿潤"],
+    "singleVariableAB": {
+      "variable": "紙に残る水分",
+      "fixedJa": "紙の種類、絵具の濃さ、筆、筆運び",
+      "beforeLabel": "乾いた紙",
+      "afterLabel": "湿った紙",
+      "beforeAltJa": "淡い紙の上に、丸いふくらみが連なる青い雲。雲の縁ははっきりしており、内側に濃淡の帯がある。",
+      "afterAltJa": "青い雲の縁が紙の方へ細かく枝分かれしながら広がり、ぼやけた淡い部分と濃い青の塊が交じる。",
+      "visualDiffJa": "乾いた側では筆の形が残り、湿った側では縁が外へ広がる。色が集まった部分と淡い部分ができる。",
+      "commonFailureJa": "水たまりがあると傾きで色が流れてしまう。横から見て、紙の表面がうっすら光る程度から試す。"
+    },
+    "practiceJa": "水彩紙の半分だけを清水で湿らせる。乾いた側から湿った側まで青い一筆を引き、直後と乾燥後で境界の幅を見比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "blue watercolor cloud diffusing into damp paper with a soft irregular edge",
+      "videoPrompt": "blue watercolor spreads gradually through damp fibers, camera locked overhead",
+      "beforeImagePrompt": "blue watercolor cloud on dry cotton paper with a crisp wash edge",
+      "beforeVideoPrompt": "watercolor stroke settles with a sharp edge on dry paper",
+      "negativeHints": ["digital blur halo", "uniform airbrush", "uncontrolled puddle"],
+      "keyParameters": ["same pigment load", "change paper moisture"]
+    },
+    "related": [
+      {
+        "id": "PT-003",
+        "reasonJa": "境界を段階的に描く場合と、水に任せる場合を見分ける。"
+      },
+      {
+        "id": "PT-014",
+        "reasonJa": "にじませたいところと、濡らさずに残すところを分ける。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "水彩で雲の外縁をくっきり残したい。紙をあらかじめ湿らせずに塗ったのは？",
+      "target": "A",
+      "reasonJa": "A は絵具を置いたところで輪郭が止まる。湿った B では水に沿って外側へ色が広がり、ところどころに濃淡が集まる。"
+    }
+  },
+  {
+    "id": "PT-014",
+    "slug": "reserve-whites",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "水彩の白抜きとネガティブペインティング",
+    "readingJa": "すいさいのしろぬきとねがてぃぶぺいんてぃんぐ",
+    "titleEn": "Reserved Whites",
+    "taglineJa": "白い波の形を、その周りの青で描く",
+    "summaryJa": "透明水彩では、紙の白が最も明るい部分として働く。残したい形の外側を塗って輪郭を出すのがネガティブペインティング。白い波を例に、明るさが必要な場所を塗る前に決める。",
+    "diagramKey": "reserve-whites",
+    "keywords": ["透明水彩", "白残し", "ネガティブペインティング", "反射", "波"],
+    "singleVariableAB": {
+      "variable": "紙の白を残す範囲",
+      "fixedJa": "波の向き、青の濃さ、紙の地色、光の方向",
+      "beforeLabel": "青で一面を覆う",
+      "afterLabel": "波頭を白く残す",
+      "beforeAltJa": "水面に青い横線が重なる。手前の深い青から奥の薄い青まで、波の帯が端から端へ続く。",
+      "afterAltJa": "青い波の中に、細く途切れた紙の白が並ぶ。奥では小さな点、手前では長い横線になっている。",
+      "visualDiffJa": "青い面を細い白が断続的に横切る。紙が見える部分の間隔で、水面に光が集まる位置が分かる。",
+      "commonFailureJa": "同じ長さの白線を等間隔に残すと縞模様になる。水面の方向を意識し、光の中心から離れるほど間を空ける。"
+    },
+    "practiceJa": "紙に青い四角を二つ塗る。片方は全面を塗り、もう片方は筆先を左右にずらしながら細長い白を五つ残す。遠目で光が集まる位置を見る。",
+    "promptVocabulary": {
+      "imagePrompt": "blue watercolor washes painted around broken slivers of untouched white paper suggesting glints",
+      "videoPrompt": "a brush paints around small untouched white shapes that form reflected light on water",
+      "beforeImagePrompt": "continuous blue watercolor sea wash covering the paper",
+      "beforeVideoPrompt": "an uninterrupted blue wash covers the water",
+      "negativeHints": ["opaque white outlines", "evenly spaced stripes"],
+      "keyParameters": ["reserve paper white", "vary gap lengths"]
+    },
+    "related": [
+      {
+        "id": "PH-012",
+        "reasonJa": "水面の映り込みをどこまで残すか、撮影時にも選べる。"
+      },
+      {
+        "id": "CP-002",
+        "reasonJa": "塗らなかった面がどんな形を作っているかを見る。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "白い絵具を使わずに、水面に反射する光を描きたい。紙の白が細い形で残るのは？",
+      "target": "B",
+      "reasonJa": "B では青を塗らなかった部分が波の頂点として見える。A は青の層が端まで続き、反射の弱い穏やかな水面になる。"
+    },
+    "study": {
+      "image": "/plates/papersea.webp",
+      "titleJa": "波の間に紙の白を残す",
+      "altJa": "青い海に小舟が一隻浮かぶ水彩風の作例。右側の波の頂点に白い光が点々と続く。",
+      "points": [
+        {
+          "x": 74,
+          "y": 68.3,
+          "markerX": 60,
+          "markerY": 80,
+          "labelJa": "手前の白い面",
+          "textJa": "波の頂点で、白が枝分かれしている。青を塗るとき、残す白の形を先に決めておくと光の筋をつくりやすい。"
+        },
+        {
+          "x": 72.4,
+          "y": 20,
+          "markerX": 86,
+          "markerY": 34,
+          "labelJa": "遠くの小さな点",
+          "textJa": "水平線に近づくと波が重なり、白は短く細かくなる。手前と同じ幅で塗り残すと、海の広さが変わって見える。"
+        },
+        {
+          "x": 19,
+          "y": 40,
+          "markerX": 32,
+          "markerY": 53,
+          "labelJa": "舟の下の反射",
+          "textJa": "船底の濃い青も、水平方向に途切れた形になっている。白い反射と暗い反射を、同じ波の上に置く手掛かりになる。"
+        }
+      ],
+      "headlineJa": ["光の形を、", "塗り残す。"],
+      "introJa": "小舟の向こうから、光が波を渡ってくる。紙の白を残す水彩の考え方で、遠くの点と手前の大きなきらめきを見比べる。",
+      "subject": "a small ochre fishing boat anchored on a wide blue sea at dawn, transparent watercolor on cotton paper",
+      "ids": ["PT-014"]
+    }
+  },
+  {
+    "id": "PT-015",
+    "slug": "contour-hatching",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "形に沿うハッチング",
+    "readingJa": "かたちにそうはっちんぐ",
+    "titleEn": "Contour Hatching",
+    "taglineJa": "同じ本数の線を、円筒に巻きつける",
+    "summaryJa": "細い線を並べて面の明暗を表すのがハッチング。線の向きや曲がり方を立体の表面に沿わせると、輪郭の内側にも面が回り込む手掛かりを作れる。",
+    "diagramKey": "contour-hatching",
+    "keywords": ["線画", "クロスコンター", "デッサン", "ペン画", "円筒"],
+    "singleVariableAB": {
+      "variable": "線の曲率",
+      "fixedJa": "円筒の外形、線の本数と太さ、両端の位置",
+      "beforeLabel": "まっすぐな横線",
+      "afterLabel": "面に沿う曲線",
+      "beforeAltJa": "円筒の上面は楕円。左右の縁の間に、まっすぐで平行な横線が上から下まで等間隔に並ぶ。",
+      "afterAltJa": "円筒を横切る線がどれも中央で下にふくらむ。上面の楕円の手前側と同じ向きのカーブを描く。",
+      "visualDiffJa": "横線の中央が下がり、上面の楕円と同じ向きに反る。目で線を追うと面が手前にせり出して見える。",
+      "commonFailureJa": "上面の楕円と反対の向きに曲げると、途中で面がへこんで見える。円筒に輪ゴムを掛けて、実際の弧を観察する。"
+    },
+    "practiceJa": "空き缶を少し上から見て同じ外形を二つ描く。両端に十個ずつ目印を打ち、片方は直線、もう片方は缶に巻いた糸を想像して曲線で結ぶ。",
+    "promptVocabulary": {
+      "imagePrompt": "cylindrical form wrapped in evenly spaced curving contour hatching following the ellipse",
+      "videoPrompt": "pen draws equal weight curved hatch marks following the cylinder one by one",
+      "beforeImagePrompt": "cylindrical form filled with straight parallel horizontal hatch marks",
+      "beforeVideoPrompt": "pen draws straight parallel lines across a cylinder sketch",
+      "negativeHints": ["reversed curvature", "random scribbles", "variable line weight"],
+      "keyParameters": ["equal stroke count", "follow visible ellipse"]
+    },
+    "related": [
+      {
+        "id": "PT-001",
+        "reasonJa": "線の曲がりと明度の勾配で、同じ量感を表す。"
+      },
+      {
+        "id": "PH-015",
+        "reasonJa": "円筒の曲がりを一本の反射で見せる例を調べる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "円筒に巻いた糸のように、線だけでも面の丸みを伝えたい。どちらのハッチングを選ぶ？",
+      "target": "B",
+      "reasonJa": "B は一本ごとの中央が手前へ回り込み、上面の楕円と対応する。A の直線は平らな濃淡を作るときにも使える。"
+    }
+  },
+  {
+    "id": "PT-016",
+    "slug": "reflected-color",
+    "discipline": "painting",
+    "status": "verified",
+    "titleJa": "反射光と色の回り込み",
+    "readingJa": "はんしゃこうといろのまわりこみ",
+    "titleEn": "Reflected Color",
+    "taglineJa": "白い球の下側に、机の赤を少しだけ返す",
+    "summaryJa": "色のついた面で反射した光が、近くの物の陰に届く。白い球を赤い台に置くと、床に向いた側にほのかな赤みが加わる。床に接して光が入りにくい部分は暗く残る。",
+    "diagramKey": "reflected-color",
+    "keywords": ["反射光", "色移り", "間接光", "石膏", "陰色"],
+    "singleVariableAB": {
+      "variable": "球の下に置く台の色",
+      "fixedJa": "主光、球の色と位置、台の明るさ、背景",
+      "beforeLabel": "灰色の台",
+      "afterLabel": "赤い台",
+      "beforeAltJa": "灰色の台の上の白い球。左上は明るい白、台に近い下側は灰色で、触れた部分はほぼ黒い。",
+      "afterAltJa": "同じ球の載る台が赤い。明るい白と接点の黒は残り、台を向いた右下の丸みに赤みが差す。",
+      "visualDiffJa": "球全体が赤く染まるのではなく、床を向く陰の一部に赤みが現れる。明るい側の白と接地点の暗さは残る。",
+      "commonFailureJa": "反射光を輪郭に沿って一周させると、背後からの縁取り光に見える。どの面が床を向くかを先に決める。"
+    },
+    "practiceJa": "白い卵の下に灰色の紙と赤い紙を交互に差し入れる。卵を動かさず、最も赤く見える位置と接地部の色を描き留める。",
+    "promptVocabulary": {
+      "imagePrompt": "white sphere on a red plane with a restrained warm bounce on the lower shadow, dark contact",
+      "videoPrompt": "a red card slides under a white sphere, subtle red bounce appears in the lower shadow",
+      "beforeImagePrompt": "white sphere on a neutral gray plane with neutral reflected light",
+      "beforeVideoPrompt": "neutral reflected light on the underside of a white sphere",
+      "negativeHints": ["red outline around entire form", "glowing contact point"],
+      "keyParameters": ["reflected color on the downward-facing plane", "darkest at contact"]
+    },
+    "related": [
+      {
+        "id": "PH-009",
+        "reasonJa": "白い面を使って陰の明るさを戻す場合と比べる。"
+      },
+      {
+        "id": "PT-008",
+        "reasonJa": "空からの青い光と床からの暖かい光の向きを分ける。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "机からの赤い映り込みを避け、白い石膏球の陰を無彩色に近づけたい。どちらの台に置く？",
+      "target": "A",
+      "reasonJa": "A の灰色の台は球の下側に強い色を返さない。B では台に向いた面に赤みが差し、机の色を推測できる。"
+    }
   },
   {
     "id": "CN-001",
     "slug": "dolly-in-vs-optical-zoom",
     "discipline": "cinema",
     "status": "verified",
-    "titleJa": "ドリーイン vs 光学ズーム",
+    "titleJa": "ドリーインと光学ズーム",
+    "readingJa": "どりーいんとこうがくずーむ",
     "titleEn": "Dolly-In vs Optical Zoom",
-    "taglineJa": "終点の顔サイズを同じにしても、空間の「手前への流れ」が別物になる",
-    "summaryJa": "カメラ自体が物理的に前進するドリーインは前景・中景・背景の視差（パララックス）が変化し「空間に入り込む」没入感を生む。一方ズームは位置が変わらず画角だけが狭まるため「観測・発見」の心理効果になる。",
+    "taglineJa": "終点で顔の大きさを揃え、手前の柱がどこへ行くかを見る",
+    "summaryJa": "光学ズームは撮影位置を保って画角を狭める。ドリーインはカメラが前進するので、近いものほど相対的に速く大きくなり、重なりも変わる。図は同じ出発点から人物を同じ大きさまで写した二つの終点。",
     "diagramKey": "dolly-vs-zoom",
+    "keywords": ["ドリーイン", "ズーム", "視差", "前進", "カメラワーク", "寄り"],
     "singleVariableAB": {
-      "variable": "接近手段（終点フレーム同一で 光学ズーム vs 物理ドリーイン）",
-      "beforeLabel": "Before: 光学ズーム（視差なし）",
-      "afterLabel": "After: 物理ドリーイン（視差変化）",
-      "visualDiffJa": "ドリーインでは手前の遮蔽物や柱がフレーム外へ流れ、観客自身が被写体へ歩み寄る体感が出る。",
-      "commonFailureJa": "AI動画に「zoom in」と書いてしまい、空間の奥行きが動かず2D拡大のような安っぽい動きになる。"
+      "variable": "人物に寄る手段",
+      "fixedJa": "出発位置、人物と柱の位置、終点での顔の大きさ、所要時間",
+      "beforeLabel": "ズームの終点",
+      "afterLabel": "前進の終点",
+      "beforeAltJa": "赤い服の人物を挟んで太い柱が二本ある。背後の明るい窓は左右の柱の内側いっぱいに広がる。",
+      "afterAltJa": "顔は同じ大きさ。両側の柱は画面の端に寄り、背後の窓は頭のすぐ周りに収まるほど小さく見える。",
+      "visualDiffJa": "前進した方では柱が左右へ大きく開き、人物の背後の窓は人物に対して小さく見える。",
+      "commonFailureJa": "無地の壁の前に一人だけ立たせると違いを確かめにくい。近くの柱と遠くの窓など、三つの距離を用意する。"
     },
+    "practiceJa": "机上に二冊の本を立て、間に置いた人形を撮る。固定ズームと、同じ画角のまま近づく撮影で、人形の頭の高さを揃えて終点を止める。背表紙の幅を見比べる。",
     "promptVocabulary": {
-      "imagePrompt": "cinematic foreground occlusion framing ready for forward camera movement, layered depth planes from foreground pillar to midground subject",
-      "videoPrompt": "smooth physical dolly-in camera movement pushing forward past foreground elements, unmistakable parallax shift between foreground and background, no digital zoom",
-      "negativeHints": ["2D digital scale zoom", "flat magnification without parallax", "shaky handheld"],
-      "keyParameters": ["include foreground object to reveal parallax", "physical camera translation"]
+      "imagePrompt": "physical push-in endpoint, foreground pillars near the edges and a smaller background window at matched subject scale",
+      "videoPrompt": "smooth physical dolly forward at constant focal length, nearby pillars sweep outward faster than the subject grows",
+      "beforeImagePrompt": "zoom endpoint from a fixed position, visible foreground pillars and a large background window",
+      "beforeVideoPrompt": "stationary camera zooms optically toward the subject with unchanged perspective",
+      "negativeHints": ["digital enlargement", "unmotivated focal length change", "flat backdrop"],
+      "keyParameters": ["match end subject size", "include near and far markers"]
     },
+    "related": [
+      {
+        "id": "PH-001",
+        "reasonJa": "撮影距離で遠近関係が変わる理由を静止画で確認する。"
+      },
+      {
+        "id": "CN-008",
+        "reasonJa": "同じ柱の間を左右に移動し、横方向の視差を見る。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: サイトモーション原則",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "意味のある空間移動と単なる拡大アニメーションの違い"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "同じ大きさの顔に寄った二つの終点。カメラを動かさず、ズームした方では柱が画面の両側に多く残る。どちら？",
+      "target": "A",
+      "reasonJa": "A は視点が同じなので、柱と人物の相対的な位置が保たれる。B の前進では近い柱ほど大きく外へ開く。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "ズーム",
+      "labelB": "ドリーイン",
+      "noteJa": "二つの顔が同じ速さで大きくなるようにしています。柱の内側と、遠くの窓が顔に対してどう動くかを見比べましょう。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "同じ始点"
+        },
+        {
+          "frame": 36,
+          "textJa": "中間の柱"
+        },
+        {
+          "frame": 71,
+          "textJa": "窓の大きさ"
+        }
+      ]
+    }
   },
   {
     "id": "CN-002",
     "slug": "deep-focus-staging",
     "discipline": "cinema",
     "status": "verified",
-    "titleJa": "ディープフォーカス（パンフォーカス演出）",
+    "titleJa": "ディープフォーカスと奥行きの演出",
+    "readingJa": "でぃーぷふぉーかすとおくゆきのえんしゅつ",
     "titleEn": "Deep Focus Staging",
-    "taglineJa": "前景・中景・後景すべてにピントを合わせ、1カットで関係性を語る",
-    "summaryJa": "小絞り・広角寄りのレンズで手前から奥まで鮮明に写し、カット割り（編集）の代わりに空間の奥行きの中で複数の出来事を同時進行させる映画演出（『市民ケーン』等）。",
+    "taglineJa": "一つの画面に、手前の手紙と奥の目撃者を残す",
+    "summaryJa": "手前から奥まで十分な鮮明さを確保すると、観客は注目する場所を選べる。レンズ、絞り、ピント位置と被写体の間隔を合わせて設計する。小さく絞れば必ずすべてに合うわけではない。",
     "diagramKey": "deep-focus",
+    "keywords": ["パンフォーカス", "被写界深度", "奥行き", "長回し", "演出"],
     "singleVariableAB": {
-      "variable": "被写界深度（背景ボケの単層演出 vs 手前〜奥まで明瞭な多層ステージング）",
-      "beforeLabel": "Before: 浅い被写界深度（単層）",
-      "afterLabel": "After: ディープフォーカス（3層同時）",
-      "visualDiffJa": "前景の人物と遠景の行動が同じフレーム内で対比され、カットを割らずに緊張と因果が成立する。",
-      "commonFailureJa": "奥までピントを合わせた結果、前景と後景の明暗・サイズ差が弱く視線が迷子になる。"
+      "variable": "鮮明に読める奥行きの範囲",
+      "fixedJa": "手紙と二人の位置、画角、中央への合焦、画面の明るさ",
+      "beforeLabel": "中央だけ鮮明",
+      "afterLabel": "三つの距離が鮮明",
+      "beforeAltJa": "中央に横を向いた人。その手前の白い封筒と赤い封、奥の戸口に立つ黒い人影は輪郭がぼやけている。",
+      "afterAltJa": "手前の封筒の折り目、中央の横顔、奥の戸口の人影の頭から足先まで、すべて輪郭がはっきり見える。",
+      "visualDiffJa": "手前の封筒、中央の人物、奥の戸口の人影を同時に読める。中央の人がまだ知らない情報を観客が先に見つけられる。",
+      "commonFailureJa": "どの層にも同じ強さの動きを入れると注目先が散る。まず動く人物を一人に絞り、前後の情報を静止させる。"
     },
+    "practiceJa": "手前に封筒、中央と奥に人形を置く。カメラを固定し、中央だけに合う画と前後も読める画を撮る。誰が何に気づきそうか、二枚を見て書き出す。",
     "promptVocabulary": {
-      "imagePrompt": "classic deep focus cinematography, f/11 crisp sharpness from extreme foreground silhouette to distant background figure, three distinct narrative depth planes",
-      "videoPrompt": "locked-off wide deep-focus shot on 28mm lens, foreground character turns while distant background action unfolds simultaneously in sharp focus",
-      "negativeHints": ["heavy bokeh blur", "shallow depth of field", "portrait mode blur"],
-      "keyParameters": ["24mm-35mm wide lens", "f/8-f/11", "3 depth layers (FG/MG/BG)"]
+      "imagePrompt": "deep focus staging with a readable foreground envelope, midground figure and distant witness in a doorway",
+      "videoPrompt": "locked deep focus master shot, the middle actor turns while the foreground letter and distant witness stay sharp",
+      "beforeImagePrompt": "shallow focus on the middle figure, blurred letter and distant witness",
+      "beforeVideoPrompt": "shallow focus held on the middle actor throughout",
+      "negativeHints": ["portrait blur", "overlapping faces", "three competing actions"],
+      "keyParameters": ["three readable planes", "one moving subject"]
     },
+    "related": [
+      {
+        "id": "PH-007",
+        "reasonJa": "前後を鮮明に保つ絞りの働きを確認する。"
+      },
+      {
+        "id": "CN-003",
+        "reasonJa": "観客が選ぶ代わりに、ピントで見る順番を指定する。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: UI階層・レイヤー設計",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "単一画面で複数階層の情報を衝突させずに見せる構造"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "手前の手紙に気を取られた主人公。その奥に立つ目撃者を観客だけ先に発見できるようにしたい。どちら？",
+      "target": "B",
+      "reasonJa": "B は封筒の封と奥の人影を同時に読み取れる。中央だけが鮮明な A では主人公に視線を絞りやすい。"
+    }
   },
   {
     "id": "CN-003",
     "slug": "rack-focus-attention-shift",
     "discipline": "cinema",
     "status": "verified",
-    "titleJa": "ラックフォーカス（視線リレー）",
+    "titleJa": "ラックフォーカス",
+    "readingJa": "らっくふぉーかす",
     "titleEn": "Rack Focus",
-    "taglineJa": "カメラを1ミリも動かさず、ピント移動だけで主役を切り替える",
-    "summaryJa": "同一カット内で前景の被写体から後景の被写体へ（またはその逆へ）ピント面を滑らかに移動させる演出。カット割りを使わずに「気づき・伏線・関係の転換」を観客の視線ごと誘導できる。",
+    "taglineJa": "手前のカップから、扉を開けた人へ視線を渡す",
+    "summaryJa": "カメラを据えたまま、ピントの合う距離をカットの途中で変える。手前の物が読める時間、移動する時間、奥を読む時間を分けて考える。図の A と B は一つの動きの始点と終点。",
     "diagramKey": "rack-focus",
+    "keywords": ["ピント送り", "フォーカスプル", "視線誘導", "被写界深度", "喫茶店"],
     "singleVariableAB": {
-      "variable": "ピント面の推移（前景固定 vs 前景→後景へのラックフォーカス）",
-      "beforeLabel": "Before: ピント固定（単一視点）",
-      "afterLabel": "After: ラックフォーカス（主役転換）",
-      "visualDiffJa": "手前の小道具や横顔がすっと溶け、奥に潜んでいた人物や手が鮮明に浮かび上がる瞬間に物語が動く。",
-      "commonFailureJa": "前景と後景の距離差が足りず、ピントを動かしても視覚的な切り替わりが弱くなる。"
+      "variable": "ピントを合わせる距離",
+      "fixedJa": "カメラと被写体の位置、絞り、焦点距離、照明",
+      "beforeLabel": "手前のカップ",
+      "afterLabel": "奥の人物",
+      "beforeAltJa": "左手前のカップの取っ手と飲み口はくっきりしている。右奥の人物は顔の向きが分かりにくい。",
+      "afterAltJa": "カップの縁がにじみ、取っ手と皿がぼやける。後ろの格子と、左を向く人物の目や髪がはっきり見える。",
+      "visualDiffJa": "カップの縁が溶けていく一方で、奥の顔の向きが読めるようになる。画面を切り替えずに注目する相手が変わる。",
+      "commonFailureJa": "動かし続けると両端の情報を読む時間がない。最初と最後に短く静止する区間を設け、ピントの行き過ぎも確認する。"
     },
+    "practiceJa": "カップと奥の人形に交互にピントを合わせ、二つの位置を覚える。手前で二秒、移動に一秒、奥で二秒を目安に撮り、どの瞬間に人形に気づくか見返す。",
     "promptVocabulary": {
-      "imagePrompt": "split-plane cinematic composition with close foreground object and distant midground figure aligned for selective focus storytelling, shallow f/2.0 depth",
-      "videoPrompt": "locked-off shot executing a deliberate smooth rack focus from the sharp foreground teacup to the character entering the doorway in the background",
-      "negativeHints": ["constant deep focus", "camera pan instead of focus pull", "breathing jitter"],
-      "keyParameters": ["50mm-85mm f/2.0", "clear Z-distance gap between subject A and B"]
+      "imagePrompt": "soft foreground cup with the distant figure sharply resolved in the doorway",
+      "videoPrompt": "locked shot, hold the sharp cup for two seconds, pull focus to the figure in the doorway over one second, settle for two seconds",
+      "beforeImagePrompt": "sharp foreground coffee cup and a soft distant figure in a doorway",
+      "beforeVideoPrompt": "locked shot holding focus on the foreground cup as the door opens",
+      "negativeHints": ["camera push", "focus hunting", "constant deep focus"],
+      "keyParameters": ["two distinct distances", "hold before and after pull"]
     },
+    "related": [
+      {
+        "id": "PH-006",
+        "reasonJa": "ピントを送った後の、手前のボケが作る額縁を観察する。"
+      },
+      {
+        "id": "CN-013",
+        "reasonJa": "カットで物に寄ってから戻る方法と、時間の流れを比べる。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: フォーカス管理・状態遷移UI",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "画面遷移せずに注目対象を切り替えるフォーカス設計"
       }
-    ]
+    ],
+    "study": {
+      "image": "/plates/cafe.webp",
+      "titleJa": "喫茶店で、扉が開いた",
+      "altJa": "雨の喫茶店。手前のぼけたコーヒーカップの向こうで扉を開ける女性にピントが合っている。",
+      "points": [
+        {
+          "x": 22,
+          "y": 54,
+          "markerX": 34,
+          "markerY": 40,
+          "labelJa": "手前のカップ",
+          "textJa": "縁はぼけていても取っ手と受け皿で形が分かる。カットの冒頭でここにピントが合っている状態を想像しよう。"
+        },
+        {
+          "x": 84,
+          "y": 18.8,
+          "markerX": 69,
+          "markerY": 29,
+          "labelJa": "奥の表情",
+          "textJa": "カップから最も離れた右上に顔がある。ピントの送り先で、目の向きを読み取れる。"
+        },
+        {
+          "x": 51,
+          "y": 64,
+          "markerX": 41,
+          "markerY": 79,
+          "labelJa": "二つの距離",
+          "textJa": "カウンターの縁が左下と右上をつなぐ。この作例はピントを送り終えた瞬間を想定している。視線も同じ線をたどるだろうか。"
+        }
+      ],
+      "headlineJa": ["カップから、", "扉の向こうへ。"],
+      "introJa": "雨の喫茶店で誰かが扉を開けた。カメラを動かさず、手前のカップから奥の表情へ目を運ぶピント送りを考える。",
+      "subject": "a rain-soaked railway café, an ivory coffee cup near the lens and an adult in the far doorway",
+      "ids": ["CN-003"]
+    },
+    "check": {
+      "questionJa": "喫茶店の扉が開く直前、まだ来客の顔を読ませたくない。カップの縁に視線を残す画は？",
+      "target": "A",
+      "reasonJa": "A のカップにはくっきりした楕円があり、奥の人物はぼけている。この状態から B へ送ると、来客に気づく時刻を演出できる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 5,
+      "labelA": "カップに固定",
+      "labelB": "奥の人物へ送る",
+      "noteJa": "2 秒間カップを見てから、1 秒かけてピントを移します。ぼけが交代するとき、顔を見始める瞬間を探してみましょう。",
+      "cues": [
+        {
+          "frame": 48,
+          "textJa": "送り始め"
+        },
+        {
+          "frame": 60,
+          "textJa": "移動中"
+        },
+        {
+          "frame": 72,
+          "textJa": "奥に合焦"
+        }
+      ]
+    }
   },
   {
     "id": "CN-004",
     "slug": "180-degree-axis-of-action",
     "discipline": "cinema",
     "status": "verified",
-    "titleJa": "180度ルールと視線軸（イマジナリーライン）",
-    "titleEn": "180-Degree Rule & Axis of Action",
-    "taglineJa": "2者の間を通る仮想線の「同じ側」にカメラを置き、空間の混乱を防ぐ",
-    "summaryJa": "会話や対峙する2人の人物を結ぶ仮想線（イマジナリーライン）の片側180度以内にカメラを限定する編集・撮影原則。Cut 1 で右向きだった人物が Cut 2 でも右向きに保たれ、複数カットを繋いでも観客が位置関係を見失わない。",
+    "titleJa": "180度ルールと視線軸",
+    "readingJa": "ひゃくはちじゅうどるーるとしせんじく",
+    "titleEn": "180-Degree Rule",
+    "taglineJa": "二人を結ぶ線の同じ側から、切り返しを撮る",
+    "summaryJa": "向かい合う二人を線で結び、片側から両方の人物を撮る。片方が画面の右を向くとき、相手は左を向き、別々のカットでも向き合って見えやすい。軸を越える場合は、移動を画面内で見せる方法もある。",
     "diagramKey": "axis-180-rule",
+    "keywords": ["イマジナリーライン", "会話", "切り返し", "ライン越え", "連続性"],
     "singleVariableAB": {
-      "variable": "カメラ配置側（ライン越えで視線方向が反転 vs 180度内で視線一致）",
-      "beforeLabel": "Before: ライン越え（視線混乱）",
-      "afterLabel": "After: 180度維持（視線対峙）",
-      "visualDiffJa": "Aは常に左から右を向き、Bは右から左を向くため、切り返しカットが自然に向き合って見える。",
-      "commonFailureJa": "AI動画で複数カットを個別生成すると人物の左右向きが反転し、同じ方向を見て話しているように見える。"
+      "variable": "二台目のカメラが軸のどちら側にあるか",
+      "fixedJa": "二人の位置と目線、一台目のカメラ、会話の順番",
+      "beforeLabel": "二台目が軸を越す",
+      "afterLabel": "同じ側に置く",
+      "beforeAltJa": "上の配置図ではカメラが二人を結ぶ線の上下に一台ずつ。下の二つの画では、赤い服の人も黒い服の人も右を向く。",
+      "afterAltJa": "上の配置図では二台のカメラが線の下側に並ぶ。下の画では赤い服の人が右、黒い服の人が左を向く。",
+      "visualDiffJa": "上から見た配置図と下の切り返しを対応させる。二人が同じ方向を向いていた画が、互いの方を向く画に変わる。",
+      "commonFailureJa": "背景が似ていると反転に気づきにくい。カットごとに鼻先の向きを矢印でメモし、つないでから読む。"
     },
+    "practiceJa": "机の上に向かい合う人形を置く。二体の間に糸を張り、片側だけから交互に撮る。次に二人目だけ反対側から撮り、並べた写真の顔の向きを比べる。",
     "promptVocabulary": {
-      "imagePrompt": "over-the-shoulder reverse shot maintaining consistent screen-left to screen-right eye-line continuity, clear spatial staging",
-      "videoPrompt": "shot-reverse-shot dialogue continuity strictly respecting the 180-degree axis, speaker A stays screen-left looking right, speaker B stays screen-right looking left",
-      "negativeHints": ["flipped screen direction", "mismatched eyeline", "disorienting axis jump"],
-      "keyParameters": ["lock screen-left / screen-right roles across cuts", "match eye-line height"]
+      "imagePrompt": "shot and reverse shot, speaker A looks right and speaker B looks left on the same side of the axis",
+      "videoPrompt": "cut between opposing eyelines from one side of the action axis, preserve screen direction",
+      "beforeImagePrompt": "paired dialogue frames with both speakers looking screen right after an axis crossing",
+      "beforeVideoPrompt": "cut across the axis so both speakers face screen right",
+      "negativeHints": ["flipped dialogue axis", "unmotivated left-right reversal"],
+      "keyParameters": ["mark line of action", "opposing screen directions"]
     },
+    "related": [
+      {
+        "id": "CN-012",
+        "reasonJa": "顔と物の関係では、視線の上下も合わせる。"
+      },
+      {
+        "id": "CP-016",
+        "reasonJa": "二人が同じ物を見る場面では、視線の交点を作る。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: ナビゲーション一貫性・空間メンタルモデル",
         "url": "https://fragmenta-next.pages.dev/browse",
         "relationJa": "画面遷移しても左右・前後関係が裏返らないUI空間設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "向かい合う二人の会話。下の二つのカットを交互に見せて、視線が向き合うのはどちら？",
+      "target": "B",
+      "reasonJa": "B は二台のカメラが二人を結ぶ軸の同じ側にある。同じ側から切り返すと一人が右向き、もう一人が左向きに写る。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "軸をまたぐ",
+      "labelB": "同じ側から撮る",
+      "noteJa": "最初の話者の向きを覚え、次の顔がどちらを向くか比べます。二人が向き合う配置を頭の中で描いてみましょう。",
+      "cues": [
+        {
+          "frame": 35,
+          "textJa": "最初の話者"
+        },
+        {
+          "frame": 36,
+          "textJa": "切り返し"
+        }
+      ]
+    }
   },
   {
     "id": "CN-005",
     "slug": "camera-height-and-scale-cues",
     "discipline": "cinema",
     "status": "verified",
-    "titleJa": "カメラ高とスケール・キュー（巨大感の演出）",
-    "titleEn": "Camera Height & Human Scale Cues",
-    "taglineJa": "煽るだけでは大きく見えない。「既知サイズの基準物」を隣に置く",
-    "summaryJa": "ローアングルで巨大さや威圧感を出す際、被写体単体を煽るだけではミニチュアに見えやすい。人間の目線高にカメラを下げ、手すり・ドアノブ・標識・人物など「大きさが既知の基準物（スケール・キュー）」を同じ画面に配置することで初めて圧倒的な実寸感が成立する。",
+    "titleJa": "ローアングルと大きさの手掛かり",
+    "readingJa": "ろーあんぐるとおおきさのてがかり",
+    "titleEn": "Low Angle & Scale Cues",
+    "taglineJa": "巨大な建物の足元に、一人だけ置いてみる",
+    "summaryJa": "見上げる角度から高さは感じ取れても、形だけでは模型か巨大な構造物かを判断しにくい。おおよその大きさを知っている人物を建物の基部に置くと、高さを比べる物差しになる。",
     "diagramKey": "scale-cue-low-angle",
+    "keywords": ["煽り", "ローアングル", "スケール感", "巨大感", "対比"],
     "singleVariableAB": {
-      "variable": "既知サイズ基準物の有無（基準物なしローアングル vs 人間サイズ基準物＋人間目線高）",
-      "beforeLabel": "Before: 基準物なし（模型感）",
-      "afterLabel": "After: 基準物あり（巨大実寸感）",
-      "visualDiffJa": "手前の手すりや扉の取っ手と比較した瞬間、奥のロボットや建築の「何十メートルあるか」が脳内で確定する。",
-      "commonFailureJa": "被写体を画面いっぱいに詰めてしまい、周囲の既知サイズ物や空気層が消えておもちゃサイズに見える。"
+      "variable": "人物という基準の有無",
+      "fixedJa": "ローアングルのカメラ位置、建物の大きさ、地面、画角",
+      "beforeLabel": "塔だけ",
+      "afterLabel": "塔の足元に人",
+      "beforeAltJa": "赤茶色の塔を低い位置から見上げている。塔の背後に大きな太陽があり、足元には影だけが伸びる。",
+      "afterAltJa": "同じ大きさの塔と太陽。塔の左下の地面に点のような小さな人が立ち、塔の高さと比べられる。",
+      "visualDiffJa": "塔と同じ奥行きに立つ人を基準に、何人分の高さがあるかを見積もれる。視点や遠近の影響もあり、正確な計測ではない。",
+      "commonFailureJa": "人物がカメラに近すぎると、遠い塔と直接比べにくい。足元が同じ地面でつながる位置に置く。"
     },
+    "practiceJa": "箱を低い視点から撮る。次に小さな紙の人形を箱の手前の面と揃えて立たせ、同じ位置から撮る。箱をどんな建築だと想像したか比べる。",
     "promptVocabulary": {
-      "imagePrompt": "human eye-level low-angle shot looking up at colossal structure, unmistakable human-scale reference cues like steel handrail, doorway handle, and tiny pedestrian in foreground",
-      "videoPrompt": "low human eye-level camera slowly tilting upward past a weathered metal handrail and doorway, revealing towering monumental scale with crisp foreground scale cues",
-      "negativeHints": ["toy miniature tilt-shift look", "floating subject with no scale reference", "macro close-up"],
-      "keyParameters": ["camera height ~1.5m human eye level", "include known-size everyday prop"]
+      "imagePrompt": "monolithic tower from below with a tiny pedestrian standing at its base on the same ground plane",
+      "videoPrompt": "locked low angle as a lone pedestrian walks along the base of the towering structure",
+      "beforeImagePrompt": "monolithic tower from a low vantage with no familiar size reference",
+      "beforeVideoPrompt": "low-angle shot of a tower alone with no recognizable reference",
+      "negativeHints": ["floating pedestrian", "oversized foreground figure", "miniature blur"],
+      "keyParameters": ["shared ground", "reference at the base"]
     },
+    "related": [
+      {
+        "id": "CP-013",
+        "reasonJa": "大きな形と小さな形の釣り合いを調整する。"
+      },
+      {
+        "id": "PT-005",
+        "reasonJa": "塔の上部に距離を感じさせる霞を足す。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: タイポグラフィ・サイズ対比設計",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "基準サイズ（本文）との比率差で巨大見出しの迫力を作る原理"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "建物の実際の大きさをしばらく謎にしたい。人の身長を比較の基準にできないのは？",
+      "target": "A",
+      "reasonJa": "A は足元に身近な物がなく、模型にも巨大な建物にも読める。B の小さな人影は、見慣れた大きさの目安になる。"
+    }
   },
   {
     "id": "CN-006",
     "slug": "color-correction-vs-color-grading",
     "discipline": "cinema",
     "status": "verified",
-    "titleJa": "カラーコレクション vs カラーグレーディング",
-    "titleEn": "Color Correction vs Color Grading",
-    "taglineJa": "まず全カットをニュートラルに揃え（補正）、その上に作品のルック（演出）を乗せる",
-    "summaryJa": "ポスプロの2段階を厳密に分離する原則。第1段階（カラコレ）で露出・ホワイトバランス・肌色をカット間で統一し、第2段階（カラグレ）で初めて作品固有の色温度・影の青み・フィルム曲線などの感情的ルックを与える。",
+    "titleJa": "カラー補正とグレーディング",
+    "readingJa": "からーほせいとぐれーでぃんぐ",
+    "titleEn": "Color Correction & Grading",
+    "taglineJa": "同じ時間の三つのカットに、共通の色を戻す",
+    "summaryJa": "ここでは露出や白のずれを揃える作業を補正、作品の印象を作る色の調整をグレーディングと呼ぶ。両方を行き来することもある。比較では、同じ仕上げを適用する前にカット間のずれを整える。",
     "diagramKey": "correction-vs-grading",
+    "keywords": ["カラコレ", "カラグレ", "色合わせ", "ホワイトバランス", "ポストプロダクション"],
     "singleVariableAB": {
-      "variable": "工程の分離（未補正のまま強ルック適用 vs ニュートラル整合→一貫ルック適用）",
-      "beforeLabel": "Before: 未補正＋混在トーン",
-      "afterLabel": "After: 整合済み＋一貫ルック",
-      "visualDiffJa": "カットが変わっても肌色と暗部の黒レベルが安定し、映画として1本の連続した世界観にまとまる。",
-      "commonFailureJa": "元の色ズレを直さずに強いフィルターを掛け、カットごとに肌が緑やオレンジへ暴れてしまう。"
+      "variable": "仕上げ前のカットごとの色合わせ",
+      "fixedJa": "同じ場面の三カット、共通の仕上げ、比較する肌と壁",
+      "beforeLabel": "ずれたまま仕上げる",
+      "afterLabel": "合わせてから仕上げる",
+      "beforeAltJa": "横顔が左、右、左を向く三つのカット。壁や肌の色が、緑がかり、次に橙色、最後は青みがかった色になる。",
+      "afterAltJa": "同じ順で横顔を捉えた三つのカット。向きは変わっても、壁の青緑と肌や服の暖かい色が続く。",
+      "visualDiffJa": "切り返すたびに緑や赤へ振れていた壁と顔色が落ち着く。照明の向きによる自然な明暗差は残る。",
+      "commonFailureJa": "別の時間や照明のカットまで同じ白に寄せると演出を失う。同じ光の下にある同じ物を基準にする。"
     },
+    "practiceJa": "同じ部屋で撮った三カットのうち一つを基準に決める。灰色の紙と肌の色を見ながら残りを合わせ、全体に同じルックを加えて順番に再生する。",
     "promptVocabulary": {
-      "imagePrompt": "balanced neutral skin tones anchored under cohesive cinema color grading, cool slate shadows and warm tungsten highlights, filmic highlight roll-off",
-      "videoPrompt": "consistent cinematic color grade across the entire sequence, protected natural skin tones, gentle Kodak-style highlight roll-off and unified shadow black floor",
-      "negativeHints": ["inconsistent white balance", "clipped neon highlights", "greenish sickly skin cast"],
-      "keyParameters": ["Step 1: Match exposure/WB/skin", "Step 2: Apply unified look & roll-off"]
+      "imagePrompt": "three frames of the same room with matched neutrals and skin tone under one restrained cool-shadow grade",
+      "videoPrompt": "matched dialogue shots under a shared grade, stable skin and wall colors across cuts",
+      "beforeImagePrompt": "three frames of one room, mismatched green, amber and blue casts under a shared cool-shadow grade",
+      "beforeVideoPrompt": "dialogue cuts with visible white balance shifts under a shared grade",
+      "negativeHints": ["changing skin casts", "clipped highlights", "flattened lighting intent"],
+      "keyParameters": ["choose reference shot", "match first then grade"]
     },
+    "related": [
+      {
+        "id": "PH-010",
+        "reasonJa": "白の基準をカメラ側で固定して差を減らす。"
+      },
+      {
+        "id": "PT-006",
+        "reasonJa": "共通の色の範囲を決めてから画面を組み立てる。"
+      }
+    ],
     "fragmentaLinks": [
       {
         "labelJa": "Fragmenta: セマンティックカラートークン設計",
         "url": "https://fragmenta-next.pages.dev/styles",
         "relationJa": "ニュートラル基準面を揃えた上でブランドトーンを重ねる設計"
       }
-    ]
+    ],
+    "check": {
+      "questionJa": "同じ時間のやり取りを三つのカットでつなぎたい。顔や壁の色が切り替えのたびに跳ねないのは？",
+      "target": "B",
+      "reasonJa": "B の三つのカットは壁の色と肌の基準が近い。A は同じ面が緑や橙や青に振れ、場面が変わったように見える。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "色ずれを残す",
+      "labelB": "基準の色を揃える",
+      "noteJa": "カットが替わるたびに同じ壁を追い、それから肌の色を比べます。画面の中で動かない部分が色合わせの目印です。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "最初の壁"
+        },
+        {
+          "frame": 24,
+          "textJa": "切り返し"
+        },
+        {
+          "frame": 48,
+          "textJa": "元の向き"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-007",
+    "slug": "shot-size",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ショットサイズと情報量",
+    "readingJa": "しょっとさいずとじょうほうりょう",
+    "titleEn": "Shot Size",
+    "taglineJa": "同じ表情でも、周囲をどこまで残すかで意味が変わる",
+    "summaryJa": "背景と全身が見えるロングショットは、人物と場所の関係を伝えやすい。顔に寄ったクローズアップは、小さな目の動きに注意を向けやすい。比較では視点を動かさず、同じ画の切り出し範囲だけを変える。",
+    "diagramKey": "shot-size",
+    "keywords": ["クローズアップ", "ロングショット", "寄り", "引き", "画角"],
+    "singleVariableAB": {
+      "variable": "切り出す範囲",
+      "fixedJa": "視点、表情、姿勢、光、画面の縦横比",
+      "beforeLabel": "全身と場所",
+      "afterLabel": "顔と肩",
+      "beforeAltJa": "大きな窓の右側に人が立つ。頭から両足までと、床に伸びる窓からの光が一緒に映っている。",
+      "afterAltJa": "窓は左端に一部分だけ残る。画面の中央に目と鼻が大きく映り、下端は肩のところで切れる。",
+      "visualDiffJa": "手足と周囲の窓が枠の外へ出て、目元と口元の変化が大きく見える。背景から分かっていた場所の情報は減る。",
+      "commonFailureJa": "先に顔だけを大きく見せると、どこにいて何を見ているか伝わらないことがある。場所を先に知らせたいか、後で明かしたいかを決める。"
+    },
+    "practiceJa": "一人が窓辺で振り返る様子を広く撮る。同じフレームから全身と顔の二つのサイズを作り、窓の位置と目線のどちらを説明しやすいか比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "tight eye-level face-and-shoulders crop, a sliver of the window remains at frame left",
+      "videoPrompt": "locked close-up of the same glance with subtle eye movement filling the frame",
+      "beforeImagePrompt": "wide full-length shot of a figure standing by a tall window",
+      "beforeVideoPrompt": "locked full-length shot as the figure glances toward the window",
+      "negativeHints": ["perspective jump", "changed performance", "unintended zoom"],
+      "keyParameters": ["one viewpoint", "compare field boundaries"]
+    },
+    "related": [
+      {
+        "id": "CP-014",
+        "reasonJa": "同じサイズで頭上の空きだけを動かしてみる。"
+      },
+      {
+        "id": "CN-013",
+        "reasonJa": "顔から手元へ切り替えて、必要な情報を補う。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "初めて出てくる人物の立ち位置と、部屋の窓までの距離を伝えたい。導入に使うなら？",
+      "target": "A",
+      "reasonJa": "A では床に接する足と窓が同じ画面にある。B まで寄ると表情を拾える分、足元の位置を判断する材料が減る。"
+    }
+  },
+  {
+    "id": "CN-008",
+    "slug": "lateral-tracking",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "横移動と運動視差",
+    "readingJa": "よこいどうとうんどうしさ",
+    "titleEn": "Lateral Tracking & Parallax",
+    "taglineJa": "近い柵を速く、遠い山をゆっくり流す",
+    "summaryJa": "カメラが横へ移動すると、近い物ほど画面内で大きく位置を変える。首を振るパンは主に視線の向きを変える操作。ここでは向きを固定したまま視点を横へ動かし、重なりの変化を取り出す。",
+    "diagramKey": "lateral-tracking",
+    "keywords": ["トラッキング", "トラックショット", "横移動", "視差", "パララックス", "パン"],
+    "singleVariableAB": {
+      "variable": "カメラの横方向の位置",
+      "fixedJa": "レンズと向き、カメラ高、柵、家、山の配置",
+      "beforeLabel": "移動前",
+      "afterLabel": "右へ移動後",
+      "beforeAltJa": "線路沿いの柵の太い縦棒が三本見える。赤い屋根の家は中央の棒と右端の棒の間にある。遠くには山が連なる。",
+      "afterAltJa": "柵の棒が左へ大きくずれて画面内に二本残り、一本は家の右側を隠す。家は少しだけ左へ、山はほぼ同じ位置。",
+      "visualDiffJa": "右へ移動すると、近い柵は画面の左へ大きく移り、家は少しだけ、遠い山はほとんど動かない。隠れていた面が現れる。",
+      "commonFailureJa": "カメラを手首で振るだけでは前後の重なりは変わりにくい。レンズを向ける方向を決めて、撮影位置ごと横へずらす。"
+    },
+    "practiceJa": "手前に鉛筆、少し後ろに箱、さらに奥に絵を置く。スマホを机の縁に沿って右に滑らせ、最初と最後でそれぞれの移動幅を見比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "viewpoint shifted right, nearby fence slid far left, distant hills almost unchanged",
+      "videoPrompt": "camera trucks right without panning, nearby fence sweeps left faster than the house and hills",
+      "beforeImagePrompt": "initial view through a near fence toward a house and distant hills",
+      "beforeVideoPrompt": "locked camera facing a fence and distant house",
+      "negativeHints": ["flat background scroll", "rotating pan", "digital crop"],
+      "keyParameters": ["parallel camera travel", "three depths"]
+    },
+    "related": [
+      {
+        "id": "CN-001",
+        "reasonJa": "前進すると、横ずれの代わりに拡大率の差が目立つ。"
+      },
+      {
+        "id": "CP-010",
+        "reasonJa": "どの輪郭がどれを隠していたかを確認する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "線路沿いの柵を見ながら、カメラを右へ移動した。近い柵が山より大きく左へずれた後の画は？",
+      "target": "B",
+      "reasonJa": "B は左端にあった柵が画面外へ抜け、次の柵が左に寄った状態。背景の山を目印にすると、近い物と遠い物の動きの差が読める。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "その場に固定",
+      "labelB": "カメラを右へ平行移動",
+      "noteJa": "移動中の柵と家の位置を、遠い山の頂点を基準に比べます。カメラの向きと焦点距離は一定です。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "移動前"
+        },
+        {
+          "frame": 36,
+          "textJa": "家と柵のずれ"
+        },
+        {
+          "frame": 71,
+          "textJa": "移動後"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-009",
+    "slug": "dutch-angle",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ダッチアングル",
+    "readingJa": "だっちあんぐる",
+    "titleEn": "Dutch Angle",
+    "taglineJa": "柱と水平線を一緒に傾け、足場の安定を揺らす",
+    "summaryJa": "レンズの向きを保ち、光軸を中心にカメラを回転させる。傾きを判断できる垂直な柱や窓があると、人物がまっすぐ立っていても場面に不均衡が生まれる。何度でどう感じるかは場面による。",
+    "diagramKey": "dutch-angle",
+    "keywords": ["ダッチアングル", "傾斜", "ロール", "不安", "斜め構図"],
+    "singleVariableAB": {
+      "variable": "カメラのロール角",
+      "fixedJa": "光軸の中心、人物の位置、焦点距離、建物の形",
+      "beforeLabel": "水平",
+      "afterLabel": "画を 12 度傾ける",
+      "beforeAltJa": "廊下の突き当たりに明るい出入口と人影が見える。左右の柱や戸口の縦線は画面の左右の辺と平行。",
+      "afterAltJa": "同じ廊下で、柱や戸口の上端が下端より右に寄る。人影も床も一緒に傾いている。",
+      "visualDiffJa": "床と柱がそろって画面の縁から傾き、人物の立つ場所が不安定に感じられる。四隅の切れ方も変わる。",
+      "commonFailureJa": "基準になる直線が乏しい場所では、単に人が体を傾けたように見える。先に水平な画を見せておく方法もある。"
+    },
+    "practiceJa": "窓枠を正面から少し広めに撮る。中心を揃えて 0 度と 12 度で切り出し、どこまで傾けると意図的だと感じるか試す。",
+    "promptVocabulary": {
+      "imagePrompt": "deliberate twelve-degree Dutch angle, columns and floor tilted together around the frame center",
+      "videoPrompt": "static canted shot, fixed twelve-degree roll with the figure upright relative to the hallway",
+      "beforeImagePrompt": "level frame with upright columns and a straight floor line",
+      "beforeVideoPrompt": "level static shot of a figure in a corridor",
+      "negativeHints": ["random handheld wobble", "leaning actor in a level room"],
+      "keyParameters": ["roll around optical axis", "include architectural verticals"]
+    },
+    "related": [
+      {
+        "id": "CP-006",
+        "reasonJa": "被写体の配列だけに斜めの流れを作る方法と比べる。"
+      },
+      {
+        "id": "CP-005",
+        "reasonJa": "左右対称の画面を基準に、傾きの効果を確認する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "廊下が静かで、足元は揺らいでいないと感じさせたい。柱と画面の縦辺を平行に保ったのは？",
+      "target": "A",
+      "reasonJa": "A では左右の柱を画面端と同じ向きにたどれる。B は廊下全体を傾け、左右の足場に高低差があるような感覚を生む。"
+    }
+  },
+  {
+    "id": "CN-010",
+    "slug": "blocking-reveal",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ブロッキングと見せる順序",
+    "readingJa": "ぶろっきんぐとみせるじゅんじょ",
+    "titleEn": "Blocking a Reveal",
+    "taglineJa": "手前の人が一歩動いたときだけ、奥の手紙を見せる",
+    "summaryJa": "人物の立ち位置や動線を決めるブロッキングでは、情報がいつ観客に届くかも設計できる。固定画面の一部を体で隠し、その人物が動いたときに初めて奥が見えるようにする。",
+    "diagramKey": "blocking-reveal",
+    "keywords": ["立ち位置", "動線", "遮蔽", "リビール", "長回し"],
+    "singleVariableAB": {
+      "variable": "手前の人物の立ち位置",
+      "fixedJa": "カメラ、奥の机と封筒、ピント、照明",
+      "beforeLabel": "封筒を隠す",
+      "afterLabel": "一歩ずれて見せる",
+      "beforeAltJa": "暗い人影が机の中央の手前に立っている。人の左右には茶色い天板が見えるが、上には何も見えない。",
+      "afterAltJa": "手前の人影が左へ寄る。背中の右側に、机の中央に置かれた白い封筒と赤い封が見える。",
+      "visualDiffJa": "同じ机の上から、何も動かしていない封筒が現れる。カットを割らずに「そこにあった」と分かる。",
+      "commonFailureJa": "最初から端がのぞいていると発見の瞬間が早まる。開始位置だけでなく、動き終わって読む余裕があるかも確認する。"
+    },
+    "practiceJa": "机の上の封筒を、手前の本で完全に隠す。スマホを固定し、本を動かすタイミングを早くした版と遅くした版で、待つ感覚を比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "foreground figure a step to the left revealing a bright envelope on the desk beyond",
+      "videoPrompt": "locked shot, foreground actor steps aside revealing a letter already on the desk, hold the reveal",
+      "beforeImagePrompt": "foreground figure fully masking an envelope on a distant desk",
+      "beforeVideoPrompt": "locked shot with a stationary silhouette hiding a letter",
+      "negativeHints": ["appearing prop", "camera pan", "premature reveal"],
+      "keyParameters": ["occlude fully", "hold final position"]
+    },
+    "related": [
+      {
+        "id": "CP-010",
+        "reasonJa": "重なりを少しずつ減らし、物が分かる境目を探す。"
+      },
+      {
+        "id": "CN-016",
+        "reasonJa": "画面の外にいる人物の存在を、影だけで示す方法もある。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "手紙を後で見せるために、場面の始まりでは存在を隠したい。手紙の位置を変えずに隠せているのは？",
+      "target": "A",
+      "reasonJa": "A は手前の人物の輪郭に封筒全体が収まる。ここから B の位置まで人が動くと、同じ場所にあった手紙を見せられる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "人が立ち止まる",
+      "labelB": "人が左へ動く",
+      "noteJa": "封筒は最初から机の同じ場所にあります。形の一部が見えた時刻と、封筒だと分かった時刻を比べましょう。",
+      "cues": [
+        {
+          "frame": 23,
+          "textJa": "動く直前"
+        },
+        {
+          "frame": 36,
+          "textJa": "見え始め"
+        },
+        {
+          "frame": 48,
+          "textJa": "手紙の全体"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-011",
+    "slug": "match-on-action",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "動きつなぎ",
+    "readingJa": "うごきつなぎ",
+    "titleEn": "Match on Action",
+    "taglineJa": "扉を開く途中で、引きから寄りへ切り替える",
+    "summaryJa": "同じ動作の途中でショットを切り替え、方向と進み具合をつなぐ編集。二つの撮影で同じ瞬間を重ねて見せると動きが戻り、飛ばしすぎると途中が抜ける。図では扉を上から見て開き具合を比べる。",
+    "diagramKey": "match-on-action",
+    "keywords": ["マッチアクション", "アクションつなぎ", "編集", "コンティニュイティ", "カット"],
+    "singleVariableAB": {
+      "variable": "二カット目を始める動作の位置",
+      "fixedJa": "最初の終点、開く方向、速さ、二つの撮影位置",
+      "beforeLabel": "途中で戻る",
+      "afterLabel": "続きから始まる",
+      "beforeAltJa": "上から見た扉。左の画では右斜め上に約半分開いているが、次の画では右向きのほぼ水平な位置まで戻る。",
+      "afterAltJa": "上から見た扉。左の画で右斜め上に開き、次の画ではそこから少しだけ上へと開いた位置にある。",
+      "visualDiffJa": "一つ目の終点より閉じた状態から始まると、扉が二度開き始める。続きの角度から始めると一度の動作に見える。",
+      "commonFailureJa": "手だけを合わせると扉や肩の位置が跳ねることがある。画面の中で最も目立つ動きに合わせ、通常速度で見直す。"
+    },
+    "practiceJa": "箱の蓋を開くところを引きと寄りで一回ずつ撮る。半分開いたところで切り替え、後半の開始を数コマ前後させる。動きが最も滑らかなつなぎを選ぶ。",
+    "promptVocabulary": {
+      "imagePrompt": "two storyboard panels with a door continuing to open through the cut, matching hinge direction",
+      "videoPrompt": "cut from wide to close midway through one continuous door swing, match direction and speed",
+      "beforeImagePrompt": "two storyboard panels showing a door partly open then unexpectedly less open",
+      "beforeVideoPrompt": "cut from wide to close as the door opens, repeating the first part of the swing",
+      "negativeHints": ["repeated gesture", "reversed swing", "missing middle action"],
+      "keyParameters": ["match movement phase", "review at playback speed"]
+    },
+    "related": [
+      {
+        "id": "CN-004",
+        "reasonJa": "動作の方向を保つカメラ配置も一緒に確認する。"
+      },
+      {
+        "id": "CN-014",
+        "reasonJa": "動きではなく形を合わせて別の場所へ移る編集を試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "上から見た扉の動き。途中でカットを切り替えても、一度で開いたように見せたい。右の図で扉の角度が戻っていないのは？",
+      "target": "B",
+      "reasonJa": "B の二枚目は一枚目の続きの角度から始まる。A の二枚目は扉が閉じる側に戻り、同じ動きの一部をもう一度見せることになる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 2,
+      "labelA": "前の動きを繰り返す",
+      "labelB": "同じ方向へ開き続ける",
+      "noteJa": "1 秒で引きから寄りに切り替わります。扉を真上から見た図で、蝶番から取っ手を結ぶ線の角度を追ってください。",
+      "cues": [
+        {
+          "frame": 23,
+          "textJa": "切る直前"
+        },
+        {
+          "frame": 24,
+          "textJa": "切った直後"
+        },
+        {
+          "frame": 36,
+          "textJa": "半秒後"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-012",
+    "slug": "eyeline-match",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "アイラインマッチ",
+    "readingJa": "あいらいんまっち",
+    "titleEn": "Eyeline Match",
+    "taglineJa": "見上げる顔の次に、高い位置の時計を置く",
+    "summaryJa": "人物が画面の外を見るショットに続けて、その人が見ていると推測できるものを示す。左右だけでなく視線の高低を揃えると、二つの画面の間に位置関係ができる。",
+    "diagramKey": "eyeline-match",
+    "keywords": ["目線つなぎ", "視線", "マッチカット", "主観", "編集"],
+    "singleVariableAB": {
+      "variable": "二カット目が見上げか見下ろしか",
+      "fixedJa": "一カット目の視線、時計の種類、カットの順、画面内の左右",
+      "beforeLabel": "見下ろす画",
+      "afterLabel": "見上げる画",
+      "beforeAltJa": "一枚目で人が右上を見ている。二枚目の時計塔は下が細く、上から地面を見下ろすように映る。",
+      "afterAltJa": "一枚目では同じ人が右上を見る。続く時計塔は上に向かって細くなり、時計の周りには空が広がる。",
+      "visualDiffJa": "上を向く顔に続いて、下から見える時計台が映る。視線の延長に対象があると想像しやすい。",
+      "commonFailureJa": "人物の鼻が向く方向だけを見て、瞳が下を向いていることを見落としやすい。目線の終点を現場で決めておく。"
+    },
+    "practiceJa": "上を向く横顔を撮る。次に同じ時計を目線より高い位置と低い位置に置いて二通り撮る。順番に並べ、顔とのつながりを比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "storyboard pair of an upward glance followed by a low-angle view up at a clock",
+      "videoPrompt": "actor looks up, cut to a matching upward view of the clock above eye level",
+      "beforeImagePrompt": "storyboard pair of an upward glance followed by a high-angle view down at a clock",
+      "beforeVideoPrompt": "actor looks up, cut to a downward view of a clock",
+      "negativeHints": ["reversed vertical gaze", "ambiguous sightline"],
+      "keyParameters": ["establish gaze first", "match vertical angle"]
+    },
+    "related": [
+      {
+        "id": "CP-016",
+        "reasonJa": "一枚の中で目線の先を示す構図と比べる。"
+      },
+      {
+        "id": "CN-013",
+        "reasonJa": "視線の先の時計を一瞬だけ大きく入れ、元の顔へ戻す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "顔を上げた先に時計台がある。人物の目から見た方向につながる二枚目はどちら？",
+      "target": "B",
+      "reasonJa": "見上げる視線の先には、空を背にした時計台が来る。B の塔は上に向かって細くなり、低い視点から見た形になっている。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "上から時計を見る",
+      "labelB": "下から時計を見る",
+      "noteJa": "最初の横顔の視線を延長してから、時計台の側面を見ます。塔の上が細くなる画と下が細くなる画で、視点の高さを比べましょう。",
+      "cues": [
+        {
+          "frame": 35,
+          "textJa": "上を見る顔"
+        },
+        {
+          "frame": 36,
+          "textJa": "視線の先"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-013",
+    "slug": "insert-shot",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "インサートショット",
+    "readingJa": "いんさーとしょっと",
+    "titleEn": "Insert Shot",
+    "taglineJa": "手元の鍵を一度だけ大きく見せ、元の画へ戻る",
+    "summaryJa": "場面の一部を切り出し、物語に必要な細部を見せるショット。全景で位置を知らせ、寄りで形を読ませ、もう一度全景へ戻すと、さっきと同じ場所にある物の意味が変わる。",
+    "diagramKey": "insert-shot",
+    "keywords": ["挿入カット", "小道具", "手元", "クローズアップ", "編集"],
+    "singleVariableAB": {
+      "variable": "中央のカットの範囲",
+      "fixedJa": "最初と最後の全景、鍵の位置、カットの長さ",
+      "beforeLabel": "全景を保つ",
+      "afterLabel": "途中に鍵の寄り",
+      "beforeAltJa": "三カットとも机の上のカップと鍵を同じ大きさで捉えている。鍵は画面の右下に小さく見える。",
+      "afterAltJa": "一枚目と三枚目には机のカップと鍵が映る。間の一枚だけ鍵が大きくなり、輪と歯の形が見える。",
+      "visualDiffJa": "机上の小さな点だった鍵の歯が読み取れる。最後に全景へ戻ると、見る人は鍵の位置を知っている。",
+      "commonFailureJa": "寄りだけ別の配置で撮ると、鍵の向きや輪の位置が飛ぶ。全景を止めて小物の向きを記録する。"
+    },
+    "practiceJa": "机と鍵を三秒撮る。中央の一秒だけを同じ鍵の寄りに替え、最初から最後まで引きで見せる版と比べる。どこで鍵だと分かったかを記録する。",
+    "promptVocabulary": {
+      "imagePrompt": "wide desk shot, insert close-up of the key teeth, return to the exact wide composition",
+      "videoPrompt": "one second wide, one second close on the key, one second back to the same wide desk shot",
+      "beforeImagePrompt": "three wide storyboard frames with a small key on the desk",
+      "beforeVideoPrompt": "hold a wide shot of the desk for three seconds",
+      "negativeHints": ["prop continuity errors", "reversed key orientation"],
+      "keyParameters": ["wide insert wide", "match prop position"]
+    },
+    "related": [
+      {
+        "id": "CN-007",
+        "reasonJa": "どの大きさまで寄れば鍵の形を読めるか調べる。"
+      },
+      {
+        "id": "CN-003",
+        "reasonJa": "同じ発見をカットなしで伝える方法と比べる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "後で鍵の形が手掛かりになる。場所の説明を保ちながら、一度だけ歯の形を見せられる編集は？",
+      "target": "B",
+      "reasonJa": "B の真ん中のカットだけが鍵に寄る。直後に元の全景へ戻すと、鍵の形と机の上の位置の両方を結びつけられる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "全景を保つ",
+      "labelB": "鍵に寄って戻る",
+      "noteJa": "1 秒ごとに同じ机の全景、鍵の寄り、全景とつなぎます。全景に戻ったあと、最初に見た場所が変わるでしょうか。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "机の全景"
+        },
+        {
+          "frame": 24,
+          "textJa": "鍵の寄り"
+        },
+        {
+          "frame": 48,
+          "textJa": "再び全景"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-014",
+    "slug": "graphic-match",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "グラフィックマッチ",
+    "readingJa": "ぐらふぃっくまっち",
+    "titleEn": "Graphic Match",
+    "taglineJa": "月の丸を、次のカットの白い皿に引き継ぐ",
+    "summaryJa": "場所や時間が飛ぶとき、形や位置を合わせて二つの画を結ぶ編集。ここでは画面内の円の直径を揃え、中心の位置だけを比較する。夜空から食卓へ、形を手掛かりに移動できる。",
+    "diagramKey": "graphic-match",
+    "keywords": ["マッチカット", "形合わせ", "場面転換", "編集", "円"],
+    "singleVariableAB": {
+      "variable": "次の画の円の中心位置",
+      "fixedJa": "月と皿の画面内の直径、カットの順序、切り替えの速さ",
+      "beforeLabel": "中心がずれる",
+      "afterLabel": "中心を重ねる",
+      "beforeAltJa": "左側の画の中央に満月があり、右側の食卓の画では同じ大きさの白い皿が右下にある。",
+      "afterAltJa": "左側の画では満月が中央、右側の画では同じ大きさの白い皿が中央にある。",
+      "visualDiffJa": "場面が変わっても、白い円の輪郭が同じ場所に一瞬残ったように見える。視線を移さずに別の物だと気づける。",
+      "commonFailureJa": "中心が揃っても直径が大きく変わると拡大したように見える。前の画を半透明で重ねて位置と大きさを確かめる。"
+    },
+    "practiceJa": "丸いランプと白い皿を真上か正面から一枚ずつ撮る。編集画面で円を重ねてから、溶け込みを使わず一瞬で切り替えてみる。",
+    "promptVocabulary": {
+      "imagePrompt": "two frames matching a full moon to a white plate at the exact same screen position and diameter",
+      "videoPrompt": "hard cut from a full moon to a plate, identical circular outline held in place across the cut",
+      "beforeImagePrompt": "a moon and a plate in paired frames at different screen positions",
+      "beforeVideoPrompt": "cut from a moon to a plate offset from its position",
+      "negativeHints": ["cross dissolve", "sliding circle", "changing diameter"],
+      "keyParameters": ["match contour and center", "straight cut"]
+    },
+    "related": [
+      {
+        "id": "CN-015",
+        "reasonJa": "音の境界をずらして場面転換をつなぐ方法と比べる。"
+      },
+      {
+        "id": "CN-011",
+        "reasonJa": "同じ動きをつなぐ編集と、形で別の場面をつなぐ編集を比べる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "空の月から食卓の皿へ。視線を移さずに同じ丸い形が続いて見える編集は？",
+      "target": "B",
+      "reasonJa": "B の白い円は画面内の位置と大きさが揃う。A は二つの中心がずれるため、視線が円を追って移動する。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "円の位置をずらす",
+      "labelB": "円の中心と大きさを揃える",
+      "noteJa": "月の真ん中に視線を止めます。皿に替わった瞬間、目がどれくらい移動したか確かめましょう。三分割線を重ねても比較できます。",
+      "cues": [
+        {
+          "frame": 35,
+          "textJa": "月の中心"
+        },
+        {
+          "frame": 36,
+          "textJa": "皿の中心"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-015",
+    "slug": "split-edit",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "JカットとLカット",
+    "readingJa": "じぇいかっととえるかっと",
+    "titleEn": "J-Cut & L-Cut",
+    "taglineJa": "映像の切れ目より先に、次の駅の音を聞かせる",
+    "summaryJa": "次の場面の音が映像より先に始まるのが J カット。前の場面の音が映像の切り替え後も残るのが L カット。図は横軸が時間で、上段が映像、下段が音。分かりやすく音を一度で切り替える例にした。",
+    "diagramKey": "split-edit",
+    "keywords": ["音先行", "音残し", "スプリット編集", "環境音", "Jカット", "Lカット"],
+    "singleVariableAB": {
+      "variable": "映像に対する環境音の切り替え位置",
+      "fixedJa": "映像の編集点、二つの場面、音量、全体の長さ",
+      "beforeLabel": "次の音が先行する J",
+      "afterLabel": "前の音が残る L",
+      "beforeAltJa": "上は映像、下は音の帯。どちらも待合室を示す青緑から駅を示す橙に替わる。下の色の境目は上より左にある。",
+      "afterAltJa": "上の映像の帯は中央で待合室の青緑から駅の橙に替わる。下の音の帯では青緑が中央を越え、右寄りで橙に替わる。",
+      "visualDiffJa": "図の全体は 6 秒。J では画が変わる半秒前から、列車の音で駅を予感できる。L ではホームに移った後も半秒だけ時計の音が残り、前の場面を思い出せる。",
+      "commonFailureJa": "両方の環境音を長く重ねると場所を判断しにくい。最初は半秒程度のずれで、どちらの場所を先に意識するかを聞く。"
+    },
+    "practiceJa": "自分で録った時計と電車の環境音を二つの映像に合わせる。画の境を固定し、音の境を半秒前と半秒後へずらす。目を閉じてから映像付きで比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "editing timeline diagram, room ambience continues after the picture cuts to the station",
+      "videoPrompt": "L-cut, the room clock continues half a second over the new platform shot before station ambience takes over",
+      "beforeImagePrompt": "editing timeline diagram, train ambience begins before the picture cuts from room to station",
+      "beforeVideoPrompt": "J-cut, station ambience begins half a second before the cut from room to platform",
+      "negativeHints": ["synchronous audio cut", "unintended volume jump"],
+      "keyParameters": ["picture cut fixed", "compare audio offset of minus and plus 0.5 s"]
+    },
+    "related": [
+      {
+        "id": "CN-016",
+        "reasonJa": "まだ画面にない場所や人物を想像させる共通点を探す。"
+      },
+      {
+        "id": "CN-014",
+        "reasonJa": "音の連続と形の連続で、同じ場面転換を作り分ける。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "まだ部屋が映っているうちに列車の音が聞こえ始める。下の音の帯で、駅の区間が先に始まるのは？",
+      "target": "A",
+      "reasonJa": "A では音の境目が映像より左にあり、先に次の場所を知らせる。これが J カット。B は駅を映した後も前の時計の音を残す L カット。"
+    },
+    "study": {
+      "image": "/plates/station.webp",
+      "altJa": "雪の駅のホームで鞄を持った人が列車を見ている。右上には丸い時計が掛かっている。",
+      "priorFrame": {
+        "image": "/plates/clockroom.webp",
+        "altJa": "静かな待合室。手前の木の机に小さな置き時計、奥のベンチには鞄がある。"
+      },
+      "titleJa": "列車の音はいつ始まる？",
+      "points": [
+        {
+          "x": 30.8,
+          "y": 47.2,
+          "markerX": 18,
+          "markerY": 34,
+          "labelJa": "次の場所を知らせる音",
+          "textJa": "待合室の画のうちに、列車の低い音が聞こえ始めたら。次の場面を耳で先に知らせるのが J カット。"
+        },
+        {
+          "x": 84.8,
+          "y": 15,
+          "markerX": 63,
+          "markerY": 27,
+          "labelJa": "前の場所を残す音",
+          "textJa": "ホームに切り替わっても、待合室の置き時計の音が続くと、時間の経過を意識しやすい。前の音を後まで残すのが L カット。"
+        },
+        {
+          "x": 68,
+          "y": 72.4,
+          "markerX": 55,
+          "markerY": 60,
+          "labelJa": "二つの場面を結ぶ鞄",
+          "textJa": "待合室のベンチにも、ホームに立つ人の手にも鞄がある。音が切り替わる前後で、同じ旅の続きだと感じさせる小道具だ。"
+        }
+      ],
+      "headlineJa": ["耳が先に、", "駅に着く。"],
+      "introJa": "待合室の時計と、ホームに響く列車の音。二枚の静止画を使い、映像より半秒早く音をつなぐ場合と、半秒遅くつなぐ場合を比べる。",
+      "subject": "a quiet waiting room with a ticking clock and leather suitcase, then a snowy platform as a train arrives",
+      "ids": ["CN-015"]
+    }
+  },
+  {
+    "id": "CN-016",
+    "slug": "offscreen-shadow",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "画面外を語る影",
+    "readingJa": "がめんがいをかたるかげ",
+    "titleEn": "Offscreen Space",
+    "taglineJa": "足を一度も映さずに、誰かが来たと伝える",
+    "summaryJa": "フレームの外にも空間が続いていることを、画面に届く影で示す。人の形の影が扉まで伸びれば、誰かが光を遮る位置にいると推測できる。姿をいつまで見せないかも演出の一部。",
+    "diagramKey": "offscreen-shadow",
+    "keywords": ["フレーム外", "画面外", "影", "サスペンス", "暗示", "オフスクリーン"],
+    "singleVariableAB": {
+      "variable": "画面外から入る影の有無",
+      "fixedJa": "扉と床、光の向き、カメラ、画面内の人物の不在",
+      "beforeLabel": "明かりだけ",
+      "afterLabel": "人影が差す",
+      "beforeAltJa": "暗い部屋の奥で四角い扉が光る。扉から手前の床に向かって、明るい帯が遮られずに広がる。",
+      "afterAltJa": "扉から手前へ伸びる光の帯の中に、頭と肩の形をした細長い影が差す。人の姿は映っていない。",
+      "visualDiffJa": "何もなかった光の帯に頭と肩の影が現れる。画面内の扉と、その向こうにいるはずの人物を結びつけられる。",
+      "commonFailureJa": "光源の位置と影の伸びる方向が合わないと、床に模様を貼ったように見える。まず光源と遮る人の位置を上から描く。"
+    },
+    "practiceJa": "卓上ライトで厚紙の扉から光を通し、床だけを撮る。小さな人形を画面に入れず光の途中で止め、影だけで人の形だと読める距離を探す。",
+    "promptVocabulary": {
+      "imagePrompt": "shadow of an unseen visitor crossing the floor light from the doorway, no person visible",
+      "videoPrompt": "locked view, a human shadow enters the pool of light and stops, its owner remains outside the frame",
+      "beforeImagePrompt": "empty doorway casting a rectangular pool of light on the floor",
+      "beforeVideoPrompt": "locked empty doorway with uninterrupted light on the floor",
+      "negativeHints": ["visible actor", "shadow disconnected from light", "camera reveal"],
+      "keyParameters": ["single source", "keep actor out of view"]
+    },
+    "related": [
+      {
+        "id": "CN-010",
+        "reasonJa": "人物を直接見せる瞬間までの待ち時間を設計する。"
+      },
+      {
+        "id": "PH-008",
+        "reasonJa": "影の境界を調整し、人の形を読めるようにする。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "扉の向こうに誰かがいると感じさせたい。本人を画面に入れず、その手掛かりを床に置いたのは？",
+      "target": "B",
+      "reasonJa": "B では扉から伸びた明かりに頭と肩の形が重なる。A の途切れない光からは、その場に人が立っているという情報は得られない。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "扉の光だけ",
+      "labelB": "影が差して止まる",
+      "noteJa": "画面内に人物を入れず、扉の向こうから近づく気配を床の影だけで伝えます。影が光の帯を横切るところを追いましょう。",
+      "cues": [
+        {
+          "frame": 18,
+          "textJa": "影の入る前"
+        },
+        {
+          "frame": 36,
+          "textJa": "光の境目"
+        },
+        {
+          "frame": 54,
+          "textJa": "立ち止まる"
+        }
+      ]
+    }
   }
 ]

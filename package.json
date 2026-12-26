@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Visual, Photography, Painting & Cinema Atlas for the AI Era — Sister site to Fragmenta NEXT",
   "engines": {
-    "node": ">=18.18.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "vite",
@@ -15,7 +15,11 @@
     "build": "vite build && npm run agent:emit && npm run agent:test-mcp",
     "preview": "vite preview",
     "agent:emit": "node scripts/emit-agent-artifacts.mjs",
-    "agent:test-mcp": "node scripts/test-mcp.mjs"
+    "agent:test-mcp": "node scripts/test-mcp.mjs",
+    "test:reader": "node scripts/test-reader.mjs",
+    "book:pdf": "node scripts/export-book.mjs",
+    "export:reader": "node scripts/export-reader.mjs",
+    "test:standalone": "node scripts/test-standalone.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -27,6 +31,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.62.1",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.0"

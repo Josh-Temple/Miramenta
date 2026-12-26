@@ -1,24 +1,10 @@
-import { handleMcpRequest } from '../scripts/mcp-handler.mjs';
-
-interface AssetsBinding {
-  fetch(input: Request | string): Promise<Response>;
-}
+import { handleMcpRequest, type McpEnv } from '../scripts/mcp-handler.mjs';
 
 interface PagesContext {
   request: Request;
-  env: {
-    ASSETS?: AssetsBinding;
-  };
+  env: McpEnv;
 }
 
-export async function onRequestOptions(context: PagesContext): Promise<Response> {
-  return handleMcpRequest(context.request, context.env);
-}
-
-export async function onRequestGet(context: PagesContext): Promise<Response> {
-  return handleMcpRequest(context.request, context.env);
-}
-
-export async function onRequestPost(context: PagesContext): Promise<Response> {
-  return handleMcpRequest(context.request, context.env);
+export function onRequest({ request, env }: PagesContext): Promise<Response> {
+  return handleMcpRequest(request, env);
 }

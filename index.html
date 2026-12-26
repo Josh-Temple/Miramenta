@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Miramenta — Visual, Photo, Painting &amp; Cinema Atlas</title>
-  <meta name="description" content="絵画手法・写真撮影技法・映画演出・構図を1変数Before/AfterとAIプロンプト語彙で体系化するビジュアル表現図鑑。Fragmenta NEXTの姉妹サイト。">
+  <title>Miramenta — 構図・写真・絵画・映画の技法図鑑</title>
+  <meta name="description" content="構図・写真・絵画・映画の技法を、一つの条件だけ変えた図版で比較。作例の見方、手元で試せる練習、画像・動画向けプロンプトを収録。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Miramenta — Visual, Photo, Painting &amp; Cinema Atlas">
-  <meta property="og:description" content="絵画・写真・映画・構図を1変数比較と構造化プロンプト語彙で学ぶAI時代のビジュアル図鑑。">
+  <meta property="og:title" content="Miramenta — 構図・写真・絵画・映画の技法図鑑">
+  <meta property="og:description" content="構図・写真・絵画・映画の技法を、比較図と実践課題で学ぶビジュアル図鑑。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script>
+    var theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try {
-      var t = localStorage.getItem('miramenta-theme');
-      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      var savedTheme = localStorage.getItem('miramenta-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
     } catch {}
+    document.documentElement.dataset.theme = theme;
   </script>
 </head>
 <body>

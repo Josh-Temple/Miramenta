@@ -1,147 +1,158 @@
+import { ReaderLink } from './ReaderLink';
 import { useState } from 'react';
+import { composeVisualPrompt } from '../../scripts/vocabulary.mjs';
+import { AXES, BY_ID, grouped, pathFor, STUDIES, type StudyEntry } from '../data/entries';
 import { DISCIPLINE_META, type DisciplineId, type MiramentaEntry } from '../data/schema';
+import { CopyButton, Icon } from './Controls';
 
-interface PromptComboBuilderProps {
-  entries: MiramentaEntry[];
+type Selection = Partial<Record<DisciplineId, string>>;
+function selectionFor(ids: string[]): Selection {
+  return Object.fromEntries(ids.map((id) => [BY_ID.get(id)!.discipline, id]));
 }
 
-const AXES: DisciplineId[] = ['composition', 'photography', 'painting', 'cinema'];
-
-export function PromptComboBuilder({ entries }: PromptComboBuilderProps) {
-  const [target, setTarget] = useState<'image' | 'video'>('image');
-  const [subject, setSubject] = useState('lone traveler standing at an old rain-slicked wooden station');
-  const [selected, setSelected] = useState<Record<DisciplineId, string>>({
-    composition: 'CP-001',
-    photography: 'PH-001',
-    painting: '',
-    cinema: 'CN-001',
-  });
-  const [copied, setCopied] = useState(false);
-
-  const selectedEntries = AXES.map((axis) =>
-    entries.find((e) => e.id === selected[axis]),
-  ).filter((e): e is MiramentaEntry => Boolean(e));
-
-  const promptParts = [
-    subject.trim(),
-    ...selectedEntries.map((entry) =>
-      target === 'image' ? entry.promptVocabulary.imagePrompt : entry.promptVocabulary.videoPrompt,
-    ),
-  ].filter(Boolean);
-
-  const combinedPrompt = promptParts.join(', ');
-  const negativeHints = Array.from(
-    new Set(selectedEntries.flatMap((e) => e.promptVocabulary.negativeHints)),
+export default function PromptComboBuilder({
+  initial,
+  study,
+  video,
+}: {
+  initial?: MiramentaEntry;
+  study?: StudyEntry;
+  video?: boolean;
+}) {
+  const start = study ?? (!initial ? STUDIES[0] : undefined);
+  const [target, setTarget] = useState<'image' | 'video'>(
+    video || study?.discipline === 'cinema' ? 'video' : 'image',
   );
+  const [subject, setSubject] = useState(start?.study.subject ?? '');
+  const [selected, setSelected] = useState<Selection>(() =>
+    selectionFor(initial ? [initial.id] : (start?.study.ids ?? [])),
+  );
+  const [before, setBefore] = useState<string[]>([]);
+  const entries = AXES.flatMap((axis) => BY_ID.get(selected[axis] ?? '') ?? []);
+  const { prompt, negativeHints } = composeVisualPrompt(entries, subject, target, before);
+  const avoid = negativeHints.join(', ');
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(combinedPrompt);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard API unavailable in non-HTTPS contexts
-    }
-  };
-
+  function preset(entry?: StudyEntry) {
+    setSelected(selectionFor(entry?.study.ids ?? []));
+    setSubject(entry?.study.subject ?? '');
+    setTarget(entry?.discipline === 'cinema' ? 'video' : 'image');
+    setBefore([]);
+  }
   return (
-    <section className="border border-[var(--rule-strong)] bg-[var(--surface)] p-5 md:p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--rule)] pb-4">
-        <div>
-          <p className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent)]">
-            4-Axis Prompt Combo Builder
-          </p>
-          <h2 className="font-serif-editorial mt-1 text-xl font-normal">
-            構図 × 写真 × 絵画 × 映画の掛け合わせ
-          </h2>
-        </div>
-        <div className="inline-flex border border-[var(--rule-strong)] bg-[var(--canvas)] text-xs font-mono-code">
-          <button
-            type="button"
-            onClick={() => setTarget('image')}
-            className={`px-3 py-1.5 transition-colors ${
-              target === 'image'
-                ? 'bg-[var(--fg)] text-[var(--inverse)]'
-                : 'text-[var(--muted)] hover:text-[var(--fg)]'
-            }`}
-          >
-            Image Prompt
-          </button>
-          <button
-            type="button"
-            onClick={() => setTarget('video')}
-            className={`border-l border-[var(--rule-strong)] px-3 py-1.5 transition-colors ${
-              target === 'video'
-                ? 'bg-[var(--fg)] text-[var(--inverse)]'
-                : 'text-[var(--muted)] hover:text-[var(--fg)]'
-            }`}
-          >
-            Video Prompt
-          </button>
-        </div>
+    <section className="secondary-page builder">
+      <div className="kicker">
+        <i />
+        PROMPT BUILDER
       </div>
-
-      <div className="mt-4">
-        <label className="block font-mono-code text-xs uppercase tracking-wider text-[var(--muted)]">
-          Subject / Scene Core
-        </label>
-        <input
-          type="text"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          placeholder="被写体やシーンの核を英語または日本語で入力..."
-          className="mt-1.5 w-full border border-[var(--rule-strong)] bg-[var(--canvas)] px-3 py-2 text-sm text-[var(--fg)]"
-        />
+      <h1>プロンプト作成</h1>
+      <p className="intro">
+        各分野から技法を一つずつ選べます。条件を比べるときは、一つの技法だけ A と B を切り替えてください。
+      </p>
+      <div className="presets">
+        <span>作例から試す</span>
+        {STUDIES.map((item) => (
+          <button key={item.id} onClick={() => preset(item)}>
+            <img alt="" width="64" height="36" src={item.study.image} />
+            {item.study.titleJa}
+          </button>
+        ))}
       </div>
-
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {AXES.map((axis) => {
-          const options = entries.filter((e) => e.discipline === axis);
-          return (
-            <div key={axis} className="border border-[var(--rule)] bg-[var(--canvas)] p-3">
-              <label className="block font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                {DISCIPLINE_META[axis].labelEn}
-              </label>
-              <select
-                value={selected[axis]}
-                onChange={(e) =>
-                  setSelected((prev) => ({ ...prev, [axis]: e.target.value }))
-                }
-                className="mt-1.5 w-full border border-[var(--rule-strong)] bg-[var(--surface)] px-2 py-1.5 text-xs text-[var(--fg)]"
-              >
-                <option value="">（指定なし）</option>
-                {options.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.id}: {opt.titleJa}
-                  </option>
-                ))}
-              </select>
+      <div className="builder-layout">
+        <div className="builder-inputs">
+          <div className="section-heading">
+            <label htmlFor="subject">被写体と場面</label>
+            <button className="reset" onClick={() => preset()}>
+              <Icon name="reset" size={15} />
+              クリア
+            </button>
+          </div>
+          <textarea
+            id="subject"
+            value={subject}
+            rows={3}
+            placeholder="例　夕暮れの港で船を見送る人"
+            onChange={(e) => setSubject(e.target.value)}
+          />
+          {AXES.map((axis) => {
+            const entry = BY_ID.get(selected[axis] ?? '');
+            const meta = DISCIPLINE_META[axis];
+            return (
+              <div className="axis" key={axis}>
+                <label htmlFor={axis}>
+                  {meta.labelJa} <span>{meta.labelEn}</span>
+                </label>
+                <select
+                  id={axis}
+                  value={entry?.id ?? ''}
+                  onChange={(event) => {
+                    setSelected({ ...selected, [axis]: event.target.value });
+                    setBefore(before.filter((id) => id !== entry?.id));
+                  }}
+                >
+                  <option value="">指定なし</option>
+                  {grouped[axis].map((item) => (
+                    <option value={item.id} key={item.id}>
+                      {item.id}　{item.titleJa}
+                    </option>
+                  ))}
+                </select>
+                {entry && (
+                  <div className="axis-options">
+                    <div className="segments" role="group" aria-label={meta.labelJa + 'の比較条件'}>
+                      <button
+                        aria-pressed={before.includes(entry.id)}
+                        onClick={() => setBefore([...new Set([...before, entry.id])])}
+                      >
+                        A　{entry.singleVariableAB.beforeLabel}
+                      </button>
+                      <button
+                        aria-pressed={!before.includes(entry.id)}
+                        onClick={() => setBefore(before.filter((id) => id !== entry.id))}
+                      >
+                        B　{entry.singleVariableAB.afterLabel}
+                      </button>
+                    </div>
+                    <ReaderLink href={pathFor(entry)} target="_blank" rel="noopener noreferrer">
+                      解説 <Icon name="external" size={14} />
+                    </ReaderLink>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <aside className="builder-result">
+          <div className="section-heading">
+            <h2>合成結果</h2>
+            <div className="segments" role="group" aria-label="生成対象">
+              <button aria-pressed={target === 'image'} onClick={() => setTarget('image')}>
+                画像
+              </button>
+              <button aria-pressed={target === 'video'} onClick={() => setTarget('video')}>
+                動画
+              </button>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-4 border border-[var(--rule-strong)] bg-[var(--canvas)] p-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-            Composed {target === 'image' ? 'Image' : 'Video'} Prompt
-          </span>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="border border-[var(--rule-strong)] px-3 py-1 font-mono-code text-xs hover:bg-[var(--fg)] hover:text-[var(--inverse)] transition-colors"
-          >
-            {copied ? 'COPIED' : 'COPY PROMPT'}
-          </button>
-        </div>
-        <p className="font-mono-code mt-2 text-xs leading-relaxed text-[var(--fg)]">
-          {combinedPrompt || '軸を選択すると合成プロンプトが生成されます。'}
-        </p>
-        {negativeHints.length > 0 && (
-          <p className="font-mono-code mt-3 border-t border-[var(--rule)] pt-2 text-[11px] text-[var(--muted)]">
-            Avoid: {negativeHints.join(' / ')}
+          </div>
+          <div className="prompt">
+            <div className="prompt-head">
+              <span className="mono">{target === 'image' ? 'IMAGE' : 'VIDEO'} PROMPT</span>
+              <CopyButton text={prompt} />
+            </div>
+            <p aria-live="polite">{prompt || '被写体を入力するか、技法を選んでください。'}</p>
+          </div>
+          {avoid && (
+            <div className="prompt negative">
+              <div className="prompt-head">
+                B で避けたい要素
+                <CopyButton text={avoid} />
+              </div>
+              <p lang="en">{avoid}</p>
+            </div>
+          )}
+          <p className="muted">
+            選んだ技法の例文をつないでいます。被写体の名前、カメラの動き、光の向きが重複するときは、使用する生成ツールに貼り付けてから調整してください。
           </p>
-        )}
+        </aside>
       </div>
     </section>
   );

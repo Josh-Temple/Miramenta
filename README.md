@@ -1,51 +1,93 @@
 # Miramenta
 
-**Visual, Photography, Painting & Cinema Atlas for the AI Era**  
-絵画手法・写真撮影技法・映画演出・構図を、**1変数 Before/After 比較**と**画像・動画生成AI向け構造化語彙（MCP対応）**で体系化するオープンなビジュアル表現図鑑です。
+構図・写真・絵画・映画の技法を、条件を一つ変えた図版で見比べる日本語の図鑑です。各項目には英語名、観察の手掛かり、撮影や描画の課題、画像・動画生成用の英語プロンプトが付いています。
 
-Web UI パターン・Design Styles・コード監査を担う姉妹サイト **[Fragmenta NEXT](https://fragmenta-next.pages.dev/)** と相互リンク・`llms.txt`・MCP で連携します。
+| 構図 | 写真 | 絵画 | 映画 |
+| --- | --- | --- | --- |
+| ![赤いコートの人物と海](public/plates/pier.webp) | ![逆光の中の横顔](public/plates/rim.webp) | ![遠くへ重なる山々](public/plates/ridges.webp) | ![カップの奥で扉が開く](public/plates/cafe.webp) |
+| CP-001〜016 | PH-001〜016 | PT-001〜016 | CN-001〜016 |
+| 視線、余白、配置 | 撮影距離、絞り、光 | 明暗、色、絵肌 | ピント、演技、編集 |
 
-## 4つの分野（Disciplines）
+**64技法、128枚の比較図、11組の動きの比較、8つの作例研究、48の基礎用語、64問の練習と8つの制作課題**を収録しています。図版は違いを読み取るための模式図です。カラー作例には本図鑑用にAIで生成した画像を使っています。
 
-| ID Prefix | 分野 | 扱う内容 |
-| :--- | :--- | :--- |
-| `CP-###` | **Composition**（構図・フレーミング） | 三分割交点・視線余白・ネガティブスペース・導線設計 |
-| `PH-###` | **Photography**（写真撮影技法） | 焦点距離圧縮（35mm vs 85mm）・被写界深度・レンブラント光 |
-| `PT-###` | **Painting**（絵画手法） | キアロスクーロ（明暗法）・ヴェラトゥーラ（透明層重ね）・絵肌 |
-| `CN-###` | **Cinema**（映画演出・カメラ） | ドリーイン vs 光学ズーム・ディープフォーカス・空間視差 |
+## 使い方
 
-## ディレクトリ構成
+| 画面 | パス | できること |
+| --- | --- | --- |
+| 技法図鑑 | `/#atlas` | 分野を選び、技法名、読み、ID、図の内容、キーワード、解説、プロンプトを検索。空白区切りは AND 検索 |
+| 技法の詳細 | `/entries/CP-001/` | A/Bを並べる、重ねて境界を動かす、三分割線や対角線を重ねる。固定条件と練習方法を読む |
+| 動きの比較 | `/entries/CN-011/` | 「時間で比較」で扉の開き方を同時再生。半速、コマ送り、見比べる位置への移動を試す |
+| 基礎用語 | `/#glossary` | 読みや英語から探し、意味と確かめ方を読む。関連する技法へ移動 |
+| 作例研究 | `/#studies` | 写真や絵の3か所を観察し、切り抜き、拡大、採色、彩度、ピントや音の切り替えを試す |
+| 見る練習 | `/#practice` | テーマごとに8問。図を選んで理由を読み、振り返りと制作課題に進む |
+| 観察ノート | `/book/` | 章ごとの作例、技法ごとの比較・問い・プロンプト、章末の解答と記入欄、用語集、分野別索引をA4で印刷 |
+| プロンプト作成 | `/#builder` | 4分野から1件ずつ技法を選び、A/Bと画像・動画を切り替え、結果をコピー |
+| 保存 | `/#saved` | しおりを付けた技法を検索し、読み返す |
 
-```text
-Miramenta/
-├── data/entries.json               # 単一ソース（UI・API・llms.txt・MCPすべてここから生成）
-├── src/
-│   ├── data/schema.ts              # 4分野・1変数A/B・プロンプト語彙の型定義
-│   ├── components/
-│   │   ├── SchematicPlate.tsx      # 1変数Before/After切り替えSVG図版
-│   │   └── PromptComboBuilder.tsx  # 4軸プロンプト合成ビルダー（Image / Video切替）
-│   └── App.tsx                     # Fragmenta姉妹スイッチャー付きメインUI
-├── functions/mcp.ts                # Cloudflare Pages Function Stateless HTTP MCP (/mcp)
-├── scripts/
-│   ├── validate-entries.mjs        # スキーマ・ID一意性チェック
-│   ├── emit-agent-artifacts.mjs    # /api/v1/*, /llms.txt, _headers, _routes.json 生成
-│   ├── mcp-handler.mjs             # MCP 3ツール実装 (search / get / compose)
-│   └── test-mcp.mjs                # MCPエンドツーエンド自動テスト
-└── docs/ARCHITECTURE.md            # 設計方針・R2メディア運用ルール・Fragmenta連携仕様
-```
+最初の一枚には `/#studies/CP-001` がおすすめです。海を見つめる人の目の位置を中央から右へ動かして、灯台がいつ画面に入るか確かめます。次に `/#practice/gaze/CP-001` で構図を選び、撮影で使う場合は `/entries/CP-001/` の「実際に試す」へ進みます。
 
-## ローカル開発と検証
+- A と B は目的に応じて選ぶ二つの条件です。比較ではそれ以外の条件をできるだけ揃えます。
+- 図の説明は、日本語の代替テキストと「図の内容を文章で読む」から利用できます。練習では、解答する前に文章でも図の特徴を比べられます。章末で間違えた問題だけをもう一度試せます。
+- 「ひしゃかいしんど」で絞りの解説を、空白を入れた「赤い 封筒」で小道具が出てくる映画の図を探せます。
+- 画像・動画のプロンプトは全256例です。作成画面は語句を組み合わせてテキストを出力します。生成サービスへの送信や課金はありません。
+- テーマ、しおり、解答はブラウザの `localStorage` に保存されます。別の端末とは同期しません。効果音は `CN-015` の再生操作でのみ始まります。
+
+## 開発とテスト
+
+Node.js 22 と npm で検証しています。Playwright を含む開発環境には Node.js 20 以上が必要です。リポジトリのルートで実行してください。
 
 ```bash
-npm install
-npm run dev          # http://127.0.0.1:3001 (Fragmentaの3000番と競合しない設定)
-npm run build        # typecheck + validate + vite build + agent:emit + agent:test-mcp
+npm ci
+npm run dev
 ```
 
-## 重い動画・画像アセットの運用ルール
+開発用のURLは `http://127.0.0.1:3001/` です。Vite の開発サーバーとプレビューの両方で、JSON、SVG、`/mcp` を利用できます。
 
-Gitリポジトリの肥大化と Cloudflare Pages の25MB/ファイル制限を避けるため、`.mp4` / `.mov` / `.blend` / `.psd` などの重いバイナリは `.gitignore` で除外しています。実写・生成動画のA/B比較クリップは **Cloudflare R2 などの外部ストレージに配置し、`data/entries.json` の `mediaUrl` で参照**してください。
+```bash
+npm run build
+npm run test:reader
+npm run preview
+```
 
-## License
+`npm run build` は型検査、教材と参照の検証、Vite ビルド、静的ファイル出力、MCP と生成物のテストを順に実行します。`SITE_ORIGIN` で公開用の絶対URLを設定できます。既定値は `https://miramenta.pages.dev` です。
 
-MIT License — Copyright (c) 2026 Josh Temple
+`npm run test:reader` はビルド済みの `dist/` を一時ポートで配信し、Chromium で全記事、練習と保存、プロンプトの切り替え、主要画面のアクセシビリティを検査します。システムの Chromium を自動検出できない場合は `CHROMIUM_PATH` に実行ファイルを指定するか、`npx playwright-core install chromium` で対応するブラウザを用意します。
+
+## オフラインで使う
+
+```bash
+npm run export:reader
+npm run test:standalone
+```
+
+最初のコマンドで教材、図版、カラー作例、操作画面、印刷用の観察ノートを一つの `Miramenta.html` にまとめます。保存したファイルをJavaScriptの使えるブラウザで開きます。二つ目のコマンドは、そのHTMLだけを Chromium に渡して外部通信のない状態で検査します。どちらもファイル名を指定する場合は `-- ./my-atlas.html` を付けます。
+
+オフライン版では技法ごとのJSONを保存できます。観察ノートは別タブで開きます。Fragmenta NEXT の閲覧には接続が必要で、HTTP MCP はサーバー版で利用できます。ローカルHTMLの実行、別タブ表示、保存の可否は端末の設定に依存します。
+
+## 観察ノートを持ち出す
+
+`/book/` では、上部のボタンで全96ページ、各ページの下にあるボタンでその1ページを印刷できます。たとえば `/book/#CP-001` は三分割構図の記入用紙です。目次、各章の解答、用語集、分野別索引は相互にリンクしています。ブラウザの印刷で A4、拡大縮小 100%、ヘッダー・フッターなしを選び、印刷プレビューで改ページを確認してください。
+
+ビルド後に、Chromium と日本語フォントのある環境で次のコマンドを実行すると、リンク付きのPDFも生成できます。Linux での検証には Noto Sans CJK JP と Noto Serif CJK JP を使用しています。
+
+```bash
+npm run book:pdf
+# 別の出力先を指定する場合
+npm run book:pdf -- ./my-workbook.pdf
+```
+
+既定のファイル名は `Miramenta-Workbook.pdf` です。PDFはリポジトリにも通常のサイトビルドにも含めません。
+
+## データを利用する
+
+- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習へのリンクが入ります。
+- `/api/v1/entries/PH-003.json` で技法と作例の仕様、`/api/v1/lessons.json` で練習順と制作課題を取得できます。
+- `/api/v1/glossary.json` には48語の定義と技法への参照、各記事の `singleVariableAB` には A/B の図を説明する `beforeAltJa` と `afterAltJa` が入ります。
+- `/api/v1/plates/PH-003-a.svg` と `/api/v1/plates/PH-003-b.svg` が比較図です。
+- `/llms.txt` と `/sitemap.xml` から記事をたどれます。HTTP MCP の `/mcp` は検索・仕様取得・プロンプト合成の3ツールを提供します。
+
+教材の追加、作例の容量、MCP の入出力や Cloudflare Pages での配信については [設計と編集ガイド](docs/ARCHITECTURE.md) を参照してください。Web UI とデザインスタイルは姉妹サイト [Fragmenta NEXT](https://fragmenta-next.pages.dev/) で扱います。
+
+## ライセンス
+
+[MIT License](LICENSE) © 2026 Josh Temple
