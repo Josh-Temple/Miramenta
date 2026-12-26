@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Controls';
 import type { Motion } from '../data/schema';
 
 export function usePlayback(frames: number, fps = 24, initialFrame = 0) {
   const last = frames - 1;
   const [frame, setFrame] = useState(initialFrame);
-  const [start, setStart] = useState<number | null>(null);
+  const [start, setStart] = useState<{ frame: number } | null>(null);
   const [slow, setSlow] = useState(false);
 
   const playing = start !== null;
 
   useEffect(() => {
     if (start === null) return;
-    const initial = start;
+    const initial = start.frame;
     const begin = performance.now();
     let tick: number;
     // One wall clock drives both views. Slow devices skip frames without desynchronizing the pair.
@@ -45,7 +45,7 @@ export function usePlayback(frames: number, fps = 24, initialFrame = 0) {
     }
     const next = frame === last ? 0 : frame;
     setFrame(next);
-    setStart(next);
+    setStart({ frame: next });
   }
 
   return {
@@ -57,8 +57,12 @@ export function usePlayback(frames: number, fps = 24, initialFrame = 0) {
     seek,
     toggle,
     playing,
+    playFromStart() {
+      setFrame(0);
+      setStart({ frame: 0 });
+    },
     changeSpeed: () => {
-      if (playing) setStart(frame);
+      if (playing) setStart({ frame });
       setSlow(!slow);
     },
   };
@@ -72,9 +76,24 @@ export function Playback({
   cues?: Motion['cues'];
 }) {
   const { frame, frames, last, fps, playing, toggle, seek, slow, changeSpeed } = player;
+  const controls = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!playing) return;
+    // In a short viewport the play button can become visible before the image.
+    // Reveal only the clipped edge, once, without moving an active slider.
+    const monitor = controls.current
+      ?.closest('.lab-columns')
+      ?.querySelector('.shot-workspace .viewfinder, .sequence .plate-frame, .cut-monitor');
+    if (monitor && getComputedStyle(monitor).position === 'sticky') {
+      const bounds = monitor.getBoundingClientRect();
+      if (bounds.bottom > innerHeight || bounds.top < 0) {
+        monitor.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
+    }
+  }, [playing]);
   const format = (index: number) => (index / fps).toFixed(2);
   return (
-    <div className="transport">
+    <div className="transport" ref={controls}>
       <div className="motion-row">
         <button className="primary" onClick={toggle}>
           <Icon name={playing ? 'pause' : 'play'} size={16} solid />

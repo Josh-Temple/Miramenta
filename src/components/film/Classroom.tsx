@@ -166,7 +166,7 @@ export default function Classroom({ choice, recipe }: { choice?: string; recipe?
       {!standalone && (
         <p className="film-download">
           授業や撮影先で使う　
-          <a className="inline-link" href="https://github.com/Josh-Temple/Miramenta/releases/tag/v0.2.0">
+          <a className="inline-link" href="https://github.com/Josh-Temple/Miramenta/releases/latest">
             比較動画・撮影ノート・オフライン版を入手 <Icon name="arrow" size={16} />
           </a>
         </p>

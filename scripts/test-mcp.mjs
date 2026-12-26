@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { handleMcpRequest } from './mcp-handler.mjs';
+import { studies, checkStudyOutput } from './test-study-prompts.mjs';
 import { matchesEntry } from './vocabulary.mjs';
 
 const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
@@ -190,6 +191,19 @@ for (const [idx, entry] of entries.entries()) {
   }
 }
 
+// Check adapted examples in both input orders, with each A/B choice.
+for (const owner of studies) {
+  const { subject, ids: keys } = owner.study;
+  const orders = keys.length > 1 ? [keys, [...keys].reverse()] : [keys];
+  for (const ids of orders)
+    for (const target of ['image', 'video']) {
+      for (const beforeIds of [[], ...ids.map((key) => [key])]) {
+        const result = await call('compose_visual_prompt', { ids, subject, target, beforeIds });
+        assert.deepEqual(result.appliedIds, ids);
+        checkStudyOutput(owner, ids, target, beforeIds, result.prompt, result.negativeHints.join(', '));
+      }
+    }
+}
 const original = await call('get_entry_spec', { id: 'CN-005' });
 assert.equal(original.slug, 'camera-height-and-scale-cues');
 const subject = 'giant bronze insect robot emerging behind a wooden shrine gate';
@@ -206,5 +220,5 @@ for (const id of ['AB-001', 'CP-999']) {
   assert.equal(error.isError, true);
 }
 console.log(
-  `[miramenta:test-mcp] PASS · ${entries.length} specs, ${entries.length * 4} A/B prompt checks, ${sequence} JSON-RPC requests`,
+  `[miramenta:test-mcp] PASS · ${entries.length} specs, ${entries.length * 4} A/B prompt checks, ${studies.length} study presets, ${sequence} JSON-RPC requests`,
 );

@@ -275,7 +275,7 @@
   padding: 20px;
   margin-top: 14px;
 }
-.film-lab:has(.move-options) .lab-columns > :first-child {
+.shot-controls {
   container-type: inline-size;
 }
 @media screen {
@@ -651,6 +651,15 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
+  /* Show faces and camera positions together. The explanation can grow
+     after the diagram without moving the button under a user's finger. */
+  .dialogue-lab .lab-columns > :first-child {
+    display: contents;
+  }
+  .dialogue-lab .director-feedback {
+    order: 1;
+    margin-top: 0;
+  }
   .film-head nav {
     gap: 22px;
   }
@@ -840,6 +849,161 @@
   }
   .camera-values dt {
     font-size: 12px;
+  }
+}
+@media screen and (max-width: 900px) and (max-height: 900px) {
+  body:has(.film-lab) .mast {
+    position: relative;
+    top: 0;
+  }
+}
+@media screen and (max-width: 610px) and (max-height: 760px) {
+  .film-lab .view-data {
+    padding-block: 4px;
+  }
+  .film-lab :is(.move-options, .transport, .rig-sliders) {
+    margin-top: 6px;
+  }
+  .film-lab :is(.rig-sliders, .transport) {
+    padding: 6px 8px;
+    row-gap: 4px;
+  }
+  .film-lab .transport input {
+    height: 24px;
+    margin: 0;
+  }
+}
+.save-warning {
+  margin-top: 14px;
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+@media screen and (min-width: 440px) and (max-width: 549px) and (orientation: landscape) {
+  .dialogue-lab .takes {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .dialogue-lab .takes figcaption {
+    margin-top: 2px;
+  }
+}
+/* In a short landscape window keep the picture in view as the controls scroll.
+   Use document scrolling so keyboard and touch navigation follow the same path. */
+@media screen and (min-width: 440px) and (max-height: 699px) and (orientation: landscape),
+  screen and (min-width: 620px) and (max-width: 900px) and (max-height: 900px) {
+  body:has(.film-lab) .mast {
+    position: relative;
+    top: 0;
+  }
+  .film-class .lab-columns:has(.shot-workspace) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .shot-workspace,
+  .film-class :is(.cut-lab, .dialogue-lab) .lab-columns {
+    display: grid;
+    grid-template-columns: minmax(0, min(49%, 140vh)) minmax(265px, 1fr);
+    align-items: start;
+    gap: 10px 16px;
+  }
+  .film-class :is(.cut-lab, .dialogue-lab) .lab-columns {
+    grid-template-rows: repeat(4, auto);
+  }
+  :is(.cut-lab, .dialogue-lab) .lab-columns > :first-child,
+  .dialogue-lab .sequence {
+    display: contents;
+  }
+  .shot-workspace .viewfinder,
+  .cut-monitor,
+  .dialogue-lab .takes,
+  .dialogue-lab .sequence .plate-frame {
+    position: sticky;
+    top: 8px;
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  /* A keyboard jump directly to a control must leave room for its picture. */
+  .film-lab .lab-columns {
+    --monitor-height: min(28vw, 79vh);
+  }
+  .film-lab :is(.transport, .move-options, .shot-switch) :is(button, input) {
+    scroll-margin-block-end: max(0px, calc(var(--monitor-height) - 32px));
+  }
+  .film-lab :is(.rig-sliders input, .cut-strip button) {
+    scroll-margin-block-end: max(0px, calc(var(--monitor-height) - 180px));
+  }
+  .film-lab .rig-sliders button {
+    scroll-margin-block-end: max(0px, calc(var(--monitor-height) - 330px));
+  }
+  .shot-controls,
+  .cut-lab .lab-columns :is(.transport, .cut-strip, .muted, .edit-panel),
+  .dialogue-lab :is(.transport, .director-plan, .director-feedback) {
+    grid-column: 2;
+  }
+  .dialogue-lab .director-feedback {
+    grid-row: 3;
+    margin-top: 0;
+    padding: 12px;
+  }
+  .dialogue-lab .axis-map {
+    max-width: min(100%, 78vh);
+  }
+  .film-lab :is(.transport, .rig-sliders) {
+    padding: 8px;
+  }
+  .film-lab :is(.move-options, .shot-switch, .transport) {
+    margin-top: 0;
+  }
+  .film-lab .move-options,
+  .film-lab .shot-switch {
+    margin-bottom: 8px;
+  }
+  .film-lab .motion-row,
+  .film-lab .move-options {
+    gap: 6px;
+  }
+  .film-lab .motion-row .mono {
+    order: 3;
+    width: 100%;
+    margin-inline: 0;
+  }
+  .film-lab .motion-row .speed {
+    margin-left: auto;
+    padding-inline: 5px;
+  }
+  .film-lab .transport input {
+    height: 24px;
+    margin: 2px 0;
+  }
+  .film-lab .view-data {
+    padding: 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+  .film-lab .takes-bin {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .film-lab .cut-strip {
+    margin-block: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .film-lab .rig-sliders {
+    margin-top: 8px;
+    gap: 6px 12px;
+  }
+  .film-lab
+    :is(.rig-sliders label, .rig-sliders b, .move-options label, .move-options button, .takes figcaption) {
+    font-size: 12px;
+  }
+  .film-lab .move-options button {
+    padding-inline: 6px;
+  }
+  .film-lab .takes figcaption {
+    flex-wrap: wrap;
   }
 }
 @media print {

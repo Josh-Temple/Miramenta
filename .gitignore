@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .wrangler/
+/.worker-build/
 
 # Logs & local env
 *.log
@@ -28,3 +29,5 @@ Thumbs.db
 /Miramenta-Workbook.pdf
 /Miramenta-Film.pdf
 /Miramenta.html
+/START.html
+/film-kit/

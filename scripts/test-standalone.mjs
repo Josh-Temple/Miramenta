@@ -1,3 +1,11 @@
+import { checkPresets } from './test-study-prompts.mjs';
+import {
+  checkSightline,
+  checkDialogue,
+  checkEditStorage,
+  checkLabLayouts,
+  checkAtlasHistory,
+} from './test-lab-controls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { launchBrowser } from './reader-browser.mjs';
@@ -75,14 +83,12 @@ try {
   }
   await nav('cinema/camera/manual');
   const button = (name) => page.getByRole('button', { name, exact: true });
-  await button('終点を調整').click();
-  await page.getByLabel('左右', { exact: true }).press('Home');
-  await button('輪の中心を向く').click();
-  assert.match(await locate('.shot-hint').innerText(), /輪の中に入りました/);
+  await checkSightline(page);
   assert.equal(await button('この動きのリンクをコピー').count(), 0);
   await nav('cinema/dialogue');
   await button('02 係員を奥から撮る').click();
   assert.match(await locate('.director-feedback h2').textContent(), /同じ方向/);
+  await checkDialogue(page);
   await nav('cinema/edit');
   await button('顔と封筒').click();
   await button('複製').click();
@@ -99,10 +105,14 @@ try {
   assert.match(await locate('.rig-stats').innerText(), /1.00 倍/);
   await nav('builder');
   await locate('.builder-result .prompt').first().waitFor();
+  await checkPresets(page);
+  await checkLabLayouts(page, nav);
+  await checkAtlasHistory(page, nav);
+  await checkEditStorage(browser, url, path);
   assert.deepEqual(requests, [url]);
   assert.deepEqual(issues, []);
   console.log(
-    '[miramenta:standalone] PASS · one HTML request, glossary, lessons, articles, motion, camera moves, dialogue, editing, study labs, builder and workbook',
+    '[miramenta:standalone] PASS · one HTML request, glossary, lessons, articles, motion, camera moves, dialogue, editing, recovery, study presets, search history and workbook',
   );
 } finally {
   await browser.close();

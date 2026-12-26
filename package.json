@@ -1,7 +1,7 @@
 {
   "name": "miramenta",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Visual, Photography, Painting & Cinema Atlas for the AI Era — Sister site to Fragmenta NEXT",
   "engines": {
@@ -16,10 +16,14 @@
     "preview": "vite preview",
     "agent:emit": "node scripts/emit-agent-artifacts.mjs",
     "agent:test-mcp": "node scripts/test-mcp.mjs",
+    "test:site": "node scripts/test-site.mjs",
     "test:reader": "node scripts/test-reader.mjs",
     "test:film": "node scripts/test-film.mjs",
+    "test:sightline": "node scripts/test-sightline.mjs",
     "book:pdf": "node scripts/export-book.mjs",
     "film:pdf": "node scripts/export-book.mjs --film",
+    "film:player": "node scripts/export-player.mjs",
+    "test:kit": "node scripts/test-kit.mjs",
     "film:video": "node scripts/export-film.mjs",
     "export:reader": "node scripts/export-reader.mjs",
     "test:standalone": "node scripts/test-standalone.mjs"

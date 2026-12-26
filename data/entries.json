@@ -1038,6 +1038,20 @@
       "headlineJa": ["暗がりに、", "輪郭を描く。"],
       "introJa": "髪の先から鼻筋、襟の縁へ。細い光が途切れる場所を追いながら、逆光で横顔を浮かび上がらせる方法を探る。",
       "subject": "an adult man in a dark wool coat facing right in a quiet studio",
+      "modifiers": {
+        "PT-001": {
+          "beforeLabel": "顔の明暗差を抑える",
+          "afterLabel": "顔の明暗差を広げる",
+          "beforeImagePrompt": "closely spaced midtones across the cheek and jaw",
+          "imagePrompt": "chiaroscuro across the face, a softly lit cheek turning into deep shadow below the jaw",
+          "beforeVideoPrompt": "hold a narrow tonal range across the cheek and jaw",
+          "videoPrompt": "preserve a broad tonal range from the softly lit cheek to the deep shadow beneath the jaw",
+          "negativeHints": [
+            "black outline",
+            "lost shadow detail"
+          ]
+        }
+      },
       "ids": ["PH-003", "PT-001"]
     },
     "check": {
@@ -4097,6 +4111,20 @@
       "headlineJa": ["輪を残して、", "港を遠ざける。"],
       "introJa": "浮き輪の大きさを保って、船だけを小さくできるだろうか。手前と奥の目印を決めて、ドリーズームの仕組みを試す。",
       "subject": "a vermilion lifebuoy on a Japanese pier, a white passenger ferry on the left and a lighthouse on the right",
+      "modifiers": {
+        "CP-004": {
+          "beforeLabel": "輪の中は海だけ",
+          "afterLabel": "輪越しに島を見る",
+          "beforeImagePrompt": "the centered lifebuoy frames only open water",
+          "imagePrompt": "the centered lifebuoy frames a distant wooded island through its opening",
+          "beforeVideoPrompt": "keep only open water visible inside the centered ring throughout the four-second shot",
+          "videoPrompt": "keep a distant wooded island framed inside the centered ring throughout the four-second shot",
+          "negativeHints": [
+            "island hidden by the rim",
+            "ring drifting out of frame"
+          ]
+        }
+      },
       "ids": ["CN-021", "CP-004"],
       "points": [
         {
@@ -4412,6 +4440,20 @@
       "headlineJa": ["肩を残して、", "相手を見せる。"],
       "introJa": "係員の眼差し、乗客の肩、間にある赤い封筒。端を少し隠すだけで、誰のそばに立っていると感じるかが変わる。",
       "subject": "a middle-aged clerk in navy offering a vermilion envelope across a wooden counter to a passenger in ochre",
+      "modifiers": {
+        "CP-012": {
+          "beforeLabel": "頭に重なる窓枠",
+          "afterLabel": "輪郭の脇に隙間",
+          "beforeImagePrompt": "a vertical window frame directly behind the top of the clerk’s head",
+          "imagePrompt": "a narrow gap between the clerk’s hair and the vertical window frame",
+          "beforeVideoPrompt": "align the window frame with the top of the clerk’s head as she reaches out",
+          "videoPrompt": "leave a narrow gap between the window frame and the clerk’s hair as she reaches out",
+          "negativeHints": [
+            "window frame touching the clerk’s hair",
+            "merged outlines"
+          ]
+        }
+      },
       "ids": ["CN-025", "CP-012"],
       "points": [
         {
@@ -4999,6 +5041,20 @@
       "headlineJa": ["同じ顔に、", "別の物語を。"],
       "introJa": "待合室の乗客は何を考えているのだろう。同じ顔の間にベンチの封筒と出航する船を交互に挟んで、読み方を比べる。",
       "subject": "a middle-aged ferry passenger in an ochre jacket, a neutral expression in low afternoon light",
+      "modifiers": {
+        "CP-001": {
+          "beforeLabel": "目を中央に置く",
+          "afterLabel": "目を左の三分割線へ",
+          "beforeImagePrompt": "in both portraits the passenger looks right, eyes centered horizontally on the upper third",
+          "imagePrompt": "in both portraits the passenger looks right, eyes near the upper left thirds intersection with space on the right",
+          "beforeVideoPrompt": "in both face shots keep the passenger looking right, eyes centered horizontally on the upper third",
+          "videoPrompt": "in both face shots keep the passenger looking right, eyes near the upper left thirds intersection with space on the right",
+          "negativeHints": [
+            "cropped nose",
+            "reversed eyeline"
+          ]
+        }
+      },
       "ids": ["CN-033", "CP-001"],
       "points": [
         {

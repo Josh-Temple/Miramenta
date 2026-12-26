@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>港の映画教室 — Miramenta</title>
+    <link rel="icon" href="@@ICON" />
+    <style>
+      :root {
+        --paper: #f8f7f3;
+        --ink: #1a2220;
+        --muted: #565e58;
+        --line: #cfcec5;
+        --tint: #eeede7;
+        --faint: #f0ebe3;
+        --red: #ae3517;
+        --focus: #195eac;
+        --serif: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+        --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        font:
+          16px/1.7 -apple-system,
+          BlinkMacSystemFont,
+          'Yu Gothic Medium',
+          'Noto Sans CJK JP',
+          sans-serif;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --paper: #151817;
+          --ink: #f0eee4;
+          --muted: #c1c5bd;
+          --line: #4b524d;
+          --tint: #202523;
+          --faint: #2e2a24;
+          --red: #ff997c;
+          --focus: #94bdea;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ol,
+      figure {
+        margin: 0;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      img,
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      video,
+      .cards img {
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      a,
+      button,
+      label,
+      input,
+      summary {
+        cursor: pointer;
+      }
+      a:hover,
+      button:hover:not([aria-pressed='true']),
+      summary:hover {
+        color: var(--red);
+      }
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      h1 {
+        font-size: clamp(23px, 2.15vw, 32px);
+      }
+      h2 {
+        font-size: clamp(20px, 1.9vw, 26px);
+      }
+      h3 {
+        font-size: 20px;
+      }
+      .container {
+        max-width: 1360px;
+        width: 90%;
+        margin-inline: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header .container,
+      nav,
+      .brand,
+      .row,
+      .playControls,
+      .playControls label,
+      .links,
+      .eyebrow,
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      header .container,
+      .row,
+      .playControls,
+      .controls {
+        justify-content: space-between;
+      }
+      header .container {
+        min-height: 76px;
+      }
+      .brand {
+        font:
+          700 32px/1 Georgia,
+          serif;
+        letter-spacing: -0.05em;
+        gap: 10px;
+      }
+      .brand img {
+        width: 32px;
+      }
+      nav {
+        font-size: 14px;
+        gap: 28px;
+      }
+      nav a::after,
+      .links a::after,
+      .cards a::after {
+        content: ' ↗';
+        font: 1em/1.2 sans-serif;
+        margin-left: 6px;
+      }
+      main {
+        padding-block: 32px 44px;
+      }
+      .course {
+        display: grid;
+        grid-template-columns: minmax(0, 2.05fr) minmax(335px, 1fr);
+        gap: 3.5%;
+        align-items: start;
+      }
+      .stage {
+        position: relative;
+        background: #121b19;
+        color: white;
+      }
+      .stage video {
+        background: #121b19;
+      }
+      .cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, #0b1415ed, transparent 68%);
+        color: #fffefa;
+        padding: 5%;
+      }
+      .cover[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      .cover .band {
+        letter-spacing: 0.12em;
+        font-size: clamp(11px, 1vw, 15px);
+        font-weight: 500;
+      }
+      .cover strong {
+        font: 700 clamp(25px, 2.9vw, 46px)/1.45 var(--serif);
+        letter-spacing: 0.05em;
+        margin: 6px 0 17px;
+      }
+      #start {
+        background: #fffefa;
+        color: #121b19;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 21px;
+        border-radius: 3px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      #start::before {
+        content: '';
+        width: 0;
+        height: 0;
+        border-left: 10px solid;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+      }
+      #start:hover {
+        background: #e8dcc7;
+      }
+      .playControls {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+      .playControls label {
+        gap: 8px;
+      }
+      input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: var(--red);
+      }
+      .links {
+        gap: 12px 25px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        margin-top: 16px;
+        font-weight: 600;
+      }
+      .links a {
+        border-bottom: 1px solid var(--line);
+        padding-block: 4px;
+      }
+      .eyebrow {
+        font: 600 12px/1.8 var(--mono);
+        color: var(--red);
+        letter-spacing: 0.06em;
+        gap: 10px;
+      }
+      .eyebrow:before {
+        content: '';
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+      }
+      .controls {
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .controls span,
+      .info,
+      small,
+      .note,
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .controls span,
+      .time,
+      .no {
+        font: 12px/1.7 var(--mono);
+      }
+      #groups {
+        display: flex;
+        margin: 20px 0 8px;
+      }
+      #groups button {
+        border-bottom: 2px solid var(--line);
+        font-size: 14px;
+        flex: 1;
+        text-align: center;
+        padding: 9px 0;
+      }
+      #groups [aria-pressed='true'] {
+        color: var(--red);
+        font-weight: 700;
+        border-color: var(--red);
+      }
+      ol {
+        list-style: none;
+        padding: 0;
+      }
+      #lessons li {
+        border-bottom: 1px solid var(--line);
+      }
+      #lessons button {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 24px 1fr auto;
+        gap: 9px;
+        width: 100%;
+        padding: 13px 5px;
+        text-align: left;
+        font-size: clamp(14px, 1.05vw, 16px);
+        line-height: 1.6;
+      }
+      #lessons .time,
+      #lessons .no {
+        color: var(--muted);
+      }
+      #lessons [aria-current='true'] {
+        color: var(--red);
+        font-weight: 600;
+        background: var(--faint);
+      }
+      #lessons [aria-current='true'] span {
+        color: var(--red);
+      }
+      #lessons [aria-current='true'] .no {
+        font-weight: 800;
+      }
+      #begin {
+        margin-top: 18px;
+      }
+      #now {
+        padding-top: 18px;
+      }
+      #now .row {
+        gap: 8px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      #now h2 {
+        margin: 5px 0;
+      }
+      #now p {
+        font-size: 15px;
+        margin-top: 5px;
+        line-height: 1.85;
+      }
+      #now details {
+        font-size: 14px;
+        margin-top: 17px;
+        line-height: 1.8;
+      }
+      #now details p {
+        font-size: 14px;
+      }
+      details summary {
+        font-weight: 600;
+      }
+      .exercise {
+        margin-top: 18px;
+        border-left: 3px solid var(--red);
+        padding: 15px 20px;
+        background: var(--tint);
+      }
+      .choices {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .choices button,
+      .action {
+        border: 1px solid var(--line);
+        background: var(--paper);
+        font-weight: 500;
+        font-size: 14px;
+        min-height: 40px;
+        padding: 7px 12px;
+        border-radius: 3px;
+      }
+      .choices button:hover,
+      .action:hover {
+        border-color: var(--red);
+      }
+      #resume {
+        margin-top: 10px;
+      }
+      .quiz-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 22px;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      .quiz-actions button {
+        padding-block: 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      #quiz:focus-visible,
+      #feedback:focus-visible {
+        outline-offset: 2px;
+      }
+      .work {
+        margin-top: 40px;
+        border-top: 1px solid var(--ink);
+        padding-top: 23px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3%;
+        margin-top: 20px;
+      }
+      .cards img {
+        margin-bottom: 15px;
+      }
+      .cards h3 {
+        margin: 8px 0;
+      }
+      .cards p {
+        font-size: 14px;
+        line-height: 1.85;
+      }
+      .cards a {
+        display: inline-block;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+        margin-top: 14px;
+        padding-bottom: 4px;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 10px;
+        padding-block: 22px 32px;
+        border-top: 1px solid var(--line);
+      }
+      footer p {
+        max-width: 78em;
+      }
+      footer a,
+      .note a,
+      #problem a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      footer p + p {
+        margin-top: 9px;
+      }
+      #problem {
+        padding: 18px;
+        color: var(--ink);
+        background: var(--tint);
+      }
+      @media (max-width: 1060px) {
+        .course {
+          grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+          gap: 3%;
+        }
+        #lessons button {
+          padding-block: 10px;
+          font-size: 14px;
+        }
+        .container {
+          width: 93%;
+        }
+        .cover strong {
+          font-size: 28px;
+        }
+      }
+      @media (max-width: 880px) {
+        .container {
+          width: 90%;
+          max-width: 710px;
+        }
+        .course {
+          display: flex;
+          flex-direction: column;
+          gap: 28px;
+        }
+        .course > section,
+        .course > aside {
+          width: 100%;
+        }
+        #lessons button {
+          padding: 12px 6px;
+        }
+        #groups {
+          margin-top: 10px;
+        }
+        .cards h3 {
+          font-size: 17px;
+        }
+        .cover strong {
+          font-size: clamp(25px, 4.8vw, 36px);
+        }
+      }
+      @media (max-width: 700px) {
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .cards h3 {
+          font-size: 20px;
+        }
+        header .container {
+          min-height: 62px;
+        }
+        .brand {
+          font-size: 25px;
+          gap: 7px;
+        }
+        .brand img {
+          width: 26px;
+        }
+        nav {
+          font-size: 12px;
+          gap: 12px;
+        }
+        nav a::after {
+          margin-left: 0;
+        }
+        .long {
+          display: none;
+        }
+        main {
+          padding: 18px 0 24px;
+        }
+        .playControls {
+          font-size: 12px;
+        }
+        #start {
+          font-size: 13px;
+          padding: 7px 12px;
+          gap: 8px;
+        }
+        .cover strong {
+          margin: 2px 0 12px;
+        }
+        #now p {
+          font-size: 14px;
+        }
+        .links {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 400px) {
+        nav a::after {
+          content: none;
+        }
+        #lessons button {
+          font-size: 13px;
+          gap: 4px;
+        }
+        .cover strong {
+          font-size: 22px;
+        }
+        .cover .band {
+          font-size: 10px;
+        }
+        .links {
+          gap: 10px;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 540px) {
+        .stage {
+          width: min(100%, 166vh);
+          margin-inline: auto;
+          scroll-margin-block-start: 2vh;
+        }
+        .cover strong {
+          font-size: clamp(19px, 6vh, 28px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="brand"><img src="@@ICON" alt="" width="32" height="32" />Miramenta</div>
+        <nav aria-label="教材">
+          <a href="Miramenta.html#cinema" target="_blank" rel="noopener"
+            ><span class="long">操作できる</span>図鑑</a
+          >
+          <a href="Miramenta-Film.pdf" target="_blank" rel="noopener"
+            ><span class="long">映画の</span>撮影ノート</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <div class="course">
+        <section aria-label="動画と見どころ">
+          <div class="stage">
+            <video
+              id="film"
+              preload="metadata"
+              poster="@@HALL"
+              aria-label="カメラワークから編集まで。音声はなく、問いと解答は映像内と下の文章に表示されます。"
+              controls
+              playsinline
+              src="Miramenta-Film.mp4"
+            ></video>
+            <div class="cover" id="cover" hidden>
+              <span class="band">港の映画教室　／　全 3 章</span>
+              <strong>カメラワークから編集まで</strong>
+              <button id="start" type="button">最初から再生</button>
+            </div>
+          </div>
+          <p id="problem" hidden role="alert">
+            動画を読み込めませんでした。ZIPをすべて展開し、5つのファイルを同じ場所に置いてください。<a
+              href="Miramenta-Film.mp4"
+              >動画ファイルを直接開く</a
+            >
+          </p>
+          <div class="playControls">
+            <label><input type="checkbox" id="pause" />解答の前で止める</label>
+            <span class="info">@@DURATION　／　無音　@@FPS fps</span>
+          </div>
+          <div id="now">
+            <div class="row">
+              <span class="eyebrow" id="code">はじめに</span><small id="timing">00:00</small>
+            </div>
+            <h2 id="title">どこが変わったか、目で追ってみよう</h2>
+            <p id="question">
+              A と B
+              を同時に見比べます。気になった技法を選ぶと、その場面から再生できます。「解答の前で止める」にチェックを入れると、自分の答えを選んでから解説へ進めます。
+            </p>
+            <div class="exercise" hidden id="quiz" tabindex="-1">
+              <strong>比較図で確認　目的に合うのはどちら？</strong>
+              <div class="choices">
+                <button type="button" id="A"></button><button type="button" id="B"></button>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" id="replay">動きをもう一度見る</button
+                ><button type="button" id="skip">解説を見る</button>
+              </div>
+            </div>
+            <div class="exercise" hidden id="feedback">
+              <strong id="result" role="status"></strong>
+              <p id="reason"></p>
+              <button id="resume" class="action">解説を再生して続ける</button>
+            </div>
+            <div class="links">
+              <a id="open" href="Miramenta.html#cinema/guide" target="_blank" rel="noopener"
+                >映画40技法から探す</a
+              >
+              <a id="sheet" href="Miramenta-Film.pdf#page=2" target="_blank" rel="noopener"
+                >撮影ノートの目次</a
+              >
+            </div>
+            <details id="more" hidden>
+              <summary>画面の説明と自分で撮る手順</summary>
+              <p id="left"></p>
+              <p id="right"></p>
+              <p id="practice"></p>
+            </details>
+          </div>
+        </section>
+        <aside aria-label="動画の目次">
+          <div class="controls">
+            <h1>映像で学ぶ@@COUNT技法</h1>
+            <span id="counter">00 / @@COUNT</span>
+          </div>
+          <div id="groups" role="group" aria-label="章を選ぶ" hidden>
+            <button>カメラ</button><button>視点</button><button>編集</button>
+          </div>
+          <ol id="lessons"></ol>
+          <button class="action" type="button" id="begin" hidden>最初へ戻る</button>
+          <noscript>動画の各章は @@STARTTIMES に始まります。目次から選ぶにはJavaScriptが必要です。</noscript>
+        </aside>
+      </div>
+      <section class="work">
+        <h2>港の三つの実習</h2>
+        <div class="cards">
+          <article>
+            <img alt="桟橋にある赤い浮き輪と、遠くの灯台" src="@@HARBOR" width="600" height="338" />
+            <span class="eyebrow">01　カメラ</span>
+            <h3>輪の中に灯台を入れる</h3>
+            <p>
+              終点を左へ1.7
+              m移した例です。再生して、灯台と輪の縁が重なる瞬間を見つけましょう。次に終点の左右の値を変えて、もう一度。
+            </p>
+            <a
+              href="Miramenta.html#cinema/camera/shot~1~0,35,0,1.35,0,0~0,35,-1.7,1.35,23.0255,0"
+              target="_blank"
+              rel="noopener"
+              >4秒のショットを試す</a
+            >
+          </article>
+          <article>
+            <img
+              alt="乗客の肩越しに見える係員と、差し出される封筒"
+              src="@@COUNTER"
+              width="600"
+              height="338"
+            />
+            <span class="eyebrow">02　視点</span>
+            <h3>向かい合う二人を撮る</h3>
+            <p>
+              平面図で、02
+              のカメラだけを奥へ。二人の目はまだ合って見えますか。全景とつないでから、両方を奥に移して比べます。
+            </p>
+            <a href="Miramenta.html#cinema/dialogue" target="_blank" rel="noopener">会話の撮影位置を選ぶ</a>
+          </article>
+          <article>
+            <img alt="港の待合室で何かを見つめる乗客" src="@@PASSENGER" width="600" height="338" />
+            <span class="eyebrow">03　編集</span>
+            <h3>同じ顔に違う台詞をつける</h3>
+            <p>
+              「顔と封筒」を見て、最後の顔に短い台詞をつけます。「顔と船」に変えても、同じ台詞が合うでしょうか。
+            </p>
+            <a href="Miramenta.html#cinema/edit/3x24-4x24-3x24" target="_blank" rel="noopener"
+              >間の一枚を編集する</a
+            >
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="container">
+      <p>
+        Miramenta　映画教室　／　カラー作例はAIで生成した静止画です。動画の比較図では動きや時間の差を模式的に表しています。
+      </p>
+      <p>
+        <a href="Miramenta-Film.mp4">動画だけを開く</a>　　<a href="Miramenta-Film.pdf#page=@@PLAN"
+          >撮影用の記入用紙</a
+        >　　<a href="Miramenta-Workbook.pdf">全分野の観察ノート</a>
+      </p>
+    </footer>
+    <!-- prettier-ignore -->
+    <script type="application/json" id="data">@@CLIPS</script>
+    <script type="application/json" id="schedule">
+      @@SCHEDULE
+    </script>
+    <script>
+      'use strict';
+      const byId = (id) => document.getElementById(id);
+      const movie = byId('film');
+      const clips = JSON.parse(byId('data').textContent);
+      const groups = Array.from(byId('groups').children);
+      const pad = (n) => String(n).padStart(2, '0');
+      const clock = (t) => pad(Math.floor(t / 60)) + ':' + pad(Math.floor(t % 60));
+      const current = () => clips[active];
+      const answers = ['A', 'B'];
+      const label = (clip, i) => answers[i] + '　' + clip.labels[i];
+      const intro = { heading: byId('title').textContent, text: byId('question').textContent };
+      const { chapters, outro, reveal, still } = JSON.parse(byId('schedule').textContent);
+      let active = -1;
+      let tab = 0;
+      let asked = false;
+      let pending = false;
+      let state = '';
+
+      function selectGroup(n) {
+        tab = n;
+        groups.forEach((button, i) => button.setAttribute('aria-pressed', String(i === n)));
+        for (const [i, li] of Array.from(byId('lessons').children).entries())
+          li.hidden = clips[i].group !== n;
+      }
+      function render(t) {
+        const index = clips.findIndex((clip) => t >= clip.at && t < clip.end);
+        const chapter = chapters.findIndex((ch) => t >= ch.at && t < ch.end);
+        const key =
+          index >= 0 ? 'clip' + index : chapter >= 0 ? 'chapter' + chapter : t >= outro ? 'end' : 'intro';
+        if (key === state) return;
+        state = key;
+        const previous = active;
+        active = index;
+        const clip = current();
+        pending = false;
+        asked = false;
+        byId('quiz').hidden = true;
+        byId('feedback').hidden = true;
+        byId('more').hidden = !clip;
+        byId('more').open = false;
+        byId('counter').textContent =
+          pad(
+            index < 0 ? (chapter >= 0 ? chapters[chapter].first : t >= outro ? clips.length : 0) : index + 1,
+          ) +
+          ' / ' +
+          clips.length;
+        Array.from(byId('lessons').children).forEach((li, i) => {
+          if (i === index) li.firstChild.setAttribute('aria-current', 'true');
+          else li.firstChild.removeAttribute('aria-current');
+        });
+        if (clip) {
+          if (previous < 0 || tab === clips[previous].group) selectGroup(clip.group);
+          byId('code').textContent = clip.id + '　/　' + clip.en;
+          byId('title').textContent = clip.title;
+          byId('timing').textContent = clock(clip.at) + ' – ' + clock(clip.end);
+          byId('question').textContent = clip.q;
+          byId('open').textContent = '図鑑で比較する';
+          byId('open').href = 'Miramenta.html#entry/' + clip.id;
+          byId('sheet').textContent = '撮影ノート　p. ' + clip.page;
+          byId('sheet').href = 'Miramenta-Film.pdf#page=' + clip.page;
+          byId('left').textContent = label(clip, 0) + '　' + clip.alt[0];
+          byId('right').textContent = label(clip, 1) + '　' + clip.alt[1];
+          byId('practice').textContent = '実習　' + clip.practice;
+          answers.forEach((answer, i) => (byId(answer).textContent = label(clip, i)));
+        } else {
+          if (chapter >= 0) selectGroup(chapter);
+          byId('code').textContent =
+            chapter >= 0 ? '第 ' + (chapter + 1) + ' 章' : t >= outro ? '実践' : 'はじめに';
+          byId('title').textContent =
+            chapter >= 0
+              ? chapters[chapter].heading
+              : t >= outro
+                ? '同じ場面を、二つの撮り方で。'
+                : intro.heading;
+          byId('timing').textContent = clock(chapter >= 0 ? chapters[chapter].at : t >= outro ? outro : 0);
+          byId('question').textContent =
+            chapter >= 0
+              ? [
+                  '手前の輪と奥にある船や灯台を、一つずつ追ってください。',
+                  '窓口の二人はどちらを向いていますか。手元の封筒にも注目。',
+                  '同じ表情を映す順番や、画面に残す長さに注目します。',
+                ][chapter]
+              : t >= outro
+                ? '下の三つの実習から一つ選び、最初と最後の画を比べてみましょう。'
+                : intro.text;
+          byId('open').textContent = '映画40技法から探す';
+          byId('open').href = 'Miramenta.html#cinema/guide';
+          byId('sheet').textContent = '撮影ノートの目次';
+          byId('sheet').href = 'Miramenta-Film.pdf#page=2';
+        }
+      }
+      function showPlayer() {
+        byId('cover').hidden = true;
+        movie.controls = true;
+      }
+      function play() {
+        showPlayer();
+        movie.play().catch(() => {
+          if (movie.error) unavailable();
+        });
+      }
+      function pick(index) {
+        const t = clips[index].at;
+        selectGroup(clips[index].group);
+        state = '';
+        movie.currentTime = t;
+        render(t);
+        if (movie.getBoundingClientRect().top < 0) movie.scrollIntoView({ block: 'start' });
+        play();
+      }
+
+      function update() {
+        if (movie.seeking) return;
+        const t = movie.currentTime;
+        render(t);
+        const clip = current();
+        if (!clip) return;
+        const elapsed = t - clip.at;
+        if (pending) return;
+        if (elapsed < reveal - 0.55) {
+          asked = false;
+          pending = false;
+          byId('quiz').hidden = true;
+          byId('feedback').hidden = true;
+        }
+        if (
+          !movie.paused &&
+          !asked &&
+          byId('pause').checked &&
+          elapsed >= reveal - 0.25 &&
+          elapsed < reveal + 0.2
+        ) {
+          asked = true;
+          pending = true;
+          movie.pause();
+          // The opening comparison captures the important difference even when
+          // both shots finish on the same frame, as in the Kuleshov example.
+          movie.controls = false;
+          movie.currentTime = clip.at + still;
+          byId('quiz').hidden = false;
+          byId('quiz').focus({ preventScroll: true });
+          if (document.fullscreenElement && document.exitFullscreen)
+            document.exitFullscreen().catch(() => {});
+          if (byId('quiz').getBoundingClientRect().bottom > innerHeight)
+            byId('quiz').scrollIntoView({ block: 'nearest' });
+        }
+        if (elapsed >= reveal && !pending && byId('feedback').hidden) asked = true;
+      }
+      let raf = 0;
+      function tick() {
+        update();
+        if (!movie.paused && !movie.ended) raf = requestAnimationFrame(tick);
+      }
+      function respond(answer) {
+        const clip = current();
+        if (!clip || !pending) return;
+        pending = false;
+        movie.pause();
+        movie.currentTime = clip.at + reveal + 0.05;
+        byId('quiz').hidden = true;
+        byId('result').textContent = !answer
+          ? '解答　' + clip.right
+          : answer === clip.right
+            ? '目的に合うのは ' + answer + ' です。'
+            : '選んだのは ' + answer + '。今回の目的には ' + clip.right + ' が合います。';
+        byId('reason').textContent = clip.why;
+        byId('feedback').hidden = false;
+        byId('resume').focus();
+      }
+      function unavailable() {
+        showPlayer();
+        byId('problem').hidden = false;
+        for (const a of document.querySelectorAll('#lessons button')) {
+          a.title = '図鑑の解説を開く';
+        }
+      }
+      clips.forEach((clip, i) => {
+        const row = document.createElement('li');
+        const button = document.createElement('button');
+        const number = document.createElement('span');
+        const timestamp = document.createElement('span');
+        const title = document.createElement('span');
+        number.className = 'no';
+        timestamp.className = 'time';
+        number.textContent = pad(i + 1);
+        timestamp.textContent = clock(clip.at);
+        title.textContent = clip.title;
+        button.append(number, title, timestamp);
+        button.addEventListener('click', () => {
+          if (movie.error) {
+            location.href = 'Miramenta.html#entry/' + clip.id;
+            return;
+          }
+          pick(i);
+        });
+        row.append(button);
+        byId('lessons').append(row);
+      });
+      groups.forEach((button, i) => button.addEventListener('click', () => selectGroup(i)));
+      byId('groups').hidden = false;
+      byId('begin').hidden = false;
+      byId('begin').addEventListener('click', () => {
+        movie.pause();
+        movie.currentTime = 0;
+        selectGroup(0);
+        state = '';
+        render(0);
+        if (!movie.error) {
+          byId('cover').hidden = false;
+          movie.controls = false;
+          byId('start').focus();
+        }
+        if (movie.getBoundingClientRect().top < 0) movie.scrollIntoView({ block: 'start' });
+      });
+      byId('start').addEventListener('click', play);
+      byId('pause').addEventListener('change', () => {
+        if (!byId('pause').checked && pending) {
+          pending = false;
+          showPlayer();
+          byId('quiz').hidden = true;
+        }
+      });
+      byId('replay').addEventListener('click', () => {
+        if (current()) {
+          pick(active);
+          movie.focus({ preventScroll: true });
+        }
+      });
+      byId('skip').addEventListener('click', () => respond(''));
+      byId('more').addEventListener('toggle', () => {
+        if (byId('more').open) movie.pause();
+      });
+      answers.forEach((answer) => byId(answer).addEventListener('click', () => respond(answer)));
+      byId('resume').addEventListener('click', () => {
+        showPlayer();
+        movie.focus({ preventScroll: true });
+        if (movie.getBoundingClientRect().top < 0) movie.scrollIntoView({ block: 'nearest' });
+        play();
+      });
+      movie.addEventListener('play', () => {
+        showPlayer();
+        byId('quiz').hidden = true;
+        pending = false;
+        byId('feedback').hidden = true;
+        byId('more').open = false;
+        cancelAnimationFrame(raf);
+        tick();
+      });
+      movie.addEventListener('pause', () => cancelAnimationFrame(raf));
+      movie.addEventListener('timeupdate', update);
+      movie.addEventListener('seeked', () => {
+        const clip = current();
+        if (clip && pending && movie.currentTime > clip.at + reveal) {
+          pending = false;
+          showPlayer();
+          byId('quiz').hidden = true;
+        }
+        update();
+      });
+      movie.addEventListener('error', unavailable);
+      document.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => movie.pause()));
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) movie.pause();
+      });
+      selectGroup(0);
+      render(0);
+      if (movie.error) unavailable();
+      else {
+        byId('cover').hidden = false;
+        movie.controls = false;
+      }
+    </script>
+  </body>
+</html>

@@ -8,6 +8,7 @@ import {
   harborMove,
   home,
   lightX,
+  lightY,
   lightZ,
   projector,
   rad,
@@ -22,6 +23,7 @@ import { Playback, usePlayback } from '../Playback';
 import { Icon, CopyButton } from '../Controls';
 import { ReaderLink } from '../ReaderLink';
 
+import { createLabDraft } from './draft';
 import { standalone } from '../../data/edition';
 import {
   axes,
@@ -39,7 +41,7 @@ import {
 function descriptor(rig: Rig) {
   const pixel = projector(rig);
   const ring = pixel(0, ringY, ringZ);
-  const tower = pixel(lightX, 4.5, lightZ);
+  const tower = pixel(lightX, lightY, lightZ);
   const locate = ({ x, y, d }: ReturnType<typeof pixel>) =>
     d <= 0 || x < 0 || x > 320 || y < 0 || y > 180
       ? '画面外'
@@ -47,7 +49,25 @@ function descriptor(rig: Rig) {
   return '輪の中心は' + locate(ring) + '。灯台の中央は' + locate(tower) + '。';
 }
 
-function Monitor({ setup, grid }: { setup: Setup; grid: boolean }) {
+const lightPosition = {
+  outside: '灯台は画面外',
+  left: '灯台は右寄り',
+  right: '灯台は左寄り',
+  lower: '灯台は上寄り',
+  raise: '灯台は下寄り',
+  forward: '灯台は右寄り',
+  inside: '灯台は輪の中',
+};
+
+function Monitor({
+  setup,
+  grid,
+  alignment,
+}: {
+  setup: Setup;
+  grid: boolean;
+  alignment?: keyof typeof lightPosition;
+}) {
   const id = 'rig' + useId().replace(/[^a-z0-9]/gi, '');
   const { rig, openWater } = setup;
   return (
@@ -65,7 +85,7 @@ function Monitor({ setup, grid }: { setup: Setup; grid: boolean }) {
       <div className="view-data mono">
         <span>{rig.lens.toFixed(1)} mm</span>
         <span>水平画角 {fov(rig.lens).toFixed(1)}°</span>
-        <span>高さ {rig.y.toFixed(2)} m</span>
+        <span>{alignment ? lightPosition[alignment] : '高さ ' + rig.y.toFixed(2) + ' m'}</span>
       </div>
     </div>
   );
@@ -292,21 +312,26 @@ const hints = {
   outside: '灯台の中心が画面外です。少し広角にするか、向きを調整してみましょう。',
   left: '灯台は輪より右にあります。カメラをもう少し左へ。',
   right: '灯台は輪より左にあります。カメラを少し右へ。',
-  height: '上下のずれがあります。高さか前後の位置を変えてみましょう。',
+  lower: '灯台の中心が穴より上にあります。カメラの高さを少し下げてみましょう。',
+  raise: '灯台の中心が穴より下にあります。カメラの高さを少し上げてみましょう。',
+  forward: '灯台はまだ輪より右にあります。左端まで来たら、カメラを少し前へ。',
   inside: '灯台の中心が輪の中に入りました。次は「緩急をつける」を切り替えて、重なる瞬間を比べましょう。',
 };
 
 export const cameraChoices = travelKeys.map((key, i) => ({ key, entry: BY_ID.get('CN-0' + (17 + i))! }));
+const useCameraDraft = createLabDraft<{ move: Move; frame: number; manual: boolean; choice: TravelKey }>();
+
 export function Camera({ initial }: { initial?: string }) {
-  const [choice, setChoice] = useState(
-    cameraChoices.find((c) => c.entry.id === initial)?.key ?? 'dolly-zoom',
-  );
-  const [manual, setManual] = useState(initial === 'manual' || !!initial?.startsWith('shot~'));
-  const [move, setMove] = useState(() => parseMove(initial) ?? initialMove);
+  const [{ move, frame, manual, choice }, updateDraft] = useCameraDraft(initial, () => ({
+    choice: cameraChoices.find((c) => c.entry.id === initial)?.key ?? 'dolly-zoom',
+    manual: initial === 'manual' || !!initial?.startsWith('shot~'),
+    move: parseMove(initial) ?? initialMove,
+    frame: 0,
+  }));
   const [side, setSide] = useState(choice === 'tilt-pedestal' || choice === 'crane-rise');
   const [grid, setGrid] = useState(false);
   const [after, setAfter] = useState(true);
-  const player = usePlayback(96);
+  const player = usePlayback(96, 24, frame);
   const { entry } = cameraChoices.find((c) => c.key === choice)!;
   const motion = entry.motion!;
   const path = useMemo(
@@ -320,11 +345,16 @@ export function Camera({ initial }: { initial?: string }) {
   const setup = manual ? { rig: interpolate(move, t), boat: -8.4 } : harborMove(choice, after, t);
   const { rig } = setup;
   const { x, z, pan, tilt } = rig;
+  const alignment = manual ? sightline(rig) : undefined;
   function select(key: string) {
     player.seek(0);
-    setManual(key === 'manual');
+    updateDraft({
+      move,
+      frame: 0,
+      manual: key === 'manual',
+      choice: key === 'manual' ? choice : (key as TravelKey),
+    });
     if (key !== 'manual') {
-      setChoice(key as TravelKey);
       setAfter(true);
       setSide(key === 'tilt-pedestal' || key === 'crane-rise');
     }
@@ -352,22 +382,30 @@ export function Camera({ initial }: { initial?: string }) {
         </button>
       </div>
       <div className="lab-columns">
-        <div>
-          <Monitor setup={setup} grid={grid} />
-          {manual ? (
-            <MoveControls move={move} change={setMove} player={player} rig={rig} sideView={setSide} />
-          ) : (
-            <>
-              <div className="segments shot-switch" role="group" aria-label="同じ時刻で条件を変更">
-                {[motion.labelA, motion.labelB].map((label, i) => (
-                  <button key={label} aria-pressed={after === !!i} onClick={() => setAfter(!!i)}>
-                    {i ? 'B' : 'A'}　{label}
-                  </button>
-                ))}
-              </div>
-              <Playback player={player} cues={motion.cues} />
-            </>
-          )}
+        <div className="shot-workspace">
+          <Monitor setup={setup} grid={grid} alignment={alignment} />
+          <div className="shot-controls">
+            {manual ? (
+              <MoveControls
+                move={move}
+                change={(next) => updateDraft({ move: next, frame: player.frame, manual, choice })}
+                player={player}
+                rig={rig}
+                sideView={setSide}
+              />
+            ) : (
+              <>
+                <div className="segments shot-switch" role="group" aria-label="同じ時刻で条件を変更">
+                  {[motion.labelA, motion.labelB].map((label, i) => (
+                    <button key={label} aria-pressed={after === !!i} onClick={() => setAfter(!!i)}>
+                      {i ? 'B' : 'A'}　{label}
+                    </button>
+                  ))}
+                </div>
+                <Playback player={player} cues={motion.cues} />
+              </>
+            )}
+          </div>
         </div>
         <div className="camera-notes">
           <div className="plan-row">
@@ -397,14 +435,27 @@ export function Camera({ initial }: { initial?: string }) {
               </div>
             ))}
           </dl>
-          {manual ? (
+          {alignment ? (
             <div>
               <h3>輪の中に灯台を入れる</h3>
               <p>
-                「終点を調整」で左に移り、「輪の中心を向く」を押します。どこまで移動すれば、輪と灯台が重なりますか。
+                「終点を調整」で左に移り、「輪の中心を向く」を押します。浮き輪には厚みがあります。奥の縁にも隠れずに灯台の中心が見えるのは、どの位置でしょうか。
               </p>
-              <p className="shot-hint">{hints[sightline(rig)]}</p>
+              <p className="shot-hint" aria-live={player.playing ? 'off' : 'polite'}>
+                {hints[alignment]}
+              </p>
               <p className="muted">{descriptor(rig)}</p>
+              <details className="film-note">
+                <summary>なぜパンやズームだけでは入らない？</summary>
+                <p>
+                  このカメラでは、同じ位置で向きや焦点距離を変えても、灯台の中心へ引いた線が輪のどこを通るかは変わりません。
+                  一歩横に移ると、手前の輪が遠くの灯台より大きく動きます。この見え方の差が視差です。
+                </p>
+                <p>
+                  初期位置から「終点を調整」で左右を −1.70 m にし、「輪の中心を向く」を押しましょう。 次は
+                  −1.55 m で同じ操作をして、輪の奥の縁が灯台のどこを隠すか比べてください。
+                </p>
+              </details>
               {initial?.startsWith('shot~') && !parseMove(initial) && (
                 <p role="alert">この動きは読み込めません。初期の例を表示しています。</p>
               )}

@@ -70,28 +70,27 @@ export function matchesEntry(entry, query) {
   return terms.every((term) => text.includes(term));
 }
 
+// A study can adapt another technique to its own scene. Resolve by the
+// selected pair of IDs so the reader and MCP agree regardless of ID order.
+export function studyModifier(entries, id) {
+  return entries.find((item) => item.study?.modifiers?.[id])?.study.modifiers[id];
+}
+
 export function composeVisualPrompt(entries, subject, target, beforeIds = []) {
-  const parts = entries.map((entry) => {
+  const parts = [subject.trim()];
+  const avoid = new Set();
+  for (const entry of entries) {
     const before = beforeIds.includes(entry.id);
-    const prompts = entry.promptVocabulary;
-    return target === 'video'
-      ? before
-        ? prompts.beforeVideoPrompt
-        : prompts.videoPrompt
-      : before
-        ? prompts.beforeImagePrompt
-        : prompts.imagePrompt;
-  });
-  // Negative hints describe the B version. They can explicitly contradict A.
-  const negativeHints = [
-    ...new Set(
-      entries.flatMap((entry) => (beforeIds.includes(entry.id) ? [] : entry.promptVocabulary.negativeHints)),
-    ),
-  ];
+    const prompts = studyModifier(entries, entry.id) ?? entry.promptVocabulary;
+    if (target === 'video') parts.push(before ? prompts.beforeVideoPrompt : prompts.videoPrompt);
+    else parts.push(before ? prompts.beforeImagePrompt : prompts.imagePrompt);
+    // Negative hints apply only to B. A may intentionally show that condition.
+    if (!before) for (const hint of prompts.negativeHints) avoid.add(hint);
+  }
   return {
     target,
     appliedIds: entries.map((entry) => entry.id),
-    prompt: [subject.trim(), ...parts].filter(Boolean).join(', '),
-    negativeHints,
+    prompt: parts.filter(Boolean).join(', '),
+    negativeHints: [...avoid],
   };
 }

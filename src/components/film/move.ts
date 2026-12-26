@@ -1,4 +1,15 @@
-import { home, lightX, lightZ, projector, ringY, ringZ, type Rig } from '../plates/harbor';
+import {
+  frontRim,
+  home,
+  lightX,
+  lightY,
+  lightZ,
+  projector,
+  rearRim,
+  rimSegments,
+  ringY,
+  type Rig,
+} from '../plates/harbor';
 
 // Ranges also bound any camera move opened from a shared URL.
 export const readings: Record<Exclude<keyof Rig, 'roll'>, [string, number, number, number, string]> = {
@@ -61,14 +72,23 @@ export function shootMemo(move: Move) {
   ].join('\n');
 }
 
-// Intersect the line of sight to the middle of the lighthouse with the front
-// plane of the ring. Check that the target is actually inside the viewfinder.
+// The two openings are polygons in planes parallel to the pier's end. Test
+// the edge facing the ray, so a point on the painted inner wall isn't a hit.
+const step = (2 * Math.PI) / rimSegments(2 * Math.PI);
 export function sightline(rig: Rig) {
-  const tower = projector(rig)(lightX, 4.5, lightZ);
+  const tower = projector(rig)(lightX, lightY, lightZ);
   if (tower.d <= 0 || tower.x < 0 || tower.x > 320 || tower.y < 0 || tower.y > 180) return 'outside';
-  const t = (ringZ - rig.z) / (lightZ - rig.z);
-  const x = rig.x + (lightX - rig.x) * t;
-  const y = rig.y + (4.5 - rig.y) * t - ringY;
-  if (Math.hypot(x, y) < 0.34) return 'inside';
-  return Math.abs(y) >= 0.34 ? 'height' : x > 0 ? 'left' : 'right';
+  for (const { z, radius } of [rearRim, frontRim]) {
+    const t = (z - rig.z) / (lightZ - rig.z);
+    const x = rig.x + (lightX - rig.x) * t;
+    const y = rig.y + (lightY - rig.y) * t - ringY;
+    const normal = (Math.floor(Math.atan2(y, x) / step) + 0.5) * step;
+    const edge = radius * Math.cos(step / 2);
+    if (x * Math.cos(normal) + y * Math.sin(normal) >= edge) {
+      if (Math.abs(y) >= edge) return y > 0 ? 'lower' : 'raise';
+      if (x > 0 && rig.x <= readings.x[1]) return 'forward';
+      return x > 0 ? 'left' : 'right';
+    }
+  }
+  return 'inside';
 }

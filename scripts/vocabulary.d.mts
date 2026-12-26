@@ -1,6 +1,7 @@
-import type { MiramentaEntry, Term } from '../src/data/schema';
+import type { MiramentaEntry, StudyModifier, Term } from '../src/data/schema';
 export function matchesTerm(term: Term, query: string): boolean;
 export function matchesEntry(entry: MiramentaEntry, query: string): boolean;
+export function studyModifier(entries: MiramentaEntry[], id: string): StudyModifier | undefined;
 export function composeVisualPrompt(
   entries: MiramentaEntry[],
   subject: string,

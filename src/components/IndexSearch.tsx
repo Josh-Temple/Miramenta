@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { indexParams, replaceIndexParams } from '../data/edition';
 import { AXES } from '../data/entries';
 import { DISCIPLINE_META, type DisciplineId } from '../data/schema';
@@ -7,15 +7,32 @@ import { Icon } from './Controls';
 type Filter = 'all' | DisciplineId;
 const filters: Filter[] = ['all', ...AXES];
 
-export function useIndexSearch() {
+function readSearch() {
   const params = indexParams();
-  const initial = params.get('discipline') as Filter;
-  const [filter, setFilter] = useState<Filter>(filters.includes(initial) ? initial : 'all');
-  const [query, setQuery] = useState(params.get('q') || '');
+  const value = params.get('discipline') as Filter;
+  const filter: Filter = filters.includes(value) ? value : 'all';
+  return { filter, query: params.get('q') || '' };
+}
+
+export function useIndexSearch() {
+  const [{ filter, query }, setSearch] = useState(readSearch);
+
+  // The portable reader reuses the same gallery on fragment and history
+  // navigation. replaceState during typing doesn't dispatch these events.
+  useLayoutEffect(() => {
+    const restore = () => setSearch(readSearch());
+    window.addEventListener('hashchange', restore);
+    window.addEventListener('popstate', restore);
+    window.addEventListener('pageshow', restore);
+    return () => {
+      window.removeEventListener('hashchange', restore);
+      window.removeEventListener('popstate', restore);
+      window.removeEventListener('pageshow', restore);
+    };
+  }, []);
 
   function update(key: Filter, q: string) {
-    setFilter(key);
-    setQuery(q);
+    setSearch({ filter: key, query: q });
     const updated = indexParams();
     if (key === 'all') updated.delete('discipline');
     else updated.set('discipline', key);

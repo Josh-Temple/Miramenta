@@ -23,6 +23,9 @@ export interface PromptVocabulary {
   keyParameters: string[];
 }
 
+export type StudyModifier = Omit<PromptVocabulary, 'keyParameters'> &
+  Pick<SingleVariableAB, 'beforeLabel' | 'afterLabel'>;
+
 export interface SisterCrossLink {
   labelJa: string;
   url: string;
@@ -86,6 +89,7 @@ export interface MiramentaEntry {
     introJa: string;
     subject: string;
     ids: string[];
+    modifiers?: Record<string, StudyModifier>;
     points: { x: number; y: number; markerX: number; markerY: number; labelJa: string; textJa: string }[];
   };
   singleVariableAB: SingleVariableAB;

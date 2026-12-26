@@ -7,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // Create a portable reader without a server, service worker, or CDN.
 // Generate a fresh workbook so the reader cannot contain stale handouts.
+import { staticOrigin } from './site-origin.mjs';
 import { atlasAssets } from './atlas-assets.mjs';
 
 const outputPath = process.argv[2] || 'Miramenta.html';
@@ -17,7 +18,7 @@ assert.ok(
 const read = (filename) => fs.readFileSync(filename, 'utf8');
 const data = (filename) => JSON.parse(read('data/' + filename + '.json'));
 const entries = data('entries');
-const assets = await atlasAssets(entries, data('lessons'), data('glossary'), 'https://miramenta.pages.dev');
+const assets = await atlasAssets(entries, data('lessons'), data('glossary'), staticOrigin);
 const encode = (mime, bytes) => 'data:' + mime + ';base64,' + Buffer.from(bytes).toString('base64');
 const icon = encode('image/svg+xml', fs.readFileSync('public/favicon.svg'));
 const images = { '/favicon.svg': icon };

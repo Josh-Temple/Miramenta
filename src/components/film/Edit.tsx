@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createLabDraft } from './draft';
 import { BY_ID } from '../../data/entries';
 import { standalone } from '../../data/edition';
 import { Playback, usePlayback } from '../Playback';
@@ -133,12 +134,31 @@ export function ContextExercise() {
   );
 }
 
+const useEditDraft = createLabDraft<{ cuts: Cut[]; pending?: Cut[] }>();
+
 export function Edit({ initial }: { initial?: string }) {
-  const [cuts, setCuts] = useState(() => parseCuts(initial) ?? examples[4].cuts);
+  const [{ cuts, pending }, updateDraft] = useEditDraft(initial, () => ({
+    cuts: parseCuts(initial) ?? examples[4].cuts,
+  }));
   const [saved, setSaved] = useState(readCuts);
   const [notice, setNotice] = useState(
     initial && !parseCuts(initial) ? 'この並びを読み込めなかったので「最終便」を表示しています。' : '',
   );
+  useEffect(() => {
+    const refresh = () => setSaved(readCuts());
+    function onStorage(event: StorageEvent) {
+      if (event.key !== null && event.key !== storage) return;
+      refresh();
+      setNotice('別のタブで保存内容が変わりました。編集中のカットはそのままです。');
+    }
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, []);
+
   const frames = lengthOf(cuts);
   const player = usePlayback(frames);
   const active = findCut(cuts, player.frame);
@@ -152,7 +172,7 @@ export function Edit({ initial }: { initial?: string }) {
     .join('\n');
   function change(next: Cut[], i = 0) {
     player.seek(lengthOf(next.slice(0, i)), lengthOf(next) - 1);
-    setCuts(next);
+    updateDraft({ cuts: next, pending });
     setNotice('');
   }
   function update(shot: number, len = cut.len) {
@@ -168,14 +188,26 @@ export function Edit({ initial }: { initial?: string }) {
     change(next, active + d);
   }
   function save() {
-    setSaved(cuts);
     try {
       localStorage.setItem(storage, selected);
-      setNotice('このブラウザに一案を保存しました。');
     } catch {
-      setNotice('端末に書き込めないため、この画面を閉じるまで保持します。');
+      updateDraft({ cuts, pending: cuts });
+      setNotice('');
+      return;
     }
+    setSaved(cuts);
+    updateDraft({ cuts });
+    setNotice('このブラウザに一案を保存しました。');
   }
+  function openSaved() {
+    // A background tab can miss a storage event. Never substitute an earlier
+    // in-memory copy (including a failed write) for the persisted cut list.
+    const latest = readCuts();
+    setSaved(latest);
+    if (latest) change(latest);
+    else setNotice('保存した案を読み込めませんでした。編集中のカットはそのままです。');
+  }
+  const retry = !!pending && keyOf(pending) === selected;
   return (
     <section className="film-lab cut-lab" aria-label="編集実習">
       <div className="lab-toolbar edit-presets">
@@ -197,12 +229,14 @@ export function Edit({ initial }: { initial?: string }) {
       </div>
       <div className="lab-columns">
         <div>
-          <Screen index={active} cuts={cuts} />
-          <div className="film-timeline" aria-hidden="true">
-            {cuts.map(({ len }, i) => (
-              <span key={i} className={active === i ? 'current' : ''} style={{ flexGrow: len }} />
-            ))}
-            <i style={{ left: (100 * player.frame) / frames + '%' }} />
+          <div className="cut-monitor">
+            <Screen index={active} cuts={cuts} />
+            <div className="film-timeline" aria-hidden="true">
+              {cuts.map(({ len }, i) => (
+                <span key={i} className={active === i ? 'current' : ''} style={{ flexGrow: len }} />
+              ))}
+              <i style={{ left: (100 * player.frame) / frames + '%' }} />
+            </div>
           </div>
           <Playback player={player} />
           <div className="cut-strip" aria-label="カットを選んで先頭へ" role="group">
@@ -304,11 +338,20 @@ export function Edit({ initial }: { initial?: string }) {
       </div>
       <div className="edit-save">
         <div className="film-options">
-          <button className="film-button" onClick={save} disabled={!!saved && keyOf(saved) === selected}>
-            {saved ? '保存した案を更新' : 'この案を保存'}
+          <button
+            className="film-button"
+            onClick={save}
+            disabled={!retry && !!saved && keyOf(saved) === selected}
+          >
+            {retry ? '保存を再試行' : saved ? '保存した案を更新' : 'この案を保存'}
           </button>
+          {pending && !retry && (
+            <button className="film-button" onClick={() => change(pending)}>
+              一時案を開く
+            </button>
+          )}
           {saved && (
-            <button className="film-button" onClick={() => change(saved)}>
+            <button className="film-button" onClick={openSaved}>
               保存した案を開く
             </button>
           )}
@@ -322,9 +365,19 @@ export function Edit({ initial }: { initial?: string }) {
             絵コンテを印刷
           </button>
         </div>
-        <p role="status" className="muted">
-          {notice || '保存はこのブラウザに一案のみ。ほかの例を選ぶ前に、残したい並びを保存できます。'}
-        </p>
+        {pending && (
+          <p role="alert" className="save-warning">
+            端末に書き込めませんでした。このタブに一時案を残しています。
+            {retry
+              ? '再読み込みやタブを閉じる前に、保存を再試行するか、カット表をコピーしてください。'
+              : '「一時案を開く」から保存を再試行できます。別の案で保存を試すと、一時案は置き換わります。'}
+          </p>
+        )}
+        <div role="status" className="muted">
+          {notice ||
+            (!pending &&
+              'このブラウザに一案を保存できます。未保存の並びは、同じタブで技法一覧から戻ると復元されます。')}
+        </div>
       </div>
       <section className="cut-print">
         <h2>最終便　絵コンテ</h2>

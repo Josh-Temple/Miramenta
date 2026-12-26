@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { filmTimeline, fps, timing } from './film-timeline.mjs';
 import { launchBrowser } from './reader-browser.mjs';
 import { withPlates } from './render-plates.mjs';
 
@@ -15,49 +16,7 @@ const out = process.argv[2] ?? 'Miramenta-Film.mp4';
 assert.ok(out.endsWith('.mp4'));
 const codecs = execFileSync('ffmpeg', ['-hide_banner', '-encoders'], { encoding: 'utf8' });
 assert.match(codecs, /\blibx264\b/, 'ffmpeg needs the libx264 video encoder');
-const data = (name) => JSON.parse(readFileSync('data/' + name + '.json', 'utf8'));
-const units = data('lessons').filter((l) => ['camera', 'viewpoint', 'editing'].includes(l.id));
-const byId = new Map(data('entries').map((e) => [e.id, e]));
-const fps = 24;
-const segments = [];
-let frameCount = 0;
-function add(title, seconds, info) {
-  const frames = seconds * fps;
-  segments.push({ title, start: frameCount, frames, ...info });
-  frameCount += frames;
-}
-const cover = byId.get('CN-033').study.inserts[0];
-add('映画教室　カメラワークから編集まで', 6, {
-  image: cover.image,
-  heading: 'カメラワークから編集まで',
-  info: 'A と B を見比べて、問いに合う画を選びます。',
-  tag: '映画教室　／　24 の技法',
-});
-for (const [i, l] of units.entries()) {
-  const tag = '第 ' + (i + 1) + ' 章　／　' + l.titleJa;
-  add(tag, 5, {
-    image: byId.get(l.coverId).study.image,
-    heading: l.titleJa,
-    info: [
-      '位置、向き、画角。何が変わったかを探します。',
-      '二人の目と封筒の動きを追ってみましょう。',
-      '見る順番と、画面に残す長さを比べます。',
-    ][i],
-    tag: '映画教室　／　第 ' + (i + 1) + ' 章',
-  });
-  for (const id of l.ids) {
-    const entry = byId.get(id);
-    assert.equal(entry.motion.fps, fps);
-    assert.ok(entry.motion.durationSeconds <= 4);
-    add(id + ' ' + entry.titleJa, 14, { entry, tag });
-  }
-}
-add('次の一枚へ', 6, {
-  image: byId.get('CN-033').study.inserts[2].image,
-  heading: '同じ場面を、二つの撮り方で。',
-  info: '一つだけ条件を変え、変わったことを言葉にしよう。',
-  tag: '映画教室　／　実践',
-});
+const { segments, frameCount } = filmTimeline();
 
 // This function runs on a blank local Chromium page. No remote resources.
 function prepareScreen() {
@@ -140,7 +99,7 @@ function prepareScreen() {
       text(i ? motion.labelB : motion.labelA, x + 86, 790, 38, right ? accent : ink, sans, true, 'left', 765);
     }
     box(80, 839, 1760, 4, '#c8cdc7');
-    if (running) box(80, 839, (1760 * (frame + 1)) / (motion.durationSeconds * 24), 4, accent);
+    if (running) box(80, 839, (1760 * (frame + 1)) / (motion.durationSeconds * motion.fps), 4, accent);
     text(
       solved ? '解答　' + check.target : running ? '再生中' : '問い',
       80,
@@ -156,7 +115,7 @@ function prepareScreen() {
       solved
         ? '解説'
         : running
-          ? String(frame + 1).padStart(2, '0') + ' / ' + motion.durationSeconds * 24 + ' f'
+          ? String(frame + 1).padStart(2, '0') + ' / ' + motion.durationSeconds * motion.fps + ' f'
           : '静止図',
       80,
       995,
@@ -183,7 +142,9 @@ writeFileSync(
     segments
       .map(
         (s) =>
-          '[CHAPTER]\nTIMEBASE=1/24\nSTART=' +
+          '[CHAPTER]\nTIMEBASE=1/' +
+          fps +
+          '\nSTART=' +
           s.start +
           '\nEND=' +
           (s.start + s.frames) +
@@ -207,7 +168,7 @@ try {
       '-f',
       'image2pipe',
       '-framerate',
-      '24',
+      String(fps),
       '-c:v',
       'png',
       '-i',
@@ -261,10 +222,11 @@ try {
         );
         return page.evaluate((args) => window.lessonFrame(args), { frame, views, entry, tag });
       };
-      await write(await screen('still'), 3 * fps);
+      await write(await screen('still'), timing.prompt * fps);
       const total = entry.motion.durationSeconds * fps;
-      for (let n = 0; n < total; n++) await write(await screen(n), n === total - 1 ? 1 + 4 * fps - total : 1);
-      await write(await screen('answer'), 7 * fps);
+      for (let n = 0; n < total; n++)
+        await write(await screen(n), n === total - 1 ? 1 + timing.motion * fps - total : 1);
+      await write(await screen('answer'), timing.answer * fps);
     }
   });
   encoder.stdin.end();

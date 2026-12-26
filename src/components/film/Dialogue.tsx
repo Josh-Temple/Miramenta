@@ -82,7 +82,7 @@ export function Dialogue() {
     { frame: 72, textJa: '係員' },
   ];
   return (
-    <section className="film-lab" aria-label="会話の撮影実習">
+    <section className="film-lab dialogue-lab" aria-label="会話の撮影実習">
       <div className="lab-toolbar">
         <div className="segments">
           <button
@@ -94,7 +94,13 @@ export function Dialogue() {
           >
             2枚を並べる
           </button>
-          <button aria-pressed={sequence} onClick={() => setSequence(true)}>
+          <button
+            aria-pressed={sequence}
+            onClick={() => {
+              setSequence(true);
+              player.playFromStart();
+            }}
+          >
             つないで再生
           </button>
         </div>

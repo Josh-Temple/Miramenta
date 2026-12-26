@@ -153,6 +153,18 @@ for (const entry of entries) {
       study.ids.length,
       id + ' recipe conflicts',
     );
+    for (const [key, modifier] of Object.entries(study.modifiers ?? {})) {
+      assert.ok(key !== id && study.ids.includes(key), id + ' invalid modifier ' + key);
+      for (const [a, b] of [
+        ['beforeLabel', 'afterLabel'],
+        ['beforeImagePrompt', 'imagePrompt'],
+        ['beforeVideoPrompt', 'videoPrompt'],
+      ]) {
+        strings(modifier, [a, b], id + ' modifier ' + key);
+        assert.notEqual(modifier[a], modifier[b], id + ' identical modifier ' + a);
+      }
+      list(modifier.negativeHints, 1, id + ' modifier hints ' + key);
+    }
     studies.add(discipline);
   }
 }

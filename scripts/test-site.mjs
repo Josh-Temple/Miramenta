@@ -1,0 +1,54 @@
+// Run against a local Worker or a deployed instance. The second argument can
+// pin the expected canonical origin when the test host is an alias.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { siteOrigin } from './site-origin.mjs';
+
+const host = siteOrigin(process.argv[2]) ?? 'http://127.0.0.1:8787';
+const canonical = siteOrigin(process.argv[3] ?? process.env.SITE_ORIGIN) ?? host;
+const entries = JSON.parse(readFileSync('data/entries.json', 'utf8'));
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+async function get(path) {
+  const r = await fetch(host + path, { redirect: 'error', signal: AbortSignal.timeout(12000) });
+  assert.equal(r.status, 200, path);
+  return r.text();
+}
+const catalog = JSON.parse(await get('/api/v1/catalog.json'));
+assert.equal(catalog.origin, canonical);
+assert.deepEqual(catalog.entries.map((e) => e.id).sort(), entries.map((e) => e.id).sort());
+assert.equal(JSON.parse(await get('/mcp')).server.version, version);
+assert.ok((await get('/robots.txt')).includes('Sitemap: ' + canonical + '/sitemap.xml'));
+const sitemap = await get('/sitemap.xml');
+const links = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
+const routes = ['/', ...entries.map((e) => '/entries/' + e.id + '/')];
+assert.deepEqual(links.sort(), [...routes, '/film/', '/book/'].map((r) => canonical + r).sort());
+for (const path of routes) {
+  const html = await get(path);
+  const url = canonical + path;
+  const image = '/social/' + (path === '/' ? 'home' : path.split('/')[2]) + '.svg';
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'), path);
+  assert.ok(html.includes('property="og:url" content="' + url + '"'), path);
+  assert.ok(html.includes('property="og:image" content="' + canonical + image + '"'), path);
+  const structured = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(structured.url, url);
+  if (path === '/')
+    assert.deepEqual(
+      structured.mainEntity.itemListElement.map((item) => item.url).sort(),
+      routes
+        .slice(1)
+        .map((r) => canonical + r)
+        .sort(),
+    );
+  else {
+    assert.equal(structured.isPartOf.url, canonical + '/');
+    assert.equal(structured.image, canonical + image);
+  }
+  assert.match(await get(image), /<svg\b/);
+}
+console.log(
+  '[miramenta:site] PASS ·',
+  version,
+  canonical,
+  routes.length,
+  'canonical pages, JSON-LD, social images, catalog, sitemap, robots and MCP',
+);

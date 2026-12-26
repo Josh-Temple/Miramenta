@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { siteOrigin, staticOrigin } from './site-origin.mjs';
 import { Readable } from 'node:stream';
 import { atlasAssets } from './atlas-assets.mjs';
 import { handleMcpRequest } from './mcp-handler.mjs';
@@ -21,7 +22,7 @@ export function atlasPlugin() {
       const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
       const lessons = JSON.parse(fs.readFileSync('data/lessons.json', 'utf8'));
       const glossary = JSON.parse(fs.readFileSync('data/glossary.json', 'utf8'));
-      const origin = (process.env.SITE_ORIGIN || 'https://miramenta.pages.dev').replace(/\/+$/, '');
+      const origin = siteOrigin(process.env.SITE_ORIGIN) ?? staticOrigin;
       pending = atlasAssets(entries, lessons, glossary, origin).catch((error) => {
         pending = undefined;
         throw error;

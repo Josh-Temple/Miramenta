@@ -1,8 +1,10 @@
 import fs from 'node:fs';
+import { siteOrigin, staticOrigin } from './site-origin.mjs';
 import path from 'node:path';
 import { atlasAssets, escapeXml as escape, json } from './atlas-assets.mjs';
 
-const origin = (process.env.SITE_ORIGIN || 'https://miramenta.pages.dev').replace(/\/+$/, '');
+const configured = siteOrigin(process.env.SITE_ORIGIN);
+const origin = configured ?? staticOrigin;
 const dist = path.resolve('dist');
 const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
 const root = path.join(dist, 'index.html');
@@ -15,6 +17,10 @@ for (const [route, contents] of assets) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, contents);
 }
+
+// Wrangler bundles this tiny manifest. Keep it outside of the public assets.
+fs.mkdirSync('.worker-build', { recursive: true });
+fs.writeFileSync('.worker-build/site.json', json({ origin: configured }));
 
 // Keep a clean template for repeat runs of agent:emit without a new Vite build.
 const template = fs

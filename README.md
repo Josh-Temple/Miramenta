@@ -10,7 +10,9 @@
 
 **88技法、176枚の比較図、35組の動きの比較、11の作例研究、68の基礎用語、88問の練習と11の制作課題**を収録しています。図版は違いを読み取るための模式図です。カラー作例には本図鑑用にAIで生成した画像を使っています。
 
-[映画教室の教材をダウンロード](https://github.com/Josh-Temple/Miramenta/releases/tag/v0.2.0)　HTML、比較動画、映画の撮影ノート、全分野の観察ノートを配布しています。
+[映画教室の教材をダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
+
+ZIPを展開して、5ファイルを同じフォルダに置き、**START.html** をブラウザで開きます。目次の技法を押すと動画がその場面から始まります。「解答の前で止める」にチェックを入れて、A と B のどちらが問いに合うか選んでください。解説から図鑑や撮影ノートの該当ページに移れます。
 
 ## 映画教室
 
@@ -26,6 +28,10 @@
 | 画角と距離を数字で確かめる | `/#studies/CN-021/lab` | 「前進」を押し、ズームの連動を外して手前と奥の倍率を比べる |
 
 たとえば、浮き輪まで4 mで焦点距離35 mmから、2.4 mで21 mmまで近づくと、どちらも焦点距離を距離で割った値が同じです。輪の前面は同じ大きさに写り、42 m奥にある灯台の高さは初めの約62％になります。実習は幅36 mmの撮像面と透視投影を使った模式図です。ピント、歪み、実機の補正処理は省いています。
+
+**視差を探す実習**　「自分で設定」で「終点を調整」を選び、初期位置から左右だけを −1.70 m にして「輪の中心を向く」を押します。次に −1.55 m で同じ操作をします。どちらも輪の中心を画面の中央に保ったまま、奥の縁が灯台の中心を隠す位置を探せます。
+
+**途中の案を残すには**　同じタブで技法一覧へ移り、ブラウザの「戻る」で操作中のカメラやカットの並びを復元できます。編集では「この案を保存」で一案をブラウザに記録します。書き込みに失敗したときはタブを閉じたり再読み込みしたりする前に「保存を再試行」するか、カット表をコピーしてください。
 
 ## 使い方
 
@@ -64,11 +70,12 @@ npm run dev
 ```bash
 npm run build
 npm run test:film
+npm run test:sightline
 npm run test:reader
 npm run preview
 ```
 
-`npm run build` は型検査、教材と参照の検証、Vite ビルド、静的ファイル出力、MCP と生成物のテストを順に実行します。`SITE_ORIGIN` で公開用の絶対URLを設定できます。既定値は `https://miramenta.pages.dev` です。
+`npm run build` は型検査、教材と参照の検証、Vite ビルド、静的ファイル出力、MCP と生成物のテストを順に実行します。`SITE_ORIGIN` で公開用の絶対URLを設定できます。Cloudflare Workers では未指定の場合、アクセスしたドメインを正規URLと共有画像に使います。静的ファイルの既定値は `https://miramenta.pages.dev` です。
 
 `npm run test:film` はカメラの投影、24組の動きと編集点、撮影位置、リンクの復元、絵コンテの印刷を検査します。`npm run test:reader` はビルド済みの `dist/` を一時ポートで配信し、Chromium で全記事、練習と保存、プロンプトの切り替え、主要画面のアクセシビリティを検査します。システムの Chromium を自動検出できない場合は `CHROMIUM_PATH` に実行ファイルを指定するか、`npx playwright-core install chromium` で対応するブラウザを用意します。
 
@@ -105,6 +112,23 @@ npm run film:video
 ```
 
 Chromium、日本語フォント、libx264 が利用できる FFmpeg が必要です。新しい3章の24技法を、問い・動き・解説の順に収めた `Miramenta-Film.mp4` を生成します。全6分3秒、1920 × 1080、24 fps、無音、章マーカー付きです。00:06 からカメラ、02:03 から視点、04:00 から編集が始まります。PDF・動画・単体HTMLは通常のサイトビルドから分けて配布しています。
+
+## 映画教室の配布セットを作る
+
+ビルド後に、空のフォルダへ5ファイルを書き出せます。上記の環境に加えて `ffprobe` と H.264 を再生できる Chromium が必要です。
+
+```bash
+mkdir -p film-kit
+npm run export:reader -- film-kit/Miramenta.html
+npm run book:pdf -- film-kit/Miramenta-Workbook.pdf
+npm run film:pdf -- film-kit/Miramenta-Film.pdf
+npm run film:video -- film-kit/Miramenta-Film.mp4
+npm run film:player -- film-kit/START.html
+npm run test:standalone -- film-kit/Miramenta.html
+npm run test:kit -- film-kit
+```
+
+`film:player` は動画と共通の章立て、記事の問いと解答、組版済みの撮影ノートのページ番号から目次を作ります。`test:kit` はローカル配信で全24問を解き、章の時刻、該当ページ、実習リンク、動画がないときの案内を検査します。最初から最後まで等速で確認する場合は `npm run test:kit -- film-kit --realtime` を使います。配布時はこのフォルダごとZIPにまとめます。
 
 ## データを利用する
 

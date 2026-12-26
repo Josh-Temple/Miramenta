@@ -1,6 +1,6 @@
 import { ReaderLink } from './ReaderLink';
 import { useState } from 'react';
-import { composeVisualPrompt } from '../../scripts/vocabulary.mjs';
+import { composeVisualPrompt, studyModifier } from '../../scripts/vocabulary.mjs';
 import { AXES, BY_ID, grouped, pathFor, STUDIES, type StudyEntry } from '../data/entries';
 import { DISCIPLINE_META, type DisciplineId, type MiramentaEntry } from '../data/schema';
 import { CopyButton, Icon } from './Controls';
@@ -31,6 +31,7 @@ export default function PromptComboBuilder({
   const entries = AXES.flatMap((axis) => BY_ID.get(selected[axis] ?? '') ?? []);
   const { prompt, negativeHints } = composeVisualPrompt(entries, subject, target, before);
   const avoid = negativeHints.join(', ');
+  const adapted = entries.some((entry) => studyModifier(entries, entry.id));
 
   function preset(entry?: StudyEntry) {
     setSelected(selectionFor(entry?.study.ids ?? []));
@@ -75,6 +76,7 @@ export default function PromptComboBuilder({
           />
           {AXES.map((axis) => {
             const entry = BY_ID.get(selected[axis] ?? '');
+            const labels = entry && (studyModifier(entries, entry.id) ?? entry.singleVariableAB);
             const meta = DISCIPLINE_META[axis];
             return (
               <div className="axis" key={axis}>
@@ -96,20 +98,20 @@ export default function PromptComboBuilder({
                     </option>
                   ))}
                 </select>
-                {entry && (
+                {entry && labels && (
                   <div className="axis-options">
                     <div className="segments" role="group" aria-label={meta.labelJa + 'の比較条件'}>
                       <button
                         aria-pressed={before.includes(entry.id)}
                         onClick={() => setBefore([...new Set([...before, entry.id])])}
                       >
-                        A　{entry.singleVariableAB.beforeLabel}
+                        A　{labels.beforeLabel}
                       </button>
                       <button
                         aria-pressed={!before.includes(entry.id)}
                         onClick={() => setBefore(before.filter((id) => id !== entry.id))}
                       >
-                        B　{entry.singleVariableAB.afterLabel}
+                        B　{labels.afterLabel}
                       </button>
                     </div>
                     <ReaderLink href={pathFor(entry)} target="_blank" rel="noopener noreferrer">
@@ -150,7 +152,9 @@ export default function PromptComboBuilder({
             </div>
           )}
           <p className="muted">
-            選んだ技法の例文をつないでいます。被写体の名前、カメラの動き、光の向きが重複するときは、使用する生成ツールに貼り付けてから調整してください。
+            {adapted
+              ? 'この組み合わせでは、作例の場面に合わせて比較条件を書き換えています。A と B を一つずつ切り替えて、変わる言葉を比べましょう。'
+              : '選んだ技法の例文をつないでいます。自由に組み合わせたときは、被写体やカメラの動き、光の向きが揃っているかを確認してください。'}
           </p>
         </aside>
       </div>

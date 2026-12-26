@@ -1,3 +1,11 @@
+import { checkPresets } from './test-study-prompts.mjs';
+import {
+  checkSightline,
+  checkDialogue,
+  checkEditStorage,
+  checkLabLayouts,
+  checkAtlasHistory,
+} from './test-lab-controls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createElement } from 'react';
@@ -180,10 +188,7 @@ await withReader(async (page) => {
   await page.getByLabel('左右', { exact: true }).press('Home');
   await button('輪の中心を向く').click();
   assert.match(await el('.viewfinder svg').getAttribute('aria-label'), /左から50％、上から50％/);
-  await button('終点を調整').click();
-  await page.getByLabel('左右', { exact: true }).press('Home');
-  await button('輪の中心を向く').click();
-  assert.match(await el('.shot-hint').innerText(), /輪の中に入りました/);
+  await checkSightline(page);
   await button('1コマ戻る').click();
   assert.ok(await page.getByLabel('左右', { exact: true }).isDisabled());
   await button('始点を調整').click();
@@ -213,7 +218,7 @@ await withReader(async (page) => {
   await button('01 乗客を手前から撮る').click();
   assert.match(await el('.director-feedback h2').textContent(), /同じ方向/);
   await button('戻す').click();
-  await button('つないで再生').click();
+  await checkDialogue(page);
   await el('.cue-list button').last().click();
   assert.match(await el('.sequence svg').first().getAttribute('aria-label'), /係員は左/);
   await check();
@@ -266,8 +271,14 @@ await withReader(async (page) => {
     (await el('.film-guide a').evaluateAll((nodes) => nodes.map((a) => a.pathname))).sort(),
     entries.map((e) => '/entries/' + e.id + '/'),
   );
+  const visit = (hash) => page.goto('/#' + hash);
+  await checkLabLayouts(page, visit);
+  await visit('builder');
+  await checkPresets(page);
+  await checkAtlasHistory(page, visit);
+  await checkEditStorage(page.context().browser(), new URL('/', page.url()).href);
   assert.deepEqual(errors, []);
   console.log(
-    '[miramenta:film] PASS · camera, eyelines, 40 guide links, edit, restore, link validation, timing and one-page storyboard',
+    '[miramenta:film] PASS · camera, eyelines, 40 guide links, edit, multi-tab recovery, timing, storyboard, layouts, study presets and search history',
   );
 });

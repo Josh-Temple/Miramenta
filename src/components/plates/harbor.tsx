@@ -9,7 +9,12 @@ export const angle = (rise: number, run: number) => Math.atan2(rise, run) / rad;
 export const fov = (lens: number) => 2 * angle(18, lens);
 export const ringZ = 4;
 export const ringY = 1.35;
+// Both faces have an opening. The painted stripes end at the same inner edge.
+export const frontRim = { z: ringZ, radius: 0.345 };
+export const rearRim = { z: ringZ + 0.07, radius: 0.31 };
+export const rimSegments = (arc: number) => Math.max(4, Math.ceil(arc * 10));
 export const lightX = 16;
+export const lightY = 4.5;
 export const lightZ = 42;
 export function aim(rig: Rig): Rig {
   return {
@@ -100,17 +105,13 @@ export function harborMove(key: TravelKey, b: boolean, t: number): Setup {
 
 type Point = [number, number, number];
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const round = (x: number) => Math.round(x * 100) / 100;
+const round = (x: number, scale = 100) => Math.round(x * scale) / scale;
 
 export function Harbor({ setup, id }: { setup: Setup; id: string }) {
   const { rig, boat, openWater } = setup;
   const project = projector(rig);
-  const xy = (p: Point) => {
-    const q = project(...p);
-    return round(q.x) + ',' + round(q.y);
-  };
   // Clip polygons that cross the eye plane, for free camera positions on the pier.
-  function poly(points: Point[]) {
+  function poly(points: Point[], scale = 100) {
     const out: Point[] = [];
     let a = points[points.length - 1],
       da = project(...a).d;
@@ -124,6 +125,10 @@ export function Harbor({ setup, id }: { setup: Setup; id: string }) {
       a = p;
       da = d;
     }
+    const xy = (p: Point) => {
+      const q = project(...p);
+      return round(q.x, scale) + ',' + round(q.y, scale);
+    };
     return out.length ? 'M' + out.map(xy).join('L') + 'Z' : '';
   }
   const horizon = 90 + ((rig.lens * 320) / 36) * Math.tan(rig.tilt * rad);
@@ -195,13 +200,18 @@ export function Harbor({ setup, id }: { setup: Setup; id: string }) {
     );
   };
   const ring = (inner: number, outer: number, start = 0, end = Math.PI * 2, z = ringZ) => {
-    const n = Math.max(4, Math.ceil((end - start) * 10));
+    const n = rimSegments(end - start);
     const rim = (r: number, i: number): Point => [
       r * Math.cos(start + (i * (end - start)) / n),
       ringY + r * Math.sin(start + (i * (end - start)) / n),
       z,
     ];
-    return poly([...range(n + 1).map((i) => rim(outer, i)), ...range(n + 1).map((i) => rim(inner, n - i))]);
+    // Keep the opening stable at grazing angles. Rounding to 0.01 SVG units
+    // can move the rim over the landmark when only the lens changes.
+    return poly(
+      [...range(n + 1).map((i) => rim(outer, i)), ...range(n + 1).map((i) => rim(inner, n - i))],
+      100000,
+    );
   };
   // Keep the tower on the same image plane as its measured centre, even at a steep tilt.
   const tower = (...outline: [number, number][]) =>
@@ -282,7 +292,7 @@ export function Harbor({ setup, id }: { setup: Setup; id: string }) {
           [13, 0.09, lightZ],
         ])}
       />
-      <path fill={paper} d={tower([-1, 0], [-0.58, 6.9], [0.58, 6.9], [1, 0])} />
+      <path data-landmark="tower" fill={paper} d={tower([-1, 0], [-0.58, 6.9], [0.58, 6.9], [1, 0])} />
       <path fill="#a2abac" d={tower([-1, 0], [-0.58, 6.9], [-0.12, 6.9], [-0.3, 0])} />
       <path
         fill={ink}
@@ -407,14 +417,14 @@ export function Harbor({ setup, id }: { setup: Setup; id: string }) {
           {box(-1.39, 0, 3.48, 0.42, 0.09, 0.42, '#272e30', ink, '#756351')}
           {box(-1.39, 0.09, 3.53, 0.25, 0.53, 0.26, '#394241', ink, '#756351')}
           {box(-1.39, 0.58, 3.46, 0.42, 0.14, 0.42, '#25343b', ink, '#716151')}
-          <path fill="#893320" d={ring(0.31, 0.618, 0, 2 * Math.PI, 4.07)} />
-          <path fill={red} d={ring(0.345, 0.6)} />
+          <path fill="#893320" d={ring(rearRim.radius, 0.618, 0, 2 * Math.PI, rearRim.z)} />
+          <path fill={red} d={ring(frontRim.radius, 0.6)} />
           <path fill="#f97739" d={ring(0.54, 0.59, 0.02, Math.PI - 0.1)} />
-          <path fill="#a2321c" d={ring(0.345, 0.39, 0.3, Math.PI + 0.25)} />
+          <path fill="#a2321c" d={ring(frontRim.radius, 0.39, 0.3, Math.PI + 0.25)} />
           <path
             fill={paper}
             d={range(4)
-              .map((i) => ring(0.34, 0.606, (i * Math.PI) / 2 + 0.63, (i * Math.PI) / 2 + 0.94))
+              .map((i) => ring(frontRim.radius, 0.606, (i * Math.PI) / 2 + 0.63, (i * Math.PI) / 2 + 0.94))
               .join('')}
           />
           <path
