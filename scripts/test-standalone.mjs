@@ -71,12 +71,36 @@ try {
     await locate('.lab').waitFor();
     if (await locate('.colors').count()) await locate('.colors output').first().waitFor();
   }
+  await nav('cinema/camera/manual');
+  const button = (name) => page.getByRole('button', { name, exact: true });
+  await button('終点を調整').click();
+  await page.getByLabel('左右', { exact: true }).press('Home');
+  await button('輪の中心を向く').click();
+  assert.match(await locate('.shot-hint').innerText(), /輪の中に入りました/);
+  assert.equal(await button('この動きのリンクをコピー').count(), 0);
+  await nav('cinema/dialogue');
+  await button('02 係員を奥から撮る').click();
+  assert.match(await locate('.director-feedback h2').textContent(), /同じ方向/);
+  await nav('cinema/edit');
+  await button('顔と封筒').click();
+  await button('複製').click();
+  assert.equal(await locate('.cut-strip button').count(), 4);
+  assert.equal(await button('この編集のリンクをコピー').count(), 0);
+  await page.evaluate(async () =>
+    Promise.all([...document.querySelectorAll('.cut-lab img')].map((img) => img.decode())),
+  );
+  await nav('cinema/guide');
+  await locate('.film-guide a[href="#entry/CN-021"]').click();
+  await locate('.film-callout a[href="#cinema/camera/CN-021"]').click();
+  await locate('.camera-links a[href="#studies/CN-021/lab"]').click();
+  await button('前進').click();
+  assert.match(await locate('.rig-stats').innerText(), /1.00 倍/);
   await nav('builder');
   await locate('.builder-result .prompt').first().waitFor();
   assert.deepEqual(requests, [url]);
   assert.deepEqual(issues, []);
   console.log(
-    '[miramenta:standalone] PASS · one HTML request, glossary, lessons, articles, motion, labs, builder and workbook',
+    '[miramenta:standalone] PASS · one HTML request, glossary, lessons, articles, motion, camera moves, dialogue, editing, study labs, builder and workbook',
   );
 } finally {
   await browser.close();

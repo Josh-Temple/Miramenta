@@ -23,7 +23,7 @@ const icon = encode('image/svg+xml', fs.readFileSync('public/favicon.svg'));
 const images = { '/favicon.svg': icon };
 for (const { study } of entries) {
   if (!study) continue;
-  for (const { image } of [study, study.priorFrame].filter(Boolean)) {
+  for (const { image } of [study, study.priorFrame, ...(study.inserts ?? [])].filter(Boolean)) {
     images[image] = encode('image/' + image.split('.').pop(), fs.readFileSync('public' + image));
   }
 }

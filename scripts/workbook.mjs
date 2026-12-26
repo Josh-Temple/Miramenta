@@ -1,3 +1,4 @@
+import { filmEdition, worksheets, worksheet } from './film-book.mjs';
 // Keep the screen and print editions in one order. Page numbers are resolved after
 // planning the sections so that reordering a lesson also updates the cross-references.
 const fields = {
@@ -8,7 +9,39 @@ const fields = {
 };
 const pad = (n) => String(n).padStart(2, '0');
 
-export function workbook(entries, lessons, glossary, esc) {
+export function workbook(entries, lessons, glossary, esc, film = false) {
+  if (film) ({ entries, lessons, glossary } = filmEdition(entries, lessons, glossary));
+  const bookTitle = film ? '映画の撮影ノート' : '観察ノート';
+  const chapterLink = (id) => link('lesson-' + id, lessons.find((l) => l.id === id).titleJa);
+  const sheetLinks = () =>
+    '<div class="index-links">' +
+    worksheets.map(([key, name]) => link('work-' + key, name + '　' + folio('work-' + key))).join('') +
+    '</div>';
+  const indexGroups = [];
+  const columns = [];
+  for (const [field, name] of Object.entries(fields)) {
+    const group = entries.filter((e) => e.discipline === field);
+    const size = film ? 20 : 16;
+    for (let i = 0; i < group.length; i += size) {
+      columns.push({ name, rows: group.slice(i, i + size) });
+    }
+  }
+  for (let i = 0; i < columns.length; i += 2) {
+    const pair = columns.slice(i, i + 2);
+    const start = pair[0].rows[0].id;
+    const end = pair.at(-1).rows.at(-1).id;
+    indexGroups.push({
+      pair,
+      name: pair.every((c) => c.name === '映画')
+        ? '映画　' + start + ' – ' + end
+        : pair.map((c) => c.name).join('・'),
+    });
+  }
+  const indexLinks = () =>
+    indexGroups
+      .map(({ name }, i) => link('index-' + (i + 1), name + '　' + folio('index-' + (i + 1))))
+      .join('');
+
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
   const pages = [];
   const termSheets = new Map();
@@ -39,34 +72,41 @@ export function workbook(entries, lessons, glossary, esc) {
   add(
     'cover',
     'cover',
-    () => `<div class="cover-line"><span>構図　写真　絵画　映画</span><span lang="en">VISUAL ATLAS</span></div>
+    () => `<div class="cover-line"><span>${film ? '映画教室　撮影と編集' : '構図　写真　絵画　映画'}</span><span lang="en">${film ? 'FILM SCHOOL' : 'VISUAL ATLAS'}</span></div>
     <h1 lang="en">Miramenta</h1>
     <div class="cover-img">${picture(covers[0])}</div>
-    <div class="cover-type"><p>観察ノート</p>
-      <div>${lessons.length} つのテーマでたどる、${entries.length} の技法<br>
+    <div class="cover-type"><p>${bookTitle}</p>
+      <div>${lessons.length} 章でたどる、${entries.length} の技法<br>
       <span lang="en">A FIELD GUIDE TO SEEING</span></div>
     </div>
     <p class="cover-note">二つの図から一つを選び、そう見えた理由を言葉にする。<br>手を動かして、次の一枚で試してみる。</p>
     <div class="name-line">名前 <span></span>記録を始めた日 <span></span></div>`,
   );
 
+  const toc = (items) =>
+    `<div class="toc">${items
+      .map((lesson) => {
+        const i = lessons.indexOf(lesson);
+        return `<a href="#lesson-${lesson.id}">
+      ${picture(covers[i])}<div><strong>${chapter(i)}</strong>
+      <p>${esc(lesson.introJa)}</p></div><span class="pg">${folio('lesson-' + lesson.id)}</span></a>`;
+      })
+      .join('')}</div>`;
   add(
     'contents',
     'contents',
     () => `${running('目次')}
     <h2>このノートの使い方</h2>
     <p>気になる章から、作例を一枚選びます。各技法のページでは、解説を紙で隠して先に図を見ましょう。問いに合う図に丸を付け、手掛かりを余白に書き込みます。最後に章末で答えを確かめ、制作課題に進みます。</p>
-    <div class="toc">${lessons
-      .map(
-        (lesson, i) => `<a href="#lesson-${lesson.id}">
-      ${picture(covers[i])}<div><strong>${chapter(i)}</strong>
-      <p>${esc(lesson.introJa)}</p></div><span class="pg">${folio('lesson-' + lesson.id)}</span></a>`,
-      )
-      .join('')}</div>
+
+    ${toc(lessons.slice(0, 8))}
+    ${film ? '<h3>撮影と編集の記入用紙</h3>' + sheetLinks() : '<p class="following">' + link('film', '第 09 – 11 章　映画教室と記入用紙　→　p. ' + folio('film')) + '</p>'}
     <div class="term-links">基礎用語　${Object.entries(fields)
+      .filter(([key]) => !film || key === 'cinema')
       .map(([key, label]) => link('terms-' + key + '-1', label + ' ' + folio('terms-' + key + '-1')))
       .join('')}</div>
-    <div class="index-links">${['構図・写真', '絵画・映画'].map((part, i) => `<a href="#index-${i + 1}">分野別索引　${part}　<span class="pg">${folio('index-' + (i + 1))}</span></a>`).join('')}</div>
+
+    <div class="index-links">分野別索引　${indexLinks()}</div>
     <p class="fine">A と B は、表現の目的に応じて選べる二つの条件です。比較図は違いを読み取るための模式図です。カラー作例には本図鑑用に AI で生成した画像を使用しています。</p>`,
   );
 
@@ -160,12 +200,45 @@ export function workbook(entries, lessons, glossary, esc) {
       <div class="notes" aria-hidden="true"><span></span><span></span><span></span></div>`;
   }
 
+  function fieldSheets() {
+    worksheets.forEach(([key, name], i) => {
+      add(
+        'work-' + key,
+        'worksheet',
+        () =>
+          running(
+            '映画教室　／　記入用紙 0' + (i + 1),
+            '<a class="screen" href="/#cinema/' + ['camera', 'dialogue', 'edit'][i] + '">実習を開く</a>',
+          ) +
+          '<h2>' +
+          name +
+          '</h2>' +
+          worksheet(key, { byId, chapterLink, picture, link }),
+      );
+    });
+  }
   lessons.forEach((lesson, i) => {
+    if (!film && i === 8) {
+      add(
+        'film',
+        'contents',
+        () => `${running('映画教室', '<a class="screen" href="/film/">映画の分冊を開く</a>')}
+        <h2>撮影から編集へ</h2>
+        <div class="film-cover">${picture(byId.get('CN-021').study)}</div>
+        <p>浮き輪の向こうの船、窓口の二人、残された封筒。港を舞台に、動きと視点と時間を設計します。記入用紙は何度でも印刷して、撮影の前と後に見比べてください。</p>
+        ${toc(lessons.slice(8))}
+        <h3>記入用紙</h3>${sheetLinks()}
+        <div class="index-links">${link('contents', '全体の目次へ')}${link('terms-cinema-1', '映画のことば　' + folio('terms-cinema-1'))}${link('index-3', '映画の続き　' + folio('index-3'))}</div>
+        <p class="fine">カラー作例は本図鑑用に AI で生成した画像です。カメラの動きは机の上で小さく再現できます。移動する際は足元と周囲を確かめ、画面を見ながら後ろへ歩くのは避けましょう。</p>`,
+      );
+      fieldSheets();
+    }
     add('lesson-' + lesson.id, 'opening', () => opening(lesson, i));
     lesson.ids.forEach((id, j) => add(id, 'card', () => card(lesson, i, id, j)));
     add('answers-' + lesson.id, 'answers', () => solutions(lesson, i));
   });
 
+  if (film) fieldSheets();
   for (const [group, label] of Object.entries(fields)) {
     const terms = glossary.filter((term) => term.discipline === group);
     const count = Math.ceil(terms.length / 4);
@@ -208,25 +281,19 @@ export function workbook(entries, lessons, glossary, esc) {
     return `<span class="term-pages">関連用語　${[...sheets].map((sheet) => link(sheet, 'p. ' + folio(sheet))).join(' ・ ')}</span>`;
   }
 
-  for (const [i, pair] of [
-    ['composition', 'photography'],
-    ['painting', 'cinema'],
-  ].entries()) {
+  for (const [i, { pair, name }] of indexGroups.entries()) {
     add(
       'index-' + (i + 1),
       'index',
-      () => `${running('分野別索引　' + (i + 1) + ' / 2')}
-      <h2>${pair.map((d) => fields[d]).join('と')}</h2>
+      () => `${running('分野別索引　' + (i + 1) + ' / ' + indexGroups.length)}
+      <h2>${name}</h2>
       <div class="indexes">${pair
         .map(
-          (d) => `<section><h3>${fields[d]}</h3>
-        ${entries
-          .filter((e) => e.discipline === d)
-          .map((e) => reference(e.id))
-          .join('')}</section>`,
+          ({ name, rows }) => `<section><h3>${name}　${rows[0].id} – ${rows.at(-1).id}</h3>
+        ${rows.map((e) => reference(e.id)).join('')}</section>`,
         )
         .join('')}</div>
-      <div class="index-links">${link('index-' + (2 - i), i ? '構図・写真の索引へ' : '絵画・映画の索引へ')} ${link('contents', '目次へ')}</div>
+      <div class="index-links">${film ? sheetLinks() : indexLinks()} ${link('contents', '目次へ')}</div>
       <p class="fine">図版の下の英語は、生成用プロンプトに使える表現です。同じ被写体の説明に A と B をそれぞれ加えて比べます。生成結果はモデルや設定でも変わります。</p>
       <p class="fine" lang="en">Miramenta　/　© 2026 Josh Temple　/　MIT License</p>`,
     );
@@ -236,21 +303,21 @@ export function workbook(entries, lessons, glossary, esc) {
     <html lang="ja"><head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Miramenta 観察ノート　構図・写真・絵画・映画</title>
+      <title>Miramenta ${bookTitle}</title>
       <meta name="description" content="図を見比べて答えを選び、制作で試す。A4で印刷できる観察ノートです。">
       <link rel="icon" href="/favicon.svg">
       <link rel="stylesheet" href="/workbook.css">
       <script src="/workbook.js" defer></script>
-    </head><body>
+    </head><body class="${film ? 'film-book' : 'full-book'}">
     <nav aria-label="観察ノート" class="toolbar screen">
-      <a href="/#practice">見る練習へ</a>${link('contents', '目次')} ${link('index-1', '索引')}
+      <a href="${film ? '/#cinema' : '/#practice'}">${film ? '映画教室へ' : '見る練習へ'}</a>${link('contents', '目次')} ${link('index-1', '索引')}
       <button hidden data-print="all">全 ${pages.length} ページを印刷</button>
     </nav>
     <main>${pages
       .map(
         ({ key, kind, render }, i) => `<article id="${key}" class="page ${kind}">
       <div class="body">${render()}</div>
-      <footer>${link('contents', 'Miramenta　/　観察ノート')}
+      <footer>${link('contents', 'Miramenta　/　' + bookTitle)}
       ${kind === 'card' ? termPages(key) : ''}
       <button hidden class="screen" data-print="single">このページを印刷</button>
       <span class="pg">${pad(i + 1)}</span></footer>

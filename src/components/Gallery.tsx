@@ -59,7 +59,7 @@ export function Card({ entry, note, ...saved }: SavedProps & { entry: MiramentaE
   );
 }
 
-const picks = ['CP-003', 'PH-007', 'PT-005', 'CN-003'];
+const picks = ['CP-003', 'PH-007', 'PT-005', 'CN-021'];
 const overview = [
   ...picks.map((id) => BY_ID.get(id)!),
   ...GALLERY.filter((item) => !picks.includes(item.id)),
@@ -103,6 +103,16 @@ export function Gallery({ onlySaved, ...saved }: SavedProps & { onlySaved: boole
           query || onlySaved || filter !== 'all' ? results.length + ' 件を表示' : 'A / B で図を切り替え'
         }
       />
+      {!onlySaved && filter === 'cinema' && (
+        <div className="film-options film-callout">
+          <ReaderLink href="/#cinema" className="inline-link">
+            映画教室でカメラを動かす <Icon name="arrow" />
+          </ReaderLink>
+          <ReaderLink href="/#cinema/guide" className="inline-link">
+            撮りたい場面から選ぶ <Icon name="arrow" />
+          </ReaderLink>
+        </div>
+      )}
       {onlySaved && <h2 className="sr-only">保存した技法の検索結果</h2>}
       {results.length > 0 ? (
         <div className="cards">

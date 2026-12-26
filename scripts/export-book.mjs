@@ -2,10 +2,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { withReader, inspectWorkbook } from './reader-browser.mjs';
 
-const path = process.argv[2] || 'Miramenta-Workbook.pdf';
+const film = process.argv.includes('--film');
+const path =
+  process.argv.slice(2).find((arg) => arg !== '--film') ||
+  (film ? 'Miramenta-Film.pdf' : 'Miramenta-Workbook.pdf');
 assert.ok(path.endsWith('.pdf'), 'Choose a .pdf output file');
 await withReader(async (page) => {
-  const ids = await inspectWorkbook(page);
+  const ids = await inspectWorkbook(page, film ? '/film/' : '/book/');
   // Chromium expands WebP into lossless RGB in a PDF. Encode each original
   // photograph once as a high-quality JPEG at native resolution. Leave all
   // vector illustrations, annotations, text and internal links intact.

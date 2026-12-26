@@ -28,9 +28,9 @@ export async function withReader(run) {
 
 // Read the sheet layout before exporting or testing. Extra paper would invalidate
 // all subsequent page references. Do not hide overflowing content.
-export async function inspectWorkbook(page) {
+export async function inspectWorkbook(page, path = '/book/') {
   await page.emulateMedia({ media: 'print' });
-  await page.goto('/book/');
+  await page.goto(path);
   return page.evaluate(async () => {
     await document.fonts.ready;
     const sheets = [...document.querySelectorAll('.page')];

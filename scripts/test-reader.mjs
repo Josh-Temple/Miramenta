@@ -225,6 +225,11 @@ await withReader(async (page) => {
       '/#glossary',
       '/#saved',
       '/#builder',
+      '/#cinema',
+      '/#cinema/camera/manual',
+      '/#cinema/dialogue',
+      '/#cinema/edit',
+      '/#cinema/guide',
       '/#practice',
       '/#studies',
       '/entries/CP-001/',
@@ -266,11 +271,28 @@ await withReader(async (page) => {
       assert.deepEqual(errors, [], width + 'px ' + route + ' ' + errors.join(', '));
     }
   }
+  const filmSheets = await inspectWorkbook(page, '/film/');
+  assert.deepEqual(
+    filmSheets.filter((key) => key.startsWith('CN-')).sort(),
+    entries
+      .filter((e) => e.discipline === 'cinema')
+      .map((e) => e.id)
+      .sort(),
+  );
+  assert.equal(filmSheets.length, 64);
+  await page.emulateMedia({ media: 'screen' });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await checkWidth();
   const sheets = await inspectWorkbook(page);
   assert.deepEqual(sheets, [
     'cover',
     'contents',
-    ...lessons.flatMap((l) => ['lesson-' + l.id, ...l.ids, 'answers-' + l.id]),
+    ...lessons.flatMap((l) => [
+      ...(l.id === 'camera' ? ['film', 'work-plan', 'work-axis', 'work-cut'] : []),
+      'lesson-' + l.id,
+      ...l.ids,
+      'answers-' + l.id,
+    ]),
     ...['composition', 'photography', 'painting', 'cinema'].flatMap((field) =>
       Array.from(
         { length: Math.ceil(glossary.filter((t) => t.discipline === field).length / 4) },
@@ -279,6 +301,7 @@ await withReader(async (page) => {
     ),
     'index-1',
     'index-2',
+    'index-3',
   ]);
   await page.emulateMedia({ media: 'screen' });
   await page.setViewportSize({ width: 320, height: 800 });

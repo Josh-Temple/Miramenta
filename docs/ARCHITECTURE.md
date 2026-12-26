@@ -6,7 +6,7 @@
 
 - `data/entries.json` が技法と作例の本文です。画面、配信用 JSON、検索インデックス、生成用の語句がここから派生します。
 - `data/lessons.json` が練習の順序です。テーマ、扉に使う作例の ID、設問の ID 列、制作課題を管理します。
-- `data/glossary.json` は48の基礎用語です。`titleJa`、平仮名の `readingJa`、`titleEn`、`definitionJa`、手元で試す方法 `tryJa`、参照先 `entryIds` を持ちます。分野を横断して関連付けられます。先頭の技法の B 図が観察ノートの挿絵になります。
+- `data/glossary.json` は68の基礎用語です。`titleJa`、平仮名の `readingJa`、`titleEn`、`definitionJa`、手元で試す方法 `tryJa`、参照先 `entryIds` を持ちます。分野を横断して関連付けられます。先頭の技法の B 図が観察ノートの挿絵になります。
 - 比較図は `src/components/plates/` の SVG です。位置や形は説明のために簡略化しています。機材の光学性能、顔料の反射率、生成モデルの出力精度の実測には使えません。
 - `status` の `verified` は、図と説明を照合し、教材の形式と関連付けを確認した編集上の区分です。第三者の実験、専門家の認定、すべての生成モデルでの再現性を保証するものではありません。`draft` も配信対象に含まれるので、非公開資料はここに置かないでください。
 
@@ -30,15 +30,25 @@
 
 ## 3. 作例画像、動画、効果音
 
-作例研究の静止画は、この図鑑用に生成したカラー作例です。現在の素材は 1672 × 941 の WebP です。8作品のうち、音の編集を扱う `CN-015` は待合室とホームの2枚を使います。
+作例研究の静止画は、この図鑑用に生成したカラー作例です。現在の素材は 1672 × 941 の WebP です。11作品のうち、音の編集を扱う `CN-015` は待合室とホームの2枚を使います。`CN-033` の `study.inserts` は待合室、封筒、出航の順です。乗客の顔とこの3枚、`CN-021` の港、`CN-025` の窓口で編集実習の6素材になります。
 
 - `study.image` に `/plates/名前.webp` または `.avif`、`altJa` に内容の説明を入れます。ファイルは `public/plates/` に置き、1枚200,000バイト未満に圧縮します。
 - `study.points` の3点には、注目する場所の `x, y` と番号の位置の `markerX, markerY` を左上原点の百分率で指定します。狭い画面で番号同士が重ならず、見たい部分を覆わないかを検証します。`study.ids` はプロンプトの初期値で、各分野1件までです。
 - `StudyLab.tsx` の採色は配信用画像の各点の周囲 11 × 11 ピクセルの sRGB 平均色を使います。平均色を線形化して相対輝度を計算します。撮影現場での光量や物体の反射率とは異なります。
-- 映画の11項目では `motion` を指定しています。`fps` は24、`durationSeconds` は整数秒、`cues[].frame` は先頭を 0 とする昇順のフレーム番号です。`MotionComparison.tsx` が両図に同じ番号を渡し、`plates/cinema.tsx` と `plates/shots.tsx` が各時点の模式図を描きます。フレーム未指定のときは静止図か絵コンテを返します。編集点や長さを変える際は描画関数、注目位置、比較ラベルも照合してください。
+- 映画の35項目では `motion` を指定しています。`fps` は24、`durationSeconds` は整数秒、`cues[].frame` は先頭を 0 とする昇順のフレーム番号です。`Playback.tsx` で実時間からコマ番号を求め、`MotionComparison.tsx` が両図に同じ番号を渡します。`plates/` の `cinema.tsx`、`shots.tsx`、`harbor.tsx`、`coverage.tsx`、`montage.tsx` が各時点の模式図を描きます。フレーム未指定のときは静止図か絵コンテを返します。編集点や長さを変える際は描画関数、注目位置、比較ラベルも照合してください。
 - `SplitEdit.tsx` は利用者の再生操作で時計と列車の効果音を合成します。6秒のうち映像の境は3秒、音の境は2.5秒、3秒、3.5秒から選べます。音を出さずにスライダーで読めます。
 - 比較用の外部素材には `mediaType`、`beforeMediaUrl`、`afterMediaUrl` をまとめて指定します。URL は HTTPS、形式は `image` または `video` です。比較用の SVG も残し、一覧、練習、静的な記事、API で使います。重い動画・制作マスターは R2 など外部の管理先に置き、リポジトリには含めません。
 - 保存した技法、表示テーマ、直近の解答は端末内の `miramenta-saved`、`miramenta-theme`、`miramenta-practice` に記録します。ブラウザのサイトデータを消すと初期化されます。プロンプトに入力した自由文は保存しません。
+
+### 映画教室の実習
+
+- `src/components/film/Classroom.tsx` がカメラ、会話、編集、目的別の40技法への入口です。通常の図鑑と同じIDを使います。技法の追加時は一覧と分冊の両方に1回ずつ載ることを確認します。
+- `plates/harbor.tsx` は幅36 mm、高さ20.25 mmの撮像面を想定した透視投影です。初期位置を基準に右を x、上を y、海へ進む方向を z の正方向とします。単位は m、レンズは mm、角度は度です。浮き輪の前面は z = 4、船は z = 24、灯台は z = 42。三次元の座標からパン、ティルト、透視投影、ロールの順で各図形を描きます。画角の図は回転を一軸ずつ分けた説明図です。
+- `film/Camera.tsx` と `film/move.ts` では始点と終点の操作値を96コマで補間します。緩急をつける場合は進捗率 t に対して t²(3 − 2t) を使います。手前の輪と灯台が重なるかは、カメラから灯台の中央へ引いた線と輪の平面の交点で判定します。共有URLには緩急の有無と2地点の前後・焦点距離・左右・高さ・パン・ティルトがこの順で入ります。
+- `film/Dialogue.tsx` は二人を結ぶ線を基準に、各カメラをどちら側に置いたかで画面上の目線を切り替えます。線の反対側は図を左右反転して簡略化しています。全景の視点は固定です。
+- `film/Edit.tsx` は24 fps、各6〜120コマ、最大8カットです。例として `/#cinema/edit/3x24-4x24-3x24` は、乗客、封筒、同じ乗客を各1秒見せます。保存ボタンを押したときだけ、1案を端末の `miramenta-cut-list-v1` に記録します。URLと保存値は同じ検査を通します。
+- 撮影と編集の共有はURLのフラグメントだけで復元します。サーバーに入力内容を送りません。オフラインでも撮影メモとカット表をコピーできます。
+- `scripts/export-film.mjs` は比較図を Chromium で描画し、問い、動画、解説の順に FFmpeg で H.264 に符号化します。タイトルと各章の扉を含めて29個の区切りがあります。書き出しに libx264 と日本語フォントが必要です。
 
 ## 4. ビルドと配信
 
@@ -48,15 +58,21 @@
 | `npm run validate` | ID と分野、slug、条件と語句、関連リンク、画像の容量と注目点、練習の網羅性 |
 | `npm run build` | 上記2検査、Vite ビルド、静的ファイルの作成、MCP と出力の照合 |
 | `npm run test:reader` | Chromium での直接アクセス、A/B 比較、コマ送り、練習と復習、用語検索、保存、プロンプト、印刷レイアウト、axe による自動検査 |
+| `npm run test:film` | カメラの幾何、24組の全コマ、編集点、縮小画面での操作、共有、保存、1ページの絵コンテ |
+| `npm run film:pdf` | ビルド後に `/film/` を映画40技法の分冊として書き出す |
+| `npm run film:video` | 3章24技法を全8,712コマの無音MP4に書き出す |
 | `npm run export:reader` | サーバーなしで使える `Miramenta.html` を生成 |
 | `npm run test:standalone` | 生成したHTML以外への通信を遮断し、図版、作例、比較操作、観察ノートを確認 |
 | `npm run book:pdf` | ビルド後に `/book/` をChromiumでA4のPDFに変換。ファイル名は引数で指定可 |
 
-`scripts/render-plates.mjs` が React の図版を静的 SVG に変換し、図のキー、参照切れ、A/B が同一になっていないかを検査します。`scripts/atlas-assets.mjs` は JSON、図版、SNS 用 SVG、`llms.txt`、サイトマップを組み立てます。`scripts/emit-agent-artifacts.mjs` はこれらを `dist/` に出力し、各記事のタイトル、正規URL、構造化データ、JavaScript が無効でも読める本文を生成します。存在しないリソースは Pages の `404.html` に誘導します。
+`scripts/render-plates.mjs` が React の図版を静的 SVG に変換し、図のキー、参照切れ、A/B が同一になっていないかを検査します。`scripts/atlas-assets.mjs` は JSON、図版、SNS 用 SVG、`llms.txt`、サイトマップを組み立てます。`scripts/emit-agent-artifacts.mjs` はこれらを `dist/` に出力し、各記事のタイトル、正規URL、構造化データ、JavaScript が無効でも読める本文を生成します。存在しないリソースには `404.html` を使います。
 
-開発中は `scripts/dev-api.mjs` がデータから配信物を生成し、Vite の HTML フォールバックより先に処理します。`npm run preview` ではビルド済みの静的ファイルを使います。どちらも `/mcp` は Pages と同じハンドラーへ接続します。最終的なヘッダーやルーティングは、ビルド後に Cloudflare Pages のローカル環境で確認できます。
+開発中は `scripts/dev-api.mjs` がデータから配信物を生成し、Vite の HTML フォールバックより先に処理します。`npm run preview` ではビルド済みの静的ファイルを使います。どちらも `/mcp` は Workers および Pages と同じハンドラーへ接続します。
+
+Cloudflare Workers の設定は `wrangler.jsonc` にあります。`worker.mjs` が `/mcp` を処理し、`dist/` の静的ファイルを `ASSETS` で配信します。デプロイ先の正規URLはビルド環境の `SITE_ORIGIN` に設定します。ローカルでは次のコマンドで Workers と Pages を個別に確認できます。
 
 ```bash
+wrangler dev --local --port 8787
 wrangler pages dev dist --ip 127.0.0.1 --port 8788
 ```
 
@@ -67,6 +83,8 @@ Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済�
 `scripts/export-reader.mjs` は Vite の `standalone` モードで依存コードと CSS を一つの HTML に埋め込みます。画像と観察ノートは `src/data/edition.ts` で扱い、`ReaderLink` が通常のリンクを文書内の移動やローカルでの保存に切り替えます。Web 版は通常どおり `/entries/ID/` などの URL を使用します。新しい画面や画像を追加したら、配信版とオフライン版で同じ教材を読めるかを確かめます。
 
 ### 観察ノート
+
+`/book/` は全11章136ページ、`/film/` は映画5章64ページです。`scripts/film-book.mjs` の `filmEdition` は既存の映画16項目を2章に組み替え、カメラ、視点、編集の各章と合わせます。映画用語のリンクは分冊にある技法だけを残します。記入用紙のIDは `#work-plan`、`#work-axis`、`#work-cut` で共通です。オフライン版HTMLには全分野の版を1冊埋め込みます。
 
 `scripts/workbook.mjs` は章扉、技法、解答、用語、索引の順にページを割り当てた後、ページ番号と参照リンクを生成します。本文、図、解答はWeb版と同じデータです。用語は分野ごとに4語ずつ載せます。印刷用の余白は `public/workbook.css`、1ページだけの印刷は `public/workbook.js` で扱います。JavaScriptを無効にしても全ページを読めます。
 

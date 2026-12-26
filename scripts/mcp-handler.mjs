@@ -2,7 +2,7 @@ import { composeVisualPrompt, matchesEntry } from './vocabulary.mjs';
 
 const SERVER_INFO = {
   name: 'miramenta-mcp',
-  version: '0.1.0',
+  version: '0.2.0',
 };
 
 const TOOLS = [

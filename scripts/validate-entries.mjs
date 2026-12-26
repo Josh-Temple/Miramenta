@@ -108,6 +108,21 @@ for (const entry of entries) {
     list(study.headlineJa, 2, id + ' headline');
     assert.equal(study.headlineJa.length, 2, id);
     verifyImage(study.image, id);
+    if (id === 'CN-033') {
+      assert.ok(
+        Array.isArray(study.inserts) && study.inserts.length === 3,
+        id + ' requires hall, letter and departure shots',
+      );
+      assert.deepEqual(
+        study.inserts.map((shot) => shot.image),
+        ['/plates/hall.webp', '/plates/letter.webp', '/plates/departure.webp'],
+        id + ' edit order',
+      );
+    }
+    for (const shot of study.inserts ?? []) {
+      strings(shot, ['image', 'titleJa', 'altJa'], id + ' insert');
+      verifyImage(shot.image, id);
+    }
     if (study.priorFrame) {
       strings(study.priorFrame, ['image', 'altJa'], id + ' previous frame');
       verifyImage(study.priorFrame.image, id);

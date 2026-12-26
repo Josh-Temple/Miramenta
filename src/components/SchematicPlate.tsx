@@ -4,9 +4,20 @@ import { composition } from './plates/composition';
 import { photography } from './plates/photography';
 import { painting } from './plates/painting';
 import { cinema } from './plates/cinema';
+import { travel } from './plates/harbor';
+import { coverage } from './plates/coverage';
+import { montage } from './plates/montage';
 import type { Plate } from './plates/shared';
 
-export const plates = { ...composition, ...photography, ...painting, ...cinema };
+export const plates = {
+  ...composition,
+  ...photography,
+  ...painting,
+  ...cinema,
+  ...travel,
+  ...coverage,
+  ...montage,
+};
 export type DiagramKey = keyof typeof plates;
 
 interface SchematicPlateProps {

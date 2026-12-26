@@ -23,6 +23,7 @@ export function readingText(entry) {
     entry.study?.titleJa,
     entry.study?.introJa,
     entry.study?.altJa,
+    ...(entry.study?.inserts?.flatMap((shot) => [shot.titleJa, shot.altJa]) ?? []),
     ...(entry.study?.points?.flatMap((point) => [point.labelJa, point.textJa]) ?? []),
     entry.check?.questionJa,
     entry.check?.reasonJa,

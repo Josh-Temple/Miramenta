@@ -9,6 +9,7 @@ import { Glossary } from './components/Glossary';
 import { Gallery } from './components/Gallery';
 import { Icon } from './components/Controls';
 
+const Classroom = lazy(() => import('./components/film/Classroom'));
 const Practice = lazy(() => import('./components/Practice'));
 const PromptComboBuilder = lazy(() => import('./components/PromptComboBuilder'));
 
@@ -25,6 +26,7 @@ function readSaved(): string[] {
 const title = 'Miramenta — 構図・写真・絵画・映画の技法図鑑';
 const routes = [
   ['atlas', '技法図鑑', '/#atlas'],
+  ['cinema', '映画教室', '/#cinema'],
   ['studies', '作例研究', '/#studies'],
   ['practice', '見る練習', '/#practice'],
   ['builder', 'プロンプト作成', '/#builder'],
@@ -77,17 +79,19 @@ export function App() {
       ? entry.id + ' ' + entry.titleJa + ' — Miramenta'
       : entryId
         ? '技法が見つかりません — Miramenta'
-        : page === 'glossary'
-          ? '基礎用語 — Miramenta'
-          : page === 'studies'
-            ? (study?.study.titleJa ?? '作例研究') + ' — Miramenta'
-            : page === 'practice'
-              ? '見る練習 — Miramenta'
-              : page === 'builder'
-                ? 'プロンプト作成 — Miramenta'
-                : page === 'saved'
-                  ? '保存した技法 — Miramenta'
-                  : title;
+        : page === 'cinema'
+          ? '映画教室 — Miramenta'
+          : page === 'glossary'
+            ? '基礎用語 — Miramenta'
+            : page === 'studies'
+              ? (study?.study.titleJa ?? '作例研究') + ' — Miramenta'
+              : page === 'practice'
+                ? '見る練習 — Miramenta'
+                : page === 'builder'
+                  ? 'プロンプト作成 — Miramenta'
+                  : page === 'saved'
+                    ? '保存した技法 — Miramenta'
+                    : title;
     if (!entryId && page === 'atlas') {
       const atlas = document.getElementById('atlas');
       atlas?.focus({ preventScroll: true });
@@ -138,7 +142,18 @@ export function App() {
           <nav aria-label="メイン">
             {routes.map(([key, name, href]) => (
               <ReaderLink key={key} href={href} aria-current={key === active ? 'page' : undefined}>
-                {name}
+                <span className="full-nav">{name}</span>
+                <span className="mini-nav">
+                  {
+                    {
+                      atlas: '図鑑',
+                      cinema: '映画教室',
+                      studies: '作例',
+                      practice: '練習',
+                      builder: 'プロンプト',
+                    }[key]
+                  }
+                </span>
               </ReaderLink>
             ))}
           </nav>
@@ -178,11 +193,13 @@ export function App() {
                 技法図鑑へ <Icon name="arrow" />
               </ReaderLink>
             </div>
+          ) : active === 'cinema' ? (
+            <Classroom key={hash} choice={choice} recipe={recipe} />
           ) : active === 'glossary' ? (
             <Glossary />
           ) : active === 'studies' ? (
             study ? (
-              <Studies key={study.id} entry={study} />
+              <Studies key={hash} entry={study} lab={recipe === 'lab'} />
             ) : (
               <StudyIndex />
             )

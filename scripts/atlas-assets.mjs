@@ -53,6 +53,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     count: entries.length,
     glossaryUrl: '/api/v1/glossary.json',
     bookUrl: '/book/',
+    filmUrl: '/film/',
     lessonsUrl: '/api/v1/lessons.json',
     entries: entries.map((entry) => {
       const { id, slug, discipline, status, titleJa, titleEn, taglineJa, keywords, promptVocabulary } = entry;
@@ -107,7 +108,13 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
   assets.set(catalog.lessonsUrl, json(lessons));
   assets.set(catalog.glossaryUrl, json(glossary));
   assets.set('/book/index.html', workbook(entries, lessons, glossary, escapeXml));
-  const pages = [origin + '/', origin + '/book/', ...catalog.entries.map((item) => origin + item.pageUrl)];
+  assets.set('/film/index.html', workbook(entries, lessons, glossary, escapeXml, true));
+  const pages = [
+    origin + '/',
+    origin + '/book/',
+    origin + '/film/',
+    ...catalog.entries.map((item) => origin + item.pageUrl),
+  ];
   assets.set(
     '/sitemap.xml',
     [
@@ -133,7 +140,9 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '- [Fragmenta MCP](' + sister + '/mcp)',
       '',
       '## Using the atlas',
+      '- [Film school workbook](/film/) includes cinema lessons and printable production sheets.',
       '- [Illustrated workbook](/book/) includes all technique pages, exercises, and chapter answer keys in print order.',
+      '- [映画教室・カメラ実習](/#cinema) · [会話の撮影](/#cinema/dialogue) · [カット編集](/#cinema/edit)',
       '- [Catalog](/api/v1/catalog.json) and [lesson order](/api/v1/lessons.json)',
       '- Find a specification at /api/v1/entries/{ID}.json and the article at /entries/{ID}/.',
       '- Compare /api/v1/plates/{ID}-a.svg and /api/v1/plates/{ID}-b.svg.',

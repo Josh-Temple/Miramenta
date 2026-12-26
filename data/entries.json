@@ -2636,6 +2636,10 @@
       {
         "id": "CN-008",
         "reasonJa": "同じ柱の間を左右に移動し、横方向の視差を見る。"
+      },
+      {
+        "id": "CN-021",
+        "reasonJa": "前進とズームを逆向きに重ねる。"
       }
     ],
     "fragmentaLinks": [
@@ -2875,6 +2879,10 @@
       {
         "id": "CP-016",
         "reasonJa": "二人が同じ物を見る場面では、視線の交点を作る。"
+      },
+      {
+        "id": "CN-027",
+        "reasonJa": "線の同じ側から撮った会話を組み立てる。"
       }
     ],
     "fragmentaLinks": [
@@ -2946,6 +2954,10 @@
       {
         "id": "PT-005",
         "reasonJa": "塔の上部に距離を感じさせる霞を足す。"
+      },
+      {
+        "id": "CN-029",
+        "reasonJa": "高さを変えて見える面を確かめる。"
       }
     ],
     "fragmentaLinks": [
@@ -3075,6 +3087,10 @@
       {
         "id": "CN-013",
         "reasonJa": "顔から手元へ切り替えて、必要な情報を補う。"
+      },
+      {
+        "id": "CN-030",
+        "reasonJa": "導入に全景と細部のどちらを置くか考える。"
       }
     ],
     "fragmentaLinks": [],
@@ -3123,6 +3139,10 @@
       {
         "id": "CP-010",
         "reasonJa": "どの輪郭がどれを隠していたかを確認する。"
+      },
+      {
+        "id": "CN-019",
+        "reasonJa": "動く船を二つの方法で追う。"
       }
     ],
     "fragmentaLinks": [],
@@ -3192,6 +3212,10 @@
       {
         "id": "CP-005",
         "reasonJa": "左右対称の画面を基準に、傾きの効果を確認する。"
+      },
+      {
+        "id": "CN-023",
+        "reasonJa": "手持ちで揺れる傾きと見比べる。"
       }
     ],
     "fragmentaLinks": [],
@@ -3240,6 +3264,10 @@
       {
         "id": "CN-016",
         "reasonJa": "画面の外にいる人物の存在を、影だけで示す方法もある。"
+      },
+      {
+        "id": "CN-031",
+        "reasonJa": "切らずに芝居を見せる練習へ。"
       }
     ],
     "fragmentaLinks": [],
@@ -3309,6 +3337,10 @@
       {
         "id": "CN-014",
         "reasonJa": "動きではなく形を合わせて別の場所へ移る編集を試す。"
+      },
+      {
+        "id": "CN-034",
+        "reasonJa": "途中を意図的に省いた動きも見る。"
       }
     ],
     "fragmentaLinks": [],
@@ -3378,6 +3410,10 @@
       {
         "id": "CN-013",
         "reasonJa": "視線の先の時計を一瞬だけ大きく入れ、元の顔へ戻す。"
+      },
+      {
+        "id": "CN-026",
+        "reasonJa": "人物の目の位置から次の画を見る。"
       }
     ],
     "fragmentaLinks": [],
@@ -3443,6 +3479,10 @@
       {
         "id": "CN-003",
         "reasonJa": "同じ発見をカットなしで伝える方法と比べる。"
+      },
+      {
+        "id": "CN-038",
+        "reasonJa": "物を見た人の表情に戻ってみる。"
       }
     ],
     "fragmentaLinks": [],
@@ -3512,6 +3552,10 @@
       {
         "id": "CN-011",
         "reasonJa": "同じ動きをつなぐ編集と、形で別の場面をつなぐ編集を比べる。"
+      },
+      {
+        "id": "CN-037",
+        "reasonJa": "二つの画を一度重ねる効果も試す。"
       }
     ],
     "fragmentaLinks": [],
@@ -3577,6 +3621,10 @@
       {
         "id": "CN-014",
         "reasonJa": "音の連続と形の連続で、同じ場面転換を作り分ける。"
+      },
+      {
+        "id": "CN-035",
+        "reasonJa": "別々の場所を交互に見せてつなぐ。"
       }
     ],
     "fragmentaLinks": [],
@@ -3664,6 +3712,10 @@
       {
         "id": "PH-008",
         "reasonJa": "影の境界を調整し、人の形を読めるようにする。"
+      },
+      {
+        "id": "CN-017",
+        "reasonJa": "画面外のものをいつ見せるか決める。"
       }
     ],
     "fragmentaLinks": [],
@@ -3690,6 +3742,1804 @@
         {
           "frame": 54,
           "textJa": "立ち止まる"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-017",
+    "slug": "pan-reveal",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "パンで画面外を見せる",
+    "readingJa": "ぱんでがめんがいをみせる",
+    "titleEn": "Pan & Reveal",
+    "taglineJa": "浮き輪から右を向くと、隠れていた灯台が入ってくる",
+    "summaryJa": "パンはカメラの位置をほぼ変えずに、レンズの向きを左右へ振る操作。静止した被写体でも、見せる順番をつくれる。港のどこを出発点にして、どこで止めるか。先に二枚の写真として決めてみよう。",
+    "diagramKey": "pan-reveal",
+    "keywords": ["水平パン", "パンニング", "首振り", "フィックス", "固定撮影", "カメラワーク", "pan right"],
+    "singleVariableAB": {
+      "variable": "右へ振る角度",
+      "fixedJa": "撮影位置、高さ、水平、50 mm 相当の画角、最初の構図",
+      "beforeLabel": "固定",
+      "afterLabel": "右へパン",
+      "beforeAltJa": "白い帯のある浮き輪が中央。左端に白い船の船首が入り、右端に堤防の先だけが見える。",
+      "afterAltJa": "赤い屋根の白い灯台が中央に立つ。左端には浮き輪の右側が少し残り、船は見えない。",
+      "visualDiffJa": "終点で左端にまだ浮き輪が残る。二つの目印を同時に見せる短い区間が、灯台と岸壁の位置関係を伝える。",
+      "commonFailureJa": "止めたい場所で手首が詰まると、行き過ぎて戻りやすい。終点を楽に向ける姿勢をつくり、始点へ戻ってから回す。"
+    },
+    "practiceJa": "窓枠と時計を一つずつ中央に置く。スマホの高さを揃え、窓を1秒、右へ4秒、時計を1秒撮る。動きの前後を切った版と見比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "a centered white lighthouse, a sliver of the lifebuoy on the far left",
+      "videoPrompt": "pan right in place from a lifebuoy to a lighthouse over four seconds",
+      "beforeImagePrompt": "a central lifebuoy and the bow of a ferry on the left, no lighthouse in frame",
+      "beforeVideoPrompt": "hold a fixed 50 mm view of a lifebuoy for four seconds",
+      "negativeHints": ["sideways travel", "zooming"],
+      "keyParameters": ["fixed pivot", "end on the tower"]
+    },
+    "related": [
+      {
+        "id": "CN-008",
+        "reasonJa": "横へ歩く場合の重なり方と比べる。"
+      },
+      {
+        "id": "CN-024",
+        "reasonJa": "止まり際の速さまで決めてみる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "浮き輪を起点に、右にある目印まで案内したい。終点に何を置く？",
+      "target": "B",
+      "reasonJa": "B の中央に灯台が立ち、左端には出発点の浮き輪が残る。A のままなら、見えない右側への期待を保てる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "固定",
+      "labelB": "右へパン",
+      "noteJa": "右の端を見続け、灯台が入り始める時刻を探す。B は約21度右へ振る。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "浮き輪を中央に"
+        },
+        {
+          "frame": 24,
+          "textJa": "右端に注目"
+        },
+        {
+          "frame": 95,
+          "textJa": "止める位置"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-018",
+    "slug": "tilt-pedestal",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ティルトとペデスタル",
+    "readingJa": "てぃるととぺですたる",
+    "titleEn": "Tilt Up vs Pedestal Up",
+    "taglineJa": "浮き輪が同じだけ下がっても、空の広さが違う",
+    "summaryJa": "上へ向きを振るティルトアップと、カメラを水平のまま持ち上げるペデスタルアップ。前者は向きが変わり、後者は視点の高さが変わる。近くの目印だけを見ていると区別しにくい。",
+    "diagramKey": "tilt-pedestal",
+    "keywords": ["チルト", "チルトアップ", "ティルトアップ", "縦パン", "垂直移動", "ペデスタルアップ", "tilt up"],
+    "singleVariableAB": {
+      "variable": "浮き輪を画面下に送る方法",
+      "fixedJa": "始点、焦点距離、終点での浮き輪の中心の高さ",
+      "beforeLabel": "上へティルト",
+      "afterLabel": "水平のまま上昇",
+      "beforeAltJa": "中央下の浮き輪は下端で一部が切れている。右の灯台の屋根は画面の中ほどで、空が広い。",
+      "afterAltJa": "浮き輪の中心は同じ高さにある。右の灯台の屋根は上端近くにあり、輪の上に船室が見える。",
+      "visualDiffJa": "A は遠くの山も下がる。B は手前の輪が大きく下がる一方、遠くの山はあまり動かない。水平なカメラでは水平線は中央のまま。",
+      "commonFailureJa": "持ち上げながら手首を上へ返すと両方の動きが混ざる。グリッドの横線と遠い建物の屋根の間隔を確かめる。"
+    },
+    "practiceJa": "机にコップを置き、奥の棚も入れる。スマホを上へ傾けて一度止める。最初に戻り、今度は水平を保ってコップの縁が前と同じ高さに映るまで上げる。",
+    "promptVocabulary": {
+      "imagePrompt": "elevated level view with a central horizon and the buoy low in frame",
+      "videoPrompt": "raise the camera vertically by 62 cm without tilting or zooming",
+      "beforeImagePrompt": "high expanse of sky, horizon low, buoy cropped along the bottom edge",
+      "beforeVideoPrompt": "tilt the lens up about nine degrees around a stationary pivot",
+      "negativeHints": ["upward pitch", "focal length change"],
+      "keyParameters": ["level lens", "vertical lift"]
+    },
+    "related": [
+      {
+        "id": "CN-022",
+        "reasonJa": "高さと向きを一緒に変える上昇を試す。"
+      },
+      {
+        "id": "CP-011",
+        "reasonJa": "水平線をどこへ置くか決める。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "近くの浮き輪と一緒に遠い山も下へ送り、空を広げたい。どちらを選ぶ？",
+      "target": "A",
+      "reasonJa": "A は山の稜線も灯台も下がり、上半分に空が広がる。B は輪越しに見える景色の方が大きく入れ替わる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "上へティルト",
+      "labelB": "水平のまま上昇",
+      "noteJa": "輪まで4 m。A は上へ約8.8度、B は62 cm上がる。輪の中心を揃え、山の位置で判断する。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "出発点"
+        },
+        {
+          "frame": 48,
+          "textJa": "山の稜線"
+        },
+        {
+          "frame": 95,
+          "textJa": "輪と灯台"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-019",
+    "slug": "tracking-boat",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "フォローパンと並走撮影",
+    "readingJa": "ふぉろーぱんとへいそうさつえい",
+    "titleEn": "Follow Pan vs Parallel Tracking",
+    "taglineJa": "船を真ん中に保ちながら、背景の流れを選ぶ",
+    "summaryJa": "通り過ぎる船をその場で振り向いて追うのがフォローパン。船と同じ向き、同じ速度でカメラを運べば、真横から見た船の形を保てる。船を見続けた後、もう一度、近くの杭と遠くの灯台だけを追ってみよう。",
+    "diagramKey": "tracking-boat",
+    "keywords": ["トラッキングショット", "トラック", "横移動", "トラッキング", "追い撮り", "並走", "サイドトラッキング", "truck right"],
+    "singleVariableAB": {
+      "variable": "船を中央に追う方法",
+      "fixedJa": "船の航路と速さ、焦点距離、カメラの高さ、上下の角度",
+      "beforeLabel": "定点から追う",
+      "afterLabel": "船と並走",
+      "beforeAltJa": "船は中央でやや斜めを向く。灯台が船の煙突の近くに重なり、手前には白い頭の杭が並ぶ。",
+      "afterAltJa": "船の窓が横一列に並び、灯台は船の右側に離れる。手前の杭の一本が船の下に見える。",
+      "visualDiffJa": "終点で船と灯台の横の間隔を見る。定点からは二つが同じ方角に近づく。並走では船の真横を保ち、近い杭が遠景を速く横切る。",
+      "commonFailureJa": "中央の被写体を見ていると、背景が顔に重なる瞬間を逃しやすい。背景だけを見るリハーサルを一度入れる。"
+    },
+    "practiceJa": "机で箱を右へ滑らせてもらう。定点から向きだけで追い、次はスマホを箱と平行に動かす。背景の本の背と箱の角が重なる時刻を比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "perfectly side-on ferry with the lighthouse separated to the right",
+      "videoPrompt": "track right at the speed of the ferry, keeping the lens perpendicular to its course",
+      "beforeImagePrompt": "broadside ferry turning slightly in perspective, tower aligned behind it",
+      "beforeVideoPrompt": "pan from a stationary quay to follow the ferry moving right",
+      "negativeHints": ["pan to follow", "zoom"],
+      "keyParameters": ["matched velocity", "constant lateral offset"]
+    },
+    "related": [
+      {
+        "id": "CN-017",
+        "reasonJa": "定点でカメラを振る基本に戻る。"
+      },
+      {
+        "id": "CN-008",
+        "reasonJa": "近い杭が速く動く理由を確かめる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "船の側面を端まで真横から見せ、灯台を船から離したい。どちらの終点が合う？",
+      "target": "B",
+      "reasonJa": "B は窓の列が水平で、船と灯台の間に空きがある。A の終点では船の後ろに灯台が重なる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "定点から追う",
+      "labelB": "船と並走",
+      "noteJa": "船は右へ進む。中央付近で両カメラの位置と向きがほぼ一致する。最初と最後の船の形も比べる。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "左から来る船"
+        },
+        {
+          "frame": 48,
+          "textJa": "ほぼ真横"
+        },
+        {
+          "frame": 95,
+          "textJa": "灯台との間隔"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-020",
+    "slug": "arc-shot",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "アークショットと回り込み",
+    "readingJa": "あーくしょっととまわりこみ",
+    "titleEn": "Arc Shot / Orbit",
+    "taglineJa": "輪を中央に留め、奥の景色だけを選び直す",
+    "summaryJa": "被写体を中心とする円弧に沿ってカメラを運び、動きながらレンズを内側に向け続ける。被写体との距離は一定でも、正面から見えた輪は斜めになり、その穴に入る背景が変わる。",
+    "diagramKey": "arc-shot",
+    "keywords": ["オービット", "回り込み撮影", "円弧移動", "半周", "ドリーアラウンド", "arc left", "orbit"],
+    "singleVariableAB": {
+      "variable": "円弧を進む左右の向き",
+      "fixedJa": "半径4 m、中心の浮き輪、高さ、焦点距離、移動角23度",
+      "beforeLabel": "左へ回り込む",
+      "afterLabel": "右へ回り込む",
+      "beforeAltJa": "輪の穴に白い塔が縦に通る。岸壁の奥の線は右に向かって上がり、黒い杭は左端の近くにある。",
+      "afterAltJa": "輪の穴には船の窓が二段に並ぶ。岸壁の線は左に向かって上がり、黒い杭と輪の距離が縮む。",
+      "visualDiffJa": "左へ移動しながら右を向くと、はじめ右にあった灯台が輪の中に来る。カメラが進む向きとレンズが振れる向きは逆になる。",
+      "commonFailureJa": "主役を追って向きだけを変えると輪と背景は重なりにくい。先に終点から覗き、輪の奥に何が入るかを決める。"
+    },
+    "practiceJa": "厚紙に丸い穴を開けて立て、その左右の奥に色違いの本を置く。糸で穴からの距離を測って机に円弧の目印をつけ、端末を左右へ動かす。穴の縁の向きも観察する。",
+    "promptVocabulary": {
+      "imagePrompt": "ferry windows framed inside a lifebuoy viewed from the right",
+      "videoPrompt": "arc right around the ring at a constant radius while panning left to center it",
+      "beforeImagePrompt": "a white lighthouse framed by a red lifebuoy viewed slightly from the left",
+      "beforeVideoPrompt": "arc left around the ring at a constant radius while panning right to center it",
+      "negativeHints": ["rotating subject", "fixed viewpoint"],
+      "keyParameters": ["constant radius", "inward aim"]
+    },
+    "related": [
+      {
+        "id": "CN-019",
+        "reasonJa": "横に直進したときの背景と比べる。"
+      },
+      {
+        "id": "CP-004",
+        "reasonJa": "輪を額縁として使う構図を考える。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "輪を真ん中に置いたまま、その穴に灯台を通す。カメラはどちらへ回る？",
+      "target": "A",
+      "reasonJa": "A ではカメラが左へ回り、右奥の灯台と輪が一直線に並ぶ。反対へ回った B の穴には船の窓が入る。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "左へ回り込む",
+      "labelB": "右へ回り込む",
+      "noteJa": "左右は出発点で海を向いた人から見た方向。円弧の半径を揃えたまま、輪の穴を通る線を探す。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "輪の奥は海"
+        },
+        {
+          "frame": 60,
+          "textJa": "縁と重なる"
+        },
+        {
+          "frame": 95,
+          "textJa": "穴に入るもの"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-021",
+    "slug": "dolly-zoom",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ドリーズーム",
+    "readingJa": "どりーずーむ",
+    "titleEn": "Dolly Zoom",
+    "taglineJa": "手前の大きさを保つと、背景が遠のいたり迫ったりする",
+    "summaryJa": "カメラの前後移動と逆方向のズームを組み合わせる。前進して広角へ、または後退して望遠へ。手前の一つの面を同じ大きさに保つと、奥行きのある場所では背景の大きさだけが大きく変わって見える。",
+    "diagramKey": "dolly-zoom",
+    "keywords": ["逆ズーム", "めまいショット", "ヴァーティゴ効果", "移動ズーム", "ズームアウト", "ズームイン", "push pull", "zolly", "vertigo effect"],
+    "singleVariableAB": {
+      "variable": "移動とズームを組み合わせる向き",
+      "fixedJa": "始点は4 m・35 mm、輪の正面の直径、光軸、高さ、4秒の尺",
+      "beforeLabel": "後退＋望遠へ",
+      "afterLabel": "前進＋広角へ",
+      "beforeAltJa": "輪の左で船尾が画面外に切れ、灯台は右端にかかる。白い輪の帯と画面の間は上下に空く。",
+      "afterAltJa": "同じ直径の輪の左右に小さな船と灯台が寄る。両端に水面が広がり、岸壁の板が下に見える。",
+      "visualDiffJa": "A の終点は5.6 m・49 mm、B は2.4 m・21 mm。焦点距離を輪までの距離で割った値を揃えた。遠い灯台までの距離は割合で見るとあまり変わらない。",
+      "commonFailureJa": "中心だけ合わせると輪が膨らんでしまう。輪の上端と下端にも目印を置く。近景のすぐ後ろが壁だと、背景の変化は目立ちにくい。"
+    },
+    "practiceJa": "机の瓶の奥に本棚を入れ、広めに撮りながら瓶へゆっくり近づく。編集で冒頭を大きく切り出し、後半ほど切り出しを弱める。瓶の高さが保てると棚はどう変わる？",
+    "promptVocabulary": {
+      "imagePrompt": "same-size lifebuoy with a smaller ferry and more water around it",
+      "videoPrompt": "push from 4 to 2.4 m while widening from 35 to 21 mm to hold the ring size",
+      "beforeImagePrompt": "constant-size lifebuoy with an enlarged ferry clipped at the left edge",
+      "beforeVideoPrompt": "dolly back from 4 to 5.6 m while zooming from 35 to 49 mm to hold the ring size",
+      "negativeHints": ["subject growing", "static camera"],
+      "keyParameters": ["36 mm gate", "constant image height"]
+    },
+    "related": [
+      {
+        "id": "CN-001",
+        "reasonJa": "前進とズームを一度ばらして見る。"
+      },
+      {
+        "id": "PH-001",
+        "reasonJa": "撮影距離で背景の大きさが変わる理由を読む。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "浮き輪の大きさを変えず、背後の船を小さく遠ざけて見せたい。どちらが合う？",
+      "target": "B",
+      "reasonJa": "B は手前に近づきながら広く写すので、輪の直径を保ったまま船が小さくなる。A の船は左端からはみ出す。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "後退＋望遠へ",
+      "labelB": "前進＋広角へ",
+      "noteJa": "撮像面の幅36 mm相当の理想化した投影。輪の前面を基準にする。ピントやレンズの歪みは省略している。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "共通の35 mm"
+        },
+        {
+          "frame": 48,
+          "textJa": "左右の端を見る"
+        },
+        {
+          "frame": 95,
+          "textJa": "輪の直径を確認"
+        }
+      ]
+    },
+    "study": {
+      "image": "/plates/harbor.webp",
+      "titleJa": "浮き輪の向こうの港",
+      "altJa": "中央に白い帯のある朱色の浮き輪。桟橋の左に黒い係船柱、海の左に船、右奥の堤防に白い灯台が見える。",
+      "headlineJa": ["輪を残して、", "港を遠ざける。"],
+      "introJa": "浮き輪の大きさを保って、船だけを小さくできるだろうか。手前と奥の目印を決めて、ドリーズームの仕組みを試す。",
+      "subject": "a vermilion lifebuoy on a Japanese pier, a white passenger ferry on the left and a lighthouse on the right",
+      "ids": ["CN-021", "CP-004"],
+      "points": [
+        {
+          "x": 49.5,
+          "y": 24,
+          "markerX": 38,
+          "markerY": 10,
+          "labelJa": "輪の外径を決める",
+          "textJa": "白い帯の外側と内側を見分ける。上下の外縁を目印にすれば、中央の位置だけを合わせた場合の膨らみや縮みにも気づける。"
+        },
+        {
+          "x": 21,
+          "y": 44,
+          "markerX": 11,
+          "markerY": 25,
+          "labelJa": "船の窓を数える",
+          "textJa": "窓の列が読める大きさを覚える。前進しながら広角にしたとき、輪の直径と窓一つの幅は同じ割合で変わるだろうか。"
+        },
+        {
+          "x": 88.7,
+          "y": 31,
+          "markerX": 78,
+          "markerY": 17,
+          "labelJa": "端にある灯台",
+          "textJa": "画面の右端から灯台までの空きを測る。後退しながら望遠にするとき、灯台を残せる限界を探す手掛かりになる。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-022",
+    "slug": "crane-rise",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "クレーンアップと見下ろし",
+    "readingJa": "くれーんあっぷとみおろし",
+    "titleEn": "Crane Up & Tilt Down",
+    "taglineJa": "主役を外さずに視点を上げ、足元を見せる",
+    "summaryJa": "クレーンやジブでカメラを持ち上げると、手前の物の向こうや地面の配置が見えてくる。ここでは上昇に合わせて下を向き、浮き輪を中央に保つ。実際のアームの円弧は、鉛直移動で近似した。",
+    "diagramKey": "crane-rise",
+    "keywords": ["クレーンショット", "ブームアップ", "ジブ", "ハイアングル", "俯瞰", "boom up"],
+    "singleVariableAB": {
+      "variable": "浮き輪を追う上昇の有無",
+      "fixedJa": "出発位置、注視点、左右の向き、焦点距離",
+      "beforeLabel": "目の高さで固定",
+      "afterLabel": "上昇して見下ろす",
+      "beforeAltJa": "輪の周りに船と灯台と山が見える。黒い杭は下端にかかり、支柱の根元は見えない。",
+      "afterAltJa": "輪がやや小さく横長になり、水面と板の床が画面を占める。支柱の根元と左へ落ちる影が見える。",
+      "visualDiffJa": "輪を中央に置いたまま、輪の後ろが山から水面へ替わる。見下ろすほど甲板のような床の平面と、支柱から伸びる影が読みやすい。",
+      "commonFailureJa": "高さを稼ぐことに集中して、肝心の物が下に切れることがある。高い終点から逆にたどり、必要な傾きを見つける。"
+    },
+    "practiceJa": "テーブルの上に立てた箱と、その裏に鍵を置く。座ったままスマホを胸元から目の高さまで上げ、箱の中央を追う。鍵が初めて見える瞬間で止める。",
+    "promptVocabulary": {
+      "imagePrompt": "elevated view looking down on the buoy post, its shadow and the wooden pier",
+      "videoPrompt": "crane straight up and tilt down to keep the lifebuoy centered throughout",
+      "beforeImagePrompt": "eye-level view of a lifebuoy with a ferry and a lighthouse behind it",
+      "beforeVideoPrompt": "hold the level camera at the center height of the ring",
+      "negativeHints": ["static tilt", "lens zoom"],
+      "keyParameters": ["constant aim point", "vertical rise 2.55 m"]
+    },
+    "related": [
+      {
+        "id": "CN-018",
+        "reasonJa": "上だけに動かす場合と比べる。"
+      },
+      {
+        "id": "CN-029",
+        "reasonJa": "高低で鞄のどの面が見えるか確認する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "船と灯台を一度に見せて、ここがどんな場所かを伝えたい。どちらの画面を残す？",
+      "target": "A",
+      "reasonJa": "A では輪の左右に港の目印が残る。B は遠景を外し、支柱の根元と岸壁の縁がどれだけ離れているかを見せられる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "目の高さで固定",
+      "labelB": "上昇して見下ろす",
+      "noteJa": "浮き輪の高さ1.35 mから3.90 mまで上昇。輪までの斜めの距離は増えるため、少し小さく映る。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "港の全景"
+        },
+        {
+          "frame": 40,
+          "textJa": "岸壁の縁"
+        },
+        {
+          "frame": 95,
+          "textJa": "支柱の影"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-023",
+    "slug": "handheld",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "手持ち撮影と揺れの制御",
+    "readingJa": "てもちさつえいとゆれのせいぎょ",
+    "titleEn": "Handheld & Stabilization",
+    "taglineJa": "近づく速さは同じでも、上下動が歩幅を伝える",
+    "summaryJa": "手持ちでは身体の上下動や小さな回転が画面に残る。揺れに撮影者の存在を感じさせることも、文字を追いにくくすることもある。どの程度残すかは、読ませたい細部を決めてから判断する。",
+    "diagramKey": "handheld",
+    "keywords": ["ハンディ", "手ブレ", "スタビライザー", "ジンバル", "手ぶれ補正", "handheld camera"],
+    "singleVariableAB": {
+      "variable": "細かい揺れの振幅",
+      "fixedJa": "前進する経路と時間、焦点距離、揺れの周期",
+      "beforeLabel": "歩みの揺れを残す",
+      "afterLabel": "振幅を抑える",
+      "beforeAltJa": "中央に大きな浮き輪があり、下の帯には点線を何度もまたぐ波形が描かれる。黄色い点は山の右側にある。",
+      "afterAltJa": "浮き輪が中央にあり、下の帯の白線は横の点線に沿ってわずかに上下する。黄色い点は帯の右寄りにある。",
+      "visualDiffJa": "下の線は横が時間、縦がカメラの高さ。揺れが大きいと、歩調に合わせて近くの輪と遠い灯台の位置関係も細かくずれる。",
+      "commonFailureJa": "回転だけを抑えても歩行の上下動は残る。肘を寄せ、歩幅を小さくし、読みたい文字の前で一度止まると違いを確かめやすい。"
+    },
+    "practiceJa": "机の本の背を狙い、端末を片手でゆっくり前へ滑らせる。次は両肘を机で支えて同じ距離だけ動かす。等速と半速で題名を読み比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "a steady centered ring and a level distant ridge at the same distance",
+      "videoPrompt": "make the same forward move with very little bob or roll",
+      "beforeImagePrompt": "a handheld mid-step view of the ring with a slightly rolled horizon",
+      "beforeVideoPrompt": "push forward with visible walking bob and gentle rotational sway",
+      "negativeHints": ["locked-off camera", "strong shake"],
+      "keyParameters": ["same forward speed", "low residual sway"]
+    },
+    "related": [
+      {
+        "id": "CN-009",
+        "reasonJa": "意図して傾けた画と揺れを区別する。"
+      },
+      {
+        "id": "CN-024",
+        "reasonJa": "前進やパン自体の速さを設計する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "撮る人の足取りを残したい。上下の振れ幅が大きい記録はどちら？",
+      "target": "A",
+      "reasonJa": "A の白線は基準線をまたいで山と谷を繰り返す。B も前進しているが、上下の幅は狭い。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "歩みの揺れを残す",
+      "labelB": "振幅を抑える",
+      "noteJa": "黄色い点は現在位置。B では上下動と角度の揺れを A の8％にした。実機の補正性能を示す数値ではない。",
+      "cues": [
+        {
+          "frame": 12,
+          "textJa": "歩調を見る"
+        },
+        {
+          "frame": 48,
+          "textJa": "地平の傾き"
+        },
+        {
+          "frame": 67,
+          "textJa": "線の振れ幅"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-024",
+    "slug": "ease-camera",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "パンの加速と減速",
+    "readingJa": "ぱんのかそくとげんそく",
+    "titleEn": "Pan Timing & Easing",
+    "taglineJa": "同じ4秒を、いつ速く使うか",
+    "summaryJa": "パンの出発と到着をゆっくりにすると、同じ秒数で同じ角度を振るには途中を速く通る。被写体の動きに乗せるのか、終点をじっくり見せたいのか。速度を決めるときは中間の画の読みやすさも見る。",
+    "diagramKey": "ease-camera",
+    "keywords": ["イージング", "スローインスローアウト", "緩急", "イーズイン・アウト", "ease in ease out"],
+    "singleVariableAB": {
+      "variable": "時刻ごとの回転速度",
+      "fixedJa": "始点、終点、右へ振る角度、4秒の尺、焦点距離",
+      "beforeLabel": "等速",
+      "afterLabel": "ゆっくり出て止まる",
+      "beforeAltJa": "下の帯を直線が左下から右上へ横切る。1秒の黄色い点は左端から約四分の一。浮き輪は中央より左。",
+      "afterAltJa": "帯の両端で線が寝て、中央で急になる。1秒の黄色い点は直線の場合より低く、浮き輪はより中央に近い。",
+      "visualDiffJa": "帯の横は時間、縦は右へ向いた角度。傾きが速さを表す。1秒では B が遅れ、ほぼ中間で追いつき、3秒では先に灯台へ近づいている。",
+      "commonFailureJa": "出発をゆっくりにしすぎると、途中の情報が読めない。振る角度を狭めるか、動き全体を長く取ってみる。"
+    },
+    "practiceJa": "二つの物を決め、4拍でパンする。1拍ごとに同じ角度で進む版と、最初と最後の1拍を小さく進む版を撮る。1拍目と3拍目で止めて見比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "one second into an eased pan, ring still close to the center",
+      "videoPrompt": "pan right over four seconds, start gently, accelerate through the middle, settle softly",
+      "beforeImagePrompt": "one second into a right pan, ring displaced left by a quarter of the total move",
+      "beforeVideoPrompt": "pan right at a uniform angular speed for four seconds",
+      "negativeHints": ["constant rotation", "overshoot"],
+      "keyParameters": ["same endpoints", "smoothstep"]
+    },
+    "related": [
+      {
+        "id": "CN-017",
+        "reasonJa": "何を始点と終点に選ぶか考える。"
+      },
+      {
+        "id": "CN-032",
+        "reasonJa": "途中の形をあえて流すパンを試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "スタート直後の浮き輪をもう少し長く中央近くに置きたい。1秒の時点でどちらが近い？",
+      "target": "B",
+      "reasonJa": "B の線は初めが緩く、1秒では回転した角度が小さい。A は時間に比例して右を向くので輪が先に左へ移る。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "等速",
+      "labelB": "ゆっくり出て止まる",
+      "noteJa": "黄色い点は現在位置。1秒と3秒で先に進む方が交代する。再生を止め、線の傾きと画面を対応させる。",
+      "cues": [
+        {
+          "frame": 24,
+          "textJa": "出だし"
+        },
+        {
+          "frame": 48,
+          "textJa": "中間"
+        },
+        {
+          "frame": 72,
+          "textJa": "止まり際"
+        },
+        {
+          "frame": 95,
+          "textJa": "同じ終点"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-025",
+    "slug": "shoulder-frame",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "肩越しショット",
+    "readingJa": "かたごししょっと",
+    "titleEn": "Over-the-Shoulder Shot",
+    "taglineJa": "手前の肩が、封筒を受け取る人の席になる",
+    "summaryJa": "手前の人物の肩や後頭部を入れ、その向こうの相手を写す。相手だけを捉えるショットと比べ、二人の近さや高さを一枚で示しやすい。ここでは前景の効果を取り出すため、同じ画に肩を足している。",
+    "diagramKey": "shoulder-frame",
+    "keywords": ["肩なめ", "肩ナメ", "なめショット", "汚し", "クリーンシングル", "OTS", "over the shoulder", "dirty single"],
+    "singleVariableAB": {
+      "variable": "手前の肩を入れるか",
+      "fixedJa": "係員の位置と大きさ、封筒の動き、背景、尺",
+      "beforeLabel": "係員だけ",
+      "afterLabel": "乗客の肩越し",
+      "beforeAltJa": "右の紺の服の人が赤い封筒を左下に差し出す。左端から窓の桟と窓外の船が見える。",
+      "afterAltJa": "左手前にぼけた後頭部と黄土色の肩が入る。右の人物の顔と、二人の間の赤い封筒が見える。",
+      "visualDiffJa": "肩を入れると係員の視線の先が画面内にできる。肩を外すと画面の左側まで窓が続き、誰に渡すのかを次のカットまで伏せられる。",
+      "commonFailureJa": "手前を大きく入れすぎると、差し出した物と肩が重なる。相手の目だけでなく、動作の終点にも背景の隙間を残す。"
+    },
+    "practiceJa": "机の上の小物を二人に見立てる。片方の縁を画面左から少しだけ入れ、奥の小物にピントを固定する。前の物を外した画と、距離感を比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "over a soft ochre shoulder on the left, red envelope clear in the gap",
+      "videoPrompt": "hold over the passenger’s shoulder as the clerk offers an envelope clear of the silhouette",
+      "beforeImagePrompt": "clean single on a clerk at a ticket counter, open left edge",
+      "beforeVideoPrompt": "hold on the clerk alone as she offers the envelope to someone off screen",
+      "negativeHints": ["obscured envelope", "foreground in sharp focus"],
+      "keyParameters": ["soft foreground", "clean eyeline"]
+    },
+    "related": [
+      {
+        "id": "CN-026",
+        "reasonJa": "肩を外し、相手の目の位置へ移る。"
+      },
+      {
+        "id": "PH-006",
+        "reasonJa": "前景をぼかしても輪郭を残す方法を試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "相手がすぐ目の前にいると知らせ、封筒も隠さず見せたい。どちらが合う？",
+      "target": "B",
+      "reasonJa": "B は手前に肩を残し、肩と係員の間に封筒の置き場もある。A では相手の位置は係員の視線から想像する。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "係員だけ",
+      "labelB": "乗客の肩越し",
+      "noteJa": "差し出す前と後で、肩と赤い封筒の間の隙間を確認する。画面の左端はどこまで必要だろう。",
+      "cues": [
+        {
+          "frame": 12,
+          "textJa": "動作の始まり"
+        },
+        {
+          "frame": 33,
+          "textJa": "手の通り道"
+        },
+        {
+          "frame": 66,
+          "textJa": "肩との隙間"
+        }
+      ]
+    },
+    "study": {
+      "image": "/plates/counter.webp",
+      "titleJa": "窓口で差し出す封筒",
+      "altJa": "左手前に黄土色の上着を着た乗客の後頭部と肩。右の係員が乗客を見て、赤い封筒をカウンター越しに差し出している。",
+      "headlineJa": ["肩を残して、", "相手を見せる。"],
+      "introJa": "係員の眼差し、乗客の肩、間にある赤い封筒。端を少し隠すだけで、誰のそばに立っていると感じるかが変わる。",
+      "subject": "a middle-aged clerk in navy offering a vermilion envelope across a wooden counter to a passenger in ochre",
+      "ids": ["CN-025", "CP-012"],
+      "points": [
+        {
+          "x": 17,
+          "y": 62,
+          "markerX": 8,
+          "markerY": 46,
+          "labelJa": "肩をどこまで残すか",
+          "textJa": "黄土色の肩と後頭部だけでも、手前に誰かがいると分かる。端を少しずつ隠して、その人が画面からいなくなる境を探す。"
+        },
+        {
+          "x": 77,
+          "y": 24,
+          "markerX": 65,
+          "markerY": 16,
+          "labelJa": "目が向かう先",
+          "textJa": "係員の視線はレンズより左を向く。手前の人が見えなくなっても、目線だけで相手の立つ場所を想像できるだろうか。"
+        },
+        {
+          "x": 44,
+          "y": 80,
+          "markerX": 55,
+          "markerY": 67,
+          "labelJa": "手が止まる場所",
+          "textJa": "差し出した封筒の左の角と、肩の縁が少しだけ離れる。この隙間がなくなったら、赤い形のどこが読めなくなるだろう。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-026",
+    "slug": "subjective-view",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "主観ショットと視点",
+    "readingJa": "しゅかんしょっととしてん",
+    "titleEn": "Point-of-View Shot",
+    "taglineJa": "見ている人を見せてから、その人の席へ移る",
+    "summaryJa": "まず乗客が右下を見たことを示す。続けてその目の近くから見た光景に切り替えると、観客は封筒を受け取る側に立てる。正面からの画が主観として読めるかは、その前の視線や空間の説明にもよる。",
+    "diagramKey": "subjective-view",
+    "keywords": ["POV", "主観映像", "一人称視点", "客観ショット", "視点ショット", "視線つなぎ"],
+    "singleVariableAB": {
+      "variable": "二枚目を撮る視点",
+      "fixedJa": "一枚目の乗客の視線、受け渡しの動作、切り替え時刻",
+      "beforeLabel": "横から二人を見る",
+      "afterLabel": "乗客の目から見る",
+      "beforeAltJa": "左のコマに右下を見る乗客の顔。右のコマには乗客と係員が両側から向き合い、間に小さな封筒がある。",
+      "afterAltJa": "左のコマは同じ乗客の顔。右のコマには正面の係員と、こちら側へ大きく迫る赤い封筒がある。",
+      "visualDiffJa": "二枚目に乗客自身がいるかを確かめる。A は渡す方向が画面の横、B は奥からこちらへ変わる。相手の手がレンズへ近づくにつれ、封筒の面積が増す。",
+      "commonFailureJa": "視点を移す前に誰が見ているか伝わらないと、正面の画が突然のカメラ目線に見える。先に見る人の顔を短く入れる。"
+    },
+    "practiceJa": "カップを見る人の横顔を撮る。次はその人にスマホを持ってもらい、自分の目の高さからカップを撮る。二人を横から捉えた画ともつなぎ比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "passenger eye view, clerk facing the viewer and offering an envelope toward the lens",
+      "videoPrompt": "cut from the looking passenger to his eye-level view of the approaching envelope",
+      "beforeImagePrompt": "side view of both people across the counter with an envelope between them",
+      "beforeVideoPrompt": "cut from the looking passenger to a side two-shot of the exchange",
+      "negativeHints": ["visible back of the passenger", "unmotivated camera gaze"],
+      "keyParameters": ["look first", "matched eye height"]
+    },
+    "related": [
+      {
+        "id": "CN-012",
+        "reasonJa": "視線の向きと高さのつなぎ方を復習する。"
+      },
+      {
+        "id": "CN-025",
+        "reasonJa": "肩越しとの距離の違いを比べる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "渡す人と受け取る人の距離を外から確かめたい。二枚目に二人とも残るのは？",
+      "target": "A",
+      "reasonJa": "A では二人がカウンターを挟む位置関係が見える。B では乗客の席にカメラが来て、係員がこちらへ渡すように見える。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "横から二人を見る",
+      "labelB": "乗客の目から見る",
+      "noteJa": "静止図は左から右の順。乗客の視線が下がってから、1.25秒でカメラの位置が変わる。",
+      "cues": [
+        {
+          "frame": 24,
+          "textJa": "見る方向"
+        },
+        {
+          "frame": 30,
+          "textJa": "次の視点"
+        },
+        {
+          "frame": 60,
+          "textJa": "封筒の大きさ"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-027",
+    "slug": "reverse-shot",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ショット・リバースショット",
+    "readingJa": "しょっとりばーすしょっと",
+    "titleEn": "Shot / Reverse Shot",
+    "taglineJa": "話す人から、聞く人に切り返す",
+    "summaryJa": "向かい合う二人を一人ずつ交互に見せる方法。会話の途中で聞き手へ切り返すと、返事より先に表情の変化を拾える。同じ側から二人を撮って視線を向かい合わせ、引きの画も一度撮っておくと位置を確かめやすい。",
+    "diagramKey": "reverse-shot",
+    "keywords": ["切り返し", "会話劇", "対話", "リバースアングル", "マスターショット", "ショットリバースショット"],
+    "singleVariableAB": {
+      "variable": "二人を見せるカットの割り方",
+      "fixedJa": "二人の立ち位置、視線の左右、手を出す時刻、全体の長さ",
+      "beforeLabel": "二人を一緒に",
+      "afterLabel": "一人ずつ切り返す",
+      "beforeAltJa": "左の大きなコマにも右上下のコマにも、左の黄土色の人と右の紺の人が一緒に映る。赤い封筒の位置が動く。",
+      "afterAltJa": "左に右向きの乗客の顔、右上に左向きの係員と封筒、右下に視線を下げた乗客の顔が大きく映る。",
+      "visualDiffJa": "A では係員が手を出す間も観客は乗客を見ていられる。B は手が伸びてから乗客へ戻り、顔の下がり始めを大きく見せる。",
+      "commonFailureJa": "二人とも同じ向きに見えたら、顔の向きだけを指でなぞってみる。全景で確かめた二人を結ぶ線の同じ側に撮影位置を戻す。"
+    },
+    "practiceJa": "人形二つを向かい合わせて全景を撮る。二つの顔を交互に大きく撮り、全景を見なくても左右どちらにいるか分かる順につないでみる。",
+    "promptVocabulary": {
+      "imagePrompt": "three-frame board of a right-facing passenger, left-facing clerk and passenger looking down",
+      "videoPrompt": "cut from the passenger to the clerk and back just before the passenger looks down",
+      "beforeImagePrompt": "profile two-shot of a passenger and clerk across a counter",
+      "beforeVideoPrompt": "hold both actors in profile for the entire four-second exchange",
+      "negativeHints": ["reversed eyelines", "axis crossing"],
+      "keyParameters": ["same side of axis", "cut back to listener"]
+    },
+    "related": [
+      {
+        "id": "CN-004",
+        "reasonJa": "二人の向きを保つための線を確かめる。"
+      },
+      {
+        "id": "CN-038",
+        "reasonJa": "戻った後、表情を何秒残すか考える。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "封筒を見た直後、乗客が目を伏せる瞬間へ注意を集めたい。どちらの最後のコマが合う？",
+      "target": "B",
+      "reasonJa": "B は最後に乗客だけへ寄り、顔の動きを大きく見せる。A では係員の手元も同時に見守れる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "二人を一緒に",
+      "labelB": "一人ずつ切り返す",
+      "noteJa": "静止図は左、右上、右下の順。B では係員が差し出した後に乗客へ戻り、その少し後で顔が動く。",
+      "cues": [
+        {
+          "frame": 28,
+          "textJa": "係員へ"
+        },
+        {
+          "frame": 62,
+          "textJa": "乗客へ戻る"
+        },
+        {
+          "frame": 78,
+          "textJa": "目を伏せる"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-028",
+    "slug": "angle-change",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "30度ルールとカットの差",
+    "readingJa": "さんじゅうどるーるとかっとのさ",
+    "titleEn": "30-Degree Rule",
+    "taglineJa": "ほんの少し場所を変えると、鞄が跳ねて見えることがある",
+    "summaryJa": "同じ被写体を近い画の大きさでつなぐとき、撮影方向に十分な差をつける目安が30度ルール。小さなずれが意図しない画面の跳びに見えることがある。角度だけで連続性が保証されるわけではない。",
+    "diagramKey": "angle-change",
+    "keywords": ["30度の法則", "三十度ルール", "カメラポジション", "カッティング", "カメラアングル", "30 degree rule"],
+    "singleVariableAB": {
+      "variable": "二台目の方位角",
+      "fixedJa": "静止した鞄、中心までの距離、高さ、焦点距離、切る時刻",
+      "beforeLabel": "正面から10度",
+      "afterLabel": "正面から45度",
+      "beforeAltJa": "上段に正面の鞄と、正面の面が広く残った鞄。下段の平面図で二つの点は近く、角度は10度。",
+      "afterAltJa": "上段の二枚目では鞄の右側面が太く現れる。下段では白い点と黄の点を結ぶ弧が長く、角度は45度。",
+      "visualDiffJa": "切った直後、鞄の右端を見る。10度では札とベルトのわずかなずれが目につく。45度では新しく見える側面が、別の位置へ移った手掛かりになる。",
+      "commonFailureJa": "30度を測ることだけに集中すると、二人の会話では視線軸を越すことがある。まず軸のどちらにいるかを決め、その範囲で位置や画の大きさを選ぶ。"
+    },
+    "practiceJa": "箱を机に置き、糸を半径にして正面、少し右、斜め右から撮る。各1秒ずつ、正面から残りのどちらかへ切って繰り返し再生する。",
+    "promptVocabulary": {
+      "imagePrompt": "paired views of the same suitcase head-on and forty-five degrees to its right",
+      "videoPrompt": "cut at 1.5 seconds from head-on to forty-five degrees right at the same distance",
+      "beforeImagePrompt": "paired views of a suitcase from the front and ten degrees to the right",
+      "beforeVideoPrompt": "cut at 1.5 seconds from head-on to ten degrees right at the same distance",
+      "negativeHints": ["continuous orbit", "zoom between views"],
+      "keyParameters": ["fixed radius", "45 degree cut"]
+    },
+    "related": [
+      {
+        "id": "CN-034",
+        "reasonJa": "跳びを意図して時間を飛ばす。"
+      },
+      {
+        "id": "CN-004",
+        "reasonJa": "対話の線を越えないための目安と区別する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "二枚目で鞄の側面をはっきり見せ、別の位置に移ったと伝えたい。どちらの組が合う？",
+      "target": "B",
+      "reasonJa": "B は右側面の幅が増え、留め具の間隔も変わる。A では主に正面のわずかなずれとして見える。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "正面から10度",
+      "labelB": "正面から45度",
+      "noteJa": "上段は切り替え前後、下段は真上から見た二つの撮影位置。白が最初の位置。再生では途中の移動を見せない。",
+      "cues": [
+        {
+          "frame": 35,
+          "textJa": "カットの直前"
+        },
+        {
+          "frame": 36,
+          "textJa": "右側面を確認"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-029",
+    "slug": "camera-height",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "あおりと俯瞰",
+    "readingJa": "あおりとふかん",
+    "titleEn": "Low Angle vs High Angle",
+    "taglineJa": "鞄の底を見せるか、持ち手を見せるか",
+    "summaryJa": "カメラの高さと、レンズが向く上下の角度は別々に決められる。ここでは鞄の中心までの距離を守り、低い位置からは見上げ、高い位置からは見下ろす。どの面を読ませたいかで視点を選ぶ。",
+    "diagramKey": "camera-height",
+    "keywords": ["煽り", "ローアングル", "ハイアングル", "見下ろし", "仰角", "俯角", "カメラの高さ", "俯瞰撮影"],
+    "singleVariableAB": {
+      "variable": "鞄に対する視点の高低",
+      "fixedJa": "中心への距離、狙う点、左右の方角、焦点距離",
+      "beforeLabel": "低く構えて見上げる",
+      "afterLabel": "高く構えて見下ろす",
+      "beforeAltJa": "緑の背景に茶色い鞄が映る。正面の下側に濃い茶の底面が広がる。上の持ち手は隠れる。",
+      "afterAltJa": "明るい黄土色の背景。鞄の上面と黒い持ち手がよく見え、底面は見えない。",
+      "visualDiffJa": "底面が見える位置なら、荷物を下から見送る人の背の低さも表せる。俯瞰は持ち手の位置や上面の傷など、上から確認する情報に向く。",
+      "commonFailureJa": "低くすれば必ず威圧感が出るとは限らない。背景の線や被写体の姿勢も効く。まずどの面が隠れるかを見比べよう。"
+    },
+    "practiceJa": "透明な棚や机の端から十分に内側に小箱を置く。低い目線から側面を撮り、次は上面も見える位置へ移る。画面中央を箱の中心に揃える。",
+    "promptVocabulary": {
+      "imagePrompt": "high-angle view of the suitcase, lid and handle visible",
+      "videoPrompt": "rise on a vertical arc and tilt down to keep the case centered",
+      "beforeImagePrompt": "low-angle view of a raised suitcase, dark underside visible",
+      "beforeVideoPrompt": "descend on a vertical arc and tilt up to keep the case centered",
+      "negativeHints": ["zoom", "straight overhead view"],
+      "keyParameters": ["fixed radius", "27 degree elevation"]
+    },
+    "related": [
+      {
+        "id": "CN-005",
+        "reasonJa": "高さを読むために大きさを知る物も入れる。"
+      },
+      {
+        "id": "CN-022",
+        "reasonJa": "高い視点へ移る途中の見せ方を試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "高い棚にある荷物を小さな子の目で見上げる。底面が手掛かりになるのはどちら？",
+      "target": "A",
+      "reasonJa": "A では鞄の下側が手前に張り出し、持ち手が隠れている。B は持ち上げる人が上から覗いたように見える。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "低く構えて見上げる",
+      "labelB": "高く構えて見下ろす",
+      "noteJa": "空中にある鞄を想定。中心の高さから上下に27度ずつ移動し、常に中心を向く。角度を変える途中も観察する。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "同じ高さ"
+        },
+        {
+          "frame": 36,
+          "textJa": "面が現れる"
+        },
+        {
+          "frame": 71,
+          "textJa": "持ち手と底"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-030",
+    "slug": "establishing",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "導入の全景と情報の順序",
+    "readingJa": "どうにゅうのぜんけいとじょうほうのじゅんじょ",
+    "titleEn": "Establishing Shot",
+    "taglineJa": "封筒から入ると、渡した人が後から分かる",
+    "summaryJa": "場面の初めに場所や人物の配置を伝える画をエスタブリッシングショットと呼ぶ。街の遠景に限らず、窓口を挟む二人でも役割を果たせる。逆に細部から始めると、何が起きているのかという問いが先に立つ。",
+    "diagramKey": "establishing",
+    "keywords": ["エスタブリッシングショット", "状況説明", "導入ショット", "全景", "マスター", "引き画", "導入部"],
+    "singleVariableAB": {
+      "variable": "全景と細部を出す順番",
+      "fixedJa": "同じ三つの画、中央の顔、各1秒、音なし",
+      "beforeLabel": "細部から始める",
+      "afterLabel": "全景から始める",
+      "beforeAltJa": "左の大きなコマいっぱいに赤い封筒。右上に乗客の顔、右下に窓口の二人が映る。",
+      "afterAltJa": "左の大きなコマに港が見える窓口と二人。右上に乗客の顔、右下に赤い封筒が映る。",
+      "visualDiffJa": "中央の顔は同じ。A では顔の主が封筒とどう関係するかが気になり、B では顔の次に寄ることで、やりとりの中心が封筒だと分かる。",
+      "commonFailureJa": "全景に物を詰め込みすぎると、あとで必要な配置が残らない。次の寄りにも出てくる色や形を一つ選んで全景に残す。"
+    },
+    "practiceJa": "机全体、机を見る人、机上の鍵を各1枚撮る。顔を真ん中に固定し、残りの2枚を入れ替える。二枚目で止め、場所について既に分かることを書き出す。",
+    "promptVocabulary": {
+      "imagePrompt": "opening wide view of the passenger and clerk together at the harbor counter",
+      "videoPrompt": "establish the counter, cut to a face, then isolate the envelope",
+      "beforeImagePrompt": "opening detail of an anonymous red envelope on a worn counter",
+      "beforeVideoPrompt": "open on the envelope, cut to a face, then reveal the whole counter",
+      "negativeHints": ["unrelated location", "missing spatial cue"],
+      "keyParameters": ["three one-second shots", "wide first"]
+    },
+    "related": [
+      {
+        "id": "CN-013",
+        "reasonJa": "すでに見えた小物へ改めて寄る。"
+      },
+      {
+        "id": "CN-033",
+        "reasonJa": "同じ顔の前後を入れ替えて意味を読む。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "初めは物だけを見せ、渡す側が誰かを最後まで伏せたい。どの順序にする？",
+      "target": "A",
+      "reasonJa": "A は封筒、顔、二人の順。最後の画で渡す役と受け取る役が分かる。B は最初の画で役割が見える。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "細部から始める",
+      "labelB": "全景から始める",
+      "noteJa": "静止図は左の大きな画から右上、右下の順。真ん中のショットが終わる直前で一時停止してみよう。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "一枚目の情報"
+        },
+        {
+          "frame": 47,
+          "textJa": "誰がいる？"
+        },
+        {
+          "frame": 48,
+          "textJa": "最後に分かること"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-031",
+    "slug": "long-take",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "長回しとカット割り",
+    "readingJa": "ながまわしとかっとわり",
+    "titleEn": "Long Take vs Analytical Editing",
+    "taglineJa": "手元と顔のどちらを見るか、観客に委ねる",
+    "summaryJa": "長回しは一つのショットを長く保ち、途中で編集点を置かずに出来事を見せる方法。長さに絶対の基準はない。短い例で、手元と表情を別々に切り出す場合と、両方を見られる構図を保つ場合を比べる。",
+    "diagramKey": "long-take",
+    "keywords": ["ワンカット", "ワンショット", "ワンシーンワンカット", "カバレッジ", "演出", "長回し", "oner", "plan sequence"],
+    "singleVariableAB": {
+      "variable": "動作の途中で画を切り替えるか",
+      "fixedJa": "4秒間の演技の進み方、二人の位置、最初と最後の画",
+      "beforeLabel": "寄りを挟む",
+      "afterLabel": "全景を保つ",
+      "beforeAltJa": "左上から、窓口の二人、係員と手元、下を向く乗客の顔、再び二人という四つの時点が並ぶ。",
+      "afterAltJa": "四つの時点すべてに窓口の二人が入る。係員の手が左へ動き、乗客の顔が下を向いて戻る。",
+      "visualDiffJa": "A の中盤では大きくなった部分へ注意が向く。B では係員の腕が伸びる線の先に乗客がいる。二つの動きが重なる瞬間を同じ画で追える。",
+      "commonFailureJa": "長く撮ったのにどこを見ればよいか分からないときは、動きを一つずつ始める。腕が伸び切る少し前に相手の顔が動くよう時間をずらす。"
+    },
+    "practiceJa": "二つの手で小物を渡す様子を、固定したスマホで10秒撮る。別の版では同じ素材の中ほどを手元へ切り替える。受け取る手が動き出す時刻の分かりやすさを比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "four moments in a single uninterrupted two-shot of the exchange",
+      "videoPrompt": "hold an uninterrupted two-shot as the hand extends and the passenger looks down",
+      "beforeImagePrompt": "four panels moving from a two-shot to the hand, the face, and back out",
+      "beforeVideoPrompt": "cut in to the hand and the face before returning to the two-shot",
+      "negativeHints": ["cutaways", "lens change"],
+      "keyParameters": ["continuous take", "overlapping actions"]
+    },
+    "related": [
+      {
+        "id": "CN-010",
+        "reasonJa": "画の中の動線だけで見る順番を決める。"
+      },
+      {
+        "id": "CN-027",
+        "reasonJa": "会話を切り返しで組み直す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "係員が手を伸ばす間に乗客が反応する。二人の動きを同時に見せられるのは？",
+      "target": "B",
+      "reasonJa": "B は同じ画に顔と手が残るので、どちらが先に動いたかを目で追える。A では手元と顔を順番に見る。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "寄りを挟む",
+      "labelB": "全景を保つ",
+      "noteJa": "四つのコマは左上から右へ、次に下段。B に編集点はない。1.83秒付近で手と顔の動きをコマ送りで比べよう。",
+      "cues": [
+        {
+          "frame": 24,
+          "textJa": "手に寄るか"
+        },
+        {
+          "frame": 44,
+          "textJa": "顔が動き始める"
+        },
+        {
+          "frame": 48,
+          "textJa": "反応を見る"
+        },
+        {
+          "frame": 72,
+          "textJa": "同じ全景"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-032",
+    "slug": "whip-pan",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ウィップパン",
+    "readingJa": "うぃっぷぱん",
+    "titleEn": "Whip Pan / Swish Pan",
+    "taglineJa": "途中を流して、視線を一気に飛ばす",
+    "summaryJa": "ウィップパンは短い時間で勢いよく向きを振る撮り方。移動中の形が横に流れると、前後の止まった画が際立つ。流れの向きと明るさを合わせた二つのパンを途中でつなぐと、離れた場所へ飛ぶ表現にも使える。",
+    "diagramKey": "whip-pan",
+    "keywords": ["スウィッシュパン", "スイッシュパン", "振りパン", "高速パン", "モーションブラー", "swish pan"],
+    "singleVariableAB": {
+      "variable": "同じ角度を振るのに使う時間",
+      "fixedJa": "浮き輪から灯台への角度、中央を通る時刻、焦点距離、全体の尺",
+      "beforeLabel": "約3.3秒で振る",
+      "afterLabel": "0.5秒で振る",
+      "beforeAltJa": "浮き輪が左へ寄り、右に灯台が立つ。輪の帯と塔の屋根の輪郭を見分けられる。",
+      "afterAltJa": "輪と灯台が同じ位置にある。赤と白の帯、山、灯台の屋根が左右へ長くにじんでいる。",
+      "visualDiffJa": "中央の2秒で止めると向きは同じ。B は回転が速く、同じ露光時間を仮定すると1コマ内で横に動く量が増える。両端は十分に静止させる。",
+      "commonFailureJa": "途中で読ませたい物まで流れたら、そこを終点にして一度止める。強い動きが苦手な場合は静止図かコマ送りで確かめられる。"
+    },
+    "practiceJa": "近くの二つの小物を座って撮る。両端を各2秒止め、短い範囲だけ速さを変えてパンする。中間の1コマと、止まった後の輪郭を比べる。",
+    "promptVocabulary": {
+      "imagePrompt": "a mid-whip frame with horizontal streaks across the same ring and tower",
+      "videoPrompt": "hold, whip right over twelve frames, then hold sharply on the lighthouse",
+      "beforeImagePrompt": "a readable mid-pan frame with a ring on the left and a tower on the right",
+      "beforeVideoPrompt": "pan gently across the harbor over eighty frames with clear landmarks",
+      "negativeHints": ["zoom blur", "tilted horizon"],
+      "keyParameters": ["12-frame pan", "clean holds"]
+    },
+    "related": [
+      {
+        "id": "CN-024",
+        "reasonJa": "振り始めと止め際を滑らかにする。"
+      },
+      {
+        "id": "PH-004",
+        "reasonJa": "露光中の動きと輪郭の流れを確認する。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "途中に両方の目印が映る瞬間を、形まで読み取れるように残したい。どちらを選ぶ？",
+      "target": "A",
+      "reasonJa": "A は輪の白い帯と灯台の屋根を区別できる。B は同じ位置を短時間で通り、途中の形より動きが目立つ。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "約3.3秒で振る",
+      "labelB": "0.5秒で振る",
+      "noteJa": "速い横移動を含む。流れは速さに応じた横ぼかしの模式図。最初は2秒へ直接移動し、前後へ1コマずつ送れる。",
+      "cues": [
+        {
+          "frame": 42,
+          "textJa": "速いパンの開始"
+        },
+        {
+          "frame": 48,
+          "textJa": "同じ方角"
+        },
+        {
+          "frame": 54,
+          "textJa": "速いパンの終了"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-033",
+    "slug": "context-cut",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "クレショフ効果",
+    "readingJa": "くれしょふこうか",
+    "titleEn": "Kuleshov Effect",
+    "taglineJa": "同じ顔の間に何を挟むかで、気持ちの読み方を探る",
+    "summaryJa": "同じ表情のショットも、前後に置く画との関係で違う意味に読めることがある。ここでは乗客の顔を一度だけ描き、まったく同じ画を繰り返した。どんな感情に見えるかは観客の経験にもよる。",
+    "diagramKey": "context-cut",
+    "keywords": ["文脈効果", "モンタージュ", "連想", "クレショフ実験", "表情", "クレショーフ", "並置"],
+    "singleVariableAB": {
+      "variable": "間に挟む一枚",
+      "fixedJa": "最初と最後の顔、各1秒、順序、無音",
+      "beforeLabel": "ベンチの封筒",
+      "afterLabel": "夕暮れの船",
+      "beforeAltJa": "左の大きなコマは右を見る乗客。右上に木のベンチに置かれた赤い封筒、右下に同じ乗客の顔。",
+      "afterAltJa": "左と右下は同じ乗客の顔。右上のコマには夕暮れの水面と、右寄りの白い船が映る。",
+      "visualDiffJa": "二度目の顔で、どんな言葉をつけたくなっただろう。封筒からは持ち主、船からは出航時刻を想像するかもしれない。まず見えた事実を書き、そこから考えたことを分けて書く。",
+      "commonFailureJa": "音や表情も変えると、どこから印象が来たか分からない。音を切り、顔の素材と長さを同じに戻して順番を替える。"
+    },
+    "practiceJa": "無表情の顔を一枚用意し、同じ写真を複製する。間に温かい食事、または空の椅子を入れる。別々の人に一組ずつ見せ、誘導せずに状況を聞いてみる。",
+    "promptVocabulary": {
+      "imagePrompt": "triptych of a neutral passenger, a departing ferry, then the identical face",
+      "videoPrompt": "hold the same neutral face, cut to a departing ferry, repeat the exact first shot",
+      "beforeImagePrompt": "triptych of a neutral passenger, a letter on a vacant bench, then the identical face",
+      "beforeVideoPrompt": "hold a neutral face, cut to a letter left on a bench, repeat the exact first shot",
+      "negativeHints": ["changed expression", "music cue"],
+      "keyParameters": ["reuse the same face", "one second each"]
+    },
+    "related": [
+      {
+        "id": "CN-012",
+        "reasonJa": "見ている対象として読める向きを考える。"
+      },
+      {
+        "id": "CN-038",
+        "reasonJa": "同じ顔を長く残す効果を試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "乗客が置き忘れに気づいたという読みを誘いたい。間の画に持ち主のいない品が見えるのは？",
+      "target": "A",
+      "reasonJa": "A は人のいない席に封筒が残る。乗客の表情は B と同じで、置き忘れは画と画の間から生まれる一つの解釈。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "ベンチの封筒",
+      "labelB": "夕暮れの船",
+      "noteJa": "左、右上、右下の順。顔は A と B で同じ。左右を一度に見ず、片方を隠して一組ずつ観察してみる。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "最初の顔"
+        },
+        {
+          "frame": 24,
+          "textJa": "間の一枚"
+        },
+        {
+          "frame": 48,
+          "textJa": "同じ顔に戻る"
+        }
+      ]
+    },
+    "study": {
+      "image": "/plates/passenger.webp",
+      "titleJa": "最終便を待つ人",
+      "altJa": "黄土色の上着を着た乗客が右を見ている。夕日が顔の片側に当たり、右奥には空席と緑の柱がぼけている。",
+      "headlineJa": ["同じ顔に、", "別の物語を。"],
+      "introJa": "待合室の乗客は何を考えているのだろう。同じ顔の間にベンチの封筒と出航する船を交互に挟んで、読み方を比べる。",
+      "subject": "a middle-aged ferry passenger in an ochre jacket, a neutral expression in low afternoon light",
+      "ids": ["CN-033", "CP-001"],
+      "points": [
+        {
+          "x": 38,
+          "y": 30,
+          "markerX": 48,
+          "markerY": 17,
+          "labelJa": "目線の先",
+          "textJa": "両目が右を向いている。次の画に何を置くと、見えていなかった対象の気配が生まれるだろう。"
+        },
+        {
+          "x": 34,
+          "y": 51,
+          "markerX": 22,
+          "markerY": 62,
+          "labelJa": "口元を見直す",
+          "textJa": "唇は閉じ、口角は大きく動いていない。先に見た画を思い出しながら、表情から確かに言えることだけを挙げてみる。"
+        },
+        {
+          "x": 84,
+          "y": 68,
+          "markerX": 73,
+          "markerY": 53,
+          "labelJa": "空いている席",
+          "textJa": "顔の右には木の座席が続く。この空間に別の人を思い浮かべたなら、いつ、その人が物語に加わったのだろう。"
+        }
+      ],
+      "inserts": [
+        {
+          "image": "/plates/hall.webp",
+          "altJa": "木のベンチに一人で座る乗客の後ろ姿。傍らに鞄があり、大きな窓の外に船が見える。",
+          "titleJa": "待合室"
+        },
+        {
+          "image": "/plates/letter.webp",
+          "altJa": "誰も座っていないベンチの手前に、封をした赤い封筒が一通だけ置かれている。",
+          "titleJa": "ベンチの封筒"
+        },
+        {
+          "image": "/plates/departure.webp",
+          "altJa": "夕暮れの海を、小さな船が白い航跡を残して遠ざかる。右端で灯台の明かりがともる。",
+          "titleJa": "出航"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-034",
+    "slug": "jump-cut",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ジャンプカット",
+    "readingJa": "じゃんぷかっと",
+    "titleEn": "Jump Cut",
+    "taglineJa": "背景を止めたまま、船だけを先へ飛ばす",
+    "summaryJa": "同じ位置から撮った連続した動きの途中を抜いてつなぐと、被写体が急に移ったように見える。時間を縮めたことを隠さず、待ちきれなさや断片的な記憶の表現に使える。ここでは元の映像の1.5秒を抜いた。",
+    "diagramKey": "jump-cut",
+    "keywords": ["時間を飛ばす", "中抜き", "同ポジ", "不連続編集", "ジャンプ・カット"],
+    "singleVariableAB": {
+      "variable": "2秒地点で飛ばす元映像の長さ",
+      "fixedJa": "固定の背景、船の速度と進行方向、切る直前の位置、再生尺",
+      "beforeLabel": "連続した動き",
+      "afterLabel": "36コマを省く",
+      "beforeAltJa": "二枚の海の絵で、左から進む船の煙突はほぼ同じ位置にある。背景の丸い太陽と山の形も同じ。",
+      "afterAltJa": "左の絵から右の絵へ、船が煙突数本分だけ右へ進む。背景の太陽や山の位置は変わらない。",
+      "visualDiffJa": "2秒の直前から1コマだけ進める。A では船の先が少し動き、B はひと跳びする。跳ぶ前と後の速度は同じなので、早送りとは見え方が違う。",
+      "commonFailureJa": "跳びがわずかだと再生の引っかかりにも見える。時間を飛ばしたいなら差を広げ、連続させたいなら動作の位置を合わせ直す。"
+    },
+    "practiceJa": "スマホを置いて箱をゆっくり横へ滑らせる。中間の1秒を切り、残りを速度を変えずにつなぐ。同じ尺になるよう全体を早送りにした版と比較する。",
+    "promptVocabulary": {
+      "imagePrompt": "adjacent frames with the ferry displaced right against the identical ridge",
+      "videoPrompt": "at two seconds skip 36 source frames, resume normal speed from the same viewpoint",
+      "beforeImagePrompt": "consecutive frames with the ferry barely advancing against a fixed ridge",
+      "beforeVideoPrompt": "let the ferry glide right continuously in a locked shot for four seconds",
+      "negativeHints": ["speed ramp", "camera move"],
+      "keyParameters": ["remove 36 frames", "24 fps"]
+    },
+    "related": [
+      {
+        "id": "CN-011",
+        "reasonJa": "動きを連続させる場合の位置合わせと比べる。"
+      },
+      {
+        "id": "CN-036",
+        "reasonJa": "時間の飛びを反復して長い待ち時間を縮める。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "背景の位置を保ち、船が突然先へ進んだように見せたい。連続する二枚の差が大きいのは？",
+      "target": "B",
+      "reasonJa": "B は山と太陽が止まったまま船だけが大きく移る。切った後の船も同じ速度で進むので、移動の途中が抜けたと読める。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "連続した動き",
+      "labelB": "36コマを省く",
+      "noteJa": "静止図は出力の47番と48番のフレーム（0始まり）。直前で止め「1コマ進む」を押すと差が見える。",
+      "cues": [
+        {
+          "frame": 47,
+          "textJa": "飛ぶ直前"
+        },
+        {
+          "frame": 48,
+          "textJa": "次の1コマ"
+        },
+        {
+          "frame": 72,
+          "textJa": "動く速さに注目"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-035",
+    "slug": "cross-cut",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "クロスカッティング",
+    "readingJa": "くろすかってぃんぐ",
+    "titleEn": "Cross-Cutting",
+    "taglineJa": "窓口の返事を待つ間に、出航の時刻を挟む",
+    "summaryJa": "別の行動や場所を行き来するように編集すると、二つが関連して進むように感じられる。ここでは係員と乗客のやりとりに港の時計を挟む。同時刻だと断定できるかは、時計や光など作中の手掛かりにもよる。",
+    "diagramKey": "cross-cut",
+    "keywords": ["並行編集", "交互編集", "カットバック", "サスペンス", "平行モンタージュ", "parallel editing", "クロスカット"],
+    "singleVariableAB": {
+      "variable": "窓口と出航の画を交互にするか",
+      "fixedJa": "同じ4枚、各1秒、各場所での出来事の順番、音なし",
+      "beforeLabel": "場所ごとにまとめる",
+      "afterLabel": "交互につなぐ",
+      "beforeAltJa": "左上が封筒を差し出す係員、右上が乗客の顔。下段は左から5時前の時計、海の船。",
+      "afterAltJa": "左上が係員、右上が時計。下段は左から乗客の顔、海の船。窓口の人物と出航の手掛かりが交互に並ぶ。",
+      "visualDiffJa": "A では窓口の反応を見届けてから時計が来る。B では顔を見る前に時計が入る。「間に合うか」という問いを持ってから顔を見ることができる。",
+      "commonFailureJa": "往復が多すぎると場所を見失う。同じ場所には同じ窓や服の色を残し、初めの一往復で二つの行動を判別できるようにする。"
+    },
+    "practiceJa": "「靴を履く、扉を開ける」と「タイマーの残り、ゼロ表示」を撮る。二組をまとめた版と交互にした版を作り、何を待っているように感じるか聞く。",
+    "promptVocabulary": {
+      "imagePrompt": "four alternating panels of the clerk, a clock, the passenger and a ferry",
+      "videoPrompt": "intercut clerk, clock, passenger and ferry with one second per shot",
+      "beforeImagePrompt": "four panels grouping the clerk and passenger before the clock and ferry",
+      "beforeVideoPrompt": "show clerk then passenger together as a sequence, followed by clock then ferry",
+      "negativeHints": ["changed shot durations", "reversed action"],
+      "keyParameters": ["two strands", "alternating shots"]
+    },
+    "related": [
+      {
+        "id": "CN-033",
+        "reasonJa": "時計の直後の顔がどう読めるか考える。"
+      },
+      {
+        "id": "CN-040",
+        "reasonJa": "行き来する間隔を次第に短くしてみる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "乗客の反応を見る前に、時間が迫っていると知らせたい。時計が二枚目に入るのは？",
+      "target": "B",
+      "reasonJa": "B は係員、時計、乗客、船と進む。時計を挟んでから窓口へ戻るので、時間を気にしながら顔を見る構成になる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "場所ごとにまとめる",
+      "labelB": "交互につなぐ",
+      "noteJa": "左上から右へ、次に下段へ。二枚目と三枚目だけを交換した。最後の船を同じ意味で見たか考える。",
+      "cues": [
+        {
+          "frame": 24,
+          "textJa": "二枚目"
+        },
+        {
+          "frame": 48,
+          "textJa": "三枚目"
+        },
+        {
+          "frame": 72,
+          "textJa": "最後の船"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-036",
+    "slug": "time-ellipsis",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "時間の省略と反復",
+    "readingJa": "じかんのしょうりゃくとはんぷく",
+    "titleEn": "Ellipsis & Montage",
+    "taglineJa": "時計に何度も戻り、1時間を4秒でたどる",
+    "summaryJa": "物語の途中を省き、前後の手掛かりから時間の経過を伝える。ここでは同じ構図の時計を、時刻だけを変えて繰り返す。分針が一周する過程をすべて見せず、選んだ数点から待ち時間を組み立てる。",
+    "diagramKey": "time-ellipsis",
+    "keywords": ["省略法", "時間経過", "省略編集", "モンタージュ", "時間圧縮", "タイムラプスとの違い"],
+    "singleVariableAB": {
+      "variable": "隣り合う画の間で省く時間",
+      "fixedJa": "時計、画面の位置、開始時刻、観察する4秒、音なし",
+      "beforeLabel": "実時間の4秒",
+      "afterLabel": "20分ずつ飛ばす",
+      "beforeAltJa": "四つのコマで長針はほぼ真上、短針は右下の4を指し続ける。壁に斜めの光が差している。",
+      "afterAltJa": "四つのコマで長針は上、右下、左下、上と移る。短針も4の方向から5の方向へ進む。",
+      "visualDiffJa": "最初と最後だけでは分針の向きはほとんど同じ。途中の二枚と、少しずつ進む時針が、同じ時刻の繰り返しではないことを知らせる。",
+      "commonFailureJa": "変わるものが小さすぎると時間が読めない。表示を大きくするか、飲み物の残量や窓の光を併せて使う。どれが時間を示したか一度ずつ外して試す。"
+    },
+    "practiceJa": "同じ机で紙の白紙、下書き、線画、完成の四段階を撮る。各1秒で並べ、途中の二枚を外した版と比べる。どこで時間や作業量を感じた？",
+    "promptVocabulary": {
+      "imagePrompt": "four matched clock faces at 4:00, 4:20, 4:40 and 5:00",
+      "videoPrompt": "cut between matching clock shots stepping forward twenty minutes every second",
+      "beforeImagePrompt": "four views of the same clock seconds apart near four o’clock",
+      "beforeVideoPrompt": "hold a locked wall clock in real time for four seconds",
+      "negativeHints": ["continuous spinning hands", "moving camera"],
+      "keyParameters": ["four samples", "matched framing"]
+    },
+    "related": [
+      {
+        "id": "CN-034",
+        "reasonJa": "一度だけ動きが飛ぶ画と比較する。"
+      },
+      {
+        "id": "CN-037",
+        "reasonJa": "省いた時間の境目を重ねてつなぐ。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "待ち始めの数秒を飛ばさず見せたい。時計の針がほぼ同じ場所にとどまるのは？",
+      "target": "A",
+      "reasonJa": "A は長針が目盛り一つ分も進まない。B では時針が4時から5時へ進み、映っていない時間を補って読む。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "実時間の4秒",
+      "labelB": "20分ずつ飛ばす",
+      "noteJa": "各コマは1秒ごとの抜き出し。B は1秒ごとに20分を加える。コマ送りで針が動く境目を探す。",
+      "cues": [
+        {
+          "frame": 0,
+          "textJa": "4時"
+        },
+        {
+          "frame": 24,
+          "textJa": "長針は右下へ"
+        },
+        {
+          "frame": 48,
+          "textJa": "長針は左下へ"
+        },
+        {
+          "frame": 72,
+          "textJa": "短針で確認"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-037",
+    "slug": "dissolve",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ディゾルブとカット",
+    "readingJa": "でぃぞるぶとかっと",
+    "titleEn": "Cross Dissolve vs Hard Cut",
+    "taglineJa": "次の景色が入ってきても、封筒を少しだけ残す",
+    "summaryJa": "一つの画を薄くしながら次の画を重ねるのがディゾルブ。ここでは1秒かけて入れ替える。暗い一色を経由する暗転とは違い、二つの輪郭が同時に見える時間がある。すぐに場所を変えるカットとも比べてみよう。",
+    "diagramKey": "dissolve",
+    "keywords": ["クロスディゾルブ", "オーバーラップ", "溶暗", "トランジション", "ハードカット", "クロスフェード"],
+    "singleVariableAB": {
+      "variable": "画の入れ替えにかける時間",
+      "fixedJa": "ベンチと船の画、切り替えの中心は2秒、全体は4秒",
+      "beforeLabel": "一瞬で切る",
+      "afterLabel": "1秒かけて重ねる",
+      "beforeAltJa": "山の前に白い船があり、赤い線の入った船体の下には青い水面だけが見える。",
+      "afterAltJa": "白い船と夕暮れの山の上に、斜めに並ぶベンチと赤い封筒の輪郭が透けている。",
+      "visualDiffJa": "2秒の位置で A はもう海だけ。B は船体と赤い封筒が重なり、過ぎた場面を一時的に残す。長く重ねれば時間経過を表せるかは、前後の内容にもよる。",
+      "commonFailureJa": "顔や文字の上に強い輪郭が重なると読みにくい。重なりの中央を静止して調べ、位置を変えるか区間を短くする。"
+    },
+    "practiceJa": "机と窓の静止画を用意する。切り替えの中心を同じ時刻にし、瞬時、半秒、1秒の三通りで比べる。重なる瞬間に生まれる形を一つ描く。",
+    "promptVocabulary": {
+      "imagePrompt": "halfway through a dissolve, a bench and red envelope visible over the ferry",
+      "videoPrompt": "cross-dissolve from the bench to the ferry between 1.5 and 2.5 seconds",
+      "beforeImagePrompt": "a clean view of a ferry on dark water just after a cut",
+      "beforeVideoPrompt": "cut directly from a bench to the ferry at two seconds",
+      "negativeHints": ["fade through black", "morphing objects"],
+      "keyParameters": ["24-frame overlap", "center at two seconds"]
+    },
+    "related": [
+      {
+        "id": "CN-014",
+        "reasonJa": "画を重ねず、形を合わせて渡す方法と比べる。"
+      },
+      {
+        "id": "CN-015",
+        "reasonJa": "音だけを先に渡す方法も試す。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "船を見せた瞬間に前の場所をすっかり消したい。2秒の時点でどちらが合う？",
+      "target": "A",
+      "reasonJa": "A は境目で一度に替わる。B は中央で二枚が半分ずつ重なり、ベンチの線がまだ船を横切る。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "一瞬で切る",
+      "labelB": "1秒かけて重ねる",
+      "noteJa": "B は1.5秒で海が入り始め、2.5秒で完全に海に替わる。中間の一枚が読みやすいか確かめる。",
+      "cues": [
+        {
+          "frame": 36,
+          "textJa": "重なりの始点"
+        },
+        {
+          "frame": 48,
+          "textJa": "半分ずつ"
+        },
+        {
+          "frame": 60,
+          "textJa": "海だけになる"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-038",
+    "slug": "reaction",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "リアクションショットと間",
+    "readingJa": "りあくしょんしょっととま",
+    "titleEn": "Reaction Shot & Hold",
+    "taglineJa": "受け取る人の顔に、何秒とどまるか",
+    "summaryJa": "出来事を見た人や、言葉を聞いた人の反応を切り出す。短い顔の画はやりとりの一拍になり、長い画は返事を待つ時間にもなる。ここでは表情を変えず、顔から二人の画へ戻る時刻だけを動かした。",
+    "diagramKey": "reaction",
+    "keywords": ["聞き手", "リアクションカット", "間の演出", "受けの芝居", "余韻", "ホールド"],
+    "singleVariableAB": {
+      "variable": "顔を保つ長さ",
+      "fixedJa": "最初の1秒、同じ顔、三つの画の順番、全体の4秒",
+      "beforeLabel": "顔を0.5秒",
+      "afterLabel": "顔を2秒",
+      "beforeAltJa": "上段に封筒を示す係員と右を見る乗客の顔。下段の二枚には二人とカウンターが映る。",
+      "afterAltJa": "上段に係員と乗客の顔。下段左にも同じ乗客の顔が続き、下段右で二人の画に戻る。",
+      "visualDiffJa": "2秒半の少し前に一度止める。A は二人の関係をもう一度眺める時間が長い。B は乗客の表情に視線を預け、沈黙そのものに注意を向けやすい。",
+      "commonFailureJa": "顔を伸ばすと意図せず不審な印象を与えることもある。短い版から数コマずつ足し、意味が変わって感じられた長さをメモする。"
+    },
+    "practiceJa": "「どうぞ」と渡す手、受け手の顔、二人の引きを撮る。顔だけを12コマと48コマで比較し、引きで全体の尺を揃える。声を消しても同じ印象か確かめる。",
+    "promptVocabulary": {
+      "imagePrompt": "four beats with the listener close-up spanning the second and third beats",
+      "videoPrompt": "hold the same reaction for two seconds before returning to the two-shot at three seconds",
+      "beforeImagePrompt": "four beats with the listener close-up visible only on the second beat",
+      "beforeVideoPrompt": "cut to a reaction for half a second and return to the two-shot at 1.5 seconds",
+      "negativeHints": ["changed expression", "extra cuts"],
+      "keyParameters": ["48-frame hold", "same total duration"]
+    },
+    "related": [
+      {
+        "id": "CN-027",
+        "reasonJa": "戻る前の相手の見せ方も選ぶ。"
+      },
+      {
+        "id": "CN-033",
+        "reasonJa": "顔の長さを揃え、前に置く画だけを替える。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "封筒を前に返事を迷う時間を顔で持たせたい。2秒を過ぎても顔の寄りが続くのは？",
+      "target": "B",
+      "reasonJa": "B は1秒から3秒まで顔を保つ。A は1.5秒で既に引きへ戻る。どんな気持ちかまでは長さだけで決まらない。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "顔を0.5秒",
+      "labelB": "顔を2秒",
+      "noteJa": "四つのコマは同じ時刻で抜き出した。1.5秒から3秒までの間に、何を見たいか考えてみる。",
+      "cues": [
+        {
+          "frame": 24,
+          "textJa": "顔へ"
+        },
+        {
+          "frame": 36,
+          "textJa": "A が引く"
+        },
+        {
+          "frame": 59,
+          "textJa": "間を比べる"
+        },
+        {
+          "frame": 72,
+          "textJa": "B が引く"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-039",
+    "slug": "overcrank",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "ハイスピード撮影とスロー再生",
+    "readingJa": "はいすぴーどさつえいとすろーさいせい",
+    "titleEn": "Overcranking & Slow Motion",
+    "taglineJa": "0.5秒の落下を、2秒かけて見せる",
+    "summaryJa": "高いフレームレートで撮った素材を、低いフレームレートで1コマずつ再生する。毎秒96コマで撮った0.5秒分は48コマ。毎秒24コマとして並べると2秒になる。撮影の設定だけで再生速度が決まるわけではない。",
+    "diagramKey": "overcrank",
+    "keywords": ["ハイスピードカメラ", "オーバークランク", "高速度撮影", "スローモーション", "ハイフレームレート", "96fps", "ハイスピード"],
+    "singleVariableAB": {
+      "variable": "落下を記録する毎秒のコマ数",
+      "fixedJa": "同じ落下、0.5秒で放す、毎秒24コマで全コマを順に再生",
+      "beforeLabel": "24 fpsで撮影",
+      "afterLabel": "96 fpsで撮影",
+      "beforeAltJa": "左上の赤い封筒は上にあり、右上ではもう床に着いている。下段二枚も床に横たわる。",
+      "afterAltJa": "上段の二枚は封筒が上の目盛り付近にあり、左下で少し下がり、右下で床に着く。",
+      "visualDiffJa": "同じ再生時刻で床までの距離を見る。A は1秒で着地し、B は2.5秒で着地する。低速再生ボタンを押すと、両方がさらに半分の速さになる。",
+      "commonFailureJa": "高い設定で撮っても通常速度として読み込まれることがある。編集時に全コマを24 fpsで解釈するか、実時間の素材を25％速に設定する。両方を重ねない。"
+    },
+    "practiceJa": "手を開く動きを通常撮影とスロー撮影で記録する。機器の撮影fpsと出力fpsを確かめ、何倍に伸びるか計算する。60から30なら2倍、120から30なら4倍。",
+    "promptVocabulary": {
+      "imagePrompt": "four equal-time panels, envelope still aloft in the third panel",
+      "videoPrompt": "capture the same fall at 96 fps and conform to 24 fps for quarter-speed motion",
+      "beforeImagePrompt": "four equal-time panels, envelope already on the floor in the second panel",
+      "beforeVideoPrompt": "capture a half-second fall at 24 fps and play at 24 fps in real time",
+      "negativeHints": ["duplicated frames", "speed ramp"],
+      "keyParameters": ["96 fps capture", "24 fps playback"]
+    },
+    "related": [
+      {
+        "id": "CN-034",
+        "reasonJa": "途中を抜く編集と再生速度の違いを調べる。"
+      },
+      {
+        "id": "PH-004",
+        "reasonJa": "1コマの動きの流れは露光時間で変わる。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "封筒の落下を、補間やコマの繰り返しを使わず4倍に伸ばしたい。24 fpsで再生するならどちら？",
+      "target": "B",
+      "reasonJa": "96 ÷ 24 は4。B は落下中の48コマを2秒で見せる。A は12コマを0.5秒で見せる。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 3,
+      "labelA": "24 fpsで撮影",
+      "labelB": "96 fpsで撮影",
+      "noteJa": "静止図は0.5、1、1.5、2.5秒。封筒の姿勢と落下は模式的。下の0.5倍速は観察用で、表示時刻は元の再生時間。",
+      "cues": [
+        {
+          "frame": 12,
+          "textJa": "手を放す"
+        },
+        {
+          "frame": 24,
+          "textJa": "A が着地"
+        },
+        {
+          "frame": 36,
+          "textJa": "B は落下中"
+        },
+        {
+          "frame": 60,
+          "textJa": "B が着地"
+        }
+      ]
+    }
+  },
+  {
+    "id": "CN-040",
+    "slug": "cut-rhythm",
+    "discipline": "cinema",
+    "status": "verified",
+    "titleJa": "カットの長さと編集リズム",
+    "readingJa": "かっとのながさとへんしゅうりずむ",
+    "titleEn": "Shot Duration & Cutting Rhythm",
+    "taglineJa": "同じ4秒を等しく割るか、最後を短くするか",
+    "summaryJa": "一つひとつのショットの長さを並べると、画が切り替わる拍ができる。間隔を詰めると急いで感じることもあるが、画面内の動きや読む情報の量にも左右される。四つの静止画で切る時刻だけを比べる。",
+    "diagramKey": "cut-rhythm",
+    "keywords": ["カット尺", "テンポ", "加速モンタージュ", "リズミックモンタージュ", "ペース", "リズム編集", "編集テンポ"],
+    "singleVariableAB": {
+      "variable": "四つのショットへの時間配分",
+      "fixedJa": "画の順番、全96コマ、毎秒24コマ、音なし",
+      "beforeLabel": "各24コマ",
+      "afterLabel": "36・28・20・12コマ",
+      "beforeAltJa": "船、時計、乗客の顔、封筒の順に四枚。下の帯は同じ幅の四色に分かれ、それぞれに24とある。",
+      "afterAltJa": "四枚の順序は同じ。下の帯は左から右へ順に狭くなり、36、28、20、12と書かれている。",
+      "visualDiffJa": "最後の封筒が入るのは A で3秒、B で3.5秒。B は最初に場所をゆっくり見せ、最後の物を短く残して終わる。最後の物が何か、見分ける時間は残っただろうか。",
+      "commonFailureJa": "テンポを上げて結末の物まで読めなくなったら、最後だけ長く戻す。その分を冒頭から引くと、同じ尺で比較できる。"
+    },
+    "practiceJa": "場所、時計、顔、物の4枚を用意する。等間隔と、後ろほど短い割り方でつなぐ。音なしで最後の物が分かったか聞き、読める最短の時間を探す。",
+    "promptVocabulary": {
+      "imagePrompt": "four-panel storyboard with progressively shorter shot lengths",
+      "videoPrompt": "use the same four shots for 36, 28, 20 and 12 frames at 24 fps",
+      "beforeImagePrompt": "four-panel storyboard with an evenly divided timing strip",
+      "beforeVideoPrompt": "cut from harbor to clock to face to letter at one-second intervals",
+      "negativeHints": ["speeding up action", "reordered shots"],
+      "keyParameters": ["96 frames total", "successively shorter holds"]
+    },
+    "related": [
+      {
+        "id": "CN-035",
+        "reasonJa": "二つの場所を行き来する間隔を設計する。"
+      },
+      {
+        "id": "CN-038",
+        "reasonJa": "顔を保つ時間を一つだけ変える。"
+      }
+    ],
+    "fragmentaLinks": [],
+    "check": {
+      "questionJa": "最後の赤い封筒を丸1秒読ませたい。4秒の終わりに24コマ確保できるのは？",
+      "target": "A",
+      "reasonJa": "A の最後は24コマで1秒。B は12コマで0.5秒。B は冒頭を長く見せた分、封筒の細部を読む時間が短い。"
+    },
+    "motion": {
+      "fps": 24,
+      "durationSeconds": 4,
+      "labelA": "各24コマ",
+      "labelB": "36・28・20・12コマ",
+      "noteJa": "下の帯の幅と数字は各画のコマ数。再生中の赤い縦線で、次の色に移る間隔を見比べる。",
+      "cues": [
+        {
+          "frame": 24,
+          "textJa": "A の時計"
+        },
+        {
+          "frame": 48,
+          "textJa": "A の顔"
+        },
+        {
+          "frame": 72,
+          "textJa": "A の封筒"
+        },
+        {
+          "frame": 84,
+          "textJa": "B の封筒"
         }
       ]
     }

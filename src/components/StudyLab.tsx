@@ -2,6 +2,9 @@ import { useId, useState } from 'react';
 import type { StudyEntry } from '../data/entries';
 import { RackFocus } from './plates/cinema';
 import { Icon } from './Controls';
+import { DollyExercise } from './film/Camera';
+import { EdgeMask } from './film/Dialogue';
+import { ContextExercise } from './film/Edit';
 import { SplitEdit } from './SplitEdit';
 
 type Study = StudyEntry['study'];
@@ -274,6 +277,12 @@ export default function StudyLab({
           description="波の上の白い隙間を目でなぞり、どんな形の青で両側を囲むとその白が残るか考えてみましょう。"
         />
       );
+    case 'CN-021':
+      return <DollyExercise />;
+    case 'CN-025':
+      return <EdgeMask entry={entry} />;
+    case 'CN-033':
+      return <ContextExercise />;
     case 'CN-015':
       return <SplitEdit study={entry.study} />;
     case 'CN-003':

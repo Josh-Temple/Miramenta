@@ -34,11 +34,13 @@ export function atlasPlugin() {
     return async function serve(req, res, next) {
       const pathname = new URL(req.url ?? '/', localOrigin).pathname;
       const path =
-        !preview && (pathname === '/book/' || pathname === '/book') ? '/book/index.html' : pathname;
+        !preview && /^\/(book|film)\/?$/.test(pathname) ? pathname.replace(/\/?$/, '/index.html') : pathname;
       if (
         path !== '/mcp' &&
         (preview ||
-          !/^\/(api\/v1\/|social\/|book\/index\.html$|llms\.txt$|sitemap\.xml$|robots\.txt$)/.test(path))
+          !/^\/(api\/v1\/|social\/|(?:book|film)\/index\.html$|llms\.txt$|sitemap\.xml$|robots\.txt$)/.test(
+            path,
+          ))
       ) {
         return next();
       }

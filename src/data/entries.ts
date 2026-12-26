@@ -13,6 +13,7 @@ function embedStudy(entry: MiramentaEntry): MiramentaEntry {
     study: {
       ...study,
       image: assetPath(study.image),
+      inserts: study.inserts?.map((shot) => ({ ...shot, image: assetPath(shot.image) })),
       ...(prior ? { priorFrame: { ...prior, image: assetPath(prior.image) } } : {}),
     },
   };

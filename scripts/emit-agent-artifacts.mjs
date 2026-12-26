@@ -125,7 +125,7 @@ fs.writeFileSync(
   page(
     origin + '/',
     '/social/home.svg',
-    '<h1>Miramenta</h1><h2>構図・写真・絵画・映画の技法図鑑</h2><a href="/book/">観察ノート</a><ul>' +
+    '<h1>Miramenta</h1><h2>構図・写真・絵画・映画の技法図鑑</h2><a href="/book/">観察ノート</a>　<a href="/film/">映画の撮影ノート</a><ul>' +
       home +
       '</ul>',
   ),
@@ -172,6 +172,7 @@ for (const entry of entries) {
     ${example}
     <h2>関連する基礎用語</h2>${terms}
     <p><a href="/book/#${id}">印刷用の観察ノートへ</a></p>
+    ${entry.discipline === 'cinema' ? '<p><a href="/film/#' + id + '">映画の撮影ノートで開く</a></p>' : ''}
     <h2>画像用プロンプト</h2><p>A　${escape(pv.beforeImagePrompt)}</p><p>B　${escape(pv.imagePrompt)}</p>
     <h2>動画用プロンプト</h2><p>A　${escape(pv.beforeVideoPrompt)}</p><p>B　${escape(pv.videoPrompt)}</p>
     <h2>続けて学ぶ</h2>${related.map((item) => `<p><a href="/entries/${item.id}/">${item.id}　${escape(item.reasonJa)}</a></p>`).join('')}</article>`;
@@ -203,5 +204,5 @@ fs.writeFileSync(
   ].join('\n'),
 );
 console.log(
-  `[miramenta:emit] ${entries.length} HTML entries, ${entries.length * 2} SVG plates, ${entries.length + 1} social cards, ${glossary.length} terms, workbook, API, sitemap and llms.txt`,
+  `[miramenta:emit] ${entries.length} HTML entries, ${entries.length * 2} SVG plates, ${entries.length + 1} social cards, ${glossary.length} terms, atlas and film workbooks, API, sitemap and llms.txt`,
 );

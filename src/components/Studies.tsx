@@ -12,15 +12,19 @@ const labNames: Record<string, string> = {
   'CP-009': '色の強さを変える',
   'PH-014': '窓と空の色を採る',
   'PT-014': '白い形を拡大する',
+  'CN-021': 'ズームを連動する',
+  'CN-025': '肩を隠してみる',
+  'CN-033': '間の一枚を替える',
   'CN-015': '音のつなぎを変える',
 };
 
+const features = [...STUDIES.filter((s) => s.id === 'CN-021'), ...STUDIES.filter((s) => s.id !== 'CN-021')];
 const number = (i: number) => (i + 1).toString().padStart(2, '0');
 
 export function Feature() {
   const [index, setIndex] = useState(0);
   const [grid, setGrid] = useState(false);
-  const { id, study, discipline } = STUDIES[index];
+  const { id, study, discipline } = features[index];
   const href = '/#studies/' + id;
   const step = (direction: number) => setIndex((index + direction + STUDIES.length) % STUDIES.length);
 
@@ -41,9 +45,16 @@ export function Feature() {
           </h1>
           <p>{study.introJa}</p>
         </div>
-        <ReaderLink className="primary" href={href}>
-          作例を読む <Icon name="arrow" size={20} />
-        </ReaderLink>
+        <div className="feature-actions">
+          <ReaderLink className="primary" href={href}>
+            作例を読む <Icon name="arrow" size={20} />
+          </ReaderLink>
+          {id === 'CN-021' && (
+            <ReaderLink className="inline-link" href="/#cinema">
+              カメラを動かす
+            </ReaderLink>
+          )}
+        </div>
       </div>
       <div className="feature-visual">
         <div className="feature-frame">
@@ -66,7 +77,7 @@ export function Feature() {
           <div className="page-counter" aria-label={`${index + 1} / ${STUDIES.length}`}>
             {number(index)}
             <div className="slide-bars">
-              {STUDIES.map((s, i) => (
+              {features.map((s, i) => (
                 <button
                   key={s.id}
                   onClick={() => setIndex(i)}
@@ -90,11 +101,11 @@ export function Feature() {
   );
 }
 
-export function Studies({ entry }: { entry: StudyEntry }) {
+export function Studies({ entry, lab = false }: { entry: StudyEntry; lab?: boolean }) {
   const { id, study, discipline } = entry;
   const [active, setActive] = useState(0);
   const [grid, setGrid] = useState(false);
-  const [experiment, setExperiment] = useState(false);
+  const [experiment, setExperiment] = useState(lab);
   const [marked, setMarked] = useState(true);
   const marks = study.points;
   const lesson = LESSONS.find((l) => l.coverId === id)!;

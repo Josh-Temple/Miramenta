@@ -377,7 +377,7 @@
     "titleEn": "Frame rate",
     "definitionJa": "一秒間に記録または表示するコマ数。単位は fps。毎秒24コマなら12コマで半秒になる。一コマに光を当てる時間はシャッター速度で決まる。",
     "tryJa": "「時間で比較」を一時停止し、12コマ進める。表示が半秒動く間に被写体の位置がどれだけ変わったか見てみよう。",
-    "entryIds": ["CN-011", "CN-014", "PH-004"]
+    "entryIds": ["CN-011", "CN-014", "PH-004", "CN-039", "CN-040"]
   },
   {
     "id": "pan",
@@ -387,7 +387,7 @@
     "titleEn": "Pan and tracking shot",
     "definitionJa": "パンはカメラの向きを左右に振る動き。移動撮影ではカメラの位置そのものを動かす。二つを組み合わせて一人を追い続けることもできる。",
     "tryJa": "柱を挟んで人を撮る。定位置から向きだけを変えた場合と、向きを保って横へ一歩動いた場合で、柱の裏に何が見えるか比べよう。",
-    "entryIds": ["CN-008", "CN-001", "PH-004"]
+    "entryIds": ["CN-008", "CN-001", "PH-004", "CN-017", "CN-019"]
   },
   {
     "id": "parallax",
@@ -397,7 +397,7 @@
     "titleEn": "Motion parallax",
     "definitionJa": "視点が移動すると、見るものまでの距離によって画面内の動き方に差が出ること。向きを保って横へ移動すると、近くの物ほど大きく動いて見える。",
     "tryJa": "片目を閉じて指を遠くの柱に重ねる。頭を横へ少し動かし、指が柱からどちらへずれたか見よう。",
-    "entryIds": ["CN-008", "CN-001", "CP-012"]
+    "entryIds": ["CN-008", "CN-001", "CP-012", "CN-020"]
   },
   {
     "id": "angle",
@@ -407,7 +407,7 @@
     "titleEn": "Camera height and angle",
     "definitionJa": "カメラの高さは地面からどこに置いたか。角度はどこへ向けたか、どれだけ傾けたか。低く置いて水平を向ける画と、そこから見上げる画は別に作れる。",
     "tryJa": "机にカメラを置き、水平にしたままコップを写す。位置を動かさず、少し上に向けると背景のどこが入るだろう。",
-    "entryIds": ["CN-005", "CN-009", "CN-012"]
+    "entryIds": ["CN-005", "CN-009", "CN-012", "CN-029", "CN-018"]
   },
   {
     "id": "focus-mark",
@@ -427,7 +427,7 @@
     "titleEn": "Axis of action",
     "definitionJa": "二人の視線や人物の進む方向に沿って想定する線。同じ側から撮ると、別のショットをつないだときに左右関係を保ちやすい。会話の途中で線が動くこともある。",
     "tryJa": "向かい合う二人の位置を紙に描き、点線で結ぶ。カメラを置く位置を二つ決めて、どちらの人が画面の右を向くか予想しよう。",
-    "entryIds": ["CN-004", "CN-012", "CP-016"]
+    "entryIds": ["CN-004", "CN-012", "CP-016", "CN-027"]
   },
   {
     "id": "continuity",
@@ -437,7 +437,7 @@
     "titleEn": "Continuity",
     "definitionJa": "別々に撮った画でも、向き、動作、道具の位置などがつながり、一つの出来事として追えること。つなぎ目では動く速さも手掛かりになる。",
     "tryJa": "カップを持ち上げる手を二方向から撮る。手首の高さが近いコマを探し、つなぐ位置を一コマずつずらそう。",
-    "entryIds": ["CN-004", "CN-011", "CN-012"]
+    "entryIds": ["CN-004", "CN-011", "CN-012", "CN-028"]
   },
   {
     "id": "cut",
@@ -447,7 +447,7 @@
     "titleEn": "Edit point",
     "definitionJa": "編集で一つの画から次の画へ替わる位置。直前のコマのどこを見ていたかによって、次の画で形や動きの対応を見つけるまでの時間が変わる。",
     "tryJa": "一枚目の丸い物に指を置いたまま次の画へ進む。次の丸い物は、指を動かさずに見つけられるだろうか。",
-    "entryIds": ["CN-011", "CN-013", "CN-014"]
+    "entryIds": ["CN-011", "CN-013", "CN-014", "CN-034", "CN-037"]
   },
   {
     "id": "grading",
@@ -478,5 +478,205 @@
     "definitionJa": "フレームの外にも続いていると感じる場所。人物の視線、床に伸びる影、聞こえてくる音から、映らない物や人の位置を想像できる。",
     "tryJa": "画面には机だけを入れ、横から手の影を落とす。指の形と動きだけで、何をしようとしているように見えるだろう。",
     "entryIds": ["CN-016", "CN-015", "CN-010"]
+  },
+  {
+    "id": "camera-axis",
+    "discipline": "cinema",
+    "titleJa": "パン・ティルト・ロール",
+    "readingJa": "ぱんてぃるとろーる",
+    "titleEn": "Pan, tilt and roll",
+    "definitionJa": "レンズを左右へ振るのがパン、上下へ振るのがティルト。光軸を中心に画面を傾けるのがロール。カメラの移動と組み合わせることもできる。",
+    "tryJa": "椅子に座り、正面の窓枠を三通りに撮る。縦の線そのものが斜めになるのはどの動き？",
+    "entryIds": ["CN-017", "CN-018", "CN-009", "CN-032"]
+  },
+  {
+    "id": "dolly",
+    "discipline": "cinema",
+    "titleJa": "ドリーとトラック",
+    "readingJa": "どりーととらっく",
+    "titleEn": "Dolly and truck",
+    "definitionJa": "ドリーはカメラを載せる移動台や、その移動を指す。前後をドリーイン・アウト、左右をトラックと呼び分けることもある。現場では進む向きも伝える。",
+    "tryJa": "机の上で紙を滑らせ、上に置いたスマホを前、右へと運ぶ。背景の隠れ方を見比べる。",
+    "entryIds": ["CN-001", "CN-008", "CN-019", "CN-021"]
+  },
+  {
+    "id": "lift",
+    "discipline": "cinema",
+    "titleJa": "ペデスタルとクレーン",
+    "readingJa": "ぺですたるとくれーん",
+    "titleEn": "Pedestal and crane",
+    "definitionJa": "ペデスタルは支持台の高さを上下する動き。クレーンやジブはアームを使い、上下に加えて弧を描く移動もできる。向きの操作は別に決める。",
+    "tryJa": "同じ物を、スマホを水平に保って上げた画と、物を中央に留めて上げた画で比べる。",
+    "entryIds": ["CN-018", "CN-022", "CN-029"]
+  },
+  {
+    "id": "orbit",
+    "discipline": "cinema",
+    "titleJa": "回り込みと注視点",
+    "readingJa": "まわりこみとちゅうしてん",
+    "titleEn": "Orbit and aim point",
+    "definitionJa": "カメラを弧に沿って運ぶとき、向け続ける目標が注視点。目標への距離を揃えても、立体の正面と側面の割合は変化する。",
+    "tryJa": "箱の角に丸い印を貼り、印を画面中央に置いたまま左右へ回る。印の後ろに来た物を書き出す。",
+    "entryIds": ["CN-020", "CN-028", "CN-022"]
+  },
+  {
+    "id": "image-scale",
+    "discipline": "cinema",
+    "titleJa": "写る大きさと撮影距離",
+    "readingJa": "うつるおおきさとさつえいきょり",
+    "titleEn": "Image scale and distance",
+    "definitionJa": "単純な透視投影では、正面にある同じ物の像の高さは焦点距離に比例し、奥行き方向の距離に反比例する。背景までは別の距離がある。",
+    "tryJa": "カップまでの距離を半分にし、焦点距離も半分にしたとき、奥の机の幅がどう写るか予想する。",
+    "entryIds": ["CN-021", "CN-001", "PH-001"]
+  },
+  {
+    "id": "stabilization",
+    "discipline": "cinema",
+    "titleJa": "手ぶれ補正とジンバル",
+    "readingJa": "てぶれほせいとじんばる",
+    "titleEn": "Stabilization and gimbal",
+    "definitionJa": "カメラの揺れを光学的、電子的、機械的に減らす仕組みがある。一般的な3軸ジンバルは主に回転を抑え、歩行による位置の上下は残り得る。",
+    "tryJa": "端末の向きを固定して少しだけ上下させる。手前の物と遠景が同じだけ動くかを見る。",
+    "entryIds": ["CN-023", "CN-018", "CN-019"]
+  },
+  {
+    "id": "speed-curve",
+    "discipline": "cinema",
+    "titleJa": "速度とイージング",
+    "readingJa": "そくどといーじんぐ",
+    "titleEn": "Speed and easing",
+    "definitionJa": "始めや終わりで速さを滑らかに変える操作。横に時間、縦に位置を取ったグラフでは、線が急なところほど移動が速い。",
+    "tryJa": "等間隔の5点と、両端に寄せた5点を描く。1拍ごとに次の点へ指を送って速さを比べる。",
+    "entryIds": ["CN-024", "CN-032", "CN-003"]
+  },
+  {
+    "id": "shutter-angle",
+    "discipline": "cinema",
+    "titleJa": "シャッター開角度",
+    "readingJa": "しゃったーかいかくど",
+    "titleEn": "Shutter angle",
+    "definitionJa": "1コマの周期のうち露光する割合を角度で示す。180度なら半分で、24 fpsでは約1/48秒、96 fpsでは約1/192秒。動く輪郭の流れ方に関係する。",
+    "tryJa": "同じ開角度で撮影fpsを2倍にしたら、露光時間が何分の一になるか計算してみよう。",
+    "entryIds": ["CN-032", "CN-039", "PH-004"]
+  },
+  {
+    "id": "ots",
+    "discipline": "cinema",
+    "titleJa": "肩越しとシングル",
+    "readingJa": "かたごしとしんぐる",
+    "titleEn": "OTS and clean single",
+    "definitionJa": "主に一人を捉える画に相手の肩や後頭部を残すと、二人の位置を伝えやすい。ほかの人を入れずに一人を写す画をクリーンシングルと呼ぶ。",
+    "tryJa": "縦に持った紙を画面の端に当て、肩の部分を少しずつ隠す。手前の人の気配はいつ消える？",
+    "entryIds": ["CN-025", "CN-027", "CN-007"]
+  },
+  {
+    "id": "pov",
+    "discipline": "cinema",
+    "titleJa": "主観とアイライン",
+    "readingJa": "しゅかんとあいらいん",
+    "titleEn": "POV and eyeline",
+    "definitionJa": "人物の目に近い位置から見た画が主観ショット。アイラインは視線の向きや高さを指す。視線をつないだ画がすべて主観とは限らない。",
+    "tryJa": "机を見下ろす人の次に、真横と目の高さの二か所から撮った机をつないでみる。",
+    "entryIds": ["CN-026", "CN-012", "CN-025"]
+  },
+  {
+    "id": "coverage",
+    "discipline": "cinema",
+    "titleJa": "マスターとカバレッジ",
+    "readingJa": "ますたーとかばれっじ",
+    "titleEn": "Master shot and coverage",
+    "definitionJa": "場面の芝居を一通り収める基準の画がマスター。編集で必要な別の角度や大きさの画も撮っておくと、視点や間を選び直せる。",
+    "tryJa": "全景を一度通して撮った後、顔と手のどちらにもう一台置きたかったかを考える。",
+    "entryIds": ["CN-027", "CN-031", "CN-013", "CN-038"]
+  },
+  {
+    "id": "geography",
+    "discipline": "cinema",
+    "titleJa": "場所を伝える全景",
+    "readingJa": "ばしょをつたえるぜんけい",
+    "titleEn": "Establishing shot",
+    "definitionJa": "場所や人物同士の位置を示し、場面の地図を観客の中につくる画。芝居を最初から最後まで記録するマスターとは、目的の置き所が違う。",
+    "tryJa": "部屋の隅から一枚撮る。その後で寄りたい二つの物の距離が読み取れるか確かめる。",
+    "entryIds": ["CN-030", "CN-007", "CN-027"]
+  },
+  {
+    "id": "angular-separation",
+    "discipline": "cinema",
+    "titleJa": "撮影方向の差",
+    "readingJa": "さつえいほうこうのさ",
+    "titleEn": "Angular separation",
+    "definitionJa": "被写体を頂点に、二つの撮影位置がつくる角度。30度は似た画がわずかに跳ぶのを避ける一つの目安。会話の軸を扱う180度ルールとは役割が違う。",
+    "tryJa": "被写体を紙の中央に描き、その周りの円に二台分の印を打つ。線を引き、カメラ同士の角度を測る。",
+    "entryIds": ["CN-028", "CN-004", "CN-020"]
+  },
+  {
+    "id": "take",
+    "discipline": "cinema",
+    "titleJa": "テイクと長回し",
+    "readingJa": "ていくとながまわし",
+    "titleEn": "Take and long take",
+    "definitionJa": "一度カメラを回して止めるまでの記録がテイク。その一続きの時間を作品の中で長く見せるのが長回し。遠くから写すロングショットとは別の尺度。",
+    "tryJa": "顔の寄りを10秒、遠い全景を1秒撮る。どちらが長く、どちらが広いか、別々の言葉で説明する。",
+    "entryIds": ["CN-031", "CN-007", "CN-010"]
+  },
+  {
+    "id": "montage",
+    "discipline": "cinema",
+    "titleJa": "モンタージュ",
+    "readingJa": "もんたーじゅ",
+    "titleEn": "Montage",
+    "definitionJa": "複数の画を組み、単独では見えない関係や意味をつくること。長い出来事を短いショットの連なりで要約する場面を指す場合もある。",
+    "tryJa": "同じ顔を海の前と後に置く。出発と回想のどちらに近く感じるか、画から分かることと分けて書く。",
+    "entryIds": ["CN-033", "CN-036", "CN-035", "CN-014"]
+  },
+  {
+    "id": "ellipsis",
+    "discipline": "cinema",
+    "titleJa": "時間の省略",
+    "readingJa": "じかんのしょうりゃく",
+    "titleEn": "Temporal ellipsis",
+    "definitionJa": "出来事の一部を映さず、観客に前後からつないでもらう方法。ごく短い歩みも、一晩の経過も省ける。どこが変わったかが手掛かりになる。",
+    "tryJa": "片付ける前と後の机を同じ位置で撮り、間に手元の画を1枚入れた版と比べる。",
+    "entryIds": ["CN-036", "CN-034", "CN-037"]
+  },
+  {
+    "id": "reaction-shot",
+    "discipline": "cinema",
+    "titleJa": "リアクションショット",
+    "readingJa": "りあくしょんしょっと",
+    "titleEn": "Reaction shot",
+    "definitionJa": "出来事を受け止める人を見せる画。顔だけでなく、止まった手や振り返る背中でも反応を示せる。何を見せた直後かで意味が変わる。",
+    "tryJa": "ベルが鳴ったと想像し、作業の手が止まった画と、顔を上げた画を続けてみる。どちらを先にする？",
+    "entryIds": ["CN-038", "CN-027", "CN-033"]
+  },
+  {
+    "id": "intercut",
+    "discipline": "cinema",
+    "titleJa": "交互に見せる編集",
+    "readingJa": "こうごにみせるへんしゅう",
+    "titleEn": "Cross-cutting",
+    "definitionJa": "複数の流れを交互に見せ、つながりや対比を感じさせる編集。同時進行に見せる場合は、時刻、景色、音などにも手掛かりを置ける。",
+    "tryJa": "二つの場所の写真を各2枚並べる。交互にした時と場所ごとにした時の、次の画の予想を比べる。",
+    "entryIds": ["CN-035", "CN-040", "CN-015"]
+  },
+  {
+    "id": "transition",
+    "discipline": "cinema",
+    "titleJa": "画の移り変わり",
+    "readingJa": "えのうつりかわり",
+    "titleEn": "Transition",
+    "definitionJa": "次の画へ一瞬で切るカット、二枚を重ねて移るディゾルブ、一色へ消えていくフェードアウトなどがある。中間の画を止めると違いが分かる。",
+    "tryJa": "二枚の絵を透ける紙に描く。重ねた瞬間に、読ませたい輪郭同士が重なっていないか確認する。",
+    "entryIds": ["CN-037", "CN-014", "CN-032"]
+  },
+  {
+    "id": "duration",
+    "discipline": "cinema",
+    "titleJa": "尺と再生時間",
+    "readingJa": "しゃくとさいせいじかん",
+    "titleEn": "Shot length and playback",
+    "definitionJa": "尺は映像の長さ。再生秒数は総コマ数を再生fpsで割る。全部のコマを順に使う場合、撮影時と再生時のfpsの比で動作の長さが変わる。",
+    "tryJa": "24 fpsで12、36、48コマはそれぞれ何秒だろう。足し合わせて4秒になることも確かめる。",
+    "entryIds": ["CN-040", "CN-039", "CN-038"]
   }
 ]

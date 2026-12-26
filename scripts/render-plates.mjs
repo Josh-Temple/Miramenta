@@ -5,16 +5,24 @@ import { createServer } from 'vite';
 
 // Render the same component as the reader. Avoid an additional JSX runtime or a second
 // hand-maintained list of valid diagram keys in the content toolchain.
-export async function renderPlates(entries) {
+export async function withPlates(run) {
   const vite = await createServer({
     configFile: false,
     appType: 'custom',
-    server: { middlewareMode: true, watch: null, hmr: false },
+    server: { middlewareMode: true, watch: null, hmr: false, ws: false },
     optimizeDeps: { noDiscovery: true },
     esbuild: { jsx: 'automatic' },
   });
   try {
     const { plates, SchematicPlate } = await vite.ssrLoadModule('/src/components/SchematicPlate.tsx');
+    return await run({ plates, SchematicPlate }, vite);
+  } finally {
+    await vite.close();
+  }
+}
+
+export async function renderPlates(entries) {
+  return withPlates(({ plates, SchematicPlate }) => {
     const results = new Map();
     for (const { id, diagramKey, titleJa, singleVariableAB, motion } of entries) {
       assert.ok(Object.hasOwn(plates, diagramKey), `${id}: missing plate ${diagramKey}`);
@@ -48,7 +56,5 @@ export async function renderPlates(entries) {
       results.set(id, layers);
     }
     return results;
-  } finally {
-    await vite.close();
-  }
+  });
 }

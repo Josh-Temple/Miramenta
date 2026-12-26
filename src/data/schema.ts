@@ -79,6 +79,7 @@ export interface MiramentaEntry {
   study?: {
     image: string;
     titleJa: string;
+    inserts?: { image: string; titleJa: string; altJa: string }[];
     priorFrame?: { image: string; altJa: string };
     altJa: string;
     headlineJa: string[];

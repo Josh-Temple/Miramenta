@@ -65,6 +65,17 @@ export function EntryDetailView({ entry, ...saved }: SavedProps & { entry: Miram
   const next = ENTRIES[index + 1];
   const ab = entry.singleVariableAB;
   const meta = DISCIPLINE_META[entry.discipline];
+  const number = Number(entry.id.slice(3));
+  const training =
+    number >= 17 && number <= 24
+      ? 'camera/' + entry.id
+      : [1, 5, 8, 32].includes(number)
+        ? 'camera/manual'
+        : [4, 12, 25, 26, 27, 28, 30, 31].includes(number)
+          ? 'dialogue'
+          : number >= 33 || number === 13
+            ? 'edit'
+            : 'guide';
   return (
     <article className="detail secondary-page">
       <div className="crumbs">
@@ -84,6 +95,23 @@ export function EntryDetailView({ entry, ...saved }: SavedProps & { entry: Miram
         <p>{entry.taglineJa}</p>
       </header>
       <ComparisonStage entry={entry} />
+      {entry.discipline === 'cinema' && (
+        <div className="film-options film-callout">
+          <ReaderLink className="inline-link" href={'/#cinema/' + training}>
+            {training === 'camera/manual'
+              ? '自分でカメラを動かす'
+              : training.startsWith('camera')
+                ? 'カメラ位置を図で追う'
+                : training === 'dialogue'
+                  ? '会話の撮影位置を選ぶ'
+                  : training === 'edit'
+                    ? '6枚の作例で編集する'
+                    : '映画教室で関連技法を探す'}{' '}
+            <Icon name="arrow" size={16} />
+          </ReaderLink>
+          {training !== 'guide' && <ReaderLink href="/#cinema/guide">映画教室の一覧</ReaderLink>}
+        </div>
+      )}
       <dl className="experiment">
         <div>
           <dt>変えるもの</dt>

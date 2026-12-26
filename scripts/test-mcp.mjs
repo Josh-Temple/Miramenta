@@ -103,6 +103,11 @@ for (const [query, id] of [
   ['りむらいと', 'PH-003'],
   ['待合室 時計', 'CN-015'],
   ['ｸﾞﾚｰｽﾞ', 'PT-002'],
+  ['ドリー ズーム 49', 'CN-021'],
+  ['くれしょふ', 'CN-033'],
+  ['肩越し カウンター', 'CN-025'],
+  ['オーバークランク', 'CN-039'],
+  ['出航 航跡', 'CN-033'],
   ['zz-no-such-id', null],
 ]) {
   const search = await call('search_miramenta', { query });
