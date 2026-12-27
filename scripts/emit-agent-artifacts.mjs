@@ -165,6 +165,9 @@ for (const entry of entries) {
     <p>${escape(study.introJa)}</p>
     ${study.points.map((point) => '<h3>' + escape(point.labelJa) + '</h3><p>' + escape(point.textJa) + '</p>').join('')}`
     : '';
+  const note = entry.fieldNote;
+  const project = note.project;
+  const ref = project?.reference;
   const content = `<a href="/">Miramenta　/　技法図鑑</a>
     <article><h1>${escape(titleJa)}</h1><p>${escape(summaryJa)}</p>
     <div class="pair">${caption('a', ab.beforeLabel)}${caption('b', ab.afterLabel)}</div>
@@ -176,6 +179,13 @@ for (const entry of entries) {
     <h2>見る練習</h2><p>${escape(entry.check.questionJa)}</p>
     <details><summary>解答を見る</summary><p>図 ${entry.check.target}　${escape(entry.check.reasonJa)}</p></details>
     ${example}
+    <h2>現場ノート　${escape(note.titleJa)}</h2>
+    <p>${escape(note.questionJa)}</p><p>${escape(note.decisionJa)}</p>
+    <h3>確かめ方</h3><p>${escape(note.testJa)}</p>
+    <h3>別の選択</h3><p>${escape(note.alternativeJa)}</p>
+    ${project ? '<h3>' + escape(project.basisJa) + '</h3><p>' + escape(project.reasonJa) + '</p><p>' + escape(project.limitJa) + '</p>' : ''}
+    ${ref ? '<p><a href="' + escape(ref.url) + '">' + escape(ref.name) + '</a></p>' : ''}
+    <p>${escape(note.edition)}　編集部の比較例。実測・第三者による確認は未実施。</p>
     <h2>関連する基礎用語</h2>${terms}
     <p><a href="/book/#${id}">印刷用の観察ノートへ</a></p>
     ${entry.discipline === 'cinema' ? '<p><a href="/film/#' + id + '">映画の撮影ノートで開く</a></p>' : ''}

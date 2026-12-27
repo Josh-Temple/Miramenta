@@ -46,16 +46,26 @@ export function useIndexSearch() {
 
 type Search = ReturnType<typeof useIndexSearch>;
 
-export function SearchField({ search, terms = false }: { search: Search; terms?: boolean }) {
+export function SearchField({
+  search,
+  terms = false,
+  field = false,
+}: {
+  search: Search;
+  terms?: boolean;
+  field?: boolean;
+}) {
   const { query, filter, update } = search;
   return (
     <div className="search">
       <Icon name="search" size={19} />
       <input
         type="search"
-        aria-label={terms ? '基礎用語を検索' : '技法を検索'}
+        aria-label={field ? '現場ノートを検索' : terms ? '基礎用語を検索' : '技法を検索'}
         value={query}
-        placeholder={terms ? '用語・読み・英語で検索' : '技法名・キーワードで検索'}
+        placeholder={
+          field ? '例　24–70、手渡し、紙の白' : terms ? '用語・読み・英語で検索' : '技法名・キーワードで検索'
+        }
         onChange={(event) => update(filter, event.target.value)}
       />
       {query && (

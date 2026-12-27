@@ -54,3 +54,64 @@ export async function inspectWorkbook(page, path = '/book/') {
     return sheets.map((sheet) => sheet.id);
   });
 }
+
+export async function preparePrintImages(page) {
+  // Chromium expands WebP into lossless RGB in a PDF. Encode each original
+  // photograph once as a high-quality JPEG at native resolution. Leave all
+  // vector illustrations, annotations, text and internal links intact.
+  await page.evaluate(async () => {
+    const converted = new Map();
+    for (const img of document.images) {
+      if (!/\.(webp|avif)$/i.test(img.src)) continue;
+      if (!converted.has(img.src)) {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        converted.set(img.src, canvas.toDataURL('image/jpeg', 0.94));
+      }
+      img.src = converted.get(img.src);
+      await img.decode();
+    }
+  });
+}
+
+// Notes also support a single printout with arbitrary settings. Check ink
+// against the reserved footer space, not just page count after PDF conversion.
+export async function inspectNotes(page) {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const sheets = [...document.querySelectorAll('[data-sheet]')];
+    if (!sheets.length) throw Error('Missing field notes');
+    for (const sheet of sheets) {
+      const id = sheet.dataset.sheet;
+      await Promise.all(Array.from(sheet.querySelectorAll('img'), (image) => image.decode()));
+      const foot = sheet.querySelector('.fn-paper-foot');
+      const bounds = sheet.getBoundingClientRect();
+      if (
+        Math.abs(bounds.width - (210 * 96) / 25.4) > 1 ||
+        bounds.height > (297 * 96) / 25.4 ||
+        sheet.scrollWidth > sheet.clientWidth + 1 ||
+        sheet.scrollHeight > sheet.clientHeight + 1
+      )
+        throw Error(id + ' exceeds A4');
+      if (foot.getBoundingClientRect().top < foot.previousElementSibling.getBoundingClientRect().bottom + 4)
+        throw Error(id + ' overlaps the footer');
+      for (const el of sheet.querySelectorAll('.fn-lines>div, .fn-contents>div>a')) {
+        if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+          throw Error(id + ' writing area or index overflow');
+      }
+      for (const link of sheet.querySelectorAll('a[href^="#"]')) {
+        const target = document.getElementById(link.hash.slice(1));
+        if (!target) throw Error(id + ' missing ' + link.hash);
+        const number = link.querySelector('b')?.textContent ?? link.textContent.match(/p\.(\d+)/)?.[1];
+        if (number && Number(number) !== sheets.indexOf(target) + 1)
+          throw Error(id + ' page reference ' + link.hash);
+      }
+    }
+    return sheets.map((s) => s.dataset.sheet);
+  });
+}

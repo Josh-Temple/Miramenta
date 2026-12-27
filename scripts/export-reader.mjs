@@ -28,6 +28,9 @@ for (const { study } of entries) {
     images[image] = encode('image/' + image.split('.').pop(), fs.readFileSync('public' + image));
   }
 }
+for (const scene of data('field-scenes')) {
+  if (scene.image) images[scene.image] = encode('image/webp', fs.readFileSync('public' + scene.image));
+}
 const script = (code) => '<script>' + code.replace(/<\/script/gi, '<\\/script') + '</script>';
 // The handout opens in a separate tab with its own assets. Internal page links
 // work as on the web, and closing it returns to the reader at the same place.

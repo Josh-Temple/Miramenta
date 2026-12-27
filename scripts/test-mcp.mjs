@@ -103,6 +103,9 @@ for (const [query, id] of [
   ['反射除去', 'PH-012'],
   ['りむらいと', 'PH-003'],
   ['待合室 時計', 'CN-015'],
+  ['24–70 前景', 'CN-021'],
+  ['発光面 距離', 'PH-008'],
+  ['灰色 表示', 'CN-006'],
   ['ｸﾞﾚｰｽﾞ', 'PT-002'],
   ['ドリー ズーム 49', 'CN-021'],
   ['くれしょふ', 'CN-033'],
@@ -127,6 +130,23 @@ for (const [idx, entry] of entries.entries()) {
   const { id, promptVocabulary: pv } = entry;
   const spec = await call('get_entry_spec', { id: id.toLowerCase() });
   assert.deepEqual(spec, entry, id);
+  assert.equal(item.fieldUrl, '/#field/' + id);
+  assert.equal(item.fieldTitleJa, spec.fieldNote.titleJa);
+  assert.equal(item.fieldScene, spec.fieldNote.project?.scene);
+  assert.equal(item.fieldEdition, entry.fieldNote.edition);
+  assert.equal(item.fieldEvidence, 'editorial');
+  assert.equal(item.fieldPage, idx + 4);
+  for (const query of entry.fieldNote.searchJa) {
+    const matches = (await call('search_miramenta', { query })).matches;
+    assert.ok(
+      matches.some((x) => x.id === id),
+      id + ' ' + query,
+    );
+    assert.deepEqual(
+      matches.map((x) => x.id),
+      entries.filter((x) => matchesEntry(x, query)).map((x) => x.id),
+    );
+  }
   assert.deepEqual(JSON.parse(read(item.specUrl)), entry, id);
   assert.deepEqual(item.keywords, entry.keywords, id);
   assert.deepEqual(item.promptVocabulary, pv, id);

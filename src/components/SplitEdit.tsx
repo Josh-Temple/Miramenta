@@ -11,10 +11,8 @@ const edits = [
 
 // Create original sound effects in a single buffer. Using a common sample clock
 // keeps the two edits comparable, including when the user seeks or pauses.
-function atmosphere(context: AudioContext, cut: number) {
-  const rate = context.sampleRate;
-  const buffer = context.createBuffer(1, duration * rate, rate);
-  const samples = buffer.getChannelData(0);
+export function ambience(rate: number, cut: number) {
+  const samples = new Float32Array(duration * rate);
   let low = 0,
     mid = 0;
   let seed = 19;
@@ -40,6 +38,13 @@ function atmosphere(context: AudioContext, cut: number) {
     const fade = Math.min(1, 50 * t, (duration - t) * 10);
     samples[i] = fade * ((1 - mix) * clock + mix * train);
   }
+  return samples;
+}
+
+function atmosphere(context: AudioContext, cut: number) {
+  const rate = context.sampleRate;
+  const buffer = context.createBuffer(1, duration * rate, rate);
+  buffer.getChannelData(0).set(ambience(rate, cut));
   return buffer;
 }
 

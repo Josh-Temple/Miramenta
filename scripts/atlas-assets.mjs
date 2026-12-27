@@ -38,7 +38,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
   const assets = new Map();
   const layers = await renderPlates(entries);
   const catalog = {
-    schemaVersion: '1.1.0',
+    schemaVersion: '1.2.0',
     site: 'Miramenta',
     origin,
     description:
@@ -54,8 +54,9 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     glossaryUrl: '/api/v1/glossary.json',
     bookUrl: '/book/',
     filmUrl: '/film/',
+    fieldUrl: '/#field',
     lessonsUrl: '/api/v1/lessons.json',
-    entries: entries.map((entry) => {
+    entries: entries.map((entry, position) => {
       const { id, slug, discipline, status, titleJa, titleEn, taglineJa, keywords, promptVocabulary } = entry;
       const pair = layers.get(id);
       const lesson = lessons.find((unit) => unit.ids.includes(id));
@@ -79,6 +80,12 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
         keywords,
         promptVocabulary,
         readingText: readingText(entry),
+        fieldUrl: '/#field/' + id,
+        fieldTitleJa: entry.fieldNote.titleJa,
+        fieldScene: entry.fieldNote.project?.scene,
+        fieldEdition: entry.fieldNote.edition,
+        fieldEvidence: entry.fieldNote.evidence,
+        fieldPage: position + 4,
         pageUrl: '/entries/' + id + '/',
         specUrl,
         ogImageUrl,
@@ -149,6 +156,8 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '- [Glossary](/api/v1/glossary.json) includes Japanese readings, English names, definitions, experiments and entryIds.',
       '- Use singleVariableAB.beforeAltJa and afterAltJa for Japanese descriptions of the illustrations.',
       '- [Sitemap](/sitemap.xml)',
+      '- [Field notes](/#field) include a decision, limits and a repeatable test for each technique. Open /#field/{ID} or read the fieldNote object in its entry JSON.',
+      '- A fieldNote.project provides a detailed exercise with setup, comparison, handoff, limits and rationale. Notes are editorial examples. Calculations and diagrams are not measured results or third-party reviews.',
       '- [HTTP MCP](/mcp) offers search_miramenta, get_entry_spec and compose_visual_prompt.',
       '- Search accepts space-separated keywords. To compose A, include the relevant IDs in beforeIds as well as ids.',
       '- singleVariableAB.fixedJa describes controls. practiceJa contains the exercise. related lists recommended reading.',

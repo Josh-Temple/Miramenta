@@ -24,6 +24,54 @@ const ids = new Map(entries.map((e) => [e.id, e]));
 const seen = new Map(['id', 'slug', 'diagramKey'].map((field) => [field, new Set()]));
 const studies = new Set();
 
+// Every public field note describes a decision and its limits. Detailed
+// projects must match the scene index, including their order in the reader.
+const scenes = JSON.parse(fs.readFileSync('data/field-scenes.json', 'utf8'));
+const projectOrder = new Map();
+for (const [index, scene] of scenes.entries()) {
+  strings(scene, ['titleJa', 'themeJa', 'leadJa'], 'field scene');
+  assert.ok(ids.has(scene.coverId), 'Unknown scene cover');
+  if (scene.image) {
+    verifyImage(scene.image, scene.titleJa);
+    strings(scene, ['altJa'], scene.titleJa);
+  } else assert.ok(ids.get(scene.coverId).study, 'Missing field scene image');
+  list(scene.ids, 1, scene.titleJa);
+  for (const id of scene.ids) {
+    assert.ok(ids.has(id) && !projectOrder.has(id), id + ' missing or duplicate project');
+    projectOrder.set(id, index + 1);
+  }
+}
+const noteTitles = new Set();
+for (const { id, fieldNote: note } of entries) {
+  strings(
+    note,
+    ['roleJa', 'kindJa', 'titleJa', 'questionJa', 'decisionJa', 'testJa', 'alternativeJa', 'edition'],
+    id,
+  );
+  assert.ok(Array.isArray(note.searchJa) && note.searchJa.length >= 2, id + ' missing field searches');
+  assert.equal(new Set(note.searchJa).size, note.searchJa.length, id + ' duplicate field search');
+  assert.ok(
+    note.searchJa.every((phrase) => typeof phrase === 'string' && phrase.trim().length >= 3),
+    id + ' field search',
+  );
+  assert.equal(note.evidence, 'editorial', id + ' unrecognized verification status');
+  assert.match(note.edition, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(!noteTitles.has(note.titleJa), id + ' duplicate field title');
+  noteTitles.add(note.titleJa);
+  const task = note.project;
+  assert.equal(task?.scene, projectOrder.get(id), id + ' field scene');
+  if (!task) continue;
+  strings(task, ['crewJa', 'setupJa', 'compareJa', 'handoffJa', 'limitJa', 'basisJa', 'reasonJa'], id);
+  if (task.reference) {
+    strings(task.reference, ['name', 'url'], id);
+    assert.match(
+      task.reference.url,
+      /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[a-f0-9]{40}\/[^\s]+#L\d+-L\d+$/,
+      id + ' expected a pinned source',
+    );
+  }
+}
+
 for (const entry of entries) {
   const { id, slug, discipline, study, related, singleVariableAB: ab, promptVocabulary: pv } = entry;
   strings(

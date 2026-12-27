@@ -22,6 +22,8 @@ function pageFor(id) {
   return page;
 }
 
+// The field folios are the three opening sheets followed by atlas data order.
+const fieldIds = JSON.parse(read('data/entries.json')).map((e) => e.id);
 const { segments, frameCount } = filmTimeline();
 const chapters = [],
   clips = [];
@@ -40,6 +42,7 @@ for (const s of segments.slice(1, -1)) {
     at,
     end,
     page: pageFor(id),
+    field: fieldIds.indexOf(id) + 4,
     group: s.group,
     labels: [motion.labelA, motion.labelB],
     alt: [ab.beforeAltJa, ab.afterAltJa],

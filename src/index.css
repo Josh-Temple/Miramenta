@@ -72,11 +72,8 @@ textarea {
 }
 a,
 button {
-  transition:
-    color 0.17s,
-    background 0.17s,
-    border-color 0.17s,
-    opacity 0.17s;
+  /* Keep text and button fills in sync with the page during theme switches. */
+  transition: opacity 0.17s;
 }
 button:not(:disabled),
 a,

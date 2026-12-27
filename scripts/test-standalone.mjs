@@ -8,7 +8,7 @@ import {
 } from './test-lab-controls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { launchBrowser } from './reader-browser.mjs';
+import { launchBrowser, inspectNotes } from './reader-browser.mjs';
 
 const path = process.argv[2] || 'Miramenta.html';
 const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
@@ -81,6 +81,26 @@ try {
     await locate('.lab').waitFor();
     if (await locate('.colors').count()) await locate('.colors output').first().waitFor();
   }
+  await nav('field');
+  await locate('.fn-index').waitFor();
+  assert.equal(await locate('.fn-directory li').count(), entries.length);
+  await locate('.fn-index .search input').fill('24–70');
+  await locate('a[href="#field/CN-021"]').first().click();
+  await locate('.fn-dolly').waitFor();
+  assert.equal(await page.getByRole('button', { name: '設定リンクをコピー' }).count(), 0);
+  await locate('.fn-controls .fn-buttons button').nth(1).click();
+  assert.match(await locate('.fn-verdict').innerText(), /72.1%/);
+  for (const e of entries.filter((e) => e.fieldNote.project)) {
+    await nav('field/' + e.id);
+    await page.getByRole('heading', { level: 1, name: e.fieldNote.titleJa, exact: true }).waitFor();
+    assert.equal(await locate('.fn-controls').count(), 1, e.id);
+    await page.evaluate(async () => Promise.all(Array.from(document.images, (img) => img.decode())));
+  }
+  await nav('field/print');
+  await locate('.fn-collection').waitFor();
+  await page.emulateMedia({ media: 'print' });
+  assert.deepEqual(await inspectNotes(page), ['cover', 'index-0', 'index-1', ...entries.map((e) => e.id)]);
+  await page.emulateMedia({ media: 'screen' });
   await nav('cinema/camera/manual');
   const button = (name) => page.getByRole('button', { name, exact: true });
   await checkSightline(page);
@@ -112,7 +132,7 @@ try {
   assert.deepEqual(requests, [url]);
   assert.deepEqual(issues, []);
   console.log(
-    '[miramenta:standalone] PASS · one HTML request, glossary, lessons, articles, motion, camera moves, dialogue, editing, recovery, study presets, search history and workbook',
+    '[miramenta:standalone] PASS · one HTML request, glossary, lessons, articles, motion, camera moves, dialogue, editing, recovery, study presets, search history, workbook, field labs and print sheets',
   );
 } finally {
   await browser.close();

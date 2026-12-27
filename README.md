@@ -10,9 +10,24 @@
 
 **88技法、176枚の比較図、35組の動きの比較、11の作例研究、68の基礎用語、88問の練習と11の制作課題**を収録しています。図版は違いを読み取るための模式図です。カラー作例には本図鑑用にAIで生成した画像を使っています。
 
-[映画教室の教材をダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
+[現場ノートと映画教室の教材をダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
 
-ZIPを展開して、5ファイルを同じフォルダに置き、**START.html** をブラウザで開きます。目次の技法を押すと動画がその場面から始まります。「解答の前で止める」にチェックを入れて、A と B のどちらが問いに合うか選んでください。解説から図鑑や撮影ノートの該当ページに移れます。
+ZIPを展開して、6ファイルを同じフォルダに置き、**START.html** をブラウザで開きます。目次の技法を押すと動画がその場面から始まります。「解答の前で止める」にチェックを入れて、A と B のどちらが問いに合うか選んでください。解説から図鑑、撮影ノート、現場ノートの該当ページに移れます。
+
+## 現場ノート
+
+**Miramenta.html** を開き、「現場ノート」を選びます。スマートフォンでは「現場」と表示されます。「通路が短い」「二人の目線が合わない」「音を先行」などの言葉で88件の判断例を検索できます。
+
+| 場面 | 最初に試すこと | 同じ場面の実習 |
+| --- | --- | --- |
+| 港で寄る | `/#field/CN-021` で移動を1.60 mから1.20 mへ短縮し、前景幅と灯台の高さを比べる | `CN-001` ズームと移動、`PH-001` 後退と切り抜き |
+| 窓口で渡す | `/#field/CN-004` で軸を越え、二人が同じ方を向くカットの間に全景を挟む | `CN-011` 封筒を渡す切点、`CP-001` 横長と縦長の視線の余白 |
+| 出発を告げる | `/#field/CN-015` で音を半秒先行させ、画の切点を動かさずにJ・同時・Lを聴き比べる | `CN-033` 同じ顔の間に入れる画、`CN-039` スロー再生のコマ対応表 |
+| 瓶とラベル | `/#field/PH-007` で合焦距離を固定し、f/2.8とf/11で許容内に入る瓶を比べる | `CN-006` 仕上げ前の色合わせ、`PT-002` 上塗りと下描きの境界 |
+
+「この一枚を印刷」で選択した条件とメモをA4一枚にまとめます。全件を印刷する場合は `/#field/print` または **Miramenta-Field.pdf**（表紙・索引込み91ページ）を使います。試写の画像や測定値は自動で保存・送信しません。メモは画面を離れる前に保存してください。
+
+v0.3.0の現場ノートは試用版です。計算・模式図・AI生成の作例を使った編集例として公開しています。実機による検証、塗り見本の比較、外部査読、初見の利用者による評価は未実施です。[計算の前提と再現手順](docs/FIELD-NOTES.md)も参照してください。
 
 ## 映画教室
 
@@ -71,13 +86,14 @@ npm run dev
 npm run build
 npm run test:film
 npm run test:sightline
+npm run test:field
 npm run test:reader
 npm run preview
 ```
 
 `npm run build` は型検査、教材と参照の検証、Vite ビルド、静的ファイル出力、MCP と生成物のテストを順に実行します。`SITE_ORIGIN` で公開用の絶対URLを設定できます。Cloudflare Workers では未指定の場合、アクセスしたドメインを正規URLと共有画像に使います。静的ファイルの既定値は `https://miramenta.pages.dev` です。
 
-`npm run test:film` はカメラの投影、24組の動きと編集点、撮影位置、リンクの復元、絵コンテの印刷を検査します。`npm run test:reader` はビルド済みの `dist/` を一時ポートで配信し、Chromium で全記事、練習と保存、プロンプトの切り替え、主要画面のアクセシビリティを検査します。システムの Chromium を自動検出できない場合は `CHROMIUM_PATH` に実行ファイルを指定するか、`npx playwright-core install chromium` で対応するブラウザを用意します。
+`npm run test:field` は現場ノート88件、実習12件、印刷版、投影と時間換算、2枚の画像による計測、CSVとWAVの出力を検査します。`npm run test:film` はカメラの投影、24組の動きと編集点、撮影位置、リンクの復元、絵コンテの印刷を検査します。`npm run test:reader` はビルド済みの `dist/` を一時ポートで配信し、Chromium で全記事、練習と保存、プロンプトの切り替え、主要画面のアクセシビリティを検査します。システムの Chromium を自動検出できない場合は `CHROMIUM_PATH` に実行ファイルを指定するか、`npx playwright-core install chromium` で対応するブラウザを用意します。
 
 ## オフラインで使う
 
@@ -99,11 +115,12 @@ npm run test:standalone
 ```bash
 npm run book:pdf
 npm run film:pdf
+npm run field:pdf
 # 別の出力先を指定する場合
 npm run book:pdf -- ./my-workbook.pdf
 ```
 
-既定のファイル名は `Miramenta-Workbook.pdf` と `Miramenta-Film.pdf` です。オフライン版HTMLからは映画教室の記入用紙も含む全分野の観察ノートを開けます。
+既定のファイル名は `Miramenta-Workbook.pdf`、`Miramenta-Film.pdf`、`Miramenta-Field.pdf` です。オフライン版HTMLからは映画教室の記入用紙も含む全分野の観察ノートを開けます。
 
 ## 比較動画を書き出す
 
@@ -115,24 +132,25 @@ Chromium、日本語フォント、libx264 が利用できる FFmpeg が必要�
 
 ## 映画教室の配布セットを作る
 
-ビルド後に、空のフォルダへ5ファイルを書き出せます。上記の環境に加えて `ffprobe` と H.264 を再生できる Chromium が必要です。
+ビルド後に、空のフォルダへ6ファイルを書き出せます。上記の環境に加えて `ffprobe` と H.264 を再生できる Chromium が必要です。
 
 ```bash
 mkdir -p film-kit
 npm run export:reader -- film-kit/Miramenta.html
 npm run book:pdf -- film-kit/Miramenta-Workbook.pdf
 npm run film:pdf -- film-kit/Miramenta-Film.pdf
+npm run field:pdf -- film-kit/Miramenta-Field.pdf
 npm run film:video -- film-kit/Miramenta-Film.mp4
 npm run film:player -- film-kit/START.html
 npm run test:standalone -- film-kit/Miramenta.html
 npm run test:kit -- film-kit
 ```
 
-`film:player` は動画と共通の章立て、記事の問いと解答、組版済みの撮影ノートのページ番号から目次を作ります。`test:kit` はローカル配信で全24問を解き、章の時刻、該当ページ、実習リンク、動画がないときの案内を検査します。最初から最後まで等速で確認する場合は `npm run test:kit -- film-kit --realtime` を使います。配布時はこのフォルダごとZIPにまとめます。
+`film:player` は動画と共通の章立て、記事の問いと解答、撮影ノートと現場ノートのページ番号から目次を作ります。`test:kit` はローカル配信で全24問を解き、章の時刻、該当ページ、実習リンク、動画がないときの案内を検査します。最初から最後まで等速で確認する場合は `npm run test:kit -- film-kit --realtime` を使います。配布時はこのフォルダごとZIPにまとめます。
 
 ## データを利用する
 
-- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習へのリンクが入ります。
+- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。
 - `/api/v1/entries/PH-003.json` で技法と作例の仕様、`/api/v1/lessons.json` で練習順と制作課題を取得できます。
 - `/api/v1/glossary.json` には68語の定義と技法への参照、各記事の `singleVariableAB` には A/B の図を説明する `beforeAltJa` と `afterAltJa` が入ります。
 - `/api/v1/plates/PH-003-a.svg` と `/api/v1/plates/PH-003-b.svg` が比較図です。

@@ -127,6 +127,38 @@ export default function Classroom({ choice, recipe }: { choice?: string; recipe?
       ) : (
         <Camera initial={recipe} />
       )}
+      <ReaderLink
+        className="fn-callout"
+        href={
+          '/#field/' +
+          (active === 'camera'
+            ? 'CN-021'
+            : active === 'dialogue'
+              ? 'CN-004'
+              : active === 'edit'
+                ? 'CN-015'
+                : '')
+        }
+      >
+        <span className="kicker">
+          <i />
+          現場ノート
+        </span>
+        <span>
+          <strong>
+            {active === 'camera'
+              ? '24–70 mm で、どこまで寄れる？'
+              : active === 'dialogue'
+                ? '軸を越えたら何を挟む？'
+                : active === 'edit'
+                  ? '音を何コマ先に出す？'
+                  : '場面の条件から撮り方を選ぶ'}
+          </strong>
+        </span>
+        <span>
+          実践を開く <Icon name="arrow" />
+        </span>
+      </ReaderLink>
       <section className="film-chapters">
         <div className="section-heading">
           <h2>港の三つの実習</h2>
@@ -167,7 +199,7 @@ export default function Classroom({ choice, recipe }: { choice?: string; recipe?
         <p className="film-download">
           授業や撮影先で使う　
           <a className="inline-link" href="https://github.com/Josh-Temple/Miramenta/releases/latest">
-            比較動画・撮影ノート・オフライン版を入手 <Icon name="arrow" size={16} />
+            比較動画・撮影ノート・現場ノートを入手 <Icon name="arrow" size={16} />
           </a>
         </p>
       )}

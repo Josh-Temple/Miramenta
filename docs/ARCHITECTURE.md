@@ -5,6 +5,7 @@
 一つの技法につき、条件 A と B を並べます。どちらを使いたいかは表現の目的で決まります。たとえば `PH-007` は、手前から奥まで瓶を見せるときに A、中央のラベルへ目を誘うときに B が役立ちます。
 
 - `data/entries.json` が技法と作例の本文です。画面、配信用 JSON、検索インデックス、生成用の語句がここから派生します。
+- 各項目の `fieldNote` と `data/field-scenes.json` が現場ノートの原稿と実習の対応表です。[現場ノートの編集・検算方法](FIELD-NOTES.md) に、比較条件、計算の限界、配布前の確認手順をまとめています。
 - `data/lessons.json` が練習の順序です。テーマ、扉に使う作例の ID、設問の ID 列、制作課題を管理します。
 - `data/glossary.json` は68の基礎用語です。`titleJa`、平仮名の `readingJa`、`titleEn`、`definitionJa`、手元で試す方法 `tryJa`、参照先 `entryIds` を持ちます。分野を横断して関連付けられます。先頭の技法の B 図が観察ノートの挿絵になります。
 - 比較図は `src/components/plates/` の SVG です。位置や形は説明のために簡略化しています。機材の光学性能、顔料の反射率、生成モデルの出力精度の実測には使えません。
@@ -64,13 +65,15 @@
 | `npm run test:reader` | Chromium での直接アクセス、A/B 比較、コマ送り、練習と復習、用語検索、保存、プロンプト、印刷レイアウト、axe による自動検査 |
 | `npm run test:film` | カメラの幾何、24組の全コマ、編集点、縮小画面での操作、共有、保存、1ページの絵コンテ |
 | `npm run test:sightline` | カメラの全位置で輪と灯台の位置関係を確認。縁の近くと穴の内側を3種類の焦点距離で描画し判定と照合 |
+| `npm run test:field` | 88件、12実習、条件の復元、写真の選択と計測、CSV・WAV、印刷、画面幅、明暗テーマ |
+| `npm run field:pdf` | 表紙・分野別索引・現場ノート88件をA4の91ページに書き出す |
 | `npm run film:pdf` | ビルド後に `/film/` を映画40技法の分冊として書き出す |
 | `npm run film:video` | 3章24技法を全8,712コマの無音MP4に書き出す |
 | `npm run film:player` | 目次から再生、解答前の停止、実習と分冊へのリンクがあるプレーヤーを生成 |
-| `npm run test:kit -- film-kit` | 配布用5ファイルを照合。24問、章、ページ、正誤表示、実習、動画のないときの挙動 |
+| `npm run test:kit -- film-kit` | 配布用6ファイルを照合。24問、章、ページ、正誤表示、実習、動画のないときの挙動 |
 | `npm run test:site -- http://127.0.0.1:8787` | 配信中のサイトで正規URL、共有画像、構造化データ、サイトマップ、MCPの版を確認 |
 | `npm run export:reader` | サーバーなしで使える `Miramenta.html` を生成 |
-| `npm run test:standalone` | 生成したHTML以外への通信を遮断し、図版、作例、比較操作、観察ノートを確認 |
+| `npm run test:standalone` | 生成したHTML以外への通信を遮断し、図版、作例、比較操作、観察ノート、現場ノートを確認 |
 | `npm run book:pdf` | ビルド後に `/book/` をChromiumでA4のPDFに変換。ファイル名は引数で指定可 |
 
 `scripts/render-plates.mjs` が React の図版を静的 SVG に変換し、図のキー、参照切れ、A/B が同一になっていないかを検査します。`scripts/atlas-assets.mjs` は JSON、図版、SNS 用 SVG、`llms.txt`、サイトマップを組み立てます。`scripts/emit-agent-artifacts.mjs` はこれらを `dist/` に出力し、各記事のタイトル、正規URL、構造化データ、JavaScript が無効でも読める本文を生成します。存在しないリソースには `404.html` を使います。
@@ -110,7 +113,7 @@ Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済�
 
 | ツール | 入力 | 結果 |
 | --- | --- | --- |
-| `search_miramenta` | 任意の `query` と `discipline` | 一致件数と項目の概要、関連用語ID、詳細・図版・練習・観察ノートへのパス |
+| `search_miramenta` | 任意の `query` と `discipline` | 一致件数と項目の概要、関連用語ID、詳細・図版・練習・観察ノート・現場ノートのパス、現場ノートの版とページ番号 |
 | `get_entry_spec` | `id` | A/B の条件、解説、例文、練習、関連技法、該当する場合は作例 |
 | `compose_visual_prompt` | `subject` と `ids`、任意の `target` と `beforeIds` | `prompt`、`appliedIds`、`target`、重複を除いた `negativeHints` |
 

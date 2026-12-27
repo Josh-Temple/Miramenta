@@ -160,6 +160,19 @@ export function EntryDetailView({ entry, ...saved }: SavedProps & { entry: Miram
           )}
         </aside>
       </div>
+      <ReaderLink className="fn-callout" href={'/#field/' + entry.id}>
+        <span className="kicker">
+          <i />
+          現場ノート<span>{entry.fieldNote.roleJa}</span>
+        </span>
+        <span>
+          <strong>{entry.fieldNote.titleJa}</strong>
+          <span>{entry.fieldNote.questionJa}</span>
+        </span>
+        <span>
+          {entry.fieldNote.project ? '条件を変えて試す' : '判断の目安を見る'} <Icon name="arrow" />
+        </span>
+      </ReaderLink>
       <RelatedTerms id={entry.id} />
       <Vocabulary entry={entry} />
       <section className="companions">

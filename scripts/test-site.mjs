@@ -15,6 +15,14 @@ async function get(path) {
 }
 const catalog = JSON.parse(await get('/api/v1/catalog.json'));
 assert.equal(catalog.origin, canonical);
+assert.equal(catalog.fieldUrl, '/#field');
+for (const [i, entry] of entries.entries()) {
+  const field = catalog.entries.find((item) => item.id === entry.id);
+  assert.equal(field.fieldUrl, '/#field/' + entry.id);
+  assert.equal(field.fieldPage, i + 4);
+  assert.equal(field.fieldEvidence, 'editorial');
+  assert.deepEqual(JSON.parse(await get(field.specUrl)).fieldNote, entry.fieldNote);
+}
 assert.deepEqual(catalog.entries.map((e) => e.id).sort(), entries.map((e) => e.id).sort());
 assert.equal(JSON.parse(await get('/mcp')).server.version, version);
 assert.ok((await get('/robots.txt')).includes('Sitemap: ' + canonical + '/sitemap.xml'));

@@ -9,9 +9,25 @@ const normalize = (value) =>
 
 export function readingText(entry) {
   const ab = entry.singleVariableAB;
+  const note = entry.fieldNote;
+  const project = note?.project;
   return [
     entry.summaryJa,
     entry.practiceJa,
+    note?.titleJa,
+    note?.questionJa,
+    ...(note?.searchJa ?? []),
+    note?.decisionJa,
+    note?.testJa,
+    note?.alternativeJa,
+    note?.roleJa,
+    note?.kindJa,
+    project?.crewJa,
+    project?.setupJa,
+    project?.compareJa,
+    project?.limitJa,
+    project?.reasonJa,
+    project?.handoffJa,
     ab?.variable,
     ab?.fixedJa,
     ab?.beforeLabel,
@@ -34,7 +50,7 @@ export function readingText(entry) {
   ].join(' ');
 }
 
-const queryTerms = (query) => normalize(query).trim().split(/\s+/).filter(Boolean);
+const queryTerms = (query) => normalize(query).replace(/[?。!]+$/,'').trim().split(/\s+/).filter(Boolean);
 
 export function matchesTerm(term, query) {
   const text = normalize(

@@ -63,7 +63,33 @@ export interface Term {
   entryIds: string[];
 }
 
+/** Public teaching notes only. Plans, interview notes and raw takes stay private. */
+export interface FieldNote {
+  titleJa: string;
+  roleJa: string;
+  kindJa: string;
+  searchJa: string[];
+  questionJa: string;
+  decisionJa: string;
+  testJa: string;
+  alternativeJa: string;
+  edition: string;
+  evidence: 'editorial';
+  project?: {
+    scene: number;
+    crewJa: string;
+    setupJa: string;
+    compareJa: string;
+    handoffJa: string;
+    limitJa: string;
+    basisJa: string;
+    reasonJa: string;
+    reference?: { name: string; url: string };
+  };
+}
+
 export interface MiramentaEntry {
+  fieldNote: FieldNote;
   id: string;
   slug: string;
   discipline: DisciplineId;

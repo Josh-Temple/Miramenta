@@ -652,6 +652,8 @@
               <a id="sheet" href="Miramenta-Film.pdf#page=2" target="_blank" rel="noopener"
                 >撮影ノートの目次</a
               >
+              <a id="field" href="Miramenta.html#field" target="_blank" rel="noopener">現場ノートを開く</a>
+              <a id="paper" href="Miramenta-Field.pdf" target="_blank" rel="noopener">記入用紙 88件</a>
             </div>
             <details id="more" hidden>
               <summary>画面の説明と自分で撮る手順</summary>
@@ -728,7 +730,7 @@
       <p>
         <a href="Miramenta-Film.mp4">動画だけを開く</a>　　<a href="Miramenta-Film.pdf#page=@@PLAN"
           >撮影用の記入用紙</a
-        >　　<a href="Miramenta-Workbook.pdf">全分野の観察ノート</a>
+        >　　<a href="Miramenta-Workbook.pdf">全分野の観察ノート</a>　　<a href="Miramenta-Field.pdf">現場ノートの印刷版</a>
       </p>
     </footer>
     <!-- prettier-ignore -->
@@ -797,6 +799,10 @@
           byId('open').href = 'Miramenta.html#entry/' + clip.id;
           byId('sheet').textContent = '撮影ノート　p. ' + clip.page;
           byId('sheet').href = 'Miramenta-Film.pdf#page=' + clip.page;
+          byId('field').href = 'Miramenta.html#field/' + clip.id;
+          byId('field').textContent = '現場での判断を読む';
+          byId('paper').href = 'Miramenta-Field.pdf#page=' + clip.field;
+          byId('paper').textContent = '記入用紙　p. ' + clip.field;
           byId('left').textContent = label(clip, 0) + '　' + clip.alt[0];
           byId('right').textContent = label(clip, 1) + '　' + clip.alt[1];
           byId('practice').textContent = '実習　' + clip.practice;
@@ -826,6 +832,10 @@
           byId('open').href = 'Miramenta.html#cinema/guide';
           byId('sheet').textContent = '撮影ノートの目次';
           byId('sheet').href = 'Miramenta-Film.pdf#page=2';
+          byId('field').href = 'Miramenta.html#field';
+          byId('field').textContent = '現場ノートを開く';
+          byId('paper').href = 'Miramenta-Field.pdf';
+          byId('paper').textContent = '記入用紙 88件';
         }
       }
       function showPlayer() {

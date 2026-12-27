@@ -9,6 +9,7 @@ import { Glossary } from './components/Glossary';
 import { Gallery } from './components/Gallery';
 import { Icon } from './components/Controls';
 
+const Field = lazy(() => import('./components/field/Field'));
 const Classroom = lazy(() => import('./components/film/Classroom'));
 const Practice = lazy(() => import('./components/Practice'));
 const PromptComboBuilder = lazy(() => import('./components/PromptComboBuilder'));
@@ -27,6 +28,7 @@ const title = 'Miramenta — 構図・写真・絵画・映画の技法図鑑';
 const routes = [
   ['atlas', '技法図鑑', '/#atlas'],
   ['cinema', '映画教室', '/#cinema'],
+  ['field', '現場ノート', '/#field'],
   ['studies', '作例研究', '/#studies'],
   ['practice', '見る練習', '/#practice'],
   ['builder', 'プロンプト作成', '/#builder'],
@@ -43,6 +45,7 @@ export function App() {
   const entry = BY_ID.get(entryId ?? '');
   const active = entryId ? 'atlas' : page || 'atlas';
   const study = STUDIES.find((s) => s.id === choice);
+  const fieldTitle = BY_ID.get(choice?.toUpperCase())?.fieldNote.titleJa;
   const [saved, setSaved] = useState<string[]>(readSaved);
   const [temporary, setTemporary] = useState(false);
   const [dark, setDark] = useState(() =>
@@ -79,25 +82,27 @@ export function App() {
       ? entry.id + ' ' + entry.titleJa + ' — Miramenta'
       : entryId
         ? '技法が見つかりません — Miramenta'
-        : page === 'cinema'
-          ? '映画教室 — Miramenta'
-          : page === 'glossary'
-            ? '基礎用語 — Miramenta'
-            : page === 'studies'
-              ? (study?.study.titleJa ?? '作例研究') + ' — Miramenta'
-              : page === 'practice'
-                ? '見る練習 — Miramenta'
-                : page === 'builder'
-                  ? 'プロンプト作成 — Miramenta'
-                  : page === 'saved'
-                    ? '保存した技法 — Miramenta'
-                    : title;
+        : page === 'field'
+          ? (fieldTitle ? fieldTitle + ' — ' : '') + '現場ノート — Miramenta'
+          : page === 'cinema'
+            ? '映画教室 — Miramenta'
+            : page === 'glossary'
+              ? '基礎用語 — Miramenta'
+              : page === 'studies'
+                ? (study?.study.titleJa ?? '作例研究') + ' — Miramenta'
+                : page === 'practice'
+                  ? '見る練習 — Miramenta'
+                  : page === 'builder'
+                    ? 'プロンプト作成 — Miramenta'
+                    : page === 'saved'
+                      ? '保存した技法 — Miramenta'
+                      : title;
     if (!entryId && page === 'atlas') {
       const atlas = document.getElementById('atlas');
       atlas?.focus({ preventScroll: true });
       atlas?.scrollIntoView();
     } else if (standalone || (!entryId && page)) window.scrollTo(0, 0);
-  }, [hash, entry, entryId, page, study]);
+  }, [hash, entry, entryId, page, study, fieldTitle]);
 
   function toggleTheme() {
     const next = dark ? 'light' : 'dark';
@@ -148,6 +153,7 @@ export function App() {
                     {
                       atlas: '図鑑',
                       cinema: '映画教室',
+                      field: '現場',
                       studies: '作例',
                       practice: '練習',
                       builder: 'プロンプト',
@@ -193,6 +199,8 @@ export function App() {
                 技法図鑑へ <Icon name="arrow" />
               </ReaderLink>
             </div>
+          ) : active === 'field' ? (
+            <Field key={hash} choice={choice} {...bookmarks} />
           ) : active === 'cinema' ? (
             <Classroom key={hash} choice={choice} recipe={recipe} />
           ) : active === 'glossary' ? (

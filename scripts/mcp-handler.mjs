@@ -2,7 +2,7 @@ import { composeVisualPrompt, matchesEntry } from './vocabulary.mjs';
 
 const SERVER_INFO = {
   name: 'miramenta-mcp',
-  version: '0.2.1',
+  version: '0.3.0',
 };
 
 const TOOLS = [
@@ -29,7 +29,7 @@ const TOOLS = [
   {
     name: 'get_entry_spec',
     description:
-      'Get the full structured specification (1-variable A/B, image/video prompt vocabulary, Fragmenta links) for a Miramenta entry ID.',
+      'Get the full structured specification (A/B, fieldNote with practical constraints and evidence limits, prompt vocabulary and links) for a Miramenta entry ID.',
     inputSchema: {
       type: 'object',
       properties: {

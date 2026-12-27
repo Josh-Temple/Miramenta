@@ -1,4 +1,4 @@
-// Check the five files as delivered. Run after a build, pointing at the
+// Check the six files as delivered. Run after a build, pointing at the
 // extracted folder. Only the loopback server and inlined resources are used.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -18,6 +18,7 @@ const files = [
   'Miramenta-Film.mp4',
   'Miramenta-Film.pdf',
   'Miramenta-Workbook.pdf',
+  'Miramenta-Field.pdf',
 ];
 for (const file of files) assert.ok(statSync(join(folder, file)).size > 0, file);
 const video = join(folder, files[2]);
@@ -37,6 +38,11 @@ for (const [i, s] of segments.entries()) {
   assert.equal(Number(chapter.start_time), s.start / fps);
   assert.equal(Number(chapter.end_time), (s.start + s.frames) / fps);
 }
+const fieldIds = JSON.parse(readFileSync('data/entries.json', 'utf8')).map((e) => e.id);
+const notes = readFileSync(join(folder, files[5]), 'latin1');
+assert.ok(notes.startsWith('%PDF-'));
+assert.equal(notes.match(/\/Type\s*\/Page\b/g)?.length, fieldIds.length + 3);
+for (const id of fieldIds) assert.ok(notes.includes('paper-' + id), 'Missing printed note ' + id);
 const sheets = {};
 for (const [book, file] of [
   ['film', files[3]],
@@ -82,6 +88,8 @@ try {
   await page.waitForFunction(() => document.querySelector('video').readyState >= 1);
   assert.equal(await movie.evaluate((v) => v.duration), frameCount / fps);
   assert.equal(await el('#lessons li').count(), clips.length);
+  assert.equal(await el('#field').getAttribute('href'), 'Miramenta.html#field');
+  assert.equal(await el('#paper').getAttribute('href'), 'Miramenta-Field.pdf');
   const data = JSON.parse(await el('#data').textContent());
   assert.equal(data.length, clips.length);
   for (const width of [320, 375, 680, 700, 701, 880, 881, 1060, 1061, 1366, 1920]) {
@@ -113,6 +121,7 @@ try {
         end: at + s.frames / fps,
         group: s.group,
         page: sheet,
+        field: fieldIds.indexOf(id) + 4,
         labels: [motion.labelA, motion.labelB],
         alt: [ab.beforeAltJa, ab.afterAltJa],
         q: check.questionJa,
@@ -133,6 +142,11 @@ try {
     assert.equal(await el('#title').textContent(), titleJa);
     assert.equal(await el('#question').textContent(), check.questionJa);
     assert.equal(await el('#open').getAttribute('href'), 'Miramenta.html#entry/' + id);
+    assert.equal(await el('#field').getAttribute('href'), 'Miramenta.html#field/' + id);
+    assert.equal(
+      await el('#paper').getAttribute('href'),
+      'Miramenta-Field.pdf#page=' + (fieldIds.indexOf(id) + 4),
+    );
     assert.equal(await el('#sheet').getAttribute('href'), 'Miramenta-Film.pdf#page=' + sheet);
     assert.equal(await el('#lessons [aria-current=true]').count(), 1);
     assert.deepEqual(
@@ -182,6 +196,13 @@ try {
     } else if (i === 2) assert.equal(await child.locator('.cut-strip button').count(), 3);
     await child.close();
   }
+  const fieldPopup = page.waitForEvent('popup');
+  await el('#field').click();
+  const field = await fieldPopup;
+  await field.locator('.fn-index').waitFor();
+  await field.locator('.fn-project a[href="#field/CN-021"]').last().click();
+  await field.locator('.fn-dolly').waitFor();
+  await field.close();
   // An incomplete extraction still lets the reader open lessons.
   await page.route('**/Miramenta-Film.mp4', (route) => route.abort());
   await page.reload();
@@ -197,7 +218,7 @@ try {
     segments.length,
     'chapters,',
     clips.length,
-    'questions, both PDFs, 3 exercises and missing-video fallback',
+    'questions, all 3 PDFs, field note links, 3 exercises and missing-video fallback',
   );
 } finally {
   await browser.close();
