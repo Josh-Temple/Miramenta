@@ -56,6 +56,10 @@ def relative(path):
     return '//../' + path.relative_to(KIT).as_posix()
 
 
+# Establish the project root before importing audio. Both the sound datablock
+# and the sequence strip retain their own paths in Blender 4.3.
+app.preferences.filepaths.save_version = 0
+bpy.ops.wm.save_as_mainfile(filepath=str(file), compress=True, relative_remap=False)
 for j, (slug, e) in enumerate(edits.items()):
     scene = app.scene if j == 0 else bpy.data.scenes.new(slug)
     scene.name = slug
@@ -82,7 +86,7 @@ for j, (slug, e) in enumerate(edits.items()):
     seq = scene.sequence_editor_create()
     for i, (dst, key, src, n) in enumerate(e.clips()):
         name = media(key).stem
-        clip = seq.sequences.new_movie(name, str(media(key)), 2, dst - src)
+        clip = seq.sequences.new_movie(name, relative(media(key)), 2, dst - src)
         assert clip.frame_duration == sources[key].frames, (slug, key, clip.frame_duration)
         clip.frame_offset_start = src
         clip.frame_offset_end = sources[key].frames - src - n
@@ -97,7 +101,7 @@ for j, (slug, e) in enumerate(edits.items()):
         if dst:
             scene.timeline_markers.new('Cut · ' + name, frame=dst)
     if e.cue is not None:
-        audio = seq.sequences.new_sound('PCM · ' + slug, str(e.soundtrack(slug)), 1, 0)
+        audio = seq.sequences.new_sound('PCM · ' + slug, relative(e.soundtrack(slug)), 1, 0)
         assert audio.frame_final_duration == 144
         audio.sound.filepath = relative(e.soundtrack(slug))
         audio.show_waveform = True
@@ -109,6 +113,6 @@ for j, (slug, e) in enumerate(edits.items()):
     scene.frame_set(0)
 
 app.window.scene = bpy.data.scenes['CN-021-A']
-app.preferences.filepaths.save_version = 0
+bpy.ops.file.make_paths_relative()
 bpy.ops.wm.save_as_mainfile(filepath=str(file), compress=True, relative_remap=False)
 print('READY', file, len(bpy.data.scenes))
