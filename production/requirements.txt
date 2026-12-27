@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+scipy>=1.12,<2
+moderngl==5.12.0
+glcontext==3.0.0
+opentimelineio==0.18.1
