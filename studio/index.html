@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="ドリーズーム、視線の軸、動作つなぎ、J・Lカット、モンタージュを16通りのCG映像で比較。1コマずつ切点を追い、撮影案と編集の違いを確かめる実習室です。"
+    />
+    <title>映画の実習室 — Miramenta</title>
+    <meta property="og:title" content="映画の実習室 — Miramenta" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="同じ港と窓口、駅を舞台に、カメラの置き方と編集を16通りの映像で比べます。"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./room.css" />
+    <script>
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = prefersDark ? 'dark' : 'light';
+      try {
+        const chosen = localStorage.getItem('miramenta-theme');
+        if (chosen === 'dark' || chosen === 'light') theme = chosen;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#deck">映像と操作へ</a>
+    <header class="mast">
+      <div class="wrap">
+        <div class="identity">
+          <a class="brand" id="brand" href="/">Miramenta</a>
+          <span>映画の実習室</span>
+        </div>
+        <nav aria-label="関連資料" id="more"></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 class="sr">映画の実習室</h1>
+      <noscript><p>この実習室にはJavaScriptが必要です。映像はMP4ファイルでも再生できます。</p></noscript>
+      <nav class="topics" id="topics" aria-label="実習を選ぶ"></nav>
+      <section aria-labelledby="heading" class="study">
+        <header class="lede">
+          <span class="kicker" id="kicker"></span>
+          <h2 id="heading"></h2>
+          <p id="ask"></p>
+        </header>
+        <div class="bench" id="deck" tabindex="-1">
+          <section class="monitor" aria-label="映像と再生操作">
+            <div class="stage" id="stage">
+              <video
+                id="film"
+                playsinline
+                preload="auto"
+                aria-label="選択中の映像"
+                aria-describedby="visual"
+              ></video>
+              <video id="alt" playsinline muted hidden preload="none" aria-hidden="true"></video>
+              <div id="bar" hidden></div>
+              <div id="legends" hidden><b id="left"></b><b id="right"></b></div>
+              <div id="error" role="alert" hidden></div>
+            </div>
+            <div class="console">
+              <div class="seekline">
+                <span id="position" class="mono">F000</span>
+                <input type="range" aria-label="表示するコマ" id="frame" min="0" max="95" value="0" />
+                <span id="duration" class="mono">F095</span>
+              </div>
+              <div class="transport">
+                <button id="play" type="button">
+                  <span aria-hidden="true" id="playIcon">▶</span> <span id="playText">再生</span>
+                </button>
+                <button id="back" class="step" type="button" aria-label="1コマ戻す" title="1コマ戻す">
+                  −1
+                </button>
+                <button id="ahead" class="step" type="button" aria-label="1コマ進む" title="1コマ進む">
+                  ＋1
+                </button>
+                <span id="elapsed" class="mono"></span>
+                <button id="half" type="button" aria-pressed="false">半速</button>
+                <button id="loop" type="button" aria-pressed="false">反復</button>
+                <button id="silent" type="button" aria-pressed="false" hidden>消音</button>
+              </div>
+            </div>
+            <div id="compareBar" hidden>
+              <label for="wipe">境界</label><input type="range" id="wipe" value="50" min="0" max="100" />
+              <span id="wipeValue" class="mono">50%</span>
+            </div>
+            <div id="warning" role="status"></div>
+            <div id="narrowChoices"></div>
+            <div id="trackbox">
+              <div id="tracks" aria-hidden="true"></div>
+              <div id="cues" role="group" aria-label="注目するコマに移動"></div>
+            </div>
+            <div class="extra">
+              <button type="button" id="compare" aria-pressed="false">同じコマで重ねる</button>
+              <button type="button" id="screen">説明を隠して上映</button>
+              <button id="share" hidden type="button">このコマのURL</button>
+            </div>
+          </section>
+          <aside class="options" aria-label="条件と観察">
+            <section id="pick">
+              <h3><span id="count"></span>を見比べる</h3>
+              <div class="choices" role="group" id="variants" aria-label="案を選ぶ"></div>
+            </section>
+            <p class="look" id="observe"></p>
+            <dl id="stats"></dl>
+            <p class="technical" id="basis"></p>
+          </aside>
+        </div>
+        <section class="notes" aria-label="読み方と実践">
+          <div>
+            <h3>どこを見るか</h3>
+            <p id="task"></p>
+            <p id="exercise"></p>
+            <details id="answers">
+              <summary>この案の狙いと注意点</summary>
+              <p id="idea"></p>
+              <p id="note"></p>
+            </details>
+            <details>
+              <summary>画と音を文章で確認する</summary>
+              <p id="visual"></p>
+              <p id="current"></p>
+              <ol id="readout"></ol>
+            </details>
+          </div>
+          <div class="files">
+            <h3>自分で試す</h3>
+            <p id="edition"></p>
+            <div id="resources"></div>
+          </div>
+        </section>
+      </section>
+      <details class="manual">
+        <summary>操作方法・素材の仕様</summary>
+        <p>
+          初めは停止しています。位置を選んでから再生できます。コマのスライダーにフォーカスし、左右の矢印キーで1コマ移動、Homeで先頭、Endで最後へ。案の切り替えは停止し、港と窓口では同じ出力コマを、音とモンタージュでは先頭を表示します。
+        </p>
+        <p>
+          「同じコマで重ねる」はドリーズームと動作つなぎで使えます。スライダーで左右の境界を動かします。再生すると比較を終了します。上映は通常速で一度だけ再生し、見終えた後に問いを表示します。閉じるにはEscキーも使えます。
+        </p>
+        <p>
+          オリジナルの3DCGと合成効果音を使用。24.000
+          fps、正方画素、0起点。区間のINを含み、OUTを含みません。動画には台詞や音楽はなく、時計と列車の音はJ・Lカットの実習だけに入ります。音量を下げてから再生してください。
+        </p>
+        <p>
+          再生中の数値はブラウザの表示時刻に基づく目安です。コマは停止して確認し、音の位置は48
+          kHzのWAVと切点表で照合します。機材での撮影結果や、鑑賞者の受け取り方を保証するものではありません。
+        </p>
+      </details>
+    </main>
+    <footer class="wrap">
+      <b>Miramenta</b><span>映画の実習室　／　試用版 0.3.0</span><span id="license"></span>
+    </footer>
+    <dialog id="screening" aria-label="一案だけを上映">
+      <button type="button" id="close">閉じる</button>
+      <video
+        playsinline
+        preload="none"
+        id="show"
+        aria-label="実習映像"
+        aria-describedby="visual"
+        hidden
+      ></video>
+      <div id="slate">
+        <p id="prompt"></p>
+        <button id="roll" type="button">上映する</button>
+      </div>
+    </dialog>
+    <script type="module" src="./room.mjs"></script>
+  </body>
+</html>

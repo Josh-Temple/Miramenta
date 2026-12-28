@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { matchesEntry } from '../../../scripts/vocabulary.mjs';
+import studio from '../../../data/studio.json';
+import { standalone } from '../../data/edition';
 import { BY_ID, ENTRIES, pathFor } from '../../data/entries';
 import type { MiramentaEntry } from '../../data/schema';
 import { Bookmark, Icon, type SavedProps } from '../Controls';
@@ -93,6 +95,13 @@ function Index({ saved }: SavedProps) {
         <p className="fn-legend">
           4場面の写真はAI生成の作例です。数値は条件を指定した計算例です。{fieldEdition}
         </p>
+      )}
+      {!active && !standalone && (
+        <a className="fn-studio" href="/studio/">
+          <b>映画の実習室</b>
+          <span>港・窓口・駅の16本のCG映像で、カメラの位置と編集の違いを1コマずつ比べる</span>
+          <Icon name="arrow" size={18} />
+        </a>
       )}
       {!active && (
         <details className="fn-details fn-guide">
@@ -231,6 +240,7 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
   const [take, setTake] = useState(blankTake);
   const n = entry.fieldNote;
   const Lab = labs[entry.id];
+  const cuts = studio[entry.id as keyof typeof studio];
   const scene = n.project && SCENES[n.project.scene - 1];
   const related = scene?.entries.filter((e) => e !== entry) ?? entry.related.map((x) => BY_ID.get(x.id)!);
   return (
@@ -258,6 +268,11 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
             {Lab && <small>課題例</small>}
             {n.questionJa}
           </p>
+          {!standalone && cuts && (
+            <a className="fn-plain" href={'/studio/#' + entry.id}>
+              映画の実習室で{cuts}案のCG映像を見比べる <Icon name="arrow" size={15} />
+            </a>
+          )}
         </header>
       </div>
       {Lab ? (

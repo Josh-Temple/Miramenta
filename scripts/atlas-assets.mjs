@@ -1,4 +1,5 @@
 import { readingText } from './vocabulary.mjs';
+import studio from '../data/studio.json' with { type: 'json' };
 import { workbook } from './workbook.mjs';
 import { renderPlates } from './render-plates.mjs';
 
@@ -54,6 +55,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     glossaryUrl: '/api/v1/glossary.json',
     bookUrl: '/book/',
     filmUrl: '/film/',
+    studioUrl: '/studio/',
     fieldUrl: '/#field',
     lessonsUrl: '/api/v1/lessons.json',
     entries: entries.map((entry, position) => {
@@ -81,6 +83,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
         promptVocabulary,
         readingText: readingText(entry),
         fieldUrl: '/#field/' + id,
+        studioUrl: studio[id] ? '/studio/#' + id : undefined,
         fieldTitleJa: entry.fieldNote.titleJa,
         fieldScene: entry.fieldNote.project?.scene,
         fieldEdition: entry.fieldNote.edition,
@@ -120,6 +123,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     origin + '/',
     origin + '/book/',
     origin + '/film/',
+    origin + '/studio/',
     ...catalog.entries.map((item) => origin + item.pageUrl),
   ];
   assets.set(
@@ -147,6 +151,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '- [Fragmenta MCP](' + sister + '/mcp)',
       '',
       '## Using the atlas',
+      '- [Cinema studio](/studio/) compares 16 original CG clips. Open /studio/#CN-021, CN-004, CN-011, CN-015 or CN-033 for a specific exercise.',
       '- [Film school workbook](/film/) includes cinema lessons and printable production sheets.',
       '- [Illustrated workbook](/book/) includes all technique pages, exercises, and chapter answer keys in print order.',
       '- [映画教室・カメラ実習](/#cinema) · [会話の撮影](/#cinema/dialogue) · [カット編集](/#cinema/edit)',

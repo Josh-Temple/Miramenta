@@ -10,6 +10,7 @@ export default defineConfig({
   // Let browsers cache the reference material independently of UI and code changes.
   build: {
     rollupOptions: {
+      input: { index: path.resolve('index.html'), studio: path.resolve('studio/index.html') },
       output: {
         manualChunks: { atlas: ['./data/entries.json', './data/lessons.json', './data/glossary.json'] },
       },

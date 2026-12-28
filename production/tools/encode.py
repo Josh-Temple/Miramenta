@@ -5,6 +5,7 @@ from shutil import copyfile
 import argparse
 import subprocess
 
+
 def ff(*args):
     subprocess.run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', *map(str, args)], check=True)
 
@@ -83,7 +84,8 @@ def assemble(slug, edit, source, target):
         target,
     )
 
-if __name__=='__main__':
+
+if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument(
         '--reuse',
@@ -91,7 +93,6 @@ if __name__=='__main__':
         help='Reuse already encoded sources, e.g. after a change to the edit list.',
     )
     options = ap.parse_args()
-
 
     for name in SETS:
         copyfile(OUT / 'cad' / (name + '.blend'), KIT / '05_Blender' / (name + '.blend'))
@@ -114,12 +115,12 @@ if __name__=='__main__':
             '-vf',
             'format=gbrp,zscale=matrixin=gbr:transferin=iec61966-2-1:primariesin=709:rangein=full:'
             'matrix=709:transfer=709:primaries=709:range=limited:dither=none,format=yuv420p,setsar=1',
-            *codec(key,14),
+            *codec(key, 14),
             tmp,
         )
         tmp.replace(media(key))
 
     for slug, edit in edits.items():
-        if len(edit.shots)>1:
-            print('EDIT',slug,flush=True)
-            assemble(slug,edit,media,edit.file(slug))
+        if len(edit.shots) > 1:
+            print('EDIT', slug, flush=True)
+            assemble(slug, edit, media, edit.file(slug))

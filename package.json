@@ -19,6 +19,7 @@
     "test:site": "node scripts/test-site.mjs",
     "test:reader": "node scripts/test-reader.mjs",
     "test:film": "node scripts/test-film.mjs",
+    "test:studio": "node scripts/test-studio.mjs",
     "test:field": "node scripts/test-field.mjs",
     "field:pdf": "node scripts/export-field.mjs",
     "test:sightline": "node scripts/test-sightline.mjs",

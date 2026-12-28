@@ -18,6 +18,35 @@ for (const [route, contents] of assets) {
   fs.writeFileSync(target, contents);
 }
 
+const studioFile = path.join(dist, 'studio/index.html');
+const studioUrl = origin + '/studio/';
+const studioImage = origin + '/studio/harbour.jpg';
+const studioMeta = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: '映画の実習室',
+  inLanguage: 'ja',
+  url: studioUrl,
+  image: studioImage,
+  isPartOf: { '@type': 'WebSite', name: 'Miramenta', url: origin + '/' },
+  teaches: ['ドリーズーム', '視線の軸', '動作つなぎ', 'J・Lカット', 'モンタージュ'],
+});
+const studioHead = [
+  '<!-- studio:head -->',
+  '<link rel="canonical" href="' + escape(studioUrl) + '">',
+  '<meta property="og:url" content="' + escape(studioUrl) + '">',
+  '<meta property="og:image" content="' + escape(studioImage) + '">',
+  '<script type="application/ld+json">' + studioMeta.replaceAll('<', '\\u003c') + '</script>',
+  '<!-- studio:end -->',
+].join('');
+const studioHtml = fs
+  .readFileSync(studioFile, 'utf8')
+  .replace(/<!-- studio:head -->[\s\S]*?<!-- studio:end -->/, '');
+fs.writeFileSync(
+  studioFile,
+  studioHtml.replace('</head>', () => studioHead + '</head>'),
+);
+
 // Wrangler bundles this tiny manifest. Keep it outside of the public assets.
 fs.mkdirSync('.worker-build', { recursive: true });
 fs.writeFileSync('.worker-build/site.json', json({ origin: configured }));

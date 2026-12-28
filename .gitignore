@@ -12,6 +12,8 @@ dist/
 
 # Heavy raw media (host production MP4/WebM/RAW on Cloudflare R2 or external storage)
 *.mp4
+# Only the lightweight, self-hosted teaching cuts. Full-resolution files live in the kit.
+!/public/studio/media/CN-*.mp4
 *.mov
 *.mkv
 *.avi

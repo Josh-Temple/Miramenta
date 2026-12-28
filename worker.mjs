@@ -2,7 +2,7 @@ import { handleMcpRequest } from './scripts/mcp-handler.mjs';
 import { siteOrigin, staticOrigin } from './scripts/site-origin.mjs';
 import build from './.worker-build/site.json' with { type: 'json' };
 
-const metadata = /^\/(?:entries\/[A-Z]{2}-\d{3}\/|robots\.txt|sitemap\.xml|api\/v1\/catalog\.json)?$/;
+const metadata = /^\/(?:entries\/[A-Z]{2}-\d{3}\/|studio\/|robots\.txt|sitemap\.xml|api\/v1\/catalog\.json)?$/;
 
 export default {
   async fetch(request, env) {

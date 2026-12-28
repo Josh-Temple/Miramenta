@@ -16,6 +16,17 @@ async function get(path) {
 const catalog = JSON.parse(await get('/api/v1/catalog.json'));
 assert.equal(catalog.origin, canonical);
 assert.equal(catalog.fieldUrl, '/#field');
+assert.equal(catalog.studioUrl, '/studio/');
+const studioIds = ['CN-021', 'CN-004', 'CN-011', 'CN-015', 'CN-033'];
+for (const id of studioIds) {
+  assert.equal(catalog.entries.find((e) => e.id === id).studioUrl, '/studio/#' + id);
+}
+const room = await get('/studio/');
+assert.ok(room.includes('rel="canonical" href="' + canonical + '/studio/"'));
+assert.ok(room.includes('property="og:image" content="' + canonical + '/studio/harbour.jpg"'));
+const resource = JSON.parse(room.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+assert.equal(resource.url, canonical + '/studio/');
+assert.equal(resource.teaches.length, 5);
 for (const [i, entry] of entries.entries()) {
   const field = catalog.entries.find((item) => item.id === entry.id);
   assert.equal(field.fieldUrl, '/#field/' + entry.id);
@@ -29,7 +40,7 @@ assert.ok((await get('/robots.txt')).includes('Sitemap: ' + canonical + '/sitema
 const sitemap = await get('/sitemap.xml');
 const links = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 const routes = ['/', ...entries.map((e) => '/entries/' + e.id + '/')];
-assert.deepEqual(links.sort(), [...routes, '/film/', '/book/'].map((r) => canonical + r).sort());
+assert.deepEqual(links.sort(), [...routes, '/film/', '/book/', '/studio/'].map((r) => canonical + r).sort());
 for (const path of routes) {
   const html = await get(path);
   const url = canonical + path;
@@ -57,6 +68,6 @@ console.log(
   '[miramenta:site] PASS ·',
   version,
   canonical,
-  routes.length,
+  routes.length + 1,
   'canonical pages, JSON-LD, social images, catalog, sitemap, robots and MCP',
 );

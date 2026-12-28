@@ -197,6 +197,13 @@ export default function Classroom({ choice, recipe }: { choice?: string; recipe?
       </section>
       {!standalone && (
         <p className="film-download">
+          <a
+            className="inline-link"
+            href={'/studio/#' + (active === 'dialogue' ? 'CN-004' : active === 'edit' ? 'CN-033' : 'CN-021')}
+          >
+            映画の実習室でCG映像を見比べる <Icon name="arrow" size={16} />
+          </a>
+          <br />
           授業や撮影先で使う　
           <a className="inline-link" href="https://github.com/Josh-Temple/Miramenta/releases/latest">
             比較動画・撮影ノート・現場ノートを入手 <Icon name="arrow" size={16} />
