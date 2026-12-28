@@ -275,6 +275,11 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
               </a>
             </div>
           )}
+          {!standalone && ['CN-017', 'CN-024', 'CN-032'].includes(entry.id) && (
+            <a className="fn-plain" href={'/studio/pan/#' + entry.id}>
+              パンの角度とシャッターを変えてみる <Icon name="arrow" size={15} />
+            </a>
+          )}
           {!standalone && cuts && (
             <a className="fn-plain" href={'/studio/#' + entry.id}>
               映画の実習室で{cuts}案のCG映像を見比べる <Icon name="arrow" size={15} />

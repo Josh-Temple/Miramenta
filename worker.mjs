@@ -4,7 +4,7 @@ import { siteOrigin, staticOrigin } from './scripts/site-origin.mjs';
 import build from './.worker-build/site.json' with { type: 'json' };
 
 const metadata =
-  /^\/(?:entries\/[A-Z]{2}-\d{3}\/|studio\/(?:plan\/)?|robots\.txt|sitemap\.xml|api\/v1\/catalog\.json)?$/;
+  /^\/(?:entries\/[A-Z]{2}-\d{3}\/|studio\/(?:(?:plan|pan)\/)?|robots\.txt|sitemap\.xml|api\/v1\/catalog\.json)?$/;
 
 export default {
   async fetch(request, env) {

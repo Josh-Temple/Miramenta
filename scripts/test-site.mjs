@@ -20,6 +20,11 @@ assert.equal(catalog.studioUrl, '/studio/');
 assert.equal(catalog.cameraPlanUrl, '/studio/plan/');
 assert.equal(catalog.cameraExamplesUrl, '/studio/Miramenta-Camera-Examples.pdf');
 assert.equal(catalog.cameraKitUrl, '/studio/Miramenta-Camera.zip');
+assert.equal(catalog.panUrl, '/studio/pan/');
+const pan = await get(catalog.panUrl);
+assert.ok(pan.includes('rel="canonical" href="' + canonical + '/studio/pan/"'));
+for (const id of ['CN-017', 'CN-024', 'CN-032'])
+  assert.equal(catalog.entries.find((e) => e.id === id).panUrl, catalog.panUrl + '#' + id);
 const planner = await get('/studio/plan/');
 assert.ok(planner.includes('href="' + catalog.cameraKitUrl + '"'));
 const pocket = await fetch(host + catalog.cameraKitUrl, {
@@ -104,7 +109,9 @@ const links = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 const routes = ['/', ...entries.map((e) => '/entries/' + e.id + '/')];
 assert.deepEqual(
   links.sort(),
-  [...routes, '/film/', '/book/', '/studio/', '/studio/plan/'].map((r) => canonical + r).sort(),
+  [...routes, '/film/', '/book/', '/studio/', '/studio/plan/', '/studio/pan/']
+    .map((r) => canonical + r)
+    .sort(),
 );
 for (const path of routes) {
   const html = await get(path);
@@ -133,6 +140,6 @@ console.log(
   '[miramenta:site] PASS ·',
   version,
   canonical,
-  routes.length + 2,
+  routes.length + 3,
   'canonical pages, JSON-LD, social images, 16 streaming cuts, 2 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
 );

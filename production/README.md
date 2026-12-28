@@ -8,10 +8,10 @@
 
 `/studio/plan/` と `Miramenta-Camera.html` は同一の計算と図を使います。港 A〜D に移動するときは選択したコマを保持します。港 A のF067は広角の制約、F070は予測上の許容差超過、F071は各端 ±1 pxの読取誤差を考慮しても検出幅が許容差の外にある最初のコマです。±2%は教材で選んだ値です。
 
-- [動画を含まない撮影設計票（ZIP・805 KB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)　展開して `Miramenta-Camera.html` を開きます。記入例、印刷用の標的・ピントカード・記録用紙、港4案の測定CSVを同梱しています。
+- [動画を含まない撮影設計票（ZIP・約2.5 MB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)　展開して `Miramenta-Camera.html` または `Miramenta-Pan.html` を開きます。記入例、印刷用の標的・ピントカード・記録用紙、港4案の測定CSVを同梱しています。
 - [記入例と手順（PDF・8ページ）](../public/studio/Miramenta-Camera-Examples.pdf)　港4案、卓上、固定位置でのズーム、後退の記入見本を収録しました。
 - [計算の基準と限界](../docs/FIELD-NOTES.md#機材に合わせて設計し直す)　実効画角、始点と終点、倍率、読取誤差を確認して試します。
-- `python production/tools/camera_zip.py` は検査済みの素材集から軽量版を作ります。`SHA256SUMS` と照合したファイルに [手順書](docs/camera-readme.txt) を加え、`public/studio/Miramenta-Camera.zip` に出力します。
+- `node production/docs/pan.mjs` でパンのHTMLと4案の設計票・CSVを作った後、`python production/tools/camera_zip.py` で検査済みの素材集から軽量版を作ります。`SHA256SUMS` と照合したファイルに [手順書](docs/camera-readme.txt) を加え、`public/studio/Miramenta-Camera.zip` に出力します。
 - `npm run test:camera -- --kit /path/to/展開先` はサイトのビルド後に実行します。配布HTMLを読み込み、港の4ファイルの測定結果が組み込みの例と全行一致することを確かめます。
 
 ## 何を固定して比較するか

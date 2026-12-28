@@ -1,8 +1,10 @@
-"""Package the verified camera subset with one local entry point, no video."""
+"""Package the verified camera subset with two local tools, no video."""
 
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+import pymupdf
 
 from cuts import KIT
 
@@ -24,6 +26,18 @@ def build():
         f'{sha256(data).hexdigest()}  {key}\n' in (KIT / 'SHA256SUMS').read_text()
         for key, data in expected.items()
     )
+    pan = BASE / 'out/pan'
+    expected['Miramenta-Pan.html'] = (pan / 'Miramenta-Pan.html').read_bytes()
+    with pymupdf.open() as book:
+        for i in range(1, 5):
+            name = f'Pan-{i}'
+            expected[f'02_Pan/{name}.csv'] = (pan / (name + '.csv')).read_bytes()
+            with pymupdf.open(pan / (name + '.pdf')) as doc:
+                assert len(doc) == 1 and '試写・引き継ぎ' in doc[0].get_text()
+                book.insert_pdf(doc)
+        data = book.tobytes(garbage=4, deflate=True, no_new_id=True)
+        expected['Miramenta-Pan-Examples.pdf'] = data
+        (pan / 'Miramenta-Pan-Examples.pdf').write_bytes(data)
     expected['README.txt'] = (BASE / 'docs/camera-readme.txt').read_bytes()
     expected['SHA256SUMS'] = ''.join(
         f'{sha256(data).hexdigest()}  {key}\n' for key, data in sorted(expected.items())

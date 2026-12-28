@@ -1,4 +1,4 @@
-import { cameraPage } from './camera-page.mjs';
+import { cameraPage, panPage } from './camera-page.mjs';
 import { readingText } from './vocabulary.mjs';
 import studio from '../data/studio.json' with { type: 'json' };
 import { workbook } from './workbook.mjs';
@@ -57,6 +57,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     bookUrl: '/book/',
     filmUrl: '/film/',
     studioUrl: '/studio/',
+    panUrl: '/studio/pan/',
     cameraPlanUrl: '/studio/plan/',
     cameraExamplesUrl: '/studio/Miramenta-Camera-Examples.pdf',
     cameraKitUrl: '/studio/Miramenta-Camera.zip',
@@ -87,6 +88,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
         promptVocabulary,
         readingText: readingText(entry),
         fieldUrl: '/#field/' + id,
+        panUrl: ['CN-017', 'CN-024', 'CN-032'].includes(id) ? '/studio/pan/#' + id : undefined,
         studioUrl: studio[id] ? '/studio/#' + id : undefined,
         cameraPlanUrl: ['CN-001', 'CN-021', 'PH-001'].includes(id) ? '/studio/plan/' : undefined,
         fieldTitleJa: entry.fieldNote.titleJa,
@@ -124,6 +126,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
   assets.set(catalog.glossaryUrl, json(glossary));
   assets.set('/book/index.html', workbook(entries, lessons, glossary, escapeXml));
   assets.set('/film/index.html', workbook(entries, lessons, glossary, escapeXml, true));
+  assets.set('/studio/pan/index.html', await panPage(origin));
   assets.set('/studio/plan/index.html', await cameraPage(origin));
   const pages = [
     origin + '/',
@@ -131,6 +134,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     origin + '/film/',
     origin + '/studio/',
     origin + '/studio/plan/',
+    origin + '/studio/pan/',
     ...catalog.entries.map((item) => origin + item.pageUrl),
   ];
   assets.set(
@@ -158,6 +162,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '- [Fragmenta MCP](' + sister + '/mcp)',
       '',
       '## Using the atlas',
+      '- [Pan and shutter](/studio/pan/) compares screen motion, exposure blur and rolling shutter offsets.',
       '- [Camera planning sheet](/studio/plan/) compares focal length, camera travel and background scale. Custom gate, lens limits, frame rate and output crop. Results are projected estimates.',
       '- [Offline camera kit](/studio/Miramenta-Camera.zip) includes the planner, printable targets and four CSVs of measured CG widths.',
       '- [Worked camera sheets](/studio/Miramenta-Camera-Examples.pdf) has seven examples with an index, including the four harbour CG checks.',

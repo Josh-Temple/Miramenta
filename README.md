@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | 図鑑・現場ノート・映画教室 | [教材6点（ZIP・43.9 MB）](https://github.com/Josh-Temple/Miramenta/archive/175c9b5f890a74d3cfe059ea87eeb48db2468d70.zip) | 図鑑は `Miramenta.html`、比較動画は `START.html` |
 | 撮影・編集の実習室 | [フルHDと編集データ（ZIP・81.7 MB）](https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip) | `START.html`。全16案をコマ送りで比較。2実習は重ね合わせにも対応 |
-| 撮影設計票 | [設計票と標的・測定例（ZIP・805 KB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)・[記入例7案（PDF）](public/studio/Miramenta-Camera-Examples.pdf) | `Miramenta-Camera.html`。実習室のZIPにも同梱 |
+| 撮影設計票 | [ドリーとパンの設計票（ZIP・約2.5 MB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)・[記入例7案（PDF）](public/studio/Miramenta-Camera-Examples.pdf) | パンは `Miramenta-Pan.html`、ドリーは `Miramenta-Camera.html` |
 | 実習ガイドと用紙 | [A4・12ページ（PDF）](public/studio/Miramenta-Shoot-Guide.pdf) | 9〜12ページは切り離して使用 |
 
 図鑑と実習室のZIPにはそれぞれ `START.html` があります。**別々のフォルダに展開してください。** [公開版の説明と個別ダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
@@ -32,6 +32,19 @@
 | 間の1秒で何が変わるか | `/studio/#CN-033-Train.0` | 説明を隠して一案を見せ、何が起きたと思ったかを先に聞く |
 
 映像は教材用の3DCGで、音は合成した環境音です。素材集には単独音を含むWAV、編集表、OpenTimelineIO、Blenderの撮影セットと16案の編集プロジェクトが入ります。[使い方と測定値、制作手順](production/README.md)
+
+## 台詞に合わせてパンする
+
+現場ノートの CN-017、CN-024、CN-032 から、または `/studio/pan/` と撮影設計票の **Miramenta-Pan.html** から試せます。
+
+| 撮影例 | 比べる条件 | 最初に確かめるコマ |
+| --- | --- | --- |
+| 台詞で灯台を出す | 緩急を付けて50°振る。灯台の中心を画面の左から60%まで移す | 枠に入るのはF050、目標線に届くのはF071。後者を合図に合わせるなら71コマ前から開始 |
+| 中盤の速さ | 40°を24 fpsで96コマ。等速と緩急ありを比較 | 中央での移動は等速で19.60 px、緩急ありではF047からの29.40 pxが最大。仮の上限24 pxなら緩急ありで最短118コマ |
+| 速いパンでつなぐ | 84°を16コマ。シャッター角を180°から90°に変更 | 緩急あり、露光中の流れ100 px以上の候補は180°でF004〜011、90°で該当なし |
+| 左へ振る | 上下の時間差を−8 msから＋8 msに変更 | F059で上下のずれの向きを比較。計算上の露光時間は同じ |
+
+灯台は同じ方位の静止点です。コマ間の移動、露光中の流れ、走査による上下差は毎コマ中央に写る仮の縦線の予測です。速度の目安と走査時間は練習用の仮定です。実際の機材、照明と上映条件で確認してください。撮影設計票のZIPには4案の記入例とCSVも収録しています。
 
 ## レンズと移動距離を決める
 

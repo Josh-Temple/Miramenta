@@ -35,13 +35,13 @@ export function atlasPlugin() {
     return async function serve(req, res, next) {
       const pathname = new URL(req.url ?? '/', localOrigin).pathname;
       const path =
-        !preview && /^\/(book|film|studio\/plan)\/?$/.test(pathname)
+        !preview && /^\/(book|film|studio\/(?:plan|pan))\/?$/.test(pathname)
           ? pathname.replace(/\/?$/, '/index.html')
           : pathname;
       if (
         path !== '/mcp' &&
         (preview ||
-          !/^\/(api\/v1\/|social\/|(?:book|film|studio\/plan)\/index\.html$|llms\.txt$|sitemap\.xml$|robots\.txt$)/.test(
+          !/^\/(api\/v1\/|social\/|(?:book|film|studio\/(?:plan|pan))\/index\.html$|llms\.txt$|sitemap\.xml$|robots\.txt$)/.test(
             path,
           ))
       ) {
@@ -97,6 +97,7 @@ export function atlasPlugin() {
           /\/data\/(entries|lessons|glossary)\.json$/.test(file) ||
           file.includes('/src/components/') ||
           file.includes('/studio/plan/') ||
+          file.includes('/studio/pan/') ||
           file.endsWith('/studio/cuts.json')
         )
           pending = undefined;

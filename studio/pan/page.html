@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja" data-edition="web">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>パンとシャッター　台詞と動きを合わせる — Miramenta</title>
+    <meta
+      name="description"
+      content="港の灯台をいつ画面に入れるか。パン角やレンズ、尺、シャッター角を変え、コマ間の移動、露光中の流れ、走査による上下のずれを比較します。印刷用の設計票と全コマのCSV付き。"
+    />
+    <link rel="icon" href="ICON_DATA" />
+    <!-- metadata -->
+    <style>
+      /* style */
+    </style>
+    <script id="preset" type="application/json">
+      null
+    </script>
+  </head>
+  <body>
+    <a id="skip" class="skip" href="#setup">撮影条件に移動</a>
+    <header class="mast">
+      <div class="wrap split">
+        <div class="identity"><a id="brand" href="/">Miramenta</a><span>パンとシャッター</span></div>
+        <nav aria-label="関連教材" class="controls">
+          <a data-net href="/studio/plan/">ドリーとズーム</a>
+          <a data-net href="/#field/CN-024">現場ノート</a>
+          <button id="theme" aria-pressed="false">暗い背景</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>この実習の計算と描画にはJavaScriptが必要です。</noscript>
+      <header class="opening split">
+        <div>
+          <span class="kicker">CN-017 ・ 024 ・ 032　／　PAN &amp; SHUTTER</span>
+          <h1>灯台を、何コマ目に見せるか</h1>
+          <p>同じ角度を同じ尺で振り、等速と緩急ありで灯台の入り方を比べます。</p>
+        </div>
+        <div class="choices">
+          <div class="controls examples" id="examples" role="group" aria-label="撮影例を読み込む"></div>
+          <button id="toSetup" class="flat compact">条件を変える ↓</button>
+        </div>
+      </header>
+      <p class="message" id="status" role="status"></p>
+      <div class="desk">
+        <section class="monitor" id="viewer" aria-label="パンのプレビュー" tabindex="-1">
+          <div class="modes" role="group" aria-label="パンの速度">
+            <button id="linear">等速</button><button id="ease">緩急あり</button>
+          </div>
+          <div class="stage">
+            <canvas id="port" width="960" height="540" role="img" aria-label="港の模式図"></canvas>
+            <div id="guideline" aria-hidden="true"></div>
+            <div class="slate"><b id="frame"></b><span id="angle"></span></div>
+            <div class="slate edge" id="renderLabel"></div>
+          </div>
+          <div class="console">
+            <div class="timeline">
+              <span id="code"></span>
+              <input id="position" type="range" min="0" max="95" value="47" aria-label="表示するコマ" />
+              <span id="duration"></span>
+            </div>
+            <div class="split">
+              <div class="controls">
+                <button id="play" class="primary">再生</button>
+                <button id="minus" aria-label="−1　1コマ戻す">−1</button>
+                <button id="plus" aria-label="＋1　1コマ進む">＋1</button>
+              </div>
+              <div class="controls">
+                <button id="show" aria-pressed="true">露光を反映</button>
+                <button id="guide" aria-pressed="true">目標線</button>
+              </div>
+            </div>
+            <dl class="stats" id="stats"></dl>
+            <p class="legend" id="sight"></p>
+            <div id="jumps" class="controls jump" role="group" aria-label="目印のコマに移動"></div>
+          </div>
+          <div class="verdict">
+            <span class="kicker" id="task"></span>
+            <h2 id="finding"></h2>
+            <p id="advice"></p>
+          </div>
+        </section>
+        <section id="setup" class="card" tabindex="-1" aria-labelledby="setupTitle">
+          <div class="split">
+            <h2 id="setupTitle">撮影条件</h2>
+            <button class="flat" id="reset">最初の例に戻す</button>
+          </div>
+          <p class="hint">右へ振るときは正、左は負。灯台の方位差は、最初の向きから振る側へ測った角度です。</p>
+          <div id="inputs"></div>
+          <div class="controls jump" id="shutters" role="group" aria-label="シャッター角を変更"></div>
+          <p class="hint">
+            上から下へ読み取るときは正、逆方向は負。全行同時は0。時間差が不明なら0で流れだけを見ます。
+          </p>
+          <p class="hint" id="gate"></p>
+          <p role="alert" id="invalid"></p>
+          <button id="backToView" class="compact">プレビューへ ↑</button>
+        </section>
+      </div>
+      <div id="report">
+        <section class="chapter" aria-labelledby="speedTitle">
+          <div class="split">
+            <h2 id="speedTitle">同じ角度、同じ尺で何が変わるか</h2>
+            <div class="keys"><span>等速</span><span>緩急あり</span></div>
+          </div>
+          <p class="hint">
+            中央に写る細い縦線を、毎コマ新たに選んで比べます。グラフの縦軸は、そこから次のコマまでに動く距離の絶対値です。
+          </p>
+          <div class="pan-grid">
+            <figure>
+              <div id="graph"></div>
+              <figcaption id="peak" class="hint"></figcaption>
+            </figure>
+            <div id="summary"></div>
+          </div>
+        </section>
+        <section class="chapter" aria-labelledby="tryTitle">
+          <h2 id="tryTitle">試写で決める、二つの目安</h2>
+          <p class="hint">
+            初期値は練習用です。実際の試写を納品サイズと上映速度で見て、用途ごとに入れ直してください。
+          </p>
+          <div class="decisions">
+            <section class="card">
+              <span class="kicker">CN-024　／　コマ間の移動</span>
+              <h3>途中の文字も読ませたい</h3>
+              <p class="hint">背景の一点が次のコマまでに動く距離に上限を置くと、何コマ必要でしょうか。</p>
+              <div id="stepInput"></div>
+              <p role="alert" class="inline-error" id="stepError"></p>
+              <p id="stepResult"></p>
+              <button id="apply"></button>
+            </section>
+            <section class="card">
+              <span class="kicker">CN-032　／　露光中の流れ</span>
+              <h3>勢いを保ったままつなぎたい</h3>
+              <p class="hint">
+                中央の輪郭が指定した長さ以上に流れる区間を探し、前後の素材で向き、速さ、明るさをそろえます。
+              </p>
+              <div id="flowInput"></div>
+              <p role="alert" class="inline-error" id="flowError"></p>
+              <p id="flowResult"></p>
+              <div class="controls" id="bandActions"></div>
+            </section>
+          </div>
+        </section>
+        <section class="chapter" aria-labelledby="handover">
+          <h2 id="handover">撮影と編集に渡す</h2>
+          <p class="hint">
+            撮影条件、速度の選択とコマを残せます。カット名とメモが入るのは印刷用紙だけです。移動する前に保存してください。
+          </p>
+          <div class="notes">
+            <label
+              >カット名（20字まで）<input
+                id="name"
+                type="text"
+                maxlength="20"
+                autocomplete="off"
+                placeholder="例　到着・港 03"
+            /></label>
+            <label
+              >印刷用メモ（64字まで）<input
+                id="note"
+                type="text"
+                maxlength="64"
+                autocomplete="off"
+                placeholder="例　台詞の「見えた」に灯台の中心を合わせる"
+            /></label>
+          </div>
+          <div class="controls">
+            <button id="print" class="primary">設計票を印刷（A4）</button>
+            <button id="csv">全コマのCSV</button>
+            <button id="offline">設定入りHTMLを保存</button>
+            <button data-net id="share">このコマのURLをコピー</button>
+          </div>
+          <input data-net id="fallback" aria-label="共有URL" type="text" readonly hidden />
+          <p class="hint" id="feedback" role="status"></p>
+          <p class="hint" data-net>
+            <a id="pocket" href="/studio/Miramenta-Camera.zip" download="Miramenta-Camera.zip"
+              >ドリーとパンの設計票・記入例をまとめて保存（ZIP）</a
+            >
+          </p>
+        </section>
+      </div>
+      <section class="chapter footnotes" aria-label="撮り方と計算の前提">
+        <h2>実写で確かめるときは</h2>
+        <p>
+          まず雲台を固定し、始点と終点を確認します。静止した目印にカメラを向け、パンの角度と尺を記録します。画の端と中央では移動量が異なるため、どこを見たかも残します。速いパンを試す前に周囲の空間と機材の固定を確かめてください。
+        </p>
+        <details>
+          <summary>台詞に合わせて、灯台を見せる</summary>
+          <p>
+            「台詞で灯台を出す」の例で、目標線を表示します。0コマ目が始点です。灯台の中心軸が画面端に入ったコマと、画面の左から60%の位置まで来たコマを記録します。台詞の合図に後者を合わせるには、そのコマ数だけ前から振り始めます。
+          </p>
+          <p>
+            判定は中央行の露光の中点です。塔の一部や光の筋が先に見える場合があります。位置合わせを終えたら実際の音を重ね、初見の人がどの時点で気付くかを聞きます。
+          </p>
+        </details>
+        <details>
+          <summary>シャッター角を狭くする前に</summary>
+          <p>
+            「速いパンでつなぐ」で180°から90°に切り替えます。露光時間は半分になり、コマ間の移動はそのままです。線の流れが短くなっても、連続再生すると動きが段階的に見えることがあります。
+          </p>
+          <p>
+            図の明るさは一定にしています。実機で同じ明るさを保つには、光量・絞り・感度などの調整が必要です。照明と露光時間の組み合わせで明るさが周期的に変わることもあります。照明を決めたら撮影モードごとに試写します。
+          </p>
+        </details>
+        <details>
+          <summary>数字の読み方と、この図の限界</summary>
+          <p>
+            水平を保ち、投影中心を動かさず左右に向くカメラを仮定します。横画素数を W、有効幅を S、実焦点距離を
+            f とします。光軸から右へ角度 α にある静止点の横位置は、左端から W/2 ＋ (Wf/S) tan
+            α。光軸から外れるほど、同じ角度の変化で動く画素数が増えます。
+          </p>
+          <p>
+            最初と最後のコマで両端の向きを通り、その前後は静止します。コマ番号を総数より1小さい数で割った値を
+            t として、角度の進み方は等速で t、緩急ありで t²(3−2t)
+            です。最後のコマにも1コマ分の再生時間があります。タイムコードは0起点、ノンドロップです。
+          </p>
+          <p>
+            毎コマ中央に写る仮の縦線について、次コマまでの移動、中央行の露光の始めから終わりまでの移動、最下行と最上行の露光中点の横位置の差を求めます。枠を越えても投影面上の距離で示します。CSVでは右向きが正。灯台の列は別に計算し、画面外のコマは空欄です。
+          </p>
+          <p>
+            「上下の時間差」は有効画面の最上行から最下行までの露光中点の差です。ローリングシャッターの読み出し時間は機種や記録モードによって変わります。露光時間はシャッター角を360°とフレームレートで割って求めます。例の値は仮定です。
+          </p>
+          <p>
+            表示は16:9の模式図です。円筒上に描いた静止した港を透視投影し、各行で光の強さを時間平均します。緩急のある動きを停止中は露光の6区間、再生中は1区間の等速運動で近似します。再生時は解像度を落とし、端末によっては一部のコマを省きます。数値は投影式で直接計算します。
+          </p>
+          <p>
+            被写体の動き、レンズの歪み、手ぶれ補正、雲台の回転軸と投影中心のずれ、表示装置や人の感じ方は含みません。文字の読め方や切点の採否は、試写を実際の上映条件で見て決めてください。
+          </p>
+        </details>
+        <p data-net>
+          現場ノート　<a href="/#field/CN-017">灯台と台詞</a>　／　<a href="/#field/CN-024">加速と減速</a
+          >　／　<a href="/#field/CN-032">ウィップパン</a>
+        </p>
+      </section>
+      <footer>Miramenta　／　パンとシャッター　<span>水平パン・中心投影の計算例　　2026.12</span></footer>
+    </main>
+    <div id="paper"></div>
+    <script>
+      /* app */
+    </script>
+  </body>
+</html>

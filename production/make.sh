@@ -37,10 +37,12 @@ node docs/guide.mjs
 node tools/export-room.mjs
 node docs/plan-examples.mjs
 python tools/check_kit.py --pack
+node docs/pan.mjs
 python tools/camera_zip.py
 (
     cd ..
     npm run build
+    npm run test:pan
     npm run test:camera -- --kit production/out/kit
     npm run test:studio -- --kit production/out/kit --realtime
     npm run test:studio -- --realtime
