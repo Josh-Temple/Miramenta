@@ -1,0 +1,924 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>素材一覧 — Miramenta</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMTIxMzE2Ii8+CiAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNDQiIGhlaWdodD0iMzYiIHN0cm9rZT0iI0Y2RjVGMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMjUiIHkxPSIxNCIgeDI9IjI1IiB5Mj0iNTAiIHN0cm9rZT0iI0Y2RjVGMCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIvPgogIDxsaW5lIHgxPSIzOSIgeTE9IjE0IiB4Mj0iMzkiIHkyPSI1MCIgc3Ryb2tlPSIjRjZGNUYwIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1vcGFjaXR5PSIwLjM1Ii8+CiAgPGNpcmNsZSBjeD0iMzkiIGN5PSIyNyIgcj0iNC41IiBmaWxsPSIjRkYzQjFEIi8+Cjwvc3ZnPgo="><style>/* One layout for the site and the independent ZIP edition. */
+:root {
+  color-scheme: light;
+  --paper: #f8f7f3;
+  --surface: #fffefa;
+  --quiet: #edece5;
+  --ink: #1d2421;
+  --soft: #535f58;
+  --line: #cacbc2;
+  --accent: #a2361b;
+  --pine: #16584f;
+  --tint: #e3ede7;
+  --focus: #0562c2;
+  --serif: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic Medium', Meiryo,
+    'Noto Sans CJK JP', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #151817;
+  --surface: #222725;
+  --quiet: #242a27;
+  --ink: #f0eee4;
+  --soft: #b5bfb7;
+  --line: #49534c;
+  --accent: #ff9978;
+  --pine: #91d9c3;
+  --tint: #213f36;
+  --focus: #98caff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 var(--sans);
+  accent-color: var(--pine);
+  text-size-adjust: 100%;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+a,
+button,
+summary,
+input {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+a {
+  color: var(--pine);
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0.38em 0.85em;
+  border-radius: 3px;
+}
+button:hover,
+summary:hover {
+  background: var(--quiet);
+}
+button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--pine);
+  border-color: var(--pine);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+button,
+input,
+label,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible,
+.console :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  top: 6px;
+  left: 6px;
+  z-index: 9;
+  background: var(--paper);
+  padding: 6px;
+}
+.wrap {
+  width: min(1224px, 92%);
+  margin-inline: auto;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.mast .wrap,
+.identity,
+.mast nav,
+footer,
+.topics a,
+.files a {
+  display: flex;
+  align-items: center;
+}
+.mast .wrap {
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 12px;
+}
+.brand {
+  font:
+    700 31px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  color: inherit;
+}
+.identity span {
+  border-left: 1px solid var(--line);
+  margin-left: 19px;
+  padding-left: 19px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.mast nav {
+  gap: 22px;
+  font-size: 14px;
+}
+.mast nav a {
+  text-decoration: none;
+}
+.mast nav a:hover,
+.topics a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.mast a.download {
+  padding: 0.42em 1em;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 3px;
+  font-weight: 600;
+}
+.topics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.topics a {
+  color: var(--soft);
+  border-block: 3px solid transparent;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 550;
+  justify-content: center;
+  min-height: 55px;
+  gap: 10px;
+  text-align: center;
+}
+.topics a span {
+  font: 13px var(--mono);
+}
+.topics a[aria-current] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+.lede {
+  padding: 27px 0 22px;
+}
+.kicker {
+  font: 600 12px/1.4 var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.09em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker {
+  white-space: pre-wrap;
+}
+.kicker::before {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.44;
+  text-wrap: pretty;
+  letter-spacing: 0.02em;
+}
+h2 {
+  text-wrap: balance;
+  font-size: clamp(25px, 2.8vw, 40px);
+  margin: 6px 0;
+}
+h3 {
+  font-size: 21px;
+}
+.lede p {
+  color: var(--soft);
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(298px, 1fr);
+  gap: clamp(25px, 3.3vw, 56px);
+  align-items: start;
+}
+.monitor,
+.options,
+.notes > div {
+  min-width: 0;
+}
+.stage {
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  background: #151d1c;
+  isolation: isolate;
+  border-radius: 4px 4px 0 0;
+}
+.stage video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #151d1c;
+  object-fit: contain;
+}
+#alt {
+  clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+}
+#bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wipe);
+  background: #fff;
+  width: 2px;
+  box-shadow: 0 0 4px #0009;
+}
+#legends {
+  position: absolute;
+  inset: 10px 12px auto;
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 13px;
+}
+#legends b {
+  background: #122524eb;
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+#error {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  background: #1a2523;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem;
+  font-size: 15px;
+  gap: 8px;
+}
+#error a {
+  color: #bbf6dd;
+}
+.console {
+  background: #172422;
+  color: #f8fbf6;
+  padding: 7px 16px 13px;
+  border-radius: 0 0 4px 4px;
+  --focus: #ffda91;
+}
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.seekline,
+.transport,
+.extra,
+#cues,
+#compareBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.seekline {
+  font-size: 14px;
+  gap: 14px;
+}
+.seekline span:first-child {
+  color: #ffcb8d;
+}
+input[type='range'] {
+  width: 100%;
+  min-width: 30px;
+  margin: 0;
+  height: 36px;
+}
+.seekline input {
+  accent-color: #ffc075;
+}
+.transport {
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+}
+.transport button {
+  min-height: 37px;
+  min-width: 43px;
+  border: 1px solid #5a6b66;
+  color: inherit;
+  padding: 3px 12px;
+}
+.transport button:hover {
+  background: #334641;
+}
+.transport .step {
+  font: 600 14px var(--mono);
+}
+.transport button[aria-pressed='true'],
+#play {
+  background: #e7f5e9;
+  color: #133a32;
+  border-color: transparent;
+  font-weight: 700;
+}
+#play {
+  min-width: 90px;
+}
+#playIcon {
+  display: inline-block;
+  width: 20px;
+}
+#play:hover {
+  background: white;
+}
+#elapsed {
+  color: #dfebe6;
+  margin: 0 auto 0 9px;
+}
+#compareBar {
+  font-size: 14px;
+  padding: 4px 12px;
+  gap: 12px;
+  background: var(--tint);
+}
+#compareBar label {
+  flex: none;
+}
+#warning:not(:empty) {
+  margin-top: 9px;
+  color: var(--accent);
+  font-size: 14px;
+}
+#tracks {
+  display: grid;
+  gap: 4px;
+  position: relative;
+  margin-top: 15px;
+  --position: 0%;
+}
+#tracks::after {
+  content: '';
+  position: absolute;
+  inset: -4px auto -4px var(--position);
+  width: 2px;
+  box-shadow: 0 0 0 1px var(--paper);
+  background: var(--ink);
+  pointer-events: none;
+}
+.track {
+  display: flex;
+  gap: 2px;
+  text-align: center;
+  font: 12px/25px var(--sans);
+  color: #fbfffd;
+}
+.track span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  background: #285e55;
+  border-radius: 2px;
+}
+.track span:nth-child(2) {
+  background: #8c452b;
+}
+.track span:nth-child(3) {
+  background: #3e5363;
+}
+#cues {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+  gap: 5px;
+}
+#cues button {
+  min-height: 34px;
+  padding: 3px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#cues button:hover,
+#cues button[aria-current] {
+  border-color: var(--pine);
+  color: var(--pine);
+  background: var(--tint);
+}
+.extra {
+  margin-top: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 6px 10px;
+}
+.extra button {
+  min-height: 38px;
+}
+#share {
+  margin-left: auto;
+  color: var(--pine);
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+#pick h3 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+.choices {
+  display: grid;
+  gap: 7px;
+}
+.choices button {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 13px;
+  text-align: left;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.choices button:hover {
+  border-color: var(--pine);
+}
+.choices button[aria-pressed='true'] {
+  border-color: var(--pine);
+  border-left-width: 4px;
+  padding-left: 10px;
+  color: var(--pine);
+  background: var(--tint);
+}
+.choices .code {
+  grid-row: span 2;
+  display: grid;
+  place-content: center;
+  min-width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  font: 600 15px var(--mono);
+  border-radius: 50%;
+}
+.choices [aria-pressed='true'] .code {
+  background: var(--pine);
+  color: var(--paper);
+  border-color: var(--pine);
+}
+.choices small,
+.technical {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 400;
+}
+.look {
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 18px 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  column-gap: 15px;
+  row-gap: 11px;
+  padding: 15px 0;
+}
+dt {
+  font-size: 13px;
+  color: var(--soft);
+}
+dd {
+  font-weight: 550;
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.technical {
+  line-height: 1.7;
+}
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 78px);
+  margin-top: 34px;
+  padding-top: 29px;
+  border-top: 2px solid var(--ink);
+}
+.notes h3 {
+  font-size: 23px;
+}
+.notes p,
+.notes ol,
+.manual p {
+  font-size: 15px;
+  line-height: 1.87;
+  margin-top: 0.75em;
+}
+.notes ol {
+  padding-left: 1.5em;
+}
+.notes li + li {
+  margin-top: 0.4em;
+}
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+details + details {
+  margin-top: 0;
+}
+details[open] {
+  padding-bottom: 17px;
+}
+summary {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 4px;
+}
+summary::marker {
+  color: var(--accent);
+}
+#resources {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 15px;
+}
+.files a {
+  gap: 10px;
+  min-height: 28px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  #elapsed {
+    display: none;
+  }
+}
+.files a::before {
+  content: '↗';
+  text-decoration: none;
+  font-family: var(--mono);
+  color: var(--accent);
+}
+#edition,
+.manual p {
+  color: var(--soft);
+}
+.manual {
+  margin: 36px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border-top: 1px solid var(--line);
+  gap: 20px 30px;
+  padding: 27px 0 40px;
+  font-size: 13px;
+  color: var(--soft);
+}
+footer b {
+  font:
+    700 23px Georgia,
+    serif;
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+#license {
+  margin-left: auto;
+}
+dialog {
+  border: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #080a0a;
+  color: #fff;
+}
+dialog::backdrop {
+  background: #080a0a;
+}
+dialog[open] {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+dialog video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+#close {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  background: #131b19d9;
+  color: #fff;
+  border-color: #859691;
+  font-size: 14px;
+}
+#slate {
+  text-align: center;
+  padding: 25px;
+  max-width: 40em;
+}
+#prompt {
+  font: 500 clamp(18px, 3vw, 28px)/1.72 var(--serif);
+  margin: 1em 0;
+}
+#roll {
+  background: #fffefa;
+  color: #123f39;
+  font-weight: 600;
+  padding: 0.7em 1.6em;
+}
+@media (max-width: 920px) {
+  .wrap {
+    width: 94%;
+  }
+  .bench {
+    grid-template-columns: minmax(0, 1.85fr) minmax(265px, 1fr);
+    gap: 20px;
+  }
+  .topics a {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .mast nav {
+    gap: 14px;
+  }
+  .choices button {
+    padding: 7px 10px;
+    font-size: 14px;
+  }
+  .choices button[aria-pressed='true'] {
+    padding-left: 7px;
+  }
+  .console {
+    padding: 4px 10px 10px;
+  }
+  .transport button {
+    padding: 4px 8px;
+    min-width: 36px;
+  }
+  #play {
+    min-width: 75px;
+  }
+  #elapsed {
+    font-size: 12px;
+    margin-left: 0;
+  }
+  #share {
+    margin-left: 0;
+  }
+  .look {
+    margin: 12px 0;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: min(92%, 620px);
+  }
+  .mast .wrap {
+    padding: 15px 0 11px;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 0;
+  }
+  .identity span {
+    font-size: 13px;
+    padding-left: 12px;
+    margin-left: 12px;
+  }
+  .brand {
+    font-size: 28px;
+  }
+  .mast nav {
+    font-size: 13px;
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .mast a.download {
+    padding: 3px 9px;
+  }
+  .topics {
+    grid-template-columns: repeat(6, 1fr);
+    padding-top: 6px;
+  }
+  .topics a {
+    grid-column: span 2;
+    min-height: 37px;
+    font-size: 13px;
+    gap: 4px;
+    border-block-width: 2px;
+  }
+  .topics a:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .topics a span {
+    font-size: 11px;
+  }
+  .lede {
+    padding: 20px 0 16px;
+  }
+  .lede p {
+    font-size: 14px;
+  }
+  h2 {
+    font-size: clamp(22px, 5.8vw, 28px);
+  }
+  .bench,
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #pick {
+    margin-top: 16px;
+  }
+  .look {
+    margin-top: 0;
+  }
+  .kicker {
+    letter-spacing: 0.025em;
+  }
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choices button {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 2px 8px;
+  }
+  .choices .code {
+    min-width: 22px;
+    height: 22px;
+    font-size: 12px;
+    grid-row: 1;
+  }
+  .choices small {
+    font-size: 12px;
+    grid-column: 1/-1;
+  }
+  #pick h3 {
+    font-size: 18px;
+  }
+  dd {
+    font-size: 18px;
+  }
+  .notes {
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+  .notes h3 {
+    font-size: 21px;
+  }
+  .transport button {
+    min-height: 39px;
+  }
+  .extra {
+    font-size: 13px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 9px 15px;
+  }
+}
+@media (max-width: 520px) {
+  .mast nav {
+    width: 100%;
+  }
+  .topics a span,
+  #elapsed {
+    display: none;
+  }
+  .transport {
+    gap: 5px;
+  }
+  .transport button {
+    padding: 4px 7px;
+  }
+  .transport .step {
+    font-size: 13px;
+  }
+  .choices button {
+    padding: 8px;
+    column-gap: 6px;
+    font-size: 13px;
+  }
+  .choices button[aria-pressed='true'] {
+    padding-left: 5px;
+  }
+  .stage {
+    border-radius: 3px 3px 0 0;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .extra button {
+    padding: 4px 9px;
+  }
+  .seekline {
+    gap: 9px;
+  }
+  #cues {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  .choices button {
+    grid-template-columns: 20px 1fr auto;
+  }
+  .choices small {
+    grid-column: auto;
+  }
+  .console {
+    padding: 4px 7px 8px;
+  }
+  .transport {
+    gap: 4px;
+  }
+  #play {
+    min-width: 59px;
+  }
+  #playIcon {
+    width: 12px;
+  }
+  .transport button {
+    padding: 4px;
+    min-width: 32px;
+  }
+  .mast nav {
+    gap: 5px;
+  }
+  .topics a {
+    font-size: 12px;
+  }
+  .kicker {
+    letter-spacing: 0;
+    font-size: 10px;
+    gap: 8px;
+  }
+  .kicker::before {
+    width: 14px;
+  }
+  dd {
+    font-size: 16px;
+  }
+}
+main.wrap{max-width:820px;margin:36px auto}h1{font-family:var(--serif)}h2{font-size:24px}p{margin:12px 0}section{margin:34px 0}ul{list-style:none;padding:0}li{display:flex;gap:14px;justify-content:space-between;align-items:center;font:14px/1.6 var(--mono);padding:9px 0;border-bottom:1px solid var(--line)}li span{white-space:nowrap;color:var(--soft);font-size:12px}li a{overflow-wrap:anywhere}</style></head><body><main class="wrap"><a href="START.html">← 映画の実習室</a><h1>撮影と編集の素材一覧</h1><p>フォルダをまとめて展開して使います。ブラウザで開けない形式は対応アプリから直接読み込みます。</p><a href="Miramenta-Shoot-Guide.pdf">実習ガイド（PDF）</a><section><h2>01　港のカメラ</h2><p>A〜D各96コマ。図鑑の計算と、同じ案の映像から白線を検出した表（decoded）を収録。</p><ul><li><a href="01_Harbour/CN-021-A-decoded.csv">CN-021-A-decoded.csv</a><span>8 kB</span></li><li><a href="01_Harbour/CN-021-A.csv">CN-021-A.csv</a><span>11 kB</span></li><li><a href="01_Harbour/CN-021-A.mp4">CN-021-A.mp4</a><span>6.6 MB</span></li><li><a href="01_Harbour/CN-021-B-decoded.csv">CN-021-B-decoded.csv</a><span>8 kB</span></li><li><a href="01_Harbour/CN-021-B.csv">CN-021-B.csv</a><span>11 kB</span></li><li><a href="01_Harbour/CN-021-B.mp4">CN-021-B.mp4</a><span>6.5 MB</span></li><li><a href="01_Harbour/CN-021-C-decoded.csv">CN-021-C-decoded.csv</a><span>8 kB</span></li><li><a href="01_Harbour/CN-021-C.csv">CN-021-C.csv</a><span>11 kB</span></li><li><a href="01_Harbour/CN-021-C.mp4">CN-021-C.mp4</a><span>6.6 MB</span></li><li><a href="01_Harbour/CN-021-D-decoded.csv">CN-021-D-decoded.csv</a><span>8 kB</span></li><li><a href="01_Harbour/CN-021-D.csv">CN-021-D.csv</a><span>11 kB</span></li><li><a href="01_Harbour/CN-021-D.mp4">CN-021-D.mp4</a><span>6.5 MB</span></li></ul></section><section><h2>02　窓口の会話と動作</h2><p>C1は乗客、C2・C3は係員、Wは全景。受け渡しのVは引き、Dは手元。</p><ul><li><a href="02_Counter/CN-004-C1.mp4">CN-004-C1.mp4</a><span>679 kB</span></li><li><a href="02_Counter/CN-004-C2.mp4">CN-004-C2.mp4</a><span>734 kB</span></li><li><a href="02_Counter/CN-004-C3.mp4">CN-004-C3.mp4</a><span>876 kB</span></li><li><a href="02_Counter/CN-004-Cross.csv">CN-004-Cross.csv</a><span>1 kB</span></li><li><a href="02_Counter/CN-004-Same.csv">CN-004-Same.csv</a><span>1 kB</span></li><li><a href="02_Counter/CN-004-W.mp4">CN-004-W.mp4</a><span>803 kB</span></li><li><a href="02_Counter/CN-004-Wide.csv">CN-004-Wide.csv</a><span>1 kB</span></li><li><a href="02_Counter/CN-011-D.mp4">CN-011-D.mp4</a><span>2.8 MB</span></li><li><a href="02_Counter/CN-011-V.mp4">CN-011-V.mp4</a><span>2.0 MB</span></li></ul></section><section><h2>03　待合室とホーム</h2><p>RoomとPlatformが映像。ClockとTrainが単独の音、J・Sync・Lが合成済みの音です。</p><ul><li><a href="03_Platform/CN-015-Clock.wav">CN-015-Clock.wav</a><span>577 kB</span></li><li><a href="03_Platform/CN-015-Cues.csv">CN-015-Cues.csv</a><span>1 kB</span></li><li><a href="03_Platform/CN-015-J.wav">CN-015-J.wav</a><span>577 kB</span></li><li><a href="03_Platform/CN-015-L.wav">CN-015-L.wav</a><span>577 kB</span></li><li><a href="03_Platform/CN-015-Platform.mp4">CN-015-Platform.mp4</a><span>3.7 MB</span></li><li><a href="03_Platform/CN-015-Room.mp4">CN-015-Room.mp4</a><span>2.9 MB</span></li><li><a href="03_Platform/CN-015-Sync.wav">CN-015-Sync.wav</a><span>577 kB</span></li><li><a href="03_Platform/CN-015-Train.wav">CN-015-Train.wav</a><span>577 kB</span></li></ul></section><section><h2>04　撮影と試し塗りに使う用紙</h2><p>用紙はA4です。01と02は原寸で印刷し、100 mmの線を定規で測ってから使います。</p><ul><li><a href="04_Charts/01-Gauge.pdf">01-Gauge.pdf</a><span>180 kB</span></li><li><a href="04_Charts/02-Focus.pdf">02-Focus.pdf</a><span>278 kB</span></li><li><a href="04_Charts/03-Colour.pdf">03-Colour.pdf</a><span>395 kB</span></li><li><a href="04_Charts/04-Take.pdf">04-Take.pdf</a><span>357 kB</span></li></ul></section><section><h2>05　撮影用3Dセット</h2><p>Blender 4.3.2で作成。シーンのプロパティでカメラを選び、時間を動かします。</p><ul><li><a href="05_Blender/01_Harbour.blend">01_Harbour.blend</a><span>551 kB</span></li><li><a href="05_Blender/02_Counter.blend">02_Counter.blend</a><span>500 kB</span></li><li><a href="05_Blender/03_Platform.blend">03_Platform.blend</a><span>448 kB</span></li></ul></section><section><h2>06　編集プロジェクト</h2><p>Miramenta-Edits.blendに全16案。個別のOTIOと、手作業でも再現できるCSVの区間表を用意しました。</p><ul><li><a href="06_Timelines/CN-004-Cross.otio">CN-004-Cross.otio</a><span>7 kB</span></li><li><a href="06_Timelines/CN-004-Same.otio">CN-004-Same.otio</a><span>7 kB</span></li><li><a href="06_Timelines/CN-004-Wide.otio">CN-004-Wide.otio</a><span>10 kB</span></li><li><a href="06_Timelines/CN-011-Match.otio">CN-011-Match.otio</a><span>6 kB</span></li><li><a href="06_Timelines/CN-011-Repeat.otio">CN-011-Repeat.otio</a><span>7 kB</span></li><li><a href="06_Timelines/CN-011-Skip.otio">CN-011-Skip.otio</a><span>7 kB</span></li><li><a href="06_Timelines/CN-015-J.otio">CN-015-J.otio</a><span>10 kB</span></li><li><a href="06_Timelines/CN-015-L.otio">CN-015-L.otio</a><span>10 kB</span></li><li><a href="06_Timelines/CN-015-Sync.otio">CN-015-Sync.otio</a><span>10 kB</span></li><li><a href="06_Timelines/CN-021-A.otio">CN-021-A.otio</a><span>5 kB</span></li><li><a href="06_Timelines/CN-021-B.otio">CN-021-B.otio</a><span>3 kB</span></li><li><a href="06_Timelines/CN-021-C.otio">CN-021-C.otio</a><span>3 kB</span></li><li><a href="06_Timelines/CN-021-D.otio">CN-021-D.otio</a><span>3 kB</span></li><li><a href="06_Timelines/CN-033-Clock.otio">CN-033-Clock.otio</a><span>10 kB</span></li><li><a href="06_Timelines/CN-033-Letter.otio">CN-033-Letter.otio</a><span>9 kB</span></li><li><a href="06_Timelines/CN-033-Train.otio">CN-033-Train.otio</a><span>10 kB</span></li><li><a href="06_Timelines/Cut-list.csv">Cut-list.csv</a><span>3 kB</span></li><li><a href="06_Timelines/Miramenta-Edits.blend">Miramenta-Edits.blend</a><span>101 kB</span></li><li><a href="06_Timelines/Sources.csv">Sources.csv</a><span>2 kB</span></li></ul></section><section><h2>07　編集見本</h2><p>12本のつなぎ方を実際に確認できます。港の4案は01の動画をそのまま使います。</p><ul><li><a href="07_Reference/CN-004-Cross.mp4">CN-004-Cross.mp4</a><span>1.6 MB</span></li><li><a href="07_Reference/CN-004-Same.mp4">CN-004-Same.mp4</a><span>1.4 MB</span></li><li><a href="07_Reference/CN-004-Wide.mp4">CN-004-Wide.mp4</a><span>2.4 MB</span></li><li><a href="07_Reference/CN-011-Match.mp4">CN-011-Match.mp4</a><span>2.1 MB</span></li><li><a href="07_Reference/CN-011-Repeat.mp4">CN-011-Repeat.mp4</a><span>2.4 MB</span></li><li><a href="07_Reference/CN-011-Skip.mp4">CN-011-Skip.mp4</a><span>1.9 MB</span></li><li><a href="07_Reference/CN-015-J.mp4">CN-015-J.mp4</a><span>5.1 MB</span></li><li><a href="07_Reference/CN-015-L.mp4">CN-015-L.mp4</a><span>5.1 MB</span></li><li><a href="07_Reference/CN-015-Sync.mp4">CN-015-Sync.mp4</a><span>5.1 MB</span></li><li><a href="07_Reference/CN-033-Clock.mp4">CN-033-Clock.mp4</a><span>2.1 MB</span></li><li><a href="07_Reference/CN-033-Letter.mp4">CN-033-Letter.mp4</a><span>2.6 MB</span></li><li><a href="07_Reference/CN-033-Train.mp4">CN-033-Train.mp4</a><span>2.3 MB</span></li></ul></section><a href="START.html">映画の実習室に戻る</a>　<a href="LICENSE">MIT License</a></main></body></html>

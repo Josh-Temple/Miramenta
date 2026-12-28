@@ -1,0 +1,13 @@
+﻿ファイル,内容,Blenderファイル,カメラ,シーンIN,シーンOUT_含まない,素材IN,素材OUT_含まない,fps
+01_Harbour/CN-021-A.mp4,35 → 24 mm・1.60 m,01_Harbour.blend,A,0,96,0,96,24
+01_Harbour/CN-021-B.mp4,35 → 24.5 mm・1.20 m,01_Harbour.blend,B,0,96,0,96,24
+01_Harbour/CN-021-C.mp4,35 → 21 mm・1.60 m,01_Harbour.blend,C,0,96,0,96,24
+01_Harbour/CN-021-D.mp4,40 → 24 mm・1.60 m,01_Harbour.blend,D,0,96,0,96,24
+02_Counter/CN-004-C1.mp4,乗客の寄り,02_Counter.blend,C1,0,24,0,24,24
+02_Counter/CN-004-C2.mp4,係員の寄り・手前側,02_Counter.blend,C2,0,24,0,24,24
+02_Counter/CN-004-C3.mp4,係員の寄り・奥側,02_Counter.blend,C3,0,24,0,24,24
+02_Counter/CN-004-W.mp4,奥側の全景,02_Counter.blend,W,0,24,0,24,24
+02_Counter/CN-011-V.mp4,受け渡し・引き,02_Counter.blend,V,24,76,0,52,24
+02_Counter/CN-011-D.mp4,受け渡し・手元,02_Counter.blend,D,24,76,0,52,24
+03_Platform/CN-015-Room.mp4,待合室,03_Platform.blend,Room,0,96,0,96,24
+03_Platform/CN-015-Platform.mp4,ホーム,03_Platform.blend,Platform,48,144,0,96,24
