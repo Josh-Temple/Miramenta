@@ -27,6 +27,39 @@ assert.ok(room.includes('property="og:image" content="' + canonical + '/studio/h
 const resource = JSON.parse(room.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
 assert.equal(resource.url, canonical + '/studio/');
 assert.equal(resource.teaches.length, 5);
+
+const clips = JSON.parse(readFileSync('studio/cuts.json')).edits;
+assert.equal(clips.length, 16);
+async function rangeTest(path, range, start, end, mime, status = 206) {
+  const file = readFileSync('public' + path);
+  const r = await fetch(host + path, {
+    headers: { range: 'bytes=' + range, 'accept-encoding': 'identity' },
+    redirect: 'error',
+    signal: AbortSignal.timeout(12000),
+  });
+  assert.equal(r.status, status, path + ' ' + range);
+  const result = Buffer.from(await r.arrayBuffer());
+  if (status === 416) {
+    assert.equal(r.headers.get('content-range'), 'bytes */' + file.length);
+    return;
+  }
+  if (start < 0) start += file.length;
+  end = Math.min(end, file.length - 1);
+  assert.equal(r.headers.get('content-type').split(';')[0], mime);
+  assert.equal(r.headers.get('content-range'), 'bytes ' + start + '-' + end + '/' + file.length);
+  assert.equal(result.length, end - start + 1);
+  assert.ok(file.subarray(start, end + 1).equals(result), path);
+}
+for (const clip of clips) {
+  const path = '/studio/media/' + clip.slug + '.mp4';
+  await rangeTest(path, '0-31', 0, 31, 'video/mp4');
+  if (clip.slug === 'CN-015-J') {
+    await rangeTest(path, '49757-49801', 49757, 49801, 'video/mp4');
+    await rangeTest(path, '-32', -32, Infinity, 'video/mp4');
+    await rangeTest(path, '9000000-', 0, 0, 'video/mp4', 416);
+  }
+}
+await rangeTest('/studio/Miramenta-Shoot-Guide.pdf', '0-63', 0, 63, 'application/pdf');
 for (const [i, entry] of entries.entries()) {
   const field = catalog.entries.find((item) => item.id === entry.id);
   assert.equal(field.fieldUrl, '/#field/' + entry.id);
@@ -69,5 +102,5 @@ console.log(
   version,
   canonical,
   routes.length + 1,
-  'canonical pages, JSON-LD, social images, catalog, sitemap, robots and MCP',
+  'canonical pages, JSON-LD, social images, 16 streaming cuts, shooting PDF, catalog, sitemap, robots and MCP',
 );

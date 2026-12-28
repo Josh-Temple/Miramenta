@@ -1,13 +1,18 @@
+import { studioResponse } from './scripts/studio-response.mjs';
 import { handleMcpRequest } from './scripts/mcp-handler.mjs';
 import { siteOrigin, staticOrigin } from './scripts/site-origin.mjs';
 import build from './.worker-build/site.json' with { type: 'json' };
 
-const metadata = /^\/(?:entries\/[A-Z]{2}-\d{3}\/|studio\/|robots\.txt|sitemap\.xml|api\/v1\/catalog\.json)?$/;
+const metadata =
+  /^\/(?:entries\/[A-Z]{2}-\d{3}\/|studio\/|robots\.txt|sitemap\.xml|api\/v1\/catalog\.json)?$/;
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/mcp') return handleMcpRequest(request, env);
+    const length = build.studio[url.pathname];
+    if (length && ['GET', 'HEAD'].includes(request.method))
+      return studioResponse(request, env.ASSETS, length);
     if (build.origin || !metadata.test(url.pathname) || !['GET', 'HEAD'].includes(request.method))
       return env.ASSETS.fetch(request);
 

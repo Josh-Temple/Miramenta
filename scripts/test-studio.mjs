@@ -9,6 +9,12 @@ import { launchBrowser } from './reader-browser.mjs';
 
 const offline = process.argv.includes('--kit');
 const full = process.argv.includes('--realtime');
+const worker =
+  process.argv.includes('--worker') && new URL(process.argv[process.argv.indexOf('--worker') + 1]);
+if (worker) {
+  assert.ok(!offline && worker.protocol === 'http:' && worker.hostname === '127.0.0.1');
+  assert.equal(worker.href, worker.origin + '/');
+}
 const partial = process.argv.includes('--draft');
 const out = resolve(
   offline ? process.argv[process.argv.indexOf('--kit') + 1] || 'production/out/kit' : 'dist',
@@ -19,15 +25,16 @@ const errors = [];
 const browser = await launchBrowser();
 let server;
 try {
-  server = await preview({
-    configFile: false,
-    publicDir: false,
-    appType: 'mpa',
-    build: { outDir: out },
-    preview: { host: '127.0.0.1', port: 0 },
-    logLevel: 'error',
-  });
-  const base = server.resolvedUrls.local[0];
+  if (!worker)
+    server = await preview({
+      configFile: false,
+      publicDir: false,
+      appType: 'mpa',
+      build: { outDir: out },
+      preview: { host: '127.0.0.1', port: 0 },
+      logLevel: 'error',
+    });
+  const base = worker ? worker.href : server.resolvedUrls.local[0];
   const home = base + (offline ? 'START.html' : 'studio/');
   const ctx = await browser.newContext({
     locale: 'ja-JP',
@@ -42,7 +49,7 @@ try {
     return r.abort();
   });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
   const el = (id) => page.locator('#' + id);
   const click = (id) => el(id).click();
   const ready = async (id = 'film') =>
@@ -214,7 +221,7 @@ try {
   assert.deepEqual(errors, []);
   console.log(
     '[studio] PASS',
-    offline ? 'offline' : 'website',
+    offline ? 'offline' : worker ? 'worker' : 'website',
     '· 16 versions, 23 widths, controls, accessible descriptions, split views, screening, missing media and links',
   );
 } finally {

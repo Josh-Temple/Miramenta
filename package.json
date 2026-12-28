@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "node scripts/validate-entries.mjs",
     "prebuild": "npm run typecheck && npm run validate",
-    "build": "vite build && npm run agent:emit && npm run agent:test-mcp",
+    "build": "vite build && npm run agent:emit && npm run agent:test-mcp && node scripts/test-studio-ranges.mjs",
     "preview": "vite preview",
     "agent:emit": "node scripts/emit-agent-artifacts.mjs",
     "agent:test-mcp": "node scripts/test-mcp.mjs",
