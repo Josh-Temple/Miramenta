@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"/>
+<title>試用の記録　Miramenta</title>
+<link rel="icon" href="data:,"/>
+<style>/*inline*/</style>
+</head>
+<body>
+<header class="mast"><div class="wrap flex"><strong>Miramenta</strong><span class="mark">試用の記録　／　0.2.1 → 0.3.0</span><nav class="flex"><a href="#desk">記録</a><a href="#results">集計</a><a href="Protocol.pdf">進行台本</a><a href="Review.xlsx">表計算版</a></nav></div></header>
+<main class="wrap">
+<noscript>記録にはJavaScriptが必要です。進行台本と表計算版も利用できます。</noscript>
+<section class="cover">
+<div><span class="mark">観察者用　／　同じ人が2版を試す</span><h1>答えと根拠を示すまでの時間</h1>
+<p>撮影・編集の実務者5名、初めて使う人5名。先に使う版と問いの組み合わせは人ごとに割り付けています。課題文だけを読み、採点の手掛かりとこの画面は参加者から隠してください。</p></div>
+<div class="progress"><span class="mark">記録済み</span><strong id="count">0 / 40</strong><progress id="fill" value="0" max="40" aria-label="記録の進み具合"></progress></div>
+</section>
+<details id="quick"><summary>始める前の確認と保存の方法</summary>
+<ol>
+<li><b>参加は任意です。</b>目的、記録内容、保存先、削除日と撤回方法を説明し、同意を得ます。氏名・連絡先・会社名・案件名は記入しません。撮影、録音、転載には別の許可が必要です。</li>
+<li>同じ端末・画面サイズ・利用条件で2版を試します。<b>図鑑は解答をブラウザに保存します。</b>試行ごとに未使用のブラウザプロファイルを使います。観察者用の記録画面とは分けてください。答えや検索語を教えず、端末障害は中断にします。</li>
+<li>参加者が使う版の入口を開き、読込が終わったら課題を読み上げます。「どうぞ」から最後の返答までを計測します。初見は3問目を選んだところまで。60秒で打ち切らず、上限は180秒。課題の間は入口へ戻します。</li>
+<li>「記録を反映」はこの画面だけに反映します。<b>終了前にJSONで控えを保存</b>し、再開時に読み込みます。個人用の端末に保管し、共有・公開フォルダには置きません。撤回時は該当IDと書き出し済みの控えを削除します。</li>
+</ol>
+</details>
+<section class="tools flex" aria-label="データの管理">
+<button id="save" type="button">JSONで控えを保存</button>
+<button type="button" id="read">JSONから再開</button>
+<input id="source" type="file" accept=".json,application/json" hidden/>
+<button id="csv" type="button">記録をCSVで保存</button>
+<span id="status" role="status">記録の自動保存・送信はありません。</span>
+</section>
+<section id="desk" class="panel">
+<div class="flex head"><h2>試行を選ぶ</h2><div class="flex"><button id="prev">前へ</button><button id="next">次へ</button><button id="empty">未記入へ</button></div></div>
+<div class="row two"><label>参加者ID<select id="person"></select></label><label>実施順・版・課題<select id="trial"></select></label></div>
+<div class="brief">
+<div class="flex head"><span class="mark" id="role"></span><a id="reader" target="_blank" rel="noopener noreferrer">教材を別タブで開く</a></div>
+<h3 id="focus">課題文</h3><p id="prompt"></p>
+</div>
+<form id="record" autocomplete="off">
+<label class="tick"><input type="checkbox" id="consent" required/>説明し、このIDの参加と匿名の記録について同意を得た</label>
+<div class="timer flex">
+<output id="watch" aria-label="経過秒" aria-live="off">0.00</output><span class="mark">秒</span>
+<button type="button" id="start" class="primary">計測開始</button><button type="button" id="stop">停止</button>
+<button type="button" id="reset">計測をやり直す</button>
+</div>
+<div class="row three">
+<label>経過秒（手入力可）<input id="elapsed" type="number" inputmode="decimal" min="0.01" max="180" step="0.01" required /></label>
+<label>終了の理由<select id="state" required></select></label>
+<label>問題の重さ<select id="issue" required></select></label>
+</div>
+<details id="key"><summary>観察者だけで見る採点の目安</summary><ol id="rubric"></ol><p id="benchmark"></p></details>
+<div class="row three" id="choices"></div>
+<label>観察メモ　<span class="hint">240字以内。重大な問題は再現手順と影響を必ず記載</span>
+<textarea id="note" rows="3" maxlength="240" placeholder="例　迷った操作、最初に探した語、確認に使った根拠"></textarea></label>
+<div class="flex"><button id="apply" class="primary">記録を反映</button><span class="hint" id="stored"></span><button type="button" id="remove" class="warn">このIDを全件削除</button></div>
+</form>
+<p role="alert" id="warning"></p>
+</section>
+<section class="panel" id="results">
+<div class="flex head"><h2>対になる記録の集計</h2><strong id="result">未集計</strong></div>
+<p id="holds"></p>
+<div class="table" role="region" aria-label="課題別の結果" tabindex="0">
+<table>
+<thead><tr><th scope="col">課題</th><th scope="col">有効ペア</th><th scope="col">旧版</th><th scope="col">新版</th><th scope="col">時間の人数</th><th scope="col">旧版 秒</th><th scope="col">新版 秒</th><th scope="col">差 秒</th><th scope="col">判断</th></tr></thead>
+<tbody id="summary"></tbody>
+</table>
+</div>
+<p>実務者は60秒以内に結論・根拠・代案がそろった人数。時間は両版とも達成した人だけの中央値です。初見は最初の回答の合計正答数と3問分の所要時間の中央値。差は各人の新版秒−旧版秒の中央値です。</p>
+<details><summary>基準と読み取り上の注意</summary>
+<ul>
+<li>各課題5組がそろうまで判断は保留。未記入と中断は組から外し、時間切れは180秒で含めます。重大な問題が1件でもある場合は先に原因を調べ、修正後に別の試験で確認します。</li>
+<li>実務の各課題は新版で4名以上達成、かつ旧版を上回るか、同数なら両版達成が3名以上で時間差の中央値が負。初見は正答数を維持し、時間の中央値が旧版の110%以内です。</li>
+<li>この目安は小規模な改善調査用です。順番・課題難度・手動計時の影響が残ります。数値を一般化せず、迷った箇所や反例を併記してください。</li>
+</ul></details>
+</section>
+<footer><b>Miramenta</b>　試用記録は非公開で扱います。　<a href="LICENSE">MIT License</a></footer>
+</main>
+<script>/*bundle*/</script>
+</body>
+</html>
