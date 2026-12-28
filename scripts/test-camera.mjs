@@ -186,6 +186,9 @@ await withReader(async (page) => {
   };
   await check(defaults, 0, 0);
   await access('first visit');
+  const [pocket] = await Promise.all([page.waitForEvent('download'), click('pocket')]);
+  assert.equal(pocket.suggestedFilename(), 'Miramenta-Camera.zip');
+  assert.ok(readFileSync(await pocket.path()).equals(readFileSync('public/studio/Miramenta-Camera.zip')));
   assert.equal(await el('minus').isDisabled(), true);
   await pick('jumps', 1);
   await check(defaults, 0, 67);
@@ -445,7 +448,7 @@ await withReader(async (page) => {
     });
     await page.goto(url);
     await check(settings, mode, k);
-    assert.equal(await page.locator('[data-net],#share,#brand[href],script[src]').count(), 0);
+    assert.equal(await page.locator('[data-net],#share,#pocket,#brand[href],script[src]').count(), 0);
     assert.equal(await el('note').inputValue(), '');
     assert.equal(await el('name').inputValue(), '');
     assert.equal(await el('observed').inputValue(), '');

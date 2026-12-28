@@ -59,6 +59,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     studioUrl: '/studio/',
     cameraPlanUrl: '/studio/plan/',
     cameraExamplesUrl: '/studio/Miramenta-Camera-Examples.pdf',
+    cameraKitUrl: '/studio/Miramenta-Camera.zip',
     fieldUrl: '/#field',
     lessonsUrl: '/api/v1/lessons.json',
     entries: entries.map((entry, position) => {
@@ -158,6 +159,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '',
       '## Using the atlas',
       '- [Camera planning sheet](/studio/plan/) compares focal length, camera travel and background scale. Custom gate, lens limits, frame rate and output crop. Results are projected estimates.',
+      '- [Offline camera kit](/studio/Miramenta-Camera.zip) includes the planner, printable targets and four CSVs of measured CG widths.',
       '- [Worked camera sheets](/studio/Miramenta-Camera-Examples.pdf) has seven examples with an index, including the four harbour CG checks.',
       '- [Cinema studio](/studio/) compares 16 original CG clips. Open /studio/#CN-021, CN-004, CN-011, CN-015 or CN-033 for a specific exercise.',
       '- [Film school workbook](/film/) includes cinema lessons and printable production sheets.',

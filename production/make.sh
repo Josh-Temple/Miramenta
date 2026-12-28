@@ -37,6 +37,7 @@ node docs/guide.mjs
 node tools/export-room.mjs
 node docs/plan-examples.mjs
 python tools/check_kit.py --pack
+python tools/camera_zip.py
 (
     cd ..
     npm run build

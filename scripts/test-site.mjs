@@ -19,7 +19,17 @@ assert.equal(catalog.fieldUrl, '/#field');
 assert.equal(catalog.studioUrl, '/studio/');
 assert.equal(catalog.cameraPlanUrl, '/studio/plan/');
 assert.equal(catalog.cameraExamplesUrl, '/studio/Miramenta-Camera-Examples.pdf');
+assert.equal(catalog.cameraKitUrl, '/studio/Miramenta-Camera.zip');
 const planner = await get('/studio/plan/');
+assert.ok(planner.includes('href="' + catalog.cameraKitUrl + '"'));
+const pocket = await fetch(host + catalog.cameraKitUrl, {
+  redirect: 'error',
+  signal: AbortSignal.timeout(12000),
+});
+assert.equal(pocket.status, 200);
+assert.equal(pocket.headers.get('content-type')?.split(';')[0], 'application/zip');
+assert.match(pocket.headers.get('content-disposition') ?? '', /attachment; filename="Miramenta-Camera.zip"/);
+assert.ok(Buffer.from(await pocket.arrayBuffer()).equals(readFileSync('public' + catalog.cameraKitUrl)));
 assert.ok(planner.includes('rel="canonical" href="' + canonical + '/studio/plan/"'));
 assert.ok(planner.includes('property="og:image" content="' + canonical + '/studio/harbour.jpg"'));
 const tool = JSON.parse(planner.match(/<script data-net type="application\/ld\+json">(.*?)<\/script>/s)[1]);
@@ -124,5 +134,5 @@ console.log(
   version,
   canonical,
   routes.length + 2,
-  'canonical pages, JSON-LD, social images, 16 streaming cuts, 2 shooting PDFs, catalog, sitemap, robots and MCP',
+  'canonical pages, JSON-LD, social images, 16 streaming cuts, 2 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
 );

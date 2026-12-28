@@ -14,10 +14,10 @@
 | --- | --- | --- |
 | 図鑑・現場ノート・映画教室 | [教材6点（ZIP・43.9 MB）](https://github.com/Josh-Temple/Miramenta/archive/175c9b5f890a74d3cfe059ea87eeb48db2468d70.zip) | 図鑑は `Miramenta.html`、比較動画は `START.html` |
 | 撮影・編集の実習室 | [フルHDと編集データ（ZIP・81.7 MB）](https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip) | `START.html`。全16案をコマ送りで比較。2実習は重ね合わせにも対応 |
-| 撮影設計票 | [持ち出し用HTML](https://github.com/Josh-Temple/Miramenta/raw/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2/Miramenta-Camera.html)・[記入例7案（PDF）](public/studio/Miramenta-Camera-Examples.pdf) | `Miramenta-Camera.html`。実習室のZIPにも同梱 |
+| 撮影設計票 | [設計票と標的・測定例（ZIP・805 KB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)・[記入例7案（PDF）](public/studio/Miramenta-Camera-Examples.pdf) | `Miramenta-Camera.html`。実習室のZIPにも同梱 |
 | 実習ガイドと用紙 | [A4・12ページ（PDF）](public/studio/Miramenta-Shoot-Guide.pdf) | 9〜12ページは切り離して使用 |
 
-両方のZIPに `START.html` があります。**別々のフォルダに展開してください。** [公開版の説明と個別ダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
+図鑑と実習室のZIPにはそれぞれ `START.html` があります。**別々のフォルダに展開してください。** [公開版の説明と個別ダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
 
 ## 映画の実習室
 
@@ -35,7 +35,7 @@
 
 ## レンズと移動距離を決める
 
-実習室の港の映像を止め、「この案とコマから撮影設計票を作る」を選びます。Web版は `/studio/plan/`、オフラインでは **Miramenta-Camera.html** を直接開いても使えます。
+実習室の港の映像を止め、「この案とコマから撮影設計票を作る」を選びます。映像を使わないときはWeb版の `/studio/plan/` に移動するか、撮影設計票のZIPを展開し、**Miramenta-Camera.html** を開きます。
 
 1. 始点から前景・背景までの距離、目印の幅、レンズの実焦点距離を入力します。前進は正、後退は負。撮像面は撮影モードで実際に使う寸法を入れ、出力に合わせて中央を切り抜きます。
 2. 幅を保って移動、焦点距離を固定して移動、位置を固定してズームの3案で、前景幅と奥の灯台の高さを比較します。レンズの限界に当たったら、移動量かレンズの範囲を変えてみます。
@@ -190,7 +190,7 @@ npm run test:kit -- film-kit
 
 ## データを利用する
 
-- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。実習室のある5項目には `studioUrl`、撮影設計票を使う3項目には `cameraPlanUrl` が付きます。
+- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。実習室のある5項目には `studioUrl`、撮影設計票を使う3項目には `cameraPlanUrl` が付きます。カタログの `cameraKitUrl` から撮影設計票のZIPを取得できます。
 - `/api/v1/entries/PH-003.json` で技法と作例の仕様、`/api/v1/lessons.json` で練習順と制作課題を取得できます。
 - `/api/v1/glossary.json` には68語の定義と技法への参照、各記事の `singleVariableAB` には A/B の図を説明する `beforeAltJa` と `afterAltJa` が入ります。
 - `/api/v1/plates/PH-003-a.svg` と `/api/v1/plates/PH-003-b.svg` が比較図です。
