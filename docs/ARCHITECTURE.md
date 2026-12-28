@@ -55,6 +55,12 @@
 - `scripts/export-film.mjs` は比較図を Chromium で描画し、問い、動画、解説の順に FFmpeg で H.264 に符号化します。タイトルと各章の扉を含めて29個の区切りがあります。書き出しに libx264 と日本語フォントが必要です。
 - `scripts/film-timeline.mjs` は章と各技法の開始コマを一度だけ計算します。`scripts/export-player.mjs` は同じ時間割と `dist/film/index.html` のページ順を使って `scripts/film-player.html` を埋め、画像と操作コードを持つ `START.html` を出力します。
 
+### 映画の実習室
+
+- `studio/` は独立したViteの入口。`data/studio.json` に5技法のIDと案の数、`studio/lessons.mjs` に観察と課題、`studio/cuts.json` に素材・区間・測定値が入ります。`/studio/#CN-021-A.67` の末尾は0起点のコマです。
+- `public/studio/` は960 × 540のMP4、共有画像、実習ガイドPDFです。配信用ファイルの上限は1件5 MiB。16本の映像はSHA-256の先頭12桁を照合し、URLの版にも使用します。フルHDやBlenderは別の配布用ブランチで管理します。[制作と検査の手順](../production/README.md) を参照してください。
+- 並べた映像は停止時に同じコマへ移動します。再生中の2本を同期させる機能はありません。音が出るのはCN-015の再生を選んだときです。説明を隠した上映も消音の設定を引き継ぎます。
+
 ## 4. ビルドと配信
 
 | コマンド | 主な確認内容 |
@@ -71,6 +77,7 @@
 | `npm run film:video` | 3章24技法を全8,712コマの無音MP4に書き出す |
 | `npm run film:player` | 目次から再生、解答前の停止、実習と分冊へのリンクがあるプレーヤーを生成 |
 | `npm run test:kit -- film-kit` | 配布用6ファイルを照合。24問、章、ページ、正誤表示、実習、動画のないときの挙動 |
+| `npm run test:studio -- --realtime` | 全16案の再生、切点、操作、テーマ、23通りの画面幅、リンクと読み込み失敗時の表示 |
 | `npm run test:site -- http://127.0.0.1:8787` | 配信中のサイトで正規URL、共有画像、構造化データ、サイトマップ、MCPの版を確認 |
 | `npm run export:reader` | サーバーなしで使える `Miramenta.html` を生成 |
 | `npm run test:standalone` | 生成したHTML以外への通信を遮断し、図版、作例、比較操作、観察ノート、現場ノートを確認 |
@@ -82,7 +89,7 @@
 
 Cloudflare Workers の設定は `wrangler.jsonc` にあります。`worker.mjs` が `/mcp` を処理し、`dist/` の静的ファイルを `ASSETS` で配信します。ビルド時に `SITE_ORIGIN` を指定すると、そのオリジンをすべての公開URLに使います。パスや認証情報は含めません。設定値は公開ファイルとは別に `.worker-build/site.json` に書き出し、Wrangler が Worker に同梱します。
 
-未指定の Workers では、トップ、記事、カタログ、robots.txt、サイトマップの絶対URLを配信先に合わせます。実行時の `SITE_ORIGIN` があればその値を優先します。これらのパスと `/mcp` が Worker の呼び出し対象です。図版や JS、CSS は引き続き静的配信します。Pages と静的ホスティングではビルド時に公開オリジンを指定してください。
+未指定の Workers では、トップ、記事、映画の実習室、カタログ、robots.txt、サイトマップの絶対URLを配信先に合わせます。実行時の `SITE_ORIGIN` があればその値を優先します。これらのパスに加え、`/mcp` と実習室のMP4・ガイドPDFで Worker を呼びます。図版や JS、CSS は引き続き静的配信します。Pages と静的ホスティングではビルド時に公開オリジンを指定してください。
 
 ローカルでは次のコマンドで Workers と Pages を個別に確認できます。
 
@@ -93,7 +100,9 @@ wrangler pages dev dist --ip 127.0.0.1 --port 8788
 
 配信を立ち上げた後、別の端末で `npm run test:site -- http://127.0.0.1:8787` を実行します。配信先と正規URLが異なる場合は、第2引数に期待するオリジンを渡します。
 
-Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済み JSON を読みます。`_routes.json` で関数を呼ぶ対象は `/mcp` のみです。静的ファイルだけを任意のサーバーに置く場合、API の JSON は配信できますが、MCP には別途ハンドラーが必要です。リポジトリの `docs/workflows/` はワークフロー例です。
+Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済み JSON を読みます。実習室には `functions/studio/[[path]].js` を使います。`_routes.json` は `/mcp` と実習室の17ファイルに限定します。静的ファイルだけを任意のサーバーに置く場合、API の JSON は配信できますが、MCP には別途ハンドラーが必要です。リポジトリの `docs/workflows/` はワークフロー例です。
+
+Workers と Pages の映像と実習ガイドは共通の `scripts/studio-response.mjs` で配信します。単一のバイト範囲が要求され、静的配信が全体を返した場合、ビルドで記録したサイズと範囲に従って206または416を返します。ローカルの配信画面から再生を検査するには `npm run test:studio -- --worker http://127.0.0.1:8787 --realtime` を実行します。
 
 ### オフライン版
 

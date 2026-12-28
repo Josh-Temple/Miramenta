@@ -10,9 +10,31 @@
 
 **88技法、176枚の比較図、35組の動きの比較、11の作例研究、68の基礎用語、88問の練習と11の制作課題**を収録しています。図版は違いを読み取るための模式図です。カラー作例には本図鑑用にAIで生成した画像を使っています。
 
-[現場ノートと映画教室の教材をダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
+| 持ち出したいもの | ダウンロード | 最初に開くファイル |
+| --- | --- | --- |
+| 図鑑・現場ノート・映画教室 | [教材6点（ZIP・43.9 MB）](https://github.com/Josh-Temple/Miramenta/archive/175c9b5f890a74d3cfe059ea87eeb48db2468d70.zip) | 図鑑は `Miramenta.html`、比較動画は `START.html` |
+| 撮影・編集の実習室 | [フルHDと編集データ（ZIP・81.3 MB）](https://github.com/Josh-Temple/Miramenta/archive/bf78265ca64c05f7077476f73bd5301c6abd7107.zip) | `START.html`。全16案をコマ送りで比較。2実習は重ね合わせにも対応 |
+| 実習ガイドと用紙 | [A4・12ページ（PDF）](public/studio/Miramenta-Shoot-Guide.pdf) | 9〜12ページは切り離して使用 |
 
-ZIPを展開して、6ファイルを同じフォルダに置き、**START.html** をブラウザで開きます。目次の技法を押すと動画がその場面から始まります。「解答の前で止める」にチェックを入れて、A と B のどちらが問いに合うか選んでください。解説から図鑑、撮影ノート、現場ノートの該当ページに移れます。
+両方のZIPに `START.html` があります。**別々のフォルダに展開してください。** [公開版の説明と個別ダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
+
+## 映画の実習室
+
+`/studio/` で、同じ3Dセットを撮ったカメラの位置や、同じ素材のつなぎ方を比べます。Web版は960 × 540、ダウンロード版は1920 × 1080。どちらも24 fpsです。URLの末尾に案とコマを付けて、同じ位置を共有できます。
+
+| 試したいこと | 最初のコマ | 手掛かり |
+| --- | --- | --- |
+| 24 mmでどこまで寄れるか | `/studio/#CN-021-A.66` | 1コマ進めてレンズの限界を確認し、F095でCと重ねる |
+| 逆側へ回ったことをどう伝えるか | `/studio/#CN-004-Cross.23` | C1の直後がC3の案と全景を挟む案で、人物の向きを追う |
+| 動作が連続しているか | `/studio/#CN-011-Match.24` | 切点で手元の素材をF022・024・026に入れ替える |
+| 音だけで場所が変わるか | `/studio/#CN-015-J.0` | 音量を下げ、画を同じにしたJ・同時・Lを聴き比べる |
+| 間の1秒で何が変わるか | `/studio/#CN-033-Train.0` | 説明を隠して一案を見せ、何が起きたと思ったかを先に聞く |
+
+映像は教材用の3DCGで、音は合成した環境音です。素材集には単独音を含むWAV、編集表、OpenTimelineIO、Blenderの撮影セットと16案の編集プロジェクトが入ります。[使い方と測定値、制作手順](production/README.md)
+
+## 図鑑と映画教室の使い方
+
+教材6点のZIPを展開して、6ファイルを同じフォルダに置き、**START.html** をブラウザで開きます。目次の技法を押すと動画がその場面から始まります。「解答の前で止める」にチェックを入れて、A と B のどちらが問いに合うか選んでください。解説から図鑑、撮影ノート、現場ノートの該当ページに移れます。
 
 ## 現場ノート
 
@@ -87,11 +109,14 @@ npm run build
 npm run test:film
 npm run test:sightline
 npm run test:field
+npm run test:studio -- --realtime
 npm run test:reader
 npm run preview
 ```
 
 `npm run build` は型検査、教材と参照の検証、Vite ビルド、静的ファイル出力、MCP と生成物のテストを順に実行します。`SITE_ORIGIN` で公開用の絶対URLを設定できます。Cloudflare Workers では未指定の場合、アクセスしたドメインを正規URLと共有画像に使います。静的ファイルの既定値は `https://miramenta.pages.dev` です。
+
+`npm run test:studio` は実習室の16案、切点と最終コマ、比較表示、上映、素材リンクを確認します。`--realtime` を付けると全案を最後まで再生します。
 
 `npm run test:field` は現場ノート88件、実習12件、印刷版、投影と時間換算、2枚の画像による計測、CSVとWAVの出力を検査します。`npm run test:film` はカメラの投影、24組の動きと編集点、撮影位置、リンクの復元、絵コンテの印刷を検査します。`npm run test:reader` はビルド済みの `dist/` を一時ポートで配信し、Chromium で全記事、練習と保存、プロンプトの切り替え、主要画面のアクセシビリティを検査します。システムの Chromium を自動検出できない場合は `CHROMIUM_PATH` に実行ファイルを指定するか、`npx playwright-core install chromium` で対応するブラウザを用意します。
 
@@ -150,7 +175,7 @@ npm run test:kit -- film-kit
 
 ## データを利用する
 
-- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。
+- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。実習室のある5項目には `studioUrl` が付きます。
 - `/api/v1/entries/PH-003.json` で技法と作例の仕様、`/api/v1/lessons.json` で練習順と制作課題を取得できます。
 - `/api/v1/glossary.json` には68語の定義と技法への参照、各記事の `singleVariableAB` には A/B の図を説明する `beforeAltJa` と `afterAltJa` が入ります。
 - `/api/v1/plates/PH-003-a.svg` と `/api/v1/plates/PH-003-b.svg` が比較図です。
