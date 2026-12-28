@@ -8,7 +8,6 @@ import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from shutil import copyfile
 
 import pymupdf as fitz
 
@@ -25,6 +24,22 @@ def close(actual, target):
 
 
 def check_pdf(root):
+    with fitz.open(root / 'Miramenta-Camera-Examples.pdf') as examples:
+        assert examples.page_count == 8
+        assert sorted(a.get('page') for a in examples[0].get_links()) == list(range(1, 8))
+        assert [row[2] for row in examples.get_toc() if row[0] == 1] == list(range(1, 9))
+        for n, page in enumerate(examples):
+            text = page.get_text()
+            assert '撮影設計票' in text and '�' not in text
+            assert abs(page.rect.width * MM - 210) < 0.35
+            assert abs(page.rect.height * MM - 297) < 0.35
+            assert max(b[3] for b in page.get_text('blocks')) * MM < 287
+            if n:
+                assert [a.get('page') for a in page.get_links()] == [0]
+                assert '操作の目安' in text and 'F000' in text
+            if 1 <= n <= 4:
+                assert 'CG' in text and '最大差' in text
+        assert all(code in examples[1].get_text() for code in ('F067', 'F070', 'F071', 'F081'))
     with fitz.open(root / GUIDE) as guide:
         assert guide.page_count == 12
         assert sorted(a.get('page') for a in guide[0].get_links()) == list(range(1, 12))
@@ -86,6 +101,8 @@ def check_lists(root, files):
     index = Index()
     index.feed((root / 'FILES.html').read_text())
     assert set(index.files) == files - {'FILES.html', 'README.md'}
+    for href in re.findall(r'\]\(([^)]+)\)', (root / 'README.md').read_text()):
+        assert href.startswith('https://github.com/Josh-Temple/Miramenta/') or href in files
     for f in files:
         assert re.fullmatch(r'[A-Za-z0-9_./-]+', f) and (root / f).is_file()
         assert not (root / f).is_symlink() and (root / f).stat().st_size > 0
@@ -93,6 +110,12 @@ def check_lists(root, files):
     start = (root / 'START.html').read_text()
     assert 'type="module"' not in start and 'file:///' not in start and '/workspace/' not in start
     assert 'https://github.com/' not in start
+    assert 'Miramenta-Camera.html' in start
+    camera = (root / 'Miramenta-Camera.html').read_text()
+    assert 'data-edition="offline"' in camera and 'id="preset"' in camera
+    assert 'type="module"' not in camera and 'id="share"' not in camera
+    assert '127.0.0.1' not in camera and '/workspace/' not in camera and 'file:///' not in camera
+    assert not re.search(r'<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|/)', camera, re.I)
     data = root / '06_Timelines'
 
     def table(name):
@@ -130,11 +153,14 @@ def check_lists(root, files):
 
 def check(root, pack):
     if pack:
-        copyfile(BASE / 'docs/kit.md', root / 'README.md')
+        # Preserve the same links in the source tree and the extracted folder.
+        note = (BASE / 'docs/kit.md').read_text()
+        note = note.replace('(../../public/studio/', '(').replace('(../../LICENSE)', '(LICENSE)')
+        (root / 'README.md').write_text(note)
     paths = [p for p in root.rglob('*') if p.is_file() and p.relative_to(root).as_posix() != 'SHA256SUMS']
     counts = Counter(p.suffix for p in paths)
     assert counts == Counter(
-        {'.mp4': 24, '.wav': 5, '.otio': 16, '.blend': 4, '.csv': 14, '.pdf': 5, '.html': 2, '.md': 1, '': 1}
+        {'.mp4': 24, '.wav': 5, '.otio': 16, '.blend': 4, '.csv': 14, '.pdf': 6, '.html': 3, '.md': 1, '': 1}
     ), counts
     check_pdf(root)
     check_lists(root, {p.relative_to(root).as_posix() for p in paths})

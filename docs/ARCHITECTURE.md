@@ -58,7 +58,8 @@
 ### 映画の実習室
 
 - `studio/` は独立したViteの入口。`data/studio.json` に5技法のIDと案の数、`studio/lessons.mjs` に観察と課題、`studio/cuts.json` に素材・区間・測定値が入ります。`/studio/#CN-021-A.67` の末尾は0起点のコマです。
-- `public/studio/` は960 × 540のMP4、共有画像、実習ガイドPDFです。配信用ファイルの上限は1件5 MiB。16本の映像はSHA-256の先頭12桁を照合し、URLの版にも使用します。フルHDやBlenderは別の配布用ブランチで管理します。[制作と検査の手順](../production/README.md) を参照してください。
+- `studio/plan/` の撮影設計票を `scripts/camera-page.mjs` で単一のHTMLにします。Webの `/studio/plan/` と素材集の `Miramenta-Camera.html` は同じコードで計算し、オフライン版の生成にはWeb版の「設定入りHTMLを保存」を使います。URLのフラグメントと埋め込みJSONに渡すのは検証済みの数値だけです。港4案の映像から得た幅は `studio/cuts.json` から取り込みます。利用者の読取値や自由記入欄は共有データから除きます。
+- `public/studio/` は960 × 540のMP4、共有画像、実習ガイドと撮影設計票の記入例のPDFです。配信用ファイルの上限は1件5 MiB。16本の映像はSHA-256の先頭12桁を照合し、URLの版にも使用します。フルHDやBlenderは別の配布用ブランチで管理します。[制作と検査の手順](../production/README.md) を参照してください。
 - 並べた映像は停止時に同じコマへ移動します。再生中の2本を同期させる機能はありません。音が出るのはCN-015の再生を選んだときです。説明を隠した上映も消音の設定を引き継ぎます。
 
 ## 4. ビルドと配信
@@ -77,6 +78,7 @@
 | `npm run film:video` | 3章24技法を全8,712コマの無音MP4に書き出す |
 | `npm run film:player` | 目次から再生、解答前の停止、実習と分冊へのリンクがあるプレーヤーを生成 |
 | `npm run test:kit -- film-kit` | 配布用6ファイルを照合。24問、章、ページ、正誤表示、実習、動画のないときの挙動 |
+| `npm run test:camera` | 撮影設計票の3案、7例、測定表、24通りの画面幅、共有・オフライン保存、A4の印刷範囲。`-- --kit production/out/kit` で配布HTMLとサンプルCSVも照合 |
 | `npm run test:studio -- --realtime` | 全16案の再生、切点、操作、テーマ、23通りの画面幅、リンクと読み込み失敗時の表示 |
 | `npm run test:site -- http://127.0.0.1:8787` | 配信中のサイトで正規URL、共有画像、構造化データ、サイトマップ、MCPの版を確認 |
 | `npm run export:reader` | サーバーなしで使える `Miramenta.html` を生成 |
@@ -100,9 +102,9 @@ wrangler pages dev dist --ip 127.0.0.1 --port 8788
 
 配信を立ち上げた後、別の端末で `npm run test:site -- http://127.0.0.1:8787` を実行します。配信先と正規URLが異なる場合は、第2引数に期待するオリジンを渡します。
 
-Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済み JSON を読みます。実習室には `functions/studio/[[path]].js` を使います。`_routes.json` は `/mcp` と実習室の17ファイルに限定します。静的ファイルだけを任意のサーバーに置く場合、API の JSON は配信できますが、MCP には別途ハンドラーが必要です。リポジトリの `docs/workflows/` はワークフロー例です。
+Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済み JSON を読みます。実習室には `functions/studio/[[path]].js` を使います。`_routes.json` は `/mcp` と実習室の18ファイルに限定します。静的ファイルだけを任意のサーバーに置く場合、API の JSON は配信できますが、MCP には別途ハンドラーが必要です。リポジトリの `docs/workflows/` はワークフロー例です。
 
-Workers と Pages の映像と実習ガイドは共通の `scripts/studio-response.mjs` で配信します。単一のバイト範囲が要求され、静的配信が全体を返した場合、ビルドで記録したサイズと範囲に従って206または416を返します。ローカルの配信画面から再生を検査するには `npm run test:studio -- --worker http://127.0.0.1:8787 --realtime` を実行します。
+Workers と Pages の映像と2つのPDFは共通の `scripts/studio-response.mjs` で配信します。単一のバイト範囲が要求され、静的配信が全体を返した場合、ビルドで記録したサイズと範囲に従って206または416を返します。ローカルの配信画面から再生を検査するには `npm run test:studio -- --worker http://127.0.0.1:8787 --realtime` を実行します。
 
 ### オフライン版
 

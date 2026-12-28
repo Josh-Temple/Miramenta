@@ -13,7 +13,8 @@
 | 持ち出したいもの | ダウンロード | 最初に開くファイル |
 | --- | --- | --- |
 | 図鑑・現場ノート・映画教室 | [教材6点（ZIP・43.9 MB）](https://github.com/Josh-Temple/Miramenta/archive/175c9b5f890a74d3cfe059ea87eeb48db2468d70.zip) | 図鑑は `Miramenta.html`、比較動画は `START.html` |
-| 撮影・編集の実習室 | [フルHDと編集データ（ZIP・81.3 MB）](https://github.com/Josh-Temple/Miramenta/archive/bf78265ca64c05f7077476f73bd5301c6abd7107.zip) | `START.html`。全16案をコマ送りで比較。2実習は重ね合わせにも対応 |
+| 撮影・編集の実習室 | [フルHDと編集データ（ZIP・81.7 MB）](https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip) | `START.html`。全16案をコマ送りで比較。2実習は重ね合わせにも対応 |
+| 撮影設計票 | [持ち出し用HTML](https://github.com/Josh-Temple/Miramenta/raw/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2/Miramenta-Camera.html)・[記入例7案（PDF）](public/studio/Miramenta-Camera-Examples.pdf) | `Miramenta-Camera.html`。実習室のZIPにも同梱 |
 | 実習ガイドと用紙 | [A4・12ページ（PDF）](public/studio/Miramenta-Shoot-Guide.pdf) | 9〜12ページは切り離して使用 |
 
 両方のZIPに `START.html` があります。**別々のフォルダに展開してください。** [公開版の説明と個別ダウンロード](https://github.com/Josh-Temple/Miramenta/releases/latest)
@@ -31,6 +32,17 @@
 | 間の1秒で何が変わるか | `/studio/#CN-033-Train.0` | 説明を隠して一案を見せ、何が起きたと思ったかを先に聞く |
 
 映像は教材用の3DCGで、音は合成した環境音です。素材集には単独音を含むWAV、編集表、OpenTimelineIO、Blenderの撮影セットと16案の編集プロジェクトが入ります。[使い方と測定値、制作手順](production/README.md)
+
+## レンズと移動距離を決める
+
+実習室の港の映像を止め、「この案とコマから撮影設計票を作る」を選びます。Web版は `/studio/plan/`、オフラインでは **Miramenta-Camera.html** を直接開いても使えます。
+
+1. 始点から前景・背景までの距離、目印の幅、レンズの実焦点距離を入力します。前進は正、後退は負。撮像面は撮影モードで実際に使う寸法を入れ、出力に合わせて中央を切り抜きます。
+2. 幅を保って移動、焦点距離を固定して移動、位置を固定してズームの3案で、前景幅と奥の灯台の高さを比較します。レンズの限界に当たったら、移動量かレンズの範囲を変えてみます。
+3. 「港 A の測定例を試す」で、教材のCG映像を読み取った幅と計算値の差を確認します。手元の試写も、コマ番号と幅の2列で照合できます。測定していないコマは判定しません。
+4. 設定値を全コマのCSVに、測定結果は別のCSVに記録できます。A4の設計票には選んだ案、コマ、照合の要約、カット名とメモが入ります。共有用URLと保存用HTMLに記録するのは撮影条件・案・コマだけです。
+
+[記入例を読む（8ページ）](public/studio/Miramenta-Camera-Examples.pdf)　／　[計算式と照合手順](docs/FIELD-NOTES.md#機材に合わせて設計し直す)
 
 ## 図鑑と映画教室の使い方
 
@@ -110,11 +122,14 @@ npm run test:film
 npm run test:sightline
 npm run test:field
 npm run test:studio -- --realtime
+npm run test:camera
 npm run test:reader
 npm run preview
 ```
 
 `npm run build` は型検査、教材と参照の検証、Vite ビルド、静的ファイル出力、MCP と生成物のテストを順に実行します。`SITE_ORIGIN` で公開用の絶対URLを設定できます。Cloudflare Workers では未指定の場合、アクセスしたドメインを正規URLと共有画像に使います。静的ファイルの既定値は `https://miramenta.pages.dev` です。
+
+`npm run test:camera` は7例と3案の操作、映像と設計票の往復、24通りの画面幅、測定表・共有・オフライン保存・A4の印刷範囲を検査します。
 
 `npm run test:studio` は実習室の16案、切点と最終コマ、比較表示、上映、素材リンクを確認します。`--realtime` を付けると全案を最後まで再生します。
 
@@ -175,7 +190,7 @@ npm run test:kit -- film-kit
 
 ## データを利用する
 
-- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。実習室のある5項目には `studioUrl` が付きます。
+- `/api/v1/catalog.json` に項目の概要、図版・詳細・練習・現場ノートへのリンクとページ番号が入ります。実習室のある5項目には `studioUrl`、撮影設計票を使う3項目には `cameraPlanUrl` が付きます。
 - `/api/v1/entries/PH-003.json` で技法と作例の仕様、`/api/v1/lessons.json` で練習順と制作課題を取得できます。
 - `/api/v1/glossary.json` には68語の定義と技法への参照、各記事の `singleVariableAB` には A/B の図を説明する `beforeAltJa` と `afterAltJa` が入ります。
 - `/api/v1/plates/PH-003-a.svg` と `/api/v1/plates/PH-003-b.svg` が比較図です。

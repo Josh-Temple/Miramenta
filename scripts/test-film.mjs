@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { withPlates } from './render-plates.mjs';
 import { withReader } from './reader-browser.mjs';
 import { filmEdition } from './film-book.mjs';
+import { defaults, serialize, plan } from '../studio/plan/model.mjs';
 
 const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8')).filter(
   (e) => e.discipline === 'cinema',
@@ -68,10 +69,16 @@ await withPlates(async ({ SchematicPlate }, vite) => {
     travelKeys,
   );
   for (const b of [false, true]) {
+    const sheet = plan({ ...defaults, wide: 21, travel: b ? 1.6 : -1.6 }).views[0];
     for (let i = 0; i < 96; i++) {
       const setup = (key) => harborMove(key, b, i / 95);
       const cam = (key) => projector(setup(key).rig);
       near(diameter(cam('dolly-zoom')), diameter(projector(home)));
+      const mark = sheet.frames[i];
+      near(mark.f, setup('dolly-zoom').rig.lens);
+      near(mark.x, setup('dolly-zoom').rig.z);
+      near(mark.pixels, diameter(cam('dolly-zoom')) * 6);
+      near(mark.bg, height(cam('dolly-zoom')) / height(projector(home)));
       for (const name of ['arc-shot', 'crane-rise', 'dolly-zoom']) {
         const ring = cam(name)(0, ringY, ringZ);
         near(ring.x, 160);
@@ -205,6 +212,16 @@ await withReader(async (page) => {
   await page.goto('/#cinema/camera/shot~1~broken');
   await el('.camera-notes [role=alert]').waitFor();
   await select.selectOption('dolly-zoom');
+  const shotPlan = el('.camera-links a[href^="/studio/plan/"]');
+  await el('.transport input').press('End');
+  for (const [i, travel] of [
+    [0, -1.6],
+    [1, 1.6],
+  ]) {
+    await el('.shot-switch button').nth(i).click();
+    const settings = { ...defaults, wide: 21, travel };
+    assert.equal(await shotPlan.getAttribute('href'), '/studio/plan/#' + serialize(settings, 0, 95));
+  }
   await el('.camera-links a[href$="/lab"]').click();
   await button('前進').click();
   assert.match(await el('.rig-stats').innerText(), /2.40 m.*1.00 倍.*0.62 倍/);

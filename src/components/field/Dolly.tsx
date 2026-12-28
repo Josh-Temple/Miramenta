@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
 import { Measure } from './Measure';
+import { standalone } from '../../data/edition';
+import { dollyLink } from '../../../studio/plan/field-link.mjs';
 import { Harbor, home } from '../plates/harbor';
 import { usePlayback, Playback } from '../Playback';
 import { dollyCsv, dollyPlan, fixed, frameId, signed, type DollyPlan } from './model';
@@ -429,6 +431,11 @@ export function Dolly(props: LabProps) {
           <p className="fn-legend">
             白い印は始点の輪の幅。輪の大きさと右奥の灯台を比べます。模式図・24.000 fps
           </p>
+          {!standalone && (
+            <a className="fn-plain" href={dollyLink(plan, player.frame)}>
+              この条件とコマで撮影設計票を作る →
+            </a>
+          )}
         </div>
         <div className="fn-controls">
           <h2>撮影案を比べる</h2>

@@ -6,6 +6,7 @@ import { resolve, sep } from 'node:path';
 import { preview } from 'vite';
 import axe from 'axe-core';
 import { launchBrowser } from './reader-browser.mjs';
+import { defaults, harbour, serialize } from '../studio/plan/model.mjs';
 
 const offline = process.argv.includes('--kit');
 const full = process.argv.includes('--realtime');
@@ -140,6 +141,13 @@ try {
       for (const k of new Set([0, ...edit.cuts.map((c) => c.dst), edit.cue ?? 0, edit.frames - 1])) {
         await page.locator('#cues button[data-frame="' + k + '"]').click();
         await checkPosition(k);
+        if (edit.values) {
+          const expected = serialize({ ...defaults, ...harbour[edit.slug.slice(7)] }, 0, k);
+          assert.equal(
+            await el('shotPlan').evaluate((a) => a.href),
+            base + (offline ? 'Miramenta-Camera.html' : 'studio/plan/') + '#' + expected,
+          );
+        } else assert.equal(await el('shotPlan').count(), 0);
       }
       await click('back');
       await checkPosition(edit.frames - 2);

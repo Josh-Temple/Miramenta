@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import axe from 'axe-core';
 import { withReader, inspectNotes } from './reader-browser.mjs';
 import { withPlates } from './render-plates.mjs';
+import { defaults, serialize } from '../studio/plan/model.mjs';
 
 const entries = JSON.parse(readFileSync('data/entries.json', 'utf8'));
 const labs = entries.filter((e) => e.fieldNote.project);
@@ -144,6 +145,11 @@ await withReader(async (page) => {
     await lab(e.id);
     assert.equal(await el('.fn-note h1').innerText(), e.fieldNote.titleJa);
     assert.equal(await el('.fn-controls').count(), Number(!!e.fieldNote.project), e.id);
+    assert.equal(
+      await el('a[href^="/studio/plan/"]').count(),
+      Number(['CN-001', 'CN-021', 'PH-001'].includes(e.id)),
+      e.id,
+    );
     assert.equal(
       await el('.fn-note .fn-screen .fn-frames .plate').count(),
       e.fieldNote.project ? 0 : 2,
@@ -311,6 +317,11 @@ await withReader(async (page) => {
   await el('.fn-controls .fn-buttons button').nth(1).click();
   assert.match(page.url(), /field\/CN-021\?p=35,24,120,2$/);
   assert.equal((await stat())[3], '72.1%');
+  const toPlan = el('.fn-dolly a[href^="/studio/plan/"]');
+  assert.equal(
+    await toPlan.getAttribute('href'),
+    '/studio/plan/#' + serialize({ ...defaults, travel: 1.2 }, 0, 95),
+  );
   await page.reload();
   await el('.fn-dolly').waitFor();
   assert.equal((await stat())[1], '24.50 mm');
@@ -450,6 +461,11 @@ await withReader(async (page) => {
   // Transfer the three design examples to settings other than the defaults.
   await lab('CN-021', '?p=35,28,120,2');
   assert.equal((await stat())[0], '0.800 m');
+  await el('.fn-dolly .fn-monitor input[type=range]').press('Home');
+  assert.equal(
+    await toPlan.getAttribute('href'),
+    '/studio/plan/#' + serialize({ ...defaults, wide: 28, travel: 1.2 }, 0, 0),
+  );
   assert.match(await el('.fn-verdict p').innerText(), /24.50 mm/);
   await lab('CN-004', '?p=0,0');
   assert.deepEqual((await stat()).slice(0, 2), ['右向き', '左向き']);

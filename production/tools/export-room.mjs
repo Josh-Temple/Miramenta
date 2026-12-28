@@ -5,6 +5,9 @@ import { readFileSync, writeFileSync, statSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import { launchBrowser } from '../../scripts/reader-browser.mjs';
+import { cameraPage } from '../../scripts/camera-page.mjs';
+import { defaults, serialize } from '../../studio/plan/model.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const kit = join(root, 'production/out/kit');
@@ -35,6 +38,25 @@ assert.ok(
 );
 assert.ok(!/<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|\/)/i.test(html));
 writeFileSync(join(kit, 'START.html'), html);
+
+// Take the same path as a reader saving a personal copy. This also works
+// before a website build, with no server and no public-facing URL.
+const browser = await launchBrowser();
+try {
+  const page = await browser.newPage({ locale: 'ja-JP' });
+  await page.route('**/*', (route) => route.abort());
+  await page.setContent(await cameraPage('http://127.0.0.1'));
+  const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#offline').click()]);
+  assert.equal(file.suggestedFilename(), 'Miramenta-Camera.html');
+  const dest = join(kit, file.suggestedFilename());
+  await file.saveAs(dest);
+  const camera = readFileSync(dest, 'utf8');
+  assert.ok(camera.includes(serialize(defaults, 0, 0)));
+  assert.ok(!camera.includes('127.0.0.1') && !camera.includes('/workspace/'));
+  assert.doesNotMatch(camera, /<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|\/)/i);
+} finally {
+  await browser.close();
+}
 
 const groups = [
   [
@@ -98,8 +120,8 @@ const files =
   icon +
   '"><style>' +
   style +
-  'main.wrap{max-width:820px;margin:36px auto}h1{font-family:var(--serif)}h2{font-size:24px}p{margin:12px 0}section{margin:34px 0}ul{list-style:none;padding:0}li{display:flex;gap:14px;justify-content:space-between;align-items:center;font:14px/1.6 var(--mono);padding:9px 0;border-bottom:1px solid var(--line)}li span{white-space:nowrap;color:var(--soft);font-size:12px}li a{overflow-wrap:anywhere}</style></head><body><main class="wrap"><a href="START.html">← 映画の実習室</a><h1>撮影と編集の素材一覧</h1><p>フォルダをまとめて展開して使います。ブラウザで開けない形式は対応アプリから直接読み込みます。</p><a href="Miramenta-Shoot-Guide.pdf">実習ガイド（PDF）</a>' +
+  'main.wrap{max-width:820px;margin:36px auto}h1{font-family:var(--serif)}h2{font-size:24px}p{margin:12px 0}section{margin:34px 0}ul{list-style:none;padding:0}li{display:flex;gap:14px;justify-content:space-between;align-items:center;font:14px/1.6 var(--mono);padding:9px 0;border-bottom:1px solid var(--line)}li span{white-space:nowrap;color:var(--soft);font-size:12px}li a{overflow-wrap:anywhere}</style></head><body><main class="wrap"><a href="START.html">← 映画の実習室</a><h1>撮影と編集の素材一覧</h1><p>フォルダをまとめて展開して使います。ブラウザで開けない形式は対応アプリから直接読み込みます。</p><a href="Miramenta-Shoot-Guide.pdf">実習ガイド（PDF）</a>　<a href="Miramenta-Camera.html">撮影設計票を作る</a>　<a href="Miramenta-Camera-Examples.pdf">記入例（PDF）</a>' +
   section +
   '<a href="START.html">映画の実習室に戻る</a>　<a href="LICENSE">MIT License</a></main></body></html>';
 writeFileSync(join(kit, 'FILES.html'), files);
-console.log('Exported offline studio and file index.');
+console.log('Exported offline studio, camera planner and file index.');

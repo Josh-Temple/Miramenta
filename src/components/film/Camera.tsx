@@ -25,6 +25,7 @@ import { ReaderLink } from '../ReaderLink';
 
 import { createLabDraft } from './draft';
 import { standalone } from '../../data/edition';
+import { dollyLink } from '../../../studio/plan/field-link.mjs';
 import {
   axes,
   readings,
@@ -479,6 +480,17 @@ export function Camera({ initial }: { initial?: string }) {
                   <ReaderLink className="inline-link" href="/#studies/CN-021/lab">
                     距離とズームを試す <Icon name="arrow" size={16} />
                   </ReaderLink>
+                )}
+                {!standalone && choice === 'dolly-zoom' && (
+                  <a
+                    className="inline-link"
+                    href={dollyLink(
+                      { start: 35, wide: 21, cm: after ? 160 : -160, tolerance: 2 },
+                      player.frame,
+                    )}
+                  >
+                    この{after ? '前進' : '後退'}の撮影設計票を作る <Icon name="arrow" size={16} />
+                  </a>
                 )}
               </div>
             </div>

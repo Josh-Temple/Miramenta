@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja" data-edition="web">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>撮影設計票　レンズと移動距離 — Miramenta</title>
+    <meta
+      name="description"
+      content="撮像面、レンズの範囲、被写体までの距離を入力して、ドリーズーム・固定レンズでの移動・ズームの違いを比較。始点と終点の画角、背景高、1コマごとの設定値をCSVやA4に残せます。"
+    />
+    <link rel="icon" href="ICON_DATA" />
+    <!-- metadata -->
+    <style>
+      /* style */
+    </style>
+    <script id="preset" type="application/json">
+      null
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#setup">撮影条件に移動</a>
+    <header class="mast">
+      <div class="wrap split">
+        <div class="identity"><a id="brand" href="/">Miramenta</a><span>撮影設計票</span></div>
+        <nav aria-label="関連教材" class="controls">
+          <a data-net id="goStudio" href="/studio/#CN-021">映画の実習室</a>
+          <a data-net href="/#field/CN-021">現場ノート</a>
+          <button id="theme" aria-pressed="false">暗い背景</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>計算にはJavaScriptが必要です。</noscript>
+      <header class="opening split">
+        <div>
+          <span class="kicker">CN-021　／　CAMERA &amp; LENS</span>
+          <h1>レンズと移動距離を決める</h1>
+          <p>前景の幅を保ったまま、どこまで寄れるか。手元の機材と場所に合わせて試します。</p>
+        </div>
+        <div class="choices">
+          <div class="controls examples" id="examples" role="group" aria-label="条件の例を読み込む"></div>
+          <button id="toSetup" class="flat compact">撮影条件を入力 ↓</button>
+        </div>
+      </header>
+      <p class="message" role="status" id="status"></p>
+      <div class="desk">
+        <section class="monitor" id="viewer" aria-label="撮影案のプレビュー">
+          <div id="modes" class="modes" role="group" aria-label="撮影方法"></div>
+          <div class="stage">
+            <div id="screen"></div>
+            <div class="slate"><b id="frame">F000</b><span id="lens"></span></div>
+            <span class="slate tag" id="clip" hidden></span>
+          </div>
+          <div class="console">
+            <div class="timeline">
+              <span id="time"></span
+              ><input id="position" type="range" min="0" max="95" value="0" aria-label="表示するコマ" /><span
+                id="length"
+              ></span>
+            </div>
+            <div class="split">
+              <div class="controls">
+                <button id="play" class="primary">再生</button>
+                <button id="minus" aria-label="−1　1コマ戻す">−1</button>
+                <button id="plus" aria-label="＋1　1コマ進む">＋1</button>
+                <button id="guides" aria-pressed="true">始点の線</button>
+              </div>
+              <div class="controls jump" id="jumps" aria-label="コマへ移動" role="group"></div>
+            </div>
+            <dl id="stats" class="stats"></dl>
+            <p class="legend" id="basis"></p>
+          </div>
+          <div class="verdict" id="verdict">
+            <span class="kicker">終点での判断</span>
+            <h2 id="decision"></h2>
+            <p id="advice"></p>
+            <div id="fixes" class="controls"></div>
+          </div>
+        </section>
+        <section id="setup" class="card" tabindex="-1" aria-labelledby="setupTitle">
+          <div class="split">
+            <h2 id="setupTitle">撮影条件</h2>
+            <button id="reset" class="flat">港の例に戻す</button>
+          </div>
+          <p class="hint">前進は正、後退は負。距離は始点の投影中心から光軸に沿って測ります。</p>
+          <div id="inputs"></div>
+          <p id="gate" class="hint"></p>
+          <p role="alert" id="invalid"></p>
+          <button id="backToView" class="compact">結果を見る ↑</button>
+        </section>
+      </div>
+      <div id="report">
+        <section class="chapter" aria-labelledby="compareTitle">
+          <div class="split">
+            <h2 id="compareTitle">同じ始点から、三つの終点へ</h2>
+            <span id="startWidth" class="kicker"></span>
+          </div>
+          <div id="cards" class="cards" role="group" aria-label="終点で比べる"></div>
+          <p class="hint">
+            案を選ぶと、その終点に移動します。背景高と前景幅はそれぞれ始点を100%とした倍率です。背景と前景の倍率の比で遠近感の変化を比べます。同じ位置からのズームではこの比は変わりません。
+          </p>
+        </section>
+        <section class="chapter split analytics" aria-labelledby="cutTitle">
+          <div>
+            <h2 id="cutTitle">どこで設定が追いつかなくなるか</h2>
+            <div class="markers"><span>設定値</span><span>必要値</span></div>
+            <div id="curve"></div>
+          </div>
+          <div>
+            <dl id="limits" class="details"></dl>
+            <p class="hint" id="timing"></p>
+          </div>
+        </section>
+        <section class="chapter" aria-labelledby="observations">
+          <div class="split">
+            <h2 id="observations">試写で測った幅と照らし合わせる</h2>
+            <button id="measureExample">港 A の測定例を試す</button>
+          </div>
+          <p class="hint">
+            計算通りに撮れたか、狙った幅に収まったかを分けて見ます。港の例はフルHDのCG映像で白線の中心を読み取った値です。
+          </p>
+          <details id="readings" class="observations">
+            <summary>測定値を入力する・CSVを読み込む</summary>
+            <div class="readingGrid">
+              <div>
+                <label for="observed">コマ番号と前景幅（px）</label>
+                <textarea
+                  id="observed"
+                  rows="6"
+                  maxlength="1048576"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  autocomplete="off"
+                  aria-describedby="pairHint"
+                  placeholder="0,560&#10;95,640"
+                ></textarea>
+                <div class="controls">
+                  <button class="primary" id="calculate">入力値を照合</button
+                  ><button id="import">ファイルを選ぶ</button><button id="clear">消去</button>
+                </div>
+                <input id="dataFile" type="file" accept=".csv,.txt,.tsv" hidden />
+              </div>
+              <div>
+                <label
+                  >目印の中心を読むときのずれ（各端 ±px）<input
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="0.01"
+                    inputmode="decimal"
+                    id="edge"
+                    value="1"
+                    required
+                /></label>
+                <p id="pairHint" class="hint"></p>
+                <p class="hint">
+                  出力と同じ寸法で読み、1コマ1行でカンマかタブで区切ります。始点と終点は必須。途中の未入力コマは判定しません。UTF-8の2列の表か、素材集の港の
+                  -decoded.csv に対応します。
+                </p>
+                <p class="hint">
+                  読み込みはこの画面の中だけです。測定値は「照合結果のCSV」と、照合後の印刷用紙にだけ入ります。
+                </p>
+              </div>
+            </div>
+          </details>
+          <p class="message" role="alert" id="measureError"></p>
+          <p class="hint" role="status" id="measureStatus"></p>
+          <div id="measured" hidden>
+            <h3 id="observedTitle"></h3>
+            <p id="observedDiff"></p>
+            <div id="residuals"></div>
+            <p class="hint">
+              縦は測定幅から計算幅を引いた差。上が正、下が負です。目標との比較には測った始点幅を使います。
+            </p>
+            <p id="observedTol"></p>
+            <p class="hint" id="observedBasis"></p>
+            <div class="controls" id="measureActions"></div>
+          </div>
+        </section>
+        <section class="chapter" id="delivery" aria-labelledby="takeTitle">
+          <h2 id="takeTitle">撮影と編集に渡す</h2>
+          <p data-net class="hint">
+            <a href="/studio/Miramenta-Camera-Examples.pdf">撮影設計票の記入例（A4・8ページ）</a
+            >　港の4案、卓上、窓口、後退の設計を紙面で比べられます。
+          </p>
+          <p class="hint">
+            画面を離れる前に保存してください。カット名とメモは印刷にだけ入ります。URL、CSV、持ち出し用HTMLには含めません。
+          </p>
+          <div class="notes">
+            <label
+              >カット名（20字まで）<input
+                id="name"
+                maxlength="20"
+                autocomplete="off"
+                placeholder="例　港・引き 07"
+            /></label>
+            <label
+              >印刷用メモ（64字まで）<input
+                id="note"
+                maxlength="64"
+                autocomplete="off"
+                placeholder="試写で確かめる点・現場で変えられる条件"
+            /></label>
+          </div>
+          <div class="controls">
+            <button class="primary" id="print">設計票をA4で印刷</button>
+            <button id="csv">全コマのCSV</button>
+            <button id="offline">設定入りHTMLを保存</button>
+            <button id="share" data-net>この条件のURLをコピー</button>
+          </div>
+          <p class="message" id="feedback" role="status"></p>
+          <input readonly id="fallback" hidden aria-label="共有用URL" />
+        </section>
+      </div>
+      <section class="chapter footnotes">
+        <h2>試写の前に</h2>
+        <p>
+          港 A〜D は実習室と同じ撮影条件です。卓上の例では A
+          の距離と標的を4分の1に縮めます。図は光軸に沿う直進の模式図です。静止した二つの平面を仮定し、背景の灯台は相対的な高さを示します。撮影ではまず移動経路と補助者を確認し、両端を静止画で試してください。実機の広角端と望遠端には余裕を持たせます。
+        </p>
+        <details>
+          <summary>撮像面、クロップ、焦点距離の読み方</summary>
+          <p>
+            撮像面には撮影モードで実際に読み出す領域の寸法をmmで入れます。レンズには実焦点距離を指定します。出力と形が違うときは、指定した撮像面に収まる最大の中央切り抜きです。縦位置なら撮像面の幅と高さも入れ替えます。
+          </p>
+          <p>
+            正方画素・直線を直線に写す投影・光軸は画面中央が前提です。歪曲補正、電子手ぶれ補正、再構図、アナモフィックレンズの伸張は含みません。近接では実効画角や投影中心の移動、フォーカスブリージングを実写で確かめてください。ピントが合うかは別に確認します。
+          </p>
+        </details>
+        <details>
+          <summary>計算式と、三つの案が狙う幅</summary>
+          <p>
+            前景・背景の始点距離をD、B（m）、比較元の移動をx（m）、実際の前進をu（m）、開始焦点距離をf₀、設定をf（mm）とします。幅を保つ案の必要値は
+            f₀ × (D − x) ÷ D。移動だけなら f = f₀。これらは u = x です。
+          </p>
+          <p>
+            ズームだけの案は u = 0。移動だけの案と同じ前景幅を狙い、必要値は f₀ × D ÷ (D − x)
+            です。レンズの範囲を超えると最も近い端で止めます。目標幅に対する誤差は 100 × (設定値 ÷ 必要値 − 1)
+            % です。
+          </p>
+          <p>
+            有効幅w（mm）で水平画角は 2 × arctan(w ÷ (2f))。前景面に写る幅は w × (D − u) ÷
+            f（m）。標的の幅をこの幅で割り、出力の横画素数を掛けたものが前景幅です。背景高は始点に対して (f ÷
+            f₀) × B ÷ (B − u) 倍です。
+          </p>
+          <p>
+            コマ数Nに対するF番号kの進みは t = k ÷ (N − 1)。緩急を付けるときは移動量に t²(3 − 2t)
+            を掛けます。速度は隣接コマの差分です。再生時間はN ÷ fps、終点の表示開始は (N − 1) ÷
+            fps。CSVのタイムコードは0起点のノンドロップ表記で、経過秒を別に記録します。
+          </p>
+          <p>
+            <a
+              href="https://github.com/opencv/opencv/blob/c88a05074307ca2d9e74aa720bde86207390da87/modules/calib3d/include/opencv2/calib3d.hpp#L56-L120"
+              rel="noopener noreferrer"
+              target="_blank"
+              >投影の前提　OpenCVのピンホールモデル（外部資料）</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>実測値と照合する手順</summary>
+          <p>
+            前景に白線を2本、同じ奥行き・高さで置き、ホワイトバランス、補正、切り抜き、ピントの条件を控えます。始点と終点を同じ解像度で書き出し、左右の白線の中心を読みます。幅aから幅bへ変わった割合は
+            100 × (b ÷ a − 1) % です。両端が合っても途中のずれは別に確認してください。
+          </p>
+          <p>
+            照合の「計算幅」はレンズの制約も含む予測値です。「目標幅」は測定した始点幅に、狙う倍率を掛けた値です。幅を保つ案では倍率1、残る2案では
+            D ÷ (D − x) を使います。焦点距離を固定して移動する案は比較の基準なので、許容差の判定は行いません。
+          </p>
+          <p>
+            始点幅aと各コマの幅bを測り、各端が最大e pxずれると仮定します。幅はそれぞれ ±2e px
+            の範囲で、0〜出力幅に収まります。bの下限をaの上限で割った倍率から、bの上限をaの下限で割った倍率までを調べます。この範囲全体が許容差の中なら「範囲内」、全体が外なら「範囲外」、ほかは「境界」です。これは読み取り位置を変えたときの影響で、統計上の信頼区間は示しません。
+          </p>
+          <p data-net>
+            <a href="/studio/Miramenta-Shoot-Guide.pdf#page=8">実習ガイドの測定手順と標的</a>　／　<a
+              href="/#field/CN-021"
+              >現場ノートで静止画を測る</a
+            >
+          </p>
+        </details>
+      </section>
+      <footer>Miramenta　／　撮影設計票　<span>直進・中心投影の計算例　　2026.12</span></footer>
+    </main>
+    <div id="paper"></div>
+    <script>
+      /* app */
+    </script>
+  </body>
+</html>

@@ -1,6 +1,7 @@
 import { studies, takes, images } from './lessons.mjs';
 import data from './cuts.json';
 import { kitUrl } from './release.mjs';
+import { defaults, harbour, serialize } from './plan/model.mjs';
 
 const offline = import.meta.env.MODE === 'standalone';
 const videoUrl = (e) => (offline ? e.path : '/studio/media/' + e.slug + '.mp4?v=' + e.revision);
@@ -203,6 +204,8 @@ function display(k, force = false) {
   if (!force && frame === k) return;
   frame = k;
   set('position', frameId(k));
+  const setup = $('shotPlan');
+  if (setup) setup.hash = serialize({ ...defaults, ...harbour[takeId(edit)] }, 0, k);
   set('elapsed', (k / 24).toFixed(2) + ' / ' + (edit.frames / 24).toFixed(2) + ' 秒');
   range.value = String(k);
   range.setAttribute('aria-valuetext', frameId(k) + '、全' + edit.frames + 'コマ');
@@ -482,6 +485,18 @@ function resources() {
   $('resources').replaceChildren();
   link('resources', '実習ガイド　' + study.pages + 'ページ', guideUrl + '#page=' + parseInt(study.pages, 10));
   link('resources', 'この案をMP4で開く', videoUrl(edit));
+  if (name === 'CN-021') {
+    link(
+      'resources',
+      'この案とコマから撮影設計票を作る',
+      offline ? 'Miramenta-Camera.html' : '/studio/plan/',
+    ).id = 'shotPlan';
+    link(
+      'resources',
+      '撮影設計票の記入例（PDF）',
+      (offline ? '' : '/studio/') + 'Miramenta-Camera-Examples.pdf',
+    );
+  }
   if (import.meta.env.MODE === 'standalone') {
     link('resources', 'この案のタイムライン（OTIO）', '06_Timelines/' + edit.slug + '.otio');
     link('resources', '16案の編集プロジェクト（Blender）', '06_Timelines/Miramenta-Edits.blend');

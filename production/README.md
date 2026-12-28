@@ -1,8 +1,16 @@
 # 映画の実習室を作る
 
-[撮影と編集の素材集を保存する（ZIP・81.3 MB）](https://github.com/Josh-Temple/Miramenta/archive/bf78265ca64c05f7077476f73bd5301c6abd7107.zip)　／　[実習ガイドを読む（PDF・12ページ）](../public/studio/Miramenta-Shoot-Guide.pdf)　／　[使い方とフォルダ構成](docs/kit.md)
+[撮影と編集の素材集を保存する（ZIP・81.7 MB）](https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip)　／　[実習ガイドを読む（PDF・12ページ）](../public/studio/Miramenta-Shoot-Guide.pdf)　／　[使い方とフォルダ構成](docs/kit.md)
 
 港で前景幅を決め、窓口で視線と手のつながりを作り、駅で音の切り替えを試す教材です。映像・音・編集表・測定値を同じコマ番号で参照できます。Web版は `/studio/`、展開した素材集の入口は `START.html` です。
+
+## 撮影設計票と測定例
+
+`/studio/plan/` と `Miramenta-Camera.html` は同一の計算と図を使います。港 A〜D に移動するときは選択したコマを保持します。港 A のF067は広角の制約、F070は予測上の許容差超過、F071は各端 ±1 pxの読取誤差を考慮しても検出幅が許容差の外にある最初のコマです。±2%は教材で選んだ値です。
+
+- [記入例と手順（PDF・8ページ）](../public/studio/Miramenta-Camera-Examples.pdf)　港4案、卓上、固定位置でのズーム、後退の記入見本を収録しました。
+- [計算の基準と限界](../docs/FIELD-NOTES.md#機材に合わせて設計し直す)　実効画角、始点と終点、倍率、読取誤差を確認して試します。
+- `npm run test:camera -- --kit /path/to/展開先` はサイトのビルド後に実行します。配布HTMLを読み込み、港の4ファイルの測定結果が組み込みの例と全行一致することを確かめます。
 
 ## 何を固定して比較するか
 
@@ -54,7 +62,7 @@ bash production/make.sh
 | `tools/interchange.py`、`tools/verify_media.py` | OpenTimelineIO 0.18.1で16案を再読込。MP4の全1,736コマと音声の長さ・遅れを検査 |
 | `blender/edit_room.py`、`tools/check-assembly.sh` | 別の日本語パスに複製して全35参照を点検。32区間の先頭・末尾の64コマをBlenderから書き出して照合 |
 | `tools/web.py` | 960 × 540のWeb版を作り、各案を再照合。計算・測定値とメディアの版を記録 |
-| `docs/guide.mjs`、`tools/export-room.mjs`、`tools/check_kit.py` | 冊子・切り離し用紙・画面・索引を出力。PDFの寸法、目次、リンク、素材一覧、チェックサムを検査 |
+| `docs/guide.mjs`、`tools/export-room.mjs`、`docs/plan-examples.mjs`、`tools/check_kit.py` | 冊子・切り離し用紙・画面・索引を出力。PDFの寸法、目次、リンク、素材一覧、チェックサムを検査 |
 
 ## 今回の測定値と限界
 

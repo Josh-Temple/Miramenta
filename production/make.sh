@@ -35,10 +35,12 @@ bash tools/check-assembly.sh
 python tools/web.py
 node docs/guide.mjs
 node tools/export-room.mjs
+node docs/plan-examples.mjs
 python tools/check_kit.py --pack
 (
     cd ..
     npm run build
+    npm run test:camera -- --kit production/out/kit
     npm run test:studio -- --kit production/out/kit --realtime
     npm run test:studio -- --realtime
 )

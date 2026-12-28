@@ -1,5 +1,5 @@
 // Some static-asset bindings return a complete 200 response for a byte range.
-// The local movie cuts and the guide are small, bounded files. Limit this
+// The local movie cuts and guides are small, bounded files. Limit this
 // fallback to these assets. Leave native partial / conditional responses alone.
 function bounds(value, size) {
   const match = /^bytes=(\d*)-(\d*)$/i.exec(value);
@@ -15,7 +15,7 @@ export async function studioResponse(request, assets, size) {
   if (source.status !== 200) return source;
   const headers = new Headers(source.headers);
   // ASSETS may omit content-length even when the edge adds it to the final
-  // response. The build records exact lengths for the 17 supported paths.
+  // response. The build records exact lengths for all supported paths.
   if (
     headers.has('content-encoding') ||
     (headers.has('content-length') && Number(headers.get('content-length')) !== size)

@@ -268,6 +268,13 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
             {Lab && <small>課題例</small>}
             {n.questionJa}
           </p>
+          {!standalone && ['CN-001', 'PH-001'].includes(entry.id) && (
+            <div>
+              <a className="fn-plain" href="/studio/plan/">
+                自分のレンズと距離で撮影設計票を作る <Icon name="arrow" size={15} />
+              </a>
+            </div>
+          )}
           {!standalone && cuts && (
             <a className="fn-plain" href={'/studio/#' + entry.id}>
               映画の実習室で{cuts}案のCG映像を見比べる <Icon name="arrow" size={15} />
