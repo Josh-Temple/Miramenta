@@ -433,10 +433,14 @@ $('screen').onclick = () => {
   seek(frame);
   split(false);
   show.src = videoUrl(edit);
-  show.muted = false;
+  show.muted = player.muted;
   show.playbackRate = 1;
   slate(
-    edit.cue != null ? '音が出ます。音量を調整してから上映してください。' : '映像を一度ご覧ください。',
+    edit.cue == null
+      ? '映像を一度ご覧ください。'
+      : show.muted
+        ? '消音で上映します。音を聞くには、閉じて消音を解除してください。'
+        : '音が出ます。音量を調整してから上映してください。',
     '上映する',
   );
   dialog.showModal();
@@ -450,7 +454,8 @@ $('roll').onclick = async () => {
   try {
     await show.play();
   } catch {
-    if (dialog.open) slate('上映できませんでした。再生環境を確認してください。', 'もう一度試す');
+    if (dialog.open && !show.hidden)
+      slate('上映できませんでした。再生環境を確認してください。', 'もう一度試す');
   }
 };
 show.onended = () => slate(study.question, 'もう一度見る');
@@ -477,7 +482,7 @@ function resources() {
   $('resources').replaceChildren();
   link('resources', '実習ガイド　' + study.pages + 'ページ', guideUrl + '#page=' + parseInt(study.pages, 10));
   link('resources', 'この案をMP4で開く', videoUrl(edit));
-  if (offline) {
+  if (import.meta.env.MODE === 'standalone') {
     link('resources', 'この案のタイムライン（OTIO）', '06_Timelines/' + edit.slug + '.otio');
     link('resources', '16案の編集プロジェクト（Blender）', '06_Timelines/Miramenta-Edits.blend');
     link('resources', '全案の編集表（CSV）', '06_Timelines/Cut-list.csv');
@@ -631,7 +636,7 @@ document.querySelector('.skip').onclick = (ev) => {
   ev.preventDefault();
   $('deck').focus();
 };
-if (offline) {
+if (import.meta.env.MODE === 'standalone') {
   $('brand').href = '#CN-021';
   link('more', '編集表', '06_Timelines/Cut-list.csv');
   link('more', '実習ガイド', guideUrl);

@@ -1,0 +1,383 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+:root {
+  --paper: #faf9f4;
+  --ink: #182b2a;
+  --muted: #445754;
+  --teal: #175950;
+  --pale: #eef3ef;
+  --line: #b8c7c2;
+  --red: #a63819;
+  --orange: #dc5a34;
+  --sans: 'Noto Sans CJK JP', sans-serif;
+  --serif: 'Noto Serif CJK JP', serif;
+  --mono: 'Liberation Mono', 'Noto Sans CJK JP', monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+html {
+  font: 10.2pt/1.62 var(--sans);
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 296.5mm;
+  padding: 12mm 15mm 11mm;
+  break-after: page;
+}
+.page:last-child {
+  break-after: auto;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  font: 8.8pt var(--mono);
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+header {
+  padding-bottom: 3mm;
+  border-bottom: 0.36mm solid var(--teal);
+}
+header b {
+  font: 700 14pt var(--serif);
+  color: var(--teal);
+  letter-spacing: -0.045em;
+}
+header small {
+  font: 500 8.5pt var(--sans);
+  margin-left: 4mm;
+  letter-spacing: 0.1em;
+}
+footer {
+  position: absolute;
+  left: 15mm;
+  right: 15mm;
+  bottom: 10.8mm;
+  border-top: 0.22mm solid var(--line);
+  padding-top: 2.7mm;
+  font-size: 8.3pt;
+}
+footer b {
+  color: var(--teal);
+}
+.eyebrow {
+  font: 700 9pt/1.4 var(--mono);
+  color: var(--red);
+  letter-spacing: 0.11em;
+  margin-top: 6.5mm;
+}
+h1,
+h2,
+h3,
+.serif {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.016em;
+  line-height: 1.37;
+  text-wrap: pretty;
+}
+h1 {
+  font-size: 30pt;
+  letter-spacing: 0.035em;
+}
+h2 {
+  font-size: 21pt;
+  margin: 1mm 0 2.4mm;
+}
+h3 {
+  margin: 5.1mm 0 1.9mm;
+  font-size: 13.4pt;
+  color: var(--teal);
+}
+.lead {
+  font: 500 11.2pt/1.65 var(--sans);
+  color: var(--muted);
+  margin-bottom: 4.6mm;
+}
+p + p {
+  margin-top: 1.9mm;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+figure {
+  margin: 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+figcaption,
+.small {
+  font-size: 8.9pt;
+  line-height: 1.63;
+  color: var(--muted);
+}
+figcaption {
+  margin-top: 1.6mm;
+}
+figcaption b {
+  color: var(--teal);
+  margin-right: 2mm;
+}
+table {
+  width: 100%;
+  font-size: 9.2pt;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.48;
+}
+th,
+td {
+  text-align: left;
+  padding: 1.9mm 2mm;
+  border-bottom: 0.2mm solid var(--line);
+  vertical-align: middle;
+}
+th {
+  color: var(--teal);
+  font-size: 8.6pt;
+  border-top: 0.38mm solid var(--teal);
+  background: var(--pale);
+  font-weight: 600;
+}
+td:first-child {
+  font-weight: 600;
+}
+th:first-child,
+td:first-child {
+  white-space: nowrap;
+}
+table + p {
+  margin-top: 2.3mm;
+}
+.large td {
+  height: 12mm;
+}
+.blank td {
+  height: 13mm;
+  color: var(--muted);
+}
+.tiny th,
+.tiny td {
+  font-size: 8.5pt;
+  padding: 1.7mm 1.7mm;
+}
+.two,
+.three,
+.four {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4mm;
+}
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.8mm;
+}
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2mm;
+}
+.panel {
+  margin-top: 4.8mm;
+  padding: 3.1mm 4mm;
+  background: var(--pale);
+  border-left: 0.9mm solid var(--teal);
+  font-size: 9.6pt;
+}
+.panel b {
+  margin-right: 2.3mm;
+  color: var(--teal);
+}
+.accent {
+  color: var(--red);
+}
+.key {
+  font-family: var(--mono);
+  font-size: 9.5pt;
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+}
+.lines > div {
+  height: 11.5mm;
+  border-bottom: 0.22mm solid var(--line);
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 9pt;
+  gap: 3mm;
+}
+.lines b {
+  font-weight: 500;
+  min-width: 26mm;
+  color: var(--ink);
+}
+.lines > div span {
+  flex: auto;
+  display: inline-block;
+  min-width: 8mm;
+}
+.lines .half {
+  min-width: 20mm;
+}
+.lines.compact > div {
+  height: 9.6mm;
+}
+.space {
+  margin-top: 4.4mm;
+}
+.graph {
+  width: 100%;
+  display: block;
+  background: var(--paper);
+}
+.graph text {
+  font: 500 3.2px var(--sans);
+  fill: var(--ink);
+}
+.graph .smalltext {
+  font-size: 2.96px;
+}
+.graph .hot {
+  fill: var(--red);
+  font-weight: 700;
+}
+.graph .em {
+  fill: var(--teal);
+  font-weight: 700;
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 4.5mm;
+}
+.group svg,
+.group figure {
+  flex: none;
+}
+.group p {
+  flex: auto;
+}
+.cover .eyebrow {
+  font-size: 9.4pt;
+  margin-top: 8.5mm;
+  letter-spacing: 0.13em;
+}
+.cover h1 {
+  margin: 2mm 0 2.3mm;
+}
+.cover .lead {
+  font-weight: 500;
+}
+.hero img {
+  height: 96mm;
+}
+.contents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8mm;
+  margin-top: 4mm;
+}
+.contents a {
+  display: flex;
+  gap: 4mm;
+  align-items: baseline;
+  border-bottom: 0.2mm solid var(--line);
+  padding: 1.9mm 0;
+  font-size: 9.65pt;
+  white-space: nowrap;
+}
+.contents a b {
+  font: 600 10pt var(--mono);
+  color: var(--red);
+}
+.cover .small {
+  margin-top: 4mm;
+}
+.plan {
+  width: 95mm;
+}
+.sheet {
+  width: 180mm;
+  display: block;
+}
+.fine {
+  color: var(--muted);
+  font-size: 8.25pt;
+}
+p.sub {
+  font-size: 9.5pt;
+}
+.code {
+  font-family: var(--mono);
+  font-size: 8.4pt;
+}
+.stroke {
+  display: flex;
+  gap: 4mm;
+  align-items: center;
+  margin: 3mm 0 1.4mm;
+  font-size: 9pt;
+}
+.swatch {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.swatch span {
+  height: 9.7mm;
+  display: grid;
+  place-items: center;
+  font: 8.3pt var(--mono);
+}
+.redline {
+  border-top: 0.42mm solid var(--red);
+  margin: 4.4mm 0 2.4mm;
+}
+
+.graph.sheet {
+  background: white;
+}
+#p2 th,
+#p2 td {
+  padding-block: 1.48mm;
+}
+#p12 .lines > div {
+  height: 9.5mm;
+}
+#p12 .lines.compact > div {
+  height: 8.3mm;
+}
+#p12 .blank td {
+  height: 11.6mm;
+}
+#p12 h3 {
+  margin-top: 4mm;
+}

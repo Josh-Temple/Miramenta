@@ -183,6 +183,13 @@ try {
   await click('silent');
   assert.ok(await el('film').evaluate((v) => v.muted));
   await click('screen');
+  assert.ok(await el('show').evaluate((v) => v.muted));
+  assert.match(await el('prompt').textContent(), /消音で上映/);
+  await click('close');
+  await click('silent');
+  await click('screen');
+  assert.ok(!(await el('show').evaluate((v) => v.muted)));
+  assert.match(await el('prompt').textContent(), /音が出ます/);
   await click('roll');
   await page.waitForFunction(() => document.querySelector('#show').ended);
   assert.match(await el('prompt').textContent(), /場所/);

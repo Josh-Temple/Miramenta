@@ -25,9 +25,14 @@ const style = read('room.css');
 const html = read('index.html')
   .replace('/favicon.svg', icon)
   .replace('id="brand" href="/"', 'id="brand" href="#CN-021"')
-  .replace('<link rel="stylesheet" href="./room.css">', () => '<style>' + style + '</style>')
+  .replace(/<link rel="stylesheet" href="\.\/room\.css"\s*\/?>/, () => '<style>' + style + '</style>')
   .replace('<script type="module" src="./room.mjs"></script>', () => '<script>' + script + '</script>');
-assert.ok(!html.includes('type="module"') && !html.includes('/workspace/'));
+assert.ok(
+  html.includes('<style>') &&
+    !html.includes('./room.css') &&
+    !html.includes('type="module"') &&
+    !html.includes('/workspace/'),
+);
 assert.ok(!/<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|\/)/i.test(html));
 writeFileSync(join(kit, 'START.html'), html);
 
@@ -43,7 +48,11 @@ const groups = [
     '03　待合室とホーム',
     'RoomとPlatformが映像。ClockとTrainが単独の音、J・Sync・Lが合成済みの音です。',
   ],
-  ['04_Charts', '04　撮影と試し塗りに使う用紙', 'A4原寸で印刷します。100 mmの線を定規で測ってから使います。'],
+  [
+    '04_Charts',
+    '04　撮影と試し塗りに使う用紙',
+    '用紙はA4です。01と02は原寸で印刷し、100 mmの線を定規で測ってから使います。',
+  ],
   [
     '05_Blender',
     '05　撮影用3Dセット',
@@ -52,7 +61,7 @@ const groups = [
   [
     '06_Timelines',
     '06　編集プロジェクト',
-    'Miramenta-Edits.blendに全16案。個別のOTIOと、どの編集ソフトでも読めるようにCSVの区間表を用意しました。',
+    'Miramenta-Edits.blendに全16案。個別のOTIOと、手作業でも再現できるCSVの区間表を用意しました。',
   ],
   [
     '07_Reference',
