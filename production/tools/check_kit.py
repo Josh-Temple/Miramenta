@@ -170,7 +170,7 @@ def check_workshop(root):
     for ed in shorts:
         slug = ed['slug']
         file = workshop / (slug + '.mp4')
-        assert hashlib.sha256(file.read_bytes()).hexdigest()[:12] == ed['revision']
+        assert hashlib.sha256(file.read_bytes()).hexdigest()[:12] == ed['fullRevision']
         parts = [r for r in rows if r[0] == slug]
         assert len(parts) == 7 and int(parts[-1][-1]) == ed['cue'] * 2000
         obj = json.loads((workshop / (slug + '.otio')).read_text())

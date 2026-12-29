@@ -125,6 +125,10 @@ try {
     await choose('kind', ['J', 'S', 'L'].indexOf(ed.kind));
     await position(96);
     assert.match(await el('film').getAttribute('src'), new RegExp(ed.slug + '\\.mp4'));
+    assert.deepEqual(
+      await el('film').evaluate((v) => [v.videoWidth, v.videoHeight]),
+      offline ? [1920, 1080] : [960, 540],
+    );
     assert.ok((await el('current').innerText()).includes(frame(ed.first)));
     assert.ok((await el('decisions').innerText()).includes(frame(ed.cue)));
     assert.equal(await download('csv', ed.slug + '.csv'), csv(ed));

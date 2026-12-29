@@ -8,7 +8,6 @@ import hashlib
 from itertools import product
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import wave
 import numpy as np
@@ -107,15 +106,16 @@ def shot_list(axis, first):
             ('Detail', first, 24), ('Platform', 24, 48)]
 
 
-def prepare_parts():
+def prepare_parts(folder, source):
+    folder.mkdir(exist_ok=True)
     keys = set()
     for axis, first in product(('C2', 'C3'), (22, 24, 26)):
         for key, start, n in shot_list(axis, first):
             if (key, start) in keys:
                 continue
             keys.add((key, start))
-            part = TEMP / f'{key}-{start}.mp4'
-            ff('-ss', f'{start / FPS:.9f}', '-i', proxy(key), '-frames:v', n,
+            part = folder / f'{key}-{start}.mp4'
+            ff('-ss', f'{start / FPS:.9f}', '-i', source(key), '-frames:v', n,
                '-c:v', 'copy', '-an', '-video_track_timescale', 24000, part)
 
 
@@ -124,9 +124,9 @@ def decode(path, *args):
                                     '-i', str(path), *args, 'pipe:1'])
 
 
-def hashes(path):
+def hashes(path, size):
     info = decode(path, '-map', '0:v', '-f', 'framemd5', '-hash', 'sha256').decode()
-    assert '#tb 0: 1/24' in info and '#dimensions 0: 960x540' in info
+    assert '#tb 0: 1/24' in info and f'#dimensions 0: {size}' in info
     lines = [line.split(',') for line in info.splitlines() if not line.startswith('#')]
     assert all(int(line[2]) == i and int(line[3]) == 1 for i, line in enumerate(lines))
     return [line[-1].strip() for line in lines]
@@ -147,8 +147,12 @@ def render():
     for folder in (TEMP, WEB, DEST):
         folder.mkdir(parents=True, exist_ok=True)
     mixes()
-    prepare_parts()
-    video = {k: hashes(proxy(k)) for k in ['C1', 'C2', 'C3', 'V', 'Detail', 'Room', 'Platform']}
+    variants = [(WEB, proxy, '960x540', 'revision'), (DEST, media, '1920x1080', 'fullRevision')]
+    video = {}
+    for _, source, size, _ in variants:
+        prepare_parts(TEMP / size, source)
+        video[size] = {k: hashes(source(k), size)
+                       for k in ['C1', 'C2', 'C3', 'V', 'Detail', 'Room', 'Platform']}
     audio, edits, table = {}, [], []
     for axis, first, kind in product(('C2', 'C3'), (22, 24, 26), CUES):
         slug = f'CN-011-{axis}D{first}{kind}'
@@ -164,22 +168,24 @@ def render():
             table.append([slug, 'V1', path, start, start+n, dst, dst+n, n, FPS, '', ''])
         track = soundtrack(kind)
         table.append([slug, 'A1', track.relative_to(KIT).as_posix(), 0, F, 0, F, F, FPS, edit.cue, edit.cue*SPF])
-        listing = TEMP / 'clips.ffconcat'
-        listing.write_text('\n'.join(parts) + '\n')
-        target = WEB / (slug + '.mp4')
-        ff('-f', 'concat', '-i', listing, '-i', track, '-map', '0:v', '-map', '1:a',
-           '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-video_track_timescale', 24000,
-           '-movflags', '+faststart', target)
-        expected = sum((video[k][i:i+n] for k, i, n in edit.shots), [])
-        assert len(expected) == F and hashes(target) == expected, slug
-        sig = check_audio(target, kind)
-        assert sig == audio.setdefault(kind, sig)
-        shutil.copyfile(target, DEST / target.name)
-        revision = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+        revisions = {}
+        for folder, _, size, key in variants:
+            listing = TEMP / size / 'clips.ffconcat'
+            listing.write_text('\n'.join(parts) + '\n')
+            target = folder / (slug + '.mp4')
+            ff('-f', 'concat', '-i', listing, '-i', track, '-map', '0:v', '-map', '1:a',
+               '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-video_track_timescale', 24000,
+               '-movflags', '+faststart', target)
+            expected = sum((video[size][k][i:i+n] for k, i, n in edit.shots), [])
+            assert len(expected) == F and hashes(target, size) == expected, slug
+            sig = check_audio(target, kind)
+            assert sig == audio.setdefault(kind, sig)
+            revisions[key] = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+            print('SEQUENCE', size, slug, target.stat().st_size, flush=True)
         edits.append(dict(slug=slug, axis=axis, first=first, kind=kind, cue=edit.cue,
-                          revision=revision, cuts=cuts, mix=track.relative_to(KIT).as_posix()))
-        print('SEQUENCE', slug, target.stat().st_size, flush=True)
+                          **revisions, cuts=cuts, mix=track.relative_to(KIT).as_posix()))
     assert len(set(audio.values())) == 3 and len({e['revision'] for e in edits}) == len(edits) == 18
+    assert len({e['fullRevision'] for e in edits}) == 18
     with (DEST / 'Cut-list.csv').open('w', encoding='utf-8-sig', newline='') as fp:
         csv.writer(fp).writerows([['案', 'トラック', 'ファイル', '素材IN', '素材OUT_含まない',
                                   '出力IN', '出力OUT_含まない', '長さ_コマ', 'fps',
@@ -188,7 +194,7 @@ def render():
        'scale=960:540:in_color_matrix=bt709:out_color_matrix=bt601', '-q:v', 3, WEB.parent / 'sequence.jpg')
     (ROOT / 'studio/sequence/edits.json').write_text(
         json.dumps(edits, ensure_ascii=False, indent=2) + '\n')
-    print('PASS 3,024 decoded frames · three checked 48 kHz mixes · 18 relinked OTIO timelines')
+    print('PASS 3,024 + 3,024 decoded frames (web and Full HD) · three checked 48 kHz mixes · 18 relinked OTIO timelines')
 
 
 if __name__ == '__main__':

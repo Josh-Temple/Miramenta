@@ -146,6 +146,6 @@ console.log(
   '[miramenta:site] PASS ·',
   version,
   canonical,
-  routes.length + 3,
+  routes.length + 4,
   'canonical pages, JSON-LD, social images, 34 streaming cuts, 2 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
 );

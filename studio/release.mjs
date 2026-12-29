@@ -1,1 +1,1 @@
-export const kitUrl = 'https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip';
+export const kitUrl = 'https://github.com/Josh-Temple/Miramenta/archive/c4fb9a09ce19c30b0f2047f9244fec98646f0125.zip';

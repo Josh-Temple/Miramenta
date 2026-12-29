@@ -106,7 +106,7 @@ const groups = [
   [
     '08_Sequence',
     '08　渡すか、乗るか',
-    'index.htmlで短編を編集。映像18案は960×540、各OTIOは02・03のフルHD映像とこのフォルダのWAVを参照します。Worksheet.pdfは上映用の比較票です。',
+    'index.htmlで短編を編集。映像18案は1920×1080、各OTIOは02・03のフルHD映像とこのフォルダのWAVを参照します。Worksheet.pdfは上映用の比較票です。',
   ],
   [
     '09_Pan',
