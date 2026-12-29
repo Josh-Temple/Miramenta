@@ -103,6 +103,10 @@ try {
   };
   await page.goto(home);
   await position(0);
+  assert.equal(
+    await page.locator('a[href="/studio/Miramenta-Workshop.pdf#page=3"]').count(),
+    offline ? 0 : 1,
+  );
   await axeCheck();
   await click('theme');
   await axeCheck();

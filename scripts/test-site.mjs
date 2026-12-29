@@ -19,13 +19,16 @@ assert.equal(catalog.fieldUrl, '/#field');
 assert.equal(catalog.studioUrl, '/studio/');
 assert.equal(catalog.cameraPlanUrl, '/studio/plan/');
 assert.equal(catalog.cameraExamplesUrl, '/studio/Miramenta-Camera-Examples.pdf');
+assert.equal(catalog.workshopUrl, '/studio/Miramenta-Workshop.pdf');
 assert.equal(catalog.cameraKitUrl, '/studio/Miramenta-Camera.zip');
 assert.equal(catalog.sequenceUrl, '/studio/sequence/');
 const sequence = await get(catalog.sequenceUrl);
 assert.ok(sequence.includes('rel="canonical" href="' + canonical + '/studio/sequence/"'));
 assert.ok(sequence.includes('渡すか、乗るか'));
+assert.ok(sequence.includes('href="' + catalog.workshopUrl + '#page=3"'));
 assert.equal(catalog.panUrl, '/studio/pan/');
 const pan = await get(catalog.panUrl);
+assert.ok(pan.includes('href="' + catalog.workshopUrl + '"'));
 assert.ok(pan.includes('rel="canonical" href="' + canonical + '/studio/pan/"'));
 for (const id of ['CN-017', 'CN-024', 'CN-032'])
   assert.equal(catalog.entries.find((e) => e.id === id).panUrl, catalog.panUrl + '#' + id);
@@ -97,8 +100,9 @@ for (const clip of [...clips, ...shorts]) {
     await rangeTest(path, '9000000-', 0, 0, 'video/mp4', 416);
   }
 }
-for (const filename of ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf']) {
+for (const filename of ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf', 'Miramenta-Workshop.pdf']) {
   await rangeTest('/studio/' + filename, '0-63', 0, 63, 'application/pdf');
+  await rangeTest('/studio/' + filename, '-64', -64, Infinity, 'application/pdf');
 }
 for (const [i, entry] of entries.entries()) {
   const field = catalog.entries.find((item) => item.id === entry.id);
@@ -137,6 +141,8 @@ for (const path of routes) {
         .sort(),
     );
   else {
+    const entry = catalog.entries.find((e) => e.id === path.split('/')[2]);
+    assert.ok(entry.checkScope && html.includes(entry.checkScope), path + ' verification scope');
     assert.equal(structured.isPartOf.url, canonical + '/');
     assert.equal(structured.image, canonical + image);
   }
@@ -147,5 +153,5 @@ console.log(
   version,
   canonical,
   routes.length + 4,
-  'canonical pages, JSON-LD, social images, 34 streaming cuts, 2 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
+  'canonical pages, JSON-LD, social images, 34 streaming cuts, 3 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
 );

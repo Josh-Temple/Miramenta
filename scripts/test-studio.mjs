@@ -113,6 +113,10 @@ try {
   await page.goto(home);
   await checkPosition(0);
   assert.equal(await page.locator('#topics a').count(), 5);
+  assert.equal(
+    await page.locator('#resources a[href="/studio/Miramenta-Workshop.pdf"]').count(),
+    offline ? 0 : 1,
+  );
   assert.equal(await page.locator('video[src]').count(), 1);
   for (const id of ['CN-021', 'CN-004', 'CN-011', 'CN-015', 'CN-033']) {
     await page.locator('#topics a[data-id="' + id + '"]').click();

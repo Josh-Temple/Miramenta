@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { siteOrigin, staticOrigin } from './site-origin.mjs';
 import path from 'node:path';
 import { atlasAssets, escapeXml as escape, json } from './atlas-assets.mjs';
+import checks from '../data/checks.json' with { type: 'json' };
 
 const configured = siteOrigin(process.env.SITE_ORIGIN);
 const origin = configured ?? staticOrigin;
@@ -55,7 +56,7 @@ const studio = {};
 const { edits } = JSON.parse(fs.readFileSync('studio/cuts.json'));
 const shorts = JSON.parse(fs.readFileSync('studio/sequence/edits.json'));
 assert.equal(shorts.length, 18);
-const documents = ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf'];
+const documents = ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf', 'Miramenta-Workshop.pdf'];
 for (const { slug, revision, document } of [
   ...edits,
   ...shorts,
@@ -70,7 +71,7 @@ for (const { slug, revision, document } of [
   }
   studio[route] = bytes.length;
 }
-assert.equal(Object.keys(studio).length, 36);
+assert.equal(Object.keys(studio).length, 34 + documents.length);
 fs.writeFileSync('.worker-build/site.json', json({ origin: configured, studio }));
 
 // Keep a clean template for repeat runs of agent:emit without a new Vite build.
@@ -217,6 +218,7 @@ for (const entry of entries) {
     ${study.points.map((point) => '<h3>' + escape(point.labelJa) + '</h3><p>' + escape(point.textJa) + '</p>').join('')}`
     : '';
   const note = entry.fieldNote;
+  const scope = checks.scope.find((item) => item.ids.includes(id));
   const project = note.project;
   const ref = project?.reference;
   const content = `<a href="/">Miramenta　/　技法図鑑</a>
@@ -236,7 +238,9 @@ for (const entry of entries) {
     <h3>別の選択</h3><p>${escape(note.alternativeJa)}</p>
     ${project ? '<h3>' + escape(project.basisJa) + '</h3><p>' + escape(project.reasonJa) + '</p><p>' + escape(project.limitJa) + '</p>' : ''}
     ${ref ? '<p><a href="' + escape(ref.url) + '">' + escape(ref.name) + '</a></p>' : ''}
-    <p>${escape(note.edition)}　編集部の比較例。実測・第三者による確認は未実施。</p>
+    <h3>確認した範囲</h3>
+    <p>${escape(scope?.detail ?? checks.editorial)}</p>
+    <p>${escape(note.edition)}　編集部の比較例。実機での試写・外部査読は未実施。</p>
     <h2>関連する基礎用語</h2>${terms}
     <p><a href="/book/#${id}">印刷用の観察ノートへ</a></p>
     ${entry.discipline === 'cinema' ? '<p><a href="/film/#' + id + '">映画の撮影ノートで開く</a></p>' : ''}

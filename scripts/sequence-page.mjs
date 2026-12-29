@@ -46,6 +46,9 @@ export async function sequencePage(origin = null) {
     .replace('<!-- resources -->', () =>
       origin ? '<a href="/#field/CN-011">現場ノート</a>' : '<a href="../FILES.html">素材一覧</a>',
     )
+    .replace('<!-- workbook -->', () =>
+      origin ? '<a href="/studio/Miramenta-Workshop.pdf#page=3">手渡しと音の解説（PDF）</a>' : '',
+    )
     .replace('BRAND_URL', origin ? '/' : '../START.html')
     .replace('ROOM_URL', origin ? '/studio/' : '../START.html')
     .replace('/* style */', () => read('../base.css') + read('style.css'))

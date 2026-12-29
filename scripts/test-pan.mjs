@@ -109,6 +109,7 @@ await withReader(async (p) => {
   const [file] = await Promise.all([p.waitForEvent('download'), el('offline').click()]);
   const html = readFileSync(await file.path(), 'utf8');
   assert.ok(!html.includes('非公開の試写'));
+  assert.ok(!html.includes('/studio/Miramenta-Workshop.pdf'));
   await p.route('**/*', (r) =>
     r.request().url() === base + '/local.html'
       ? r.fulfill({ body: html, contentType: 'text/html;charset=utf-8' })

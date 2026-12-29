@@ -533,6 +533,7 @@ function resources() {
       );
   } else {
     link('resources', '現場ノートで条件を変える', fieldUrl(name));
+    link('resources', '撮影と編集の実習（PDF・4ページ）', '/studio/Miramenta-Workshop.pdf');
     link('resources', 'フルHD素材と編集データを入手', kitUrl);
     for (const id of study.links)
       link(

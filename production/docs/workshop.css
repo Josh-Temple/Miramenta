@@ -1,0 +1,255 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    10.6pt/1.64 'Noto Sans CJK JP',
+    sans-serif;
+  color: #192625;
+  margin: 0;
+  print-color-adjust: exact;
+}
+section {
+  position: relative;
+  break-after: page;
+  width: 210mm;
+  height: 296.8mm;
+  padding: 10mm 15mm 18mm;
+}
+section:last-child {
+  break-after: auto;
+}
+header,
+footer,
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+header {
+  border-bottom: 1px solid #135248;
+  padding-bottom: 1.5mm;
+}
+header strong {
+  font:
+    600 18pt Georgia,
+    'Noto Serif CJK JP',
+    serif;
+}
+header span,
+footer,
+.note {
+  color: #405553;
+  font-size: 9pt;
+}
+footer {
+  position: absolute;
+  bottom: 8mm;
+  left: 15mm;
+  right: 15mm;
+  border-top: 1px solid #14584e;
+  padding-top: 2mm;
+}
+.intro {
+  flex-direction: row-reverse;
+  margin: 4mm 0 1mm;
+  color: #ac381c;
+}
+small {
+  font-size: 9pt;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+}
+h1 {
+  font:
+    600 21pt/1.38 'Noto Serif CJK JP',
+    serif;
+  margin: 0 0 2mm;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 13.6pt;
+  margin: 4mm 0 1.5mm;
+  color: #184d47;
+}
+p {
+  margin: 2.3mm 0;
+  line-break: strict;
+}
+.lead {
+  font-size: 11pt;
+  margin-bottom: 3.4mm;
+}
+.row {
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+  margin: 2.8mm 0 1.6mm;
+}
+figure {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.still {
+  position: relative;
+  overflow: hidden;
+}
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+figcaption {
+  font-size: 9pt;
+  line-height: 1.48;
+  margin-top: 1.4mm;
+}
+figcaption b {
+  display: block;
+  font-size: 9.8pt;
+  color: #194b48;
+}
+.center {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  border-left: 0.45mm dashed white;
+  filter: drop-shadow(0.15mm 0 0.3mm #182528);
+}
+.point {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.8mm;
+  height: 2.8mm;
+  background: #ffdd51;
+  box-shadow: 0 0 0 0.35mm #102421;
+  border-radius: 50%;
+}
+.answer {
+  background: #e5eeea;
+  padding: 3mm 4mm;
+  border-left: 1mm solid #18574c;
+  margin: 3mm 0;
+}
+.answer strong {
+  display: block;
+  color: #124b44;
+  font-size: 11.5pt;
+  margin-bottom: 0.8mm;
+}
+.write {
+  margin-top: 3mm;
+  border-bottom: 1px solid #95a49e;
+  padding-bottom: 10mm;
+  font-size: 10pt;
+}
+.write b {
+  color: #9f3116;
+}
+.entry {
+  position: absolute;
+  left: 15mm;
+  right: 15mm;
+  bottom: 19mm;
+  font-size: 9.3pt;
+}
+.entry b {
+  color: #14584e;
+}
+table {
+  border-collapse: collapse;
+  font-size: 10pt;
+  font-variant-numeric: tabular-nums;
+  margin: 2.5mm 0 3mm;
+  width: 100%;
+  text-align: left;
+}
+td,
+th {
+  padding: 1.55mm 2mm;
+  border-bottom: 1px solid #b6c6bf;
+}
+thead th {
+  background: #e8eeeb;
+  color: #204a45;
+}
+.track,
+.time,
+.bar {
+  display: flex;
+  font-size: 9.3pt;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.track {
+  margin: 2.5mm 15mm 1mm 21mm;
+  background: #e9eeeb;
+}
+.track span {
+  border-right: 1px solid white;
+  line-height: 1.32;
+  padding: 1.6mm 0;
+}
+.time {
+  margin: 0.9mm 0;
+  align-items: center;
+}
+.time b {
+  width: 21mm;
+  text-align: left;
+}
+.time em {
+  width: 15mm;
+  text-align: right;
+  font-style: normal;
+}
+.bar {
+  position: relative;
+  flex: 1;
+}
+.bar span {
+  padding: 0.45mm 0;
+}
+.clock {
+  background: #e7d4b2;
+  color: #452921;
+}
+.train {
+  background: #15574f;
+  color: white;
+}
+.bar i {
+  position: absolute;
+  top: -0.65mm;
+  bottom: -0.65mm;
+  width: 0.6mm;
+  transform: translateX(-50%);
+  background: #c8431e;
+}
+.match {
+  padding: 0 16mm;
+}
+section:not(:nth-child(3)) .write {
+  padding-bottom: 16mm;
+  border-bottom: 1px solid #9bada6;
+  background: linear-gradient(
+    transparent calc(100% - 8mm),
+    #aebbb6 calc(100% - 8mm),
+    #aebbb6 calc(100% - 8mm + 0.2mm),
+    transparent calc(100% - 8mm + 0.2mm)
+  );
+}
+section:not(:nth-child(3)) .row {
+  margin-top: 4mm;
+  margin-bottom: 3mm;
+}
+section:not(:nth-child(3)) .answer {
+  margin: 4.5mm 0;
+}

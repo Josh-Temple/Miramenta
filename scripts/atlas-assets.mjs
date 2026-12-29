@@ -65,6 +65,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     cameraPlanUrl: '/studio/plan/',
     cameraExamplesUrl: '/studio/Miramenta-Camera-Examples.pdf',
     cameraKitUrl: '/studio/Miramenta-Camera.zip',
+    workshopUrl: '/studio/Miramenta-Workshop.pdf',
     fieldUrl: '/#field',
     lessonsUrl: '/api/v1/lessons.json',
     entries: entries.map((entry, position) => {
@@ -176,7 +177,8 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '- [Pan and shutter](/studio/pan/) distinguishes a target crossing from a frame inside tolerance. It compares screen motion, exposure blur and rolling shutter offsets.',
       '- [Camera planning sheet](/studio/plan/) compares focal length, camera travel and background scale. Custom gate, lens limits, frame rate and output crop. Results are projected estimates.',
       '- [Offline camera kit](/studio/Miramenta-Camera.zip) includes both planners, printable targets, CG widths and a local pan measurement tool. Its observation sheets are blank.',
-      '- [Worked camera sheets](/studio/Miramenta-Camera-Examples.pdf) has seven examples with an index, including the four harbour CG checks.',
+      '- [Worked camera sheets](/studio/Miramenta-Camera-Examples.pdf) include seven examples with an index, including the four harbour CG checks.',
+      '- [Four illustrated worksheets](/studio/Miramenta-Workshop.pdf) compare pan timing, rack focus, matching action across a cut, and J and L cuts in a seven-second film.',
       '- [Direct a seven-second film](/studio/sequence/) compares 18 edits of the same scene. Change screen direction, the handover cut and sound timing. Includes a blind screening, cut lists and a printable workshop.',
       '- [Cinema studio](/studio/) compares 16 original CG clips. Open /studio/#CN-021, CN-004, CN-011, CN-015 or CN-033 for a specific exercise.',
       '- [Film school workbook](/film/) includes cinema lessons and printable production sheets.',

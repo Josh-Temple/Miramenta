@@ -34,6 +34,7 @@ bash tools/check-assembly.sh
 
 python tools/web.py
 python tools/sequence.py
+node docs/workshop.mjs
 node docs/pan.mjs
 python tools/pan_kit.py
 node docs/guide.mjs

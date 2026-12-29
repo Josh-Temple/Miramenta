@@ -1,6 +1,6 @@
 # 映画の実習室を作る
 
-[撮影と編集の素材集を保存する（ZIP・81.7 MB）](https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip)　／　[実習ガイドを読む（PDF・12ページ）](../public/studio/Miramenta-Shoot-Guide.pdf)　／　[使い方とフォルダ構成](docs/kit.md)
+[撮影と編集の素材集を保存する（ZIP・200.2 MB）](https://github.com/Josh-Temple/Miramenta/archive/c4fb9a09ce19c30b0f2047f9244fec98646f0125.zip)　／　[実習ガイドを読む（PDF・12ページ）](../public/studio/Miramenta-Shoot-Guide.pdf)　／　[使い方とフォルダ構成](docs/kit.md)
 
 港で前景幅を決め、窓口で視線と手のつながりを作り、駅で音の切り替えを試す教材です。映像・音・編集表・測定値を同じコマ番号で参照できます。Web版は `/studio/`、展開した素材集の入口は `START.html` です。
 
@@ -8,10 +8,12 @@
 
 `/studio/plan/` と `Miramenta-Camera.html` は同一の計算と図を使います。港 A〜D に移動するときは選択したコマを保持します。港 A のF067は広角の制約、F070は予測上の許容差超過、F071は各端 ±1 pxの読取誤差を考慮しても検出幅が許容差の外にある最初のコマです。±2%は教材で選んだ値です。
 
-- [動画を含まない撮影設計票（ZIP・約2.5 MB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)　展開して `Miramenta-Camera.html` または `Miramenta-Pan.html` を開きます。記入例、印刷用の標的・ピントカード・記録用紙、港4案の測定CSVを同梱しています。
+- [動画を含まない撮影設計票（ZIP・約2.8 MB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)　展開して `Miramenta-Camera.html` または `Miramenta-Pan.html` を開きます。記入例、印刷用の標的・ピントカード・記録用紙、港4案の測定CSV、パンの検証ノートを同梱しています。
+- [撮影と編集の実習（PDF・4ページ）](../public/studio/Miramenta-Workshop.pdf)　灯台の通過、合焦と台詞のタイミング、窓口の手渡し、列車音の切り替えを図で比較。素材集とは別に印刷して、班で記入できます。
 - [記入例と手順（PDF・8ページ）](../public/studio/Miramenta-Camera-Examples.pdf)　港4案、卓上、固定位置でのズーム、後退の記入見本を収録しました。
 - [計算の基準と限界](../docs/FIELD-NOTES.md#機材に合わせて設計し直す)　実効画角、始点と終点、倍率、読取誤差を確認して試します。
-- `node production/docs/pan.mjs` でパンのHTMLと4案の設計票・CSVを作った後、`python production/tools/camera_zip.py` で検査済みの素材集から軽量版を作ります。`SHA256SUMS` と照合したファイルに [手順書](docs/camera-readme.txt) を加え、`public/studio/Miramenta-Camera.zip` に出力します。
+- [パンの検証ノート](pilot/README.md) は軽量版の `03_Check/START.html` から使えます。試写の位置と同期した角度を設計からの予測と比較できます。初見の人との試用は実施前の手順と記録用紙を収録しています。
+- `node production/docs/pan.mjs` でパンのHTMLと4案の設計票・CSV、`node production/pilot/export.mjs` で検証ノートと手順と白紙の記録票（5ページ）を作った後、`python production/tools/camera_zip.py` で検査済みの素材集から軽量版を作ります。`SHA256SUMS` と照合したファイルに [手順書](docs/camera-readme.txt) を加え、`public/studio/Miramenta-Camera.zip` に出力します。
 - `npm run test:camera -- --kit /path/to/展開先` はサイトのビルド後に実行します。配布HTMLを読み込み、港の4ファイルの測定結果が組み込みの例と全行一致することを確かめます。
 
 ## 何を固定して比較するか
@@ -34,9 +36,24 @@
 - 音声は時計と列車の単独音2本と、10 msで直線的に切り替える合成済み3本です。48 kHzでは1コマ2,000サンプル。合成音の中心は0起点で120,000、144,000、168,000です。編集用プロジェクトには合成済みWAVを置きました。別の切り替えを作る場合はこれを消音し、単独音を両方とも出力F000に置いてゲインを調整します。
 - 撮影プロジェクトには各カメラ、形状、アニメーション、説明を収録しています。映像はBlenderから出力したメッシュと各コマの変換行列を専用のOpenGLシェーダーで描いています。Blenderでの色や影、機材ごとの撮影結果には差が出ます。
 
+### 7秒の短編「渡すか、乗るか」
+
+`08_Sequence/index.html` の上映用MP4はフルHD、`/studio/sequence/` は960 × 540です。18案とも24 fpsで168コマ、6カット。各画面は素材と出力のコマを並べて表示します。OTIOは02・03の映像と08の合成済みWAVを相対パスで参照します。音は48 kHz、1コマ2,000サンプル。字幕は環境音が切り替わる基準時刻に合わせています。
+
+| 出力区間 | 使う素材 | 比較の狙い |
+| --- | --- | --- |
+| F000〜023 | 待合室 Room | 時計を聞く時点をそろえる |
+| F024〜047 | 乗客 C1 | 視線の方向を記憶する |
+| F048〜071 | 係員 C2 または C3 | 向き合うか、同じ方向に見えるか |
+| F072〜095 | 引き V の F000〜023 | 封筒を渡す直前の位置を共有する |
+| F096〜119 | 手元 D の F022・024・026 から24コマ | 引きの終わりに対して2コマ重複、連続、2コマ省略 |
+| F120〜167 | ホーム Platform の F024〜071 | 画の切点をそろえて音を比較する |
+
+時計の素材は出力F000、列車の素材はF024に固定。列車音への10 msのクロスフェード中心は先行F060、同時F120、遅れF132。48 kHzのサンプル番号は順に120,000・240,000・264,000です。音を切り替えた3案の画は各解像度で同一です。観客が感じる意味や聞こえ方は上映時に記録してください。
+
 ## 配布物の検査だけを行う
 
-展開したフォルダで `sha256sum -c SHA256SUMS` を実行できます。下記のPython環境では、リポジトリのルートで `python production/tools/check_kit.py /path/to/展開先` を実行すると、元の撮影案との対応、編集表、素材の相対パス、PDFと用紙を照合できます。画面の検査には `npm ci` の後で `npm run test:studio -- --kit /path/to/展開先 --realtime` を使います。検査時は一時ポートでローカル配信し、外部の通信を遮断します。
+展開したフォルダで `sha256sum -c SHA256SUMS` を実行できます。下記のPython環境では、リポジトリのルートで `python production/tools/check_kit.py /path/to/展開先` を実行すると、元の撮影案との対応、編集表、素材の相対パス、PDFと用紙を照合できます。画面の検査には `npm ci` の後で `npm run test:studio -- --kit /path/to/展開先 --realtime` を使います。短編は `npm run test:sequence -- --kit /path/to/展開先 --realtime` です。検査時は一時ポートでローカル配信し、外部の通信を遮断します。
 
 ## 制作工程を再実行する
 
@@ -64,6 +81,9 @@ bash production/make.sh
 | `tools/interchange.py`、`tools/verify_media.py` | OpenTimelineIO 0.18.1で16案を再読込。MP4の全1,736コマと音声の長さ・遅れを検査 |
 | `blender/edit_room.py`、`tools/check-assembly.sh` | 別の日本語パスに複製して全35参照を点検。32区間の先頭・末尾の64コマをBlenderから書き出して照合 |
 | `tools/web.py` | 960 × 540のWeb版を作り、各案を再照合。計算・測定値とメディアの版を記録 |
+| `tools/sequence.py` | 短編18案を2解像度で作り、各3,024コマの復号画像を同じ解像度の素材と照合。3通りの音の遅れとOTIOの再読込も検査 |
+| `pilot/*.mjs`、`tools/camera_zip.py` | 試写と外部試用の手順を出力し、カメラ用のZIPに各HTML・記入例・測定表・標的とともに収録 |
+| `docs/workshop.mjs` | パンとピント送りの画面、短編の指定コマから4枚の実習プリントを生成。記入欄の余白とページ数を確認 |
 | `docs/guide.mjs`、`tools/export-room.mjs`、`docs/plan-examples.mjs`、`tools/check_kit.py` | 冊子・切り離し用紙・画面・索引を出力。PDFの寸法、目次、リンク、素材一覧、チェックサムを検査 |
 
 ## 今回の測定値と限界
