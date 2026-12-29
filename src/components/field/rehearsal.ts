@@ -8,6 +8,14 @@ function ease(k: number, start: number, span: number) {
   return u * u * (3 - 2 * u);
 }
 
+// Shifting the movement preserves the offset from its start. If the
+// subject is already in focus at F000 there is no onset to align.
+function cueStart(first: number | undefined, start: number, span: number, cue: number, frames: number) {
+  if (first === undefined || first <= start) return null;
+  const next = cue - (first - start);
+  return next >= 0 && next + span < frames ? next : null;
+}
+
 export function rackPlan(
   lens: number,
   ten: number,
@@ -36,6 +44,7 @@ export function rackPlan(
     last,
     end: start + span,
     offset: first - cue,
+    match: cueStart(first, start, span, cue, rows.length),
     dead: Math.max(0, first - last - 1),
     both: Math.max(0, last - first + 1),
     relativeLight: (n / 2.8) ** 2,
@@ -59,8 +68,20 @@ export function revealPlan(depthCm: number, travelCm: number, start: number, spa
   });
   const first = rows.find((r) => r.visible > 0)?.k;
   const full = rows.find((r) => r.visible >= 100 - 1e-8)?.k;
-  return { rows, threshold, first, full, cue: rows[cue], half, actor };
+  return {
+    rows,
+    threshold,
+    first,
+    full,
+    cue: rows[cue],
+    half,
+    actor,
+    match: cueStart(first, start, span, cue, rows.length),
+  };
 }
+
+// Whole percentage points and a 168-decimetre course.
+export const maxTravelShare = (availableDm: number) => Math.min(100, Math.floor((100 * availableDm) / 168));
 
 export function followPlan(lens: number, percent: number, availableDm: number) {
   const share = percent / 100,
@@ -89,6 +110,15 @@ export function followPlan(lens: number, percent: number, availableDm: number) {
 }
 
 export const shots = ['港', '時計', '乗客', '封筒'];
+// Fit the last cut first, preserving its position where possible.
+// Reserve the minimum for each preceding shot.
+export function fitCuts(a: number, b: number, c: number, min: number) {
+  if (min * 4 > 96) return null;
+  const last = Math.min(96 - min, Math.max(3 * min, c));
+  const middle = Math.min(last - min, Math.max(2 * min, b));
+  return [Math.min(middle - min, Math.max(min, a)), middle, last];
+}
+
 export function cutPlan(p1: number, p2: number, p3: number, min: number) {
   const edges = [0, p1, p2, p3, 96];
   const rows = shots.map((label, i) => ({

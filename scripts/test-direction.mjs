@@ -54,6 +54,9 @@ await withReader(async (p) => {
   assert.equal(rack[72][2], '2400.000000');
   const first = rack.findIndex((row) => +row[4] <= 30);
   assert.equal((await stats())[1], 'F' + String(first).padStart(3, '0'));
+  await click('台詞で顔を許容内に入れる');
+  assert.equal((await stats())[1], 'F072');
+  assert.equal(await p.getByLabel('ピント送りの開始').inputValue(), '51');
   await p.getByLabel('台詞の頭').press('Home');
   assert.match(await el('.fn-verdict h2').innerText(), /遅い/);
   await print('CN-003');
@@ -79,13 +82,11 @@ await withReader(async (p) => {
     [680, 1260],
   ].entries()) {
     const t = el('.fn-target').nth(i);
-    await t
-      .locator('input[type=file]')
-      .setInputFiles({
-        name: 'private-test.png',
-        mimeType: 'image/png',
-        buffer: Buffer.from(file, 'base64'),
-      });
+    await t.locator('input[type=file]').setInputFiles({
+      name: 'private-test.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(file, 'base64'),
+    });
     for (const [j, x] of coord.entries()) {
       await t.locator('.fn-buttons button').nth(j).click();
       await t.locator('input[type=range]').fill(String(x));
@@ -108,6 +109,11 @@ await withReader(async (p) => {
   const occlusion = await csv(72);
   assert.equal(+occlusion[24][3], 0);
   assert.equal(+occlusion[48][3], 100);
+  await click('返事で初めて角を見せる');
+  assert.equal((await stats())[0], 'F048');
+  const shifted = await csv(72);
+  assert.equal(+shifted[47][3], 0);
+  assert.ok(+shifted[48][3] > 0);
   await p.getByLabel('左に動く距離').press('Home');
   assert.deepEqual((await stats()).slice(0, 2), ['該当なし', '該当なし']);
   await p.getByLabel('返事の頭').press('End');
@@ -125,12 +131,24 @@ await withReader(async (p) => {
   assert.ok(fixed.every((p, i) => p[5] === '50.000000' && moving[i][5] === p[5] && +moving[i][4] === 0));
   assert.equal((await stats())[0], '16.80 m');
   assert.match(await el('.fn-verdict').innerText(), /8.80 m長い/);
+  await click('移動距離に収める（最大47%）');
+  assert.equal((await stats())[0], '7.90 m');
+  assert.equal(await p.getByLabel('並走の割合').inputValue(), '47');
   await print('CN-019');
   await open('CN-040');
   assert.deepEqual(
     (await csv(4)).map((r) => +r[3]),
     [36, 28, 20, 12],
   );
+  await click('後ろの切点から下限に合わせる');
+  assert.deepEqual(
+    (await csv(4)).map((r) => +r[3]),
+    [36, 28, 16, 16],
+  );
+  await p.getByLabel('読むための仮の下限').press('End');
+  assert.match(await el('.fn-verdict').innerText(), /48コマ足りません/);
+  await print('CN-040');
+  await p.getByLabel('読むための仮の下限').fill('16');
   await click('均等');
   assert.deepEqual(
     (await csv(4)).map((r) => +r[3]),

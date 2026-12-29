@@ -5,7 +5,7 @@ const almost = (a, b) => assert.ok(Number.isFinite(a) && Math.abs(a - b) < 1e-7,
 let samples = 0,
   edits = 0;
 await withPlates(async (_, vite) => {
-  const { rackPlan, revealPlan, followPlan, cutPlan } = await vite.ssrLoadModule(
+  const { rackPlan, revealPlan, followPlan, cutPlan, fitCuts, maxTravelShare } = await vite.ssrLoadModule(
     '/src/components/field/rehearsal.ts',
   );
   const { harborMove } = await vite.ssrLoadModule('/src/components/plates/harbor.tsx');
@@ -37,6 +37,10 @@ await withPlates(async (_, vite) => {
             samples++;
           }
           assert.equal(p.first, focus[0]);
+          if (p.match !== null) {
+            assert.equal(rackPlan(f, div, a, b, p.match, duration, cue, limit).first, cue);
+            assert.ok(p.match >= 0 && p.match + duration < 120);
+          }
           assert.equal(p.offset, p.first - cue);
           assert.equal(p.dead, p.rows.filter((r) => r.eye > limit + 1e-8 && r.cup > limit + 1e-8).length);
           assert.equal(p.both, p.rows.filter((r) => r.eye <= limit + 1e-8 && r.cup <= limit + 1e-8).length);
@@ -56,9 +60,14 @@ await withPlates(async (_, vite) => {
         samples++;
       }
       assert.equal(p.first, first[0]);
+      if (p.match !== null) assert.equal(revealPlan(depth, step, p.match, 24, 48).first, 48);
       assert.equal(p.full, full[0]);
       assert.equal(!!full.length, step + 1e-9 >= p.threshold);
     }
+  for (let dm = 0; dm <= 180; dm++) {
+    const share = maxTravelShare(dm);
+    assert.ok(share * 168 <= dm * 100 && (share === 100 || (share + 1) * 168 > dm * 100));
+  }
   const D = Math.PI / 180;
   for (const lens of [35, 46, 70])
     for (let share = 0; share <= 100; share++) {
@@ -93,6 +102,12 @@ await withPlates(async (_, vite) => {
         );
         assert.equal(p.rows[3].len + p.shift, 24);
         assert.equal(p.short.length, p.lengths.filter((n) => n < 16).length);
+        for (let min = 6; min <= 24; min++) {
+          const [x, y, z] = fitCuts(a, b, c, min);
+          assert.ok(x >= min && y - x >= min && z - y >= min && 96 - z >= min);
+          if (p.lengths.every((n) => n >= min)) assert.ok(a === x && b === y && c === z);
+        }
+        assert.equal(fitCuts(a, b, c, 25), null);
         edits++;
       }
 });

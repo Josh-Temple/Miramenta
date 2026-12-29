@@ -6,7 +6,7 @@ import { Rhythm } from '../plates/montage';
 import { usePlayback, Playback } from '../Playback';
 import { Bench, Choice, Range, Buttons, saveCsv, useSettings, type LabProps, type Report } from './tools';
 import { frameId as F, fixed, signed } from './model';
-import { cutPlan, followPlan, rackPlan, revealPlan } from './rehearsal';
+import { cutPlan, fitCuts, maxTravelShare, followPlan, rackPlan, revealPlan } from './rehearsal';
 
 const idFor = (id: string) => 'study' + id.replace(/[^a-zA-Z0-9]/g, '');
 const zeroBased = '先頭はF000。24 fps。';
@@ -259,6 +259,24 @@ export function Rack(props: LabProps) {
             display={span + 'コマ分'}
             onChange={field(opts, 5)}
           />
+          {plan.match !== null ? (
+            <button
+              className="fn-action"
+              onClick={() => {
+                if (plan.match === null) return;
+                field(opts, 4)(plan.match);
+                player.seek(cue);
+              }}
+            >
+              台詞で顔を許容内に入れる
+            </button>
+          ) : (
+            <p className="fn-legend">
+              {first === 0
+                ? '顔は最初から許容内です。絞りを開くか、2点の距離を離してみます。'
+                : 'この尺では、合図に許容開始を合わせると送りがカットからはみ出します。送りを短くしてみます。'}
+            </p>
+          )}
           {cue >= span ? (
             <button
               className="fn-action"
@@ -450,7 +468,7 @@ export function Reveal(props: LabProps) {
             caption={'移動 ' + fixed(r.cm, 1) + ' cm　／　見える幅 ' + fixed(r.visible, 1) + '%'}
             cues={[
               [start, '動き始め'],
-              [p.first, '初見'],
+              [p.first, '見え始め'],
               [p.full, '全幅'],
               [cue, '返事'],
             ]}
@@ -510,6 +528,24 @@ export function Reveal(props: LabProps) {
             display={span + 'コマ分'}
             onChange={field(opts, 3)}
           />
+          {p.match !== null ? (
+            <button
+              className="fn-action"
+              onClick={() => {
+                if (p.match === null) return;
+                field(opts, 2)(p.match);
+                player.seek(cue);
+              }}
+            >
+              返事で初めて角を見せる
+            </button>
+          ) : (
+            <p className="fn-legend">
+              {p.first === undefined
+                ? '終点でも隠れたままです。左への移動量を増やします。'
+                : 'この長さで見え始めを返事に合わせると、移動がカットからはみ出します。長さや合図を変えます。'}
+            </p>
+          )}
           <button
             className="fn-action"
             onClick={() => {
@@ -556,6 +592,7 @@ export function Follow(props: LabProps) {
   const [lens, share, space] = opts.values;
   const camera = usePlayback(96, 24, 47);
   const id = idFor(useId());
+  const maxShare = maxTravelShare(space);
   const v = followPlan(lens, share, space),
     now = v.rows[camera.frame],
     ok = v.margin >= -1e-8;
@@ -582,7 +619,11 @@ export function Follow(props: LabProps) {
     advice:
       (ok
         ? '計算上は指定した距離に収まります。'
-        : '指定より' + fixed(-v.margin, 2) + ' m長い動線が必要です。並走の割合を下げます。') +
+        : '指定より' +
+          fixed(-v.margin, 2) +
+          ' m長い動線が必要です。並走は' +
+          maxShare +
+          '%まで下げると収まります。') +
       ' ' +
       (v.first === undefined
         ? '灯台の基準点は全コマで画面外です。'
@@ -688,6 +729,9 @@ export function Follow(props: LabProps) {
             display={fixed(space / 10, 1) + ' m'}
             onChange={field(opts, 2)}
           />
+          <button className="fn-action" onClick={() => field(opts, 1)(maxShare)}>
+            移動距離に収める（最大{maxShare}%）
+          </button>
           <Choice label="実焦点距離" items={lensItems} value={lens} onChange={field(opts, 0)} />
           <Records
             id="CN-019"
@@ -737,6 +781,7 @@ export function Pace(props: LabProps) {
     ([a, b, c]) => b - a >= 6 && c - b >= 6,
   );
   const [a, b, c, minimum] = opts.values;
+  const adjusted = fitCuts(a, b, c, minimum);
   const p = cutPlan(a, b, c, minimum),
     player = usePlayback(96);
   const shot = p.rows.find((s) => player.frame >= s.start && player.frame < s.out)!;
@@ -761,7 +806,9 @@ export function Pace(props: LabProps) {
       (p.short.length
         ? ' 仮の下限を割るのは' + p.short.map((s) => s.label).join('・') + '。'
         : ' 全カットが下限以上です。') +
-      ' 読めたかどうかは初見の人に聞きます。',
+      (adjusted
+        ? ' 読めたかどうかは初見の人に聞きます。'
+        : ' 全4カットに下限を確保するには' + (4 * minimum - 96) + 'コマ足りません。'),
     settings:
       '港 → 時計 → 乗客 → 封筒の順で、静止画4枚を無音で表示。全96コマ、4秒。各カットの仮の下限は' +
       minimum +
@@ -832,6 +879,17 @@ export function Pace(props: LabProps) {
             display={minimum + 'コマ'}
             onChange={field(opts, 3)}
           />
+          {!adjusted ? (
+            <p className="fn-legend">
+              均等でも1カット24コマです。4秒で収めるなら下限を24コマ以下にするか、カット数を変えます。
+            </p>
+          ) : (
+            p.short.length > 0 && (
+              <button className="fn-action" onClick={() => opts.change([...adjusted, minimum])}>
+                後ろの切点から下限に合わせる
+              </button>
+            )
+          )}
           <p>各カットは最短6コマ。映像下の帯は4カットの長さ、赤い線は現在位置です。</p>
           <Records
             id="CN-040"
