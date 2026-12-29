@@ -113,6 +113,14 @@
   background: var(--tint);
 }
 #feedback,
+.file-links {
+  gap: 0 1.5rem;
+}
+.file-links a {
+  min-width: 0;
+  padding-block: 0.6rem;
+  overflow-wrap: anywhere;
+}
 .footnotes h2 {
   margin-bottom: 14px;
 }

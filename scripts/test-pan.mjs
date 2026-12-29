@@ -73,7 +73,8 @@ await withReader(async (p) => {
   await access();
   await el('theme').click();
   for (const width of [
-    300, 320, 360, 390, 450, 620, 700, 701, 768, 860, 861, 950, 1030, 1100, 1280, 1440, 1920,
+    300, 319, 320, 321, 322, 323, 324, 325, 350, 360, 390, 450, 620, 700, 701, 768, 860, 861, 950, 1030,
+    1100, 1280, 1440, 1920,
   ]) {
     await p.setViewportSize({ width, height: 960 });
     assert.ok(
@@ -126,5 +127,5 @@ await withReader(async (p) => {
   assert.deepEqual(errors, []);
 });
 console.log(
-  'PASS pan · 3 lesson links · 17 widths · both curves · CSV · light, dark and offline accessibility · timing, private notes, ZIP and A4',
+  'PASS pan · 3 lesson links · 24 widths · both curves · CSV · light, dark and offline accessibility · timing, private notes, ZIP and A4',
 );
