@@ -56,7 +56,12 @@ const studio = {};
 const { edits } = JSON.parse(fs.readFileSync('studio/cuts.json'));
 const shorts = JSON.parse(fs.readFileSync('studio/sequence/edits.json'));
 assert.equal(shorts.length, 18);
-const documents = ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf', 'Miramenta-Workshop.pdf'];
+const documents = [
+  'Miramenta-Shoot-Guide.pdf',
+  'Miramenta-Camera-Examples.pdf',
+  'Miramenta-Workshop.pdf',
+  'Miramenta-Screening.pdf',
+];
 for (const { slug, revision, document } of [
   ...edits,
   ...shorts,

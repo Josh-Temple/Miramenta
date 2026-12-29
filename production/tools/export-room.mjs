@@ -45,6 +45,7 @@ writeFileSync(join(kit, 'START.html'), html);
 const browser = await launchBrowser();
 try {
   const study = await sequencePage();
+  assert.ok(!study.includes('github.com/Josh-Temple/Miramenta/archive/'));
   assert.doesNotMatch(study, /<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|\/)/i);
   writeFileSync(join(kit, '08_Sequence/index.html'), study);
   const proof = await browser.newPage({ locale: 'ja-JP' });

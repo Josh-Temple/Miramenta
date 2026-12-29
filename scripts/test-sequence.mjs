@@ -103,10 +103,13 @@ try {
   };
   await page.goto(home);
   await position(0);
-  assert.equal(
-    await page.locator('a[href="/studio/Miramenta-Workshop.pdf#page=3"]').count(),
-    offline ? 0 : 1,
-  );
+  for (const dest of ['Miramenta-Workshop.pdf#page=3', 'Miramenta-Screening.pdf']) {
+    const link = page.locator('a[href="/studio/' + dest + '"]');
+    assert.equal(await link.count(), offline ? 0 : 1);
+    // The comparison and unsaved production notes must stay open.
+    if (!offline) assert.equal(await link.getAttribute('target'), '_blank');
+  }
+  if (offline) assert.equal(await el('material').getAttribute('href'), '../FILES.html');
   await axeCheck();
   await click('theme');
   await axeCheck();

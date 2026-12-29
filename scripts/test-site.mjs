@@ -20,11 +20,13 @@ assert.equal(catalog.studioUrl, '/studio/');
 assert.equal(catalog.cameraPlanUrl, '/studio/plan/');
 assert.equal(catalog.cameraExamplesUrl, '/studio/Miramenta-Camera-Examples.pdf');
 assert.equal(catalog.workshopUrl, '/studio/Miramenta-Workshop.pdf');
+assert.equal(catalog.screeningSheetUrl, '/studio/Miramenta-Screening.pdf');
 assert.equal(catalog.cameraKitUrl, '/studio/Miramenta-Camera.zip');
 assert.equal(catalog.sequenceUrl, '/studio/sequence/');
 const sequence = await get(catalog.sequenceUrl);
 assert.ok(sequence.includes('rel="canonical" href="' + canonical + '/studio/sequence/"'));
 assert.ok(sequence.includes('渡すか、乗るか'));
+assert.ok(sequence.includes('href="' + catalog.screeningSheetUrl + '"'));
 assert.ok(sequence.includes('href="' + catalog.workshopUrl + '#page=3"'));
 assert.equal(catalog.panUrl, '/studio/pan/');
 const pan = await get(catalog.panUrl);
@@ -100,7 +102,12 @@ for (const clip of [...clips, ...shorts]) {
     await rangeTest(path, '9000000-', 0, 0, 'video/mp4', 416);
   }
 }
-for (const filename of ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf', 'Miramenta-Workshop.pdf']) {
+for (const filename of [
+  'Miramenta-Shoot-Guide.pdf',
+  'Miramenta-Camera-Examples.pdf',
+  'Miramenta-Workshop.pdf',
+  'Miramenta-Screening.pdf',
+]) {
   await rangeTest('/studio/' + filename, '0-63', 0, 63, 'application/pdf');
   await rangeTest('/studio/' + filename, '-64', -64, Infinity, 'application/pdf');
 }
@@ -153,5 +160,5 @@ console.log(
   version,
   canonical,
   routes.length + 4,
-  'canonical pages, JSON-LD, social images, 34 streaming cuts, 3 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
+  'canonical pages, JSON-LD, social images, 34 streaming cuts, 4 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
 );

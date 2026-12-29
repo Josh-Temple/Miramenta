@@ -110,6 +110,7 @@ await withReader(async (p) => {
   const html = readFileSync(await file.path(), 'utf8');
   assert.ok(!html.includes('非公開の試写'));
   assert.ok(!html.includes('/studio/Miramenta-Workshop.pdf'));
+  assert.equal(await p.locator('a[href="/studio/Miramenta-Workshop.pdf"]').getAttribute('target'), '_blank');
   await p.route('**/*', (r) =>
     r.request().url() === base + '/local.html'
       ? r.fulfill({ body: html, contentType: 'text/html;charset=utf-8' })

@@ -15,6 +15,7 @@
 | 図鑑・現場ノート・映画教室 | [教材6点（ZIP・43.5 MB）](https://github.com/Josh-Temple/Miramenta/archive/94c992786ffbc39b0631204e6c90ad7e5aee85cb.zip) | 図鑑は `Miramenta.html`、比較動画は `START.html` |
 | 撮影・編集の実習室 | [フルHDと編集データ（ZIP・200.2 MB）](https://github.com/Josh-Temple/Miramenta/archive/c4fb9a09ce19c30b0f2047f9244fec98646f0125.zip) | `START.html`。5課題16案を比較。7秒の短編18案は `08_Sequence/index.html` |
 | 撮影設計票 | [ドリーとパンの設計票（ZIP・約2.8 MB）](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/Miramenta-Camera.zip)・[記入例7案（PDF）](public/studio/Miramenta-Camera-Examples.pdf) | パンは `Miramenta-Pan.html`、ドリーは `Miramenta-Camera.html`。試写の照合と初見の試用は `03_Check/START.html` |
+| 7秒の短編を上映する | [映像6本へのQRコードと上映メモ（A4・2ページ）](public/studio/Miramenta-Screening.pdf) | 1ページ目で基準のAともう1本を選び、片面印刷した2ページ目を半分に切って配布 |
 | 撮影と編集の実習 | [図解と記入欄（A4・4ページ）](public/studio/Miramenta-Workshop.pdf) | パン、ピント送り、手渡しの視線と動き、列車音の入りを1ページずつ比較 |
 | 実習ガイドと用紙 | [A4・12ページ（PDF）](public/studio/Miramenta-Shoot-Guide.pdf) | 9〜12ページは切り離して使用 |
 
@@ -39,6 +40,8 @@
 まず音量を下げて、次の3本を見比べてください。画を同じにしたまま、時計の音から列車音へ切り替わる時点だけが変わります。各7秒、約1.4 MBです。
 
 [列車音が2.5秒先行](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/media/CN-011-C2D24J.mp4)　／　[ホームの画と同時](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/media/CN-011-C2D24S.mp4)　／　[時計の音が0.5秒残る](https://github.com/Josh-Temple/Miramenta/raw/main/public/studio/media/CN-011-C2D24L.mp4)
+
+少人数なら[上映用紙](public/studio/Miramenta-Screening.pdf)を使って、最初の印象を比べられます。1ページ目の枠やQRコードから、基準のAと、視線を変えたB、手元をずらしたC・D、音をずらしたE・Fのうちもう1本を保存します。上の音の3案は順にE・A・Fです。観客には無記名の2ページ目だけを配り、1本目の感想を聞いてから次を見せます。
 
 自分で編集を試すには `/studio/sequence/` または素材集の **08_Sequence/index.html** を開きます。二人の向き2通り、手元の開始3通り、列車音の入り3通り。6カット、合計168コマを固定して18案を比べます。授業では15分を目安に、A案をB案に写して一度に一つの条件を変えます。
 

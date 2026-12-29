@@ -46,8 +46,15 @@ export async function sequencePage(origin = null) {
     .replace('<!-- resources -->', () =>
       origin ? '<a href="/#field/CN-011">現場ノート</a>' : '<a href="../FILES.html">素材一覧</a>',
     )
+    .replace('<!-- screening sheet -->', () =>
+      origin
+        ? '<p class="lead">上映から始める場合は、<a href="/studio/Miramenta-Screening.pdf" target="_blank" rel="noopener noreferrer">映像6本のQRコードと無記名の上映メモ（PDF・別タブ）</a>を片面で印刷してください。</p>'
+        : '',
+    )
     .replace('<!-- workbook -->', () =>
-      origin ? '<a href="/studio/Miramenta-Workshop.pdf#page=3">手渡しと音の解説（PDF）</a>' : '',
+      origin
+        ? '<a href="/studio/Miramenta-Workshop.pdf#page=3" target="_blank" rel="noopener noreferrer">手渡しと音の解説（PDF・別タブ）</a>'
+        : '',
     )
     .replace('BRAND_URL', origin ? '/' : '../START.html')
     .replace('ROOM_URL', origin ? '/studio/' : '../START.html')

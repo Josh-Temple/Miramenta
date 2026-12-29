@@ -76,7 +76,8 @@ document.querySelector('.skip').onclick = (e) => {
   jump('picture');
 };
 $('share').hidden = local;
-$('material').href = local ? '../FILES.html' : kitUrl;
+// Keep the online archive address out of exported classroom files.
+$('material').href = __LOCAL_CUTS__ ? '../FILES.html' : kitUrl;
 function updateLink() {
   text('feedback', '');
   $('shareUrl').hidden = true;
