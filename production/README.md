@@ -13,7 +13,7 @@
 - [記入例と手順（PDF・8ページ）](../public/studio/Miramenta-Camera-Examples.pdf)　港4案、卓上、固定位置でのズーム、後退の記入見本を収録しました。
 - [計算の基準と限界](../docs/FIELD-NOTES.md#機材に合わせて設計し直す)　実効画角、始点と終点、倍率、読取誤差を確認して試します。
 - [パンの検証ノート](pilot/README.md) は軽量版の `03_Check/START.html` から使えます。試写の位置と同期した角度を設計からの予測と比較できます。初見の人との試用は実施前の手順と記録用紙を収録しています。
-- `node production/docs/pan.mjs` でパンのHTMLと4案の設計票・CSV、`node production/pilot/export.mjs` で検証ノートと手順と白紙の記録票（5ページ）を作った後、`python production/tools/camera_zip.py` で検査済みの素材集から軽量版を作ります。`SHA256SUMS` と照合したファイルに [手順書](docs/camera-readme.txt) を加え、`public/studio/Miramenta-Camera.zip` に出力します。
+- 素材集を再生成する場合、`node production/docs/pan.mjs` でパンのHTMLと4案の設計票・CSVを作り、`python production/tools/pan_kit.py` で素材集の `09_Pan` に収めます。ほかの教材も用意してから `python production/tools/check_kit.py --pack` で検査とチェックサムの更新を行います。`node production/pilot/export.mjs` で検証ノートと白紙の記録票（5ページ）を出力し、`python production/tools/camera_zip.py` で軽量版を作ります。`SHA256SUMS` と照合したファイルに [手順書](docs/camera-readme.txt) を加え、`public/studio/Miramenta-Camera.zip` に出力します。
 - `npm run test:camera -- --kit /path/to/展開先` はサイトのビルド後に実行します。配布HTMLを読み込み、港の4ファイルの測定結果が組み込みの例と全行一致することを確かめます。
 
 ## 何を固定して比較するか

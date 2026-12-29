@@ -108,7 +108,7 @@ wrangler pages dev dist --ip 127.0.0.1 --port 8788
 
 配信を立ち上げた後、別の端末で `npm run test:site -- http://127.0.0.1:8787` を実行します。配信先と正規URLが異なる場合は、第2引数に期待するオリジンを渡します。
 
-Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済み JSON を読みます。実習室には `functions/studio/[[path]].js` を使います。`_routes.json` は `/mcp` と実習室の18ファイルに限定します。静的ファイルだけを任意のサーバーに置く場合、API の JSON は配信できますが、MCP には別途ハンドラーが必要です。リポジトリの `docs/workflows/` はワークフロー例です。
+Cloudflare Pages では `functions/mcp.ts` が `env.ASSETS` からビルド済み JSON を読みます。実習室には `functions/studio/[[path]].js` を使います。`_routes.json` には `/mcp` とビルド時に照合した実習室の映像34本・PDF3冊を含めます。撮影設計票のZIPは静的ファイルとして配信します。静的ファイルだけを任意のサーバーに置く場合、API の JSON は配信できますが、MCP には別途ハンドラーが必要です。リポジトリの `docs/workflows/` はワークフロー例です。
 
 Workers と Pages の映像と3つのPDFは共通の `scripts/studio-response.mjs` で配信します。単一のバイト範囲が要求され、静的配信が全体を返した場合、ビルドで記録したサイズと範囲に従って206または416を返します。ローカルの配信画面から再生を検査するには `npm run test:studio -- --worker http://127.0.0.1:8787 --realtime` を実行します。
 

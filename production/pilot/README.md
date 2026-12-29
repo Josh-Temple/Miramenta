@@ -35,9 +35,14 @@ node production/docs/pan.mjs
 node production/pilot/export.mjs
 node production/pilot/test.mjs
 node production/pilot/test-ui.mjs
-# 検査済みの素材集 production/out/kit を用意した後
+# production/make.sh で生成済みの素材集に、上で出力したパン実習を反映する場合
+python production/tools/pan_kit.py
+python production/tools/check_kit.py --pack
 python production/tools/camera_zip.py
-node production/pilot/test-ui.mjs /path/to/Miramenta-Camera
+# 配布するZIPを新しいフォルダに展開し、同梱のファイルで再検査
+check_dir=$(mktemp -d)
+python -m zipfile -e public/studio/Miramenta-Camera.zip "$check_dir"
+node production/pilot/test-ui.mjs "$check_dir/Miramenta-Camera"
 ```
 
 数値テストは4設定、9種類の時間基準と2通りの振り方で5,904コマを照合します。2,400コマの再開、未測定・枠外・境界・不正な入力、同意と撤回、試用の時間判定を含みます。ブラウザでは明暗の表示、8通りの幅、初期画面、CSVの再開、外部通信がないことを検査します。
