@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>渡すか、乗るか　7秒の短編を編集する — Miramenta</title>
+    <meta
+      name="description"
+      content="駅の窓口で一通の封筒を受け取る。カメラを置く側、手元に切るタイミング、列車音の入りを選んで18案を比較。上映、編集表と印刷用の演出ノートが付いた15分の映画実習です。"
+    />
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMTIxMzE2Ii8+CiAgPHJlY3QgeD0iMTAiIHk9IjE0IiB3aWR0aD0iNDQiIGhlaWdodD0iMzYiIHN0cm9rZT0iI0Y2RjVGMCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMjUiIHkxPSIxNCIgeDI9IjI1IiB5Mj0iNTAiIHN0cm9rZT0iI0Y2RjVGMCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIvPgogIDxsaW5lIHgxPSIzOSIgeTE9IjE0IiB4Mj0iMzkiIHkyPSI1MCIgc3Ryb2tlPSIjRjZGNUYwIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1vcGFjaXR5PSIwLjM1Ii8+CiAgPGNpcmNsZSBjeD0iMzkiIGN5PSIyNyIgcj0iNC41IiBmaWxsPSIjRkYzQjFEIi8+Cjwvc3ZnPgo=" />
+    
+    <style>
+      :root {
+  color-scheme: light;
+  --paper: #f7f6f1;
+  --surface: #fffefa;
+  --quiet: #efeee6;
+  --ink: #172924;
+  --soft: #52625a;
+  --line: #cbd1c6;
+  --pine: #145850;
+  --accent: #a7371c;
+  --tint: #e2eee8;
+  --warm: #f8e8de;
+  --focus: #0364bb;
+  --serif: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic Medium', Meiryo,
+    'Noto Sans CJK JP', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #151916;
+    --surface: #212923;
+    --quiet: #2b332f;
+    --ink: #f1f0e6;
+    --soft: #c0cac2;
+    --line: #495851;
+    --pine: #91ddc4;
+    --accent: #ffad88;
+    --tint: #1b3831;
+    --warm: #442b20;
+    --focus: #88caff;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.7 var(--sans);
+  text-size-adjust: 100%;
+  accent-color: var(--pine);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+fieldset,
+figure {
+  margin: 0;
+}
+[hidden],
+#paper {
+  display: none !important;
+}
+a {
+  color: var(--pine);
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--accent);
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-width: 0;
+  background: var(--surface);
+  min-height: 40px;
+  padding: 6px 11px;
+}
+button,
+select {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+button {
+  font-weight: 600;
+}
+button:not(:disabled):hover {
+  border-color: var(--pine);
+  color: var(--pine);
+  background: var(--tint);
+}
+button[aria-pressed='true'],
+button.primary {
+  border-color: var(--pine);
+  color: var(--surface);
+  background: var(--pine);
+}
+button[aria-pressed='true']:hover,
+button.primary:hover {
+  box-shadow: inset 0 0 0 1px var(--pine);
+}
+button.flat {
+  font-size: 13px;
+  border: 0;
+  padding: 4px;
+  color: var(--pine);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 4;
+  transform: translateY(-180%);
+  background: var(--surface);
+  padding: 12px;
+}
+.skip:focus {
+  transform: none;
+}
+.wrap {
+  width: min(1320px, 93%);
+  margin: 0 auto;
+}
+.split,
+.controls,
+.identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.split {
+  justify-content: space-between;
+}
+.controls {
+  gap: 8px;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.mast .wrap {
+  min-height: 72px;
+  padding-block: 14px;
+}
+.mast nav {
+  gap: 22px;
+  font-size: 14px;
+}
+.identity {
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+#brand {
+  font:
+    700 26px/1.3 Georgia,
+    serif;
+  color: var(--pine);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+.identity span {
+  border-left: 1px solid var(--line);
+  padding-left: 13px;
+}
+.choices {
+  min-width: 0;
+}
+.opening {
+  padding: 34px 0 25px;
+  align-items: flex-end;
+  gap: 16px;
+}
+.kicker {
+  font: 600 0.78rem/1.55 var(--mono);
+  letter-spacing: 0.09em;
+  color: var(--pine);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  line-height: 1.5;
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.65rem, 2.65vw, 2.45rem);
+  margin: 4px 0 7px;
+}
+h2 {
+  font-size: clamp(1.18rem, 1.5vw, 1.4rem);
+}
+.wrap {
+  width: min(1290px, 93%);
+}
+.opening p,
+.fine,
+.lead,
+#feedback,
+.message,
+#notice {
+  color: var(--soft);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+.lead {
+  margin: 10px 0 18px;
+  max-width: 76ch;
+}
+#notice:not(:empty),
+.message:not(:empty) {
+  color: var(--accent);
+  padding-bottom: 12px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: clamp(1.3rem, 3.5vw, 3.8rem);
+  align-items: start;
+}
+.deck {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+  scroll-margin-top: 14px;
+}
+@media (min-width: 910px) and (min-height: 880px) {
+  .deck {
+    position: sticky;
+    top: 16px;
+  }
+}
+.cinemascope {
+  position: relative;
+  background: #112423;
+  aspect-ratio: 16/9;
+}
+video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.burn,
+.caption {
+  position: absolute;
+  pointer-events: none;
+  color: white;
+  background: #071615de;
+  border-radius: 3px;
+  line-height: 1.6;
+  padding: 3px 9px;
+}
+.burn {
+  top: 12px;
+  left: 12px;
+  font: 600 0.83rem/1.6 var(--mono);
+}
+.caption {
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(0.89rem, 1.3vw, 1.18rem);
+}
+.edit-panel {
+  padding: clamp(12px, 1.5vw, 22px);
+}
+.time,
+.telemetry {
+  font: 600 0.84rem/1.65 var(--mono);
+}
+.time {
+  margin-left: 4px;
+}
+#position {
+  width: 100%;
+  min-height: 30px;
+  display: block;
+  margin: 7px 0 1px;
+  padding-inline: 0;
+  cursor: pointer;
+}
+#tracks {
+  position: relative;
+}
+#strip,
+#sound {
+  display: grid;
+  gap: 2px;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+#strip {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 2fr);
+}
+#strip button {
+  padding: 5px 2px;
+  min-height: 38px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+#strip button:not([aria-pressed='true']) {
+  background: var(--tint);
+  border-color: var(--tint);
+  color: var(--pine);
+}
+#sound {
+  margin-top: 3px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+#sound span {
+  background: var(--warm);
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+#needle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  background: var(--accent);
+  width: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--surface);
+}
+#needle:before {
+  content: '';
+  width: 8px;
+  height: 5px;
+  background: inherit;
+  position: absolute;
+  left: -3px;
+  top: -1px;
+}
+.telemetry {
+  margin-block: 9px;
+  color: var(--soft);
+  gap: 0.25rem;
+}
+.pair-control {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  margin-top: 14px;
+  gap: 6px;
+}
+#difference {
+  font-size: 0.87rem;
+  color: var(--pine);
+  margin-top: 10px;
+}
+.tag {
+  display: inline-block;
+  background: var(--tint);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  color: var(--pine);
+  font: 600 0.85rem/1.5 var(--mono);
+}
+.choices h2 {
+  font-size: 1.28rem;
+}
+.choices .fine {
+  margin-top: 8px;
+}
+.choices fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  padding: 8px 0 12px;
+  margin: 17px 0 0;
+}
+.choices legend {
+  font: 650 1.03rem/1.5 var(--serif);
+  color: var(--ink);
+  padding: 0 0.8rem 0 0;
+}
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 6px 0 9px;
+}
+.variants button {
+  flex: 1 0 auto;
+}
+.choices fieldset p {
+  font-size: 0.91rem;
+  min-height: 3.45em;
+  line-height: 1.7;
+}
+.choices .seek {
+  margin: 0.14rem 0 0 -0.24rem;
+  min-height: 34px;
+}
+.chapter {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  margin-top: 26px;
+  scroll-margin-top: 6px;
+}
+.chapter h2 {
+  margin: 0.24rem 0;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.lesson section {
+  padding: clamp(1rem, 2.1vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.lesson h3 {
+  margin: 0.26rem 0 0.68rem;
+}
+.lesson p {
+  line-height: 1.85;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+.lesson label {
+  display: block;
+  font-size: 0.87rem;
+  font-weight: 600;
+  margin: 0.72rem 0 0.25rem;
+}
+.lesson input {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+  background: var(--paper);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.check input {
+  min-height: auto;
+  min-width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.chapter .controls a {
+  font-size: 0.9rem;
+  margin: 0.5rem;
+}
+#shareUrl {
+  width: 100%;
+  margin-top: 0.8rem;
+}
+#feedback {
+  margin-block: 10px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  font-size: 0.91rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.63rem 0.82rem;
+}
+th {
+  font-weight: 500;
+}
+thead {
+  background: var(--tint);
+  color: var(--pine);
+}
+td {
+  font-family: var(--mono);
+}
+th b {
+  display: inline-block;
+  min-width: 5em;
+  font-family: var(--mono);
+  color: var(--pine);
+}
+details {
+  font-size: 0.92rem;
+  margin-top: 1.25rem;
+}
+details p {
+  max-width: 76ch;
+  margin-top: 0.67rem;
+}
+summary {
+  font-weight: 600;
+  color: var(--pine);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.7rem 0;
+  color: var(--soft);
+  font: 0.82rem/1.6 var(--mono);
+}
+#theatre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000;
+  color: white;
+}
+#theatre::backdrop {
+  background: #000;
+}
+#theatre:not(.rolling) video {
+  visibility: hidden;
+}
+.curtain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-content: center;
+}
+.curtain button {
+  color: white;
+  background: #1c2424;
+  border-color: #858e89;
+  min-width: 5.5rem;
+}
+.curtain button:hover {
+  color: #101818;
+  background: white;
+}
+#cueCard {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+.rolling .curtain {
+  inset: auto 12px 12px auto;
+}
+.rolling #cueCard,
+.rolling #start {
+  display: none;
+}
+.rolling #close:not(:hover) {
+  opacity: 0;
+}
+.rolling:has(:focus-visible) #close {
+  opacity: 1;
+}
+@media (hover: none) {
+  .rolling #close:not(:hover) {
+    opacity: 0.85;
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 909px) {
+  .bench {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .wrap {
+    max-width: 740px;
+  }
+  .choices fieldset p {
+    min-height: 0;
+  }
+  .opening {
+    padding: 22px 0 18px;
+  }
+  .mast .wrap {
+    padding-block: 12px;
+  }
+  .mast nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 670px) {
+  .lesson {
+    grid-template-columns: 1fr;
+  }
+  td,
+  th {
+    font-size: 0.79rem;
+    padding: 0.45rem 0.18rem;
+  }
+  th:first-child {
+    width: 33%;
+  }
+  th b {
+    display: block;
+    min-width: 0;
+  }
+  .chapter {
+    padding: 22px 0;
+    margin-top: 16px;
+  }
+  .opening p,
+  .fine,
+  .lead {
+    font-size: 0.89rem;
+  }
+  .edit-panel > .split:first-child {
+    gap: 6px;
+  }
+  .edit-panel > .split:first-child .controls:nth-child(2) {
+    margin-top: 1px;
+  }
+  #strip button {
+    font-size: 0.71rem;
+    letter-spacing: -0.03em;
+  }
+  .time,
+  .telemetry {
+    font-size: 0.78rem;
+  }
+  .pair-control {
+    gap: 0.17rem;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .mast .wrap {
+    gap: 0.5rem;
+  }
+  .identity span {
+    font-size: 0.8rem;
+  }
+  .choices legend {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 370px) {
+  td,
+  th {
+    font-size: 0.73rem;
+  }
+  #strip button {
+    font-size: 0.68rem;
+    padding-inline: 0;
+  }
+  .time {
+    margin: 0;
+  }
+  .edit-panel {
+    padding: 10px;
+  }
+  .mast nav {
+    font-size: 0.8rem;
+  }
+}
+@page {
+  size: A4;
+  margin: 11mm 14mm;
+}
+@media print {
+  body > :not(#paper) {
+    display: none !important;
+  }
+  #paper {
+    display: block !important;
+    font: 10pt/1.35 var(--sans);
+    color: #132624;
+  }
+  #paper header,
+  #paper footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 3mm;
+    align-items: baseline;
+  }
+  #paper header {
+    border-bottom: 0.55mm solid var(--pine);
+    padding-bottom: 2mm;
+  }
+  #paper header strong {
+    font: 700 14pt var(--serif);
+    color: var(--pine);
+  }
+  #paper h1 {
+    font-size: 18pt;
+    margin: 3mm 0 1mm;
+  }
+  #paper h1 span {
+    font-size: 11pt;
+  }
+  #paper h2 {
+    font-size: 11.5pt;
+    margin: 3mm 0 1.5mm;
+    color: var(--pine);
+  }
+  .pair-notes {
+    margin-top: 2mm;
+    white-space: pre-line;
+    background: var(--tint);
+    padding: 1.8mm 3mm;
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+  #paper td,
+  #paper th {
+    font-size: 8.8pt;
+    padding: 0.65mm 1.75mm;
+    width: auto;
+  }
+  #paper th b {
+    display: inline-block;
+    min-width: 5.25em;
+  }
+  #paper table {
+    margin-bottom: 2mm;
+  }
+  #paper p {
+    font-size: 9pt;
+  }
+  #paper section {
+    margin-top: 1.2mm;
+    border-bottom: 0.25mm solid var(--line);
+    min-height: 14.5mm;
+  }
+  #paper section b {
+    font-size: 9pt;
+  }
+  #paper section p {
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+  #paper footer {
+    font-size: 8pt;
+    padding: 2.2mm 0 0;
+    border: 0;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#picture">映像と操作へ</a>
+    <header class="mast">
+      <div class="wrap split">
+        <div class="identity"><a href="../START.html" id="brand">Miramenta</a><span>短編の演出</span></div>
+        <nav aria-label="関連教材" class="controls">
+          <a href="../START.html">映画の実習室</a><a href="../FILES.html">素材一覧</a><button id="theme" aria-pressed="false">
+            暗い背景
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>JavaScriptを有効にすると、18案の再生、比較、編集表の保存ができます。</noscript>
+      <header class="opening split">
+        <div>
+          <span class="kicker">01　／　SCENE STUDY　　7秒・24 fps</span>
+          <h1>渡すか、乗るか</h1>
+          <p>封筒を受け取る一瞬を、別れに見せたい。列車の気配を、いつから入れるか。</p>
+        </div>
+        <div class="controls">
+          <button class="flat" id="toNotes">15分の進め方 ↓</button
+          ><button id="screening" class="primary">説明を隠して上映</button>
+        </div>
+      </header>
+      <p id="notice" role="status"></p>
+      <div class="bench">
+        <section class="deck" id="picture" tabindex="-1" aria-label="編集プレビュー">
+          <div class="cinemascope">
+            <video
+              id="film"
+              playsinline
+              preload="auto"
+              aria-label="窓口の受け渡しと列車。音は時計と列車の合成環境音です。"
+              aria-describedby="description"
+            ></video>
+            <span class="burn" id="burn"></span>
+            <span class="caption" id="caption" hidden></span>
+          </div>
+          <div class="edit-panel">
+            <div class="split">
+              <div class="controls">
+                <button class="primary" id="play">再生</button>
+                <button id="prev" aria-label="1コマ戻る">−1</button
+                ><button id="next" aria-label="1コマ進む">＋1</button>
+                <span class="time" id="frame"></span>
+              </div>
+              <div class="controls">
+                <button id="slow" aria-pressed="false">½速</button
+                ><button id="mute" aria-pressed="false">消音</button
+                ><button id="cc" aria-pressed="false">音の字幕</button>
+              </div>
+            </div>
+            <input id="position" aria-label="出力コマ" type="range" min="0" max="167" step="1" value="0" />
+            <div id="tracks">
+              <div id="strip" role="group" aria-label="カットの先頭に移動"></div>
+              <div id="sound" aria-hidden="true"><span>時計</span><span>列車</span></div>
+              <i aria-hidden="true" id="needle"></i>
+            </div>
+            <div class="split telemetry"><span id="current"></span><span id="clock"></span></div>
+            <p class="message" id="videoError" role="alert"></p>
+            <div class="pair-control split">
+              <div class="controls" role="group" aria-label="編集する案">
+                <button id="a">案 A</button><button id="b">案 B</button
+                ><button id="clone" class="flat">AをBへ写す</button>
+              </div>
+              <button class="flat" id="reset">最初の2案に戻す</button>
+            </div>
+            <p id="difference" role="status"></p>
+          </div>
+        </section>
+        <section class="choices" aria-labelledby="choicesTitle">
+          <div class="split">
+            <h2 id="choicesTitle">撮影と編集を決める</h2>
+            <span class="tag" id="selection"></span>
+          </div>
+          <p class="fine">2案を同じコマで切り替えます。下の選択は表示中の案に反映されます。</p>
+          <fieldset>
+            <legend>01　係員をどちら側から撮るか</legend>
+            <div class="variants" id="axis"></div>
+            <p id="axisText"></p>
+            <button class="flat seek" data-cue="36">乗客の顔から見る　F036 ↑</button>
+          </fieldset>
+          <fieldset>
+            <legend>02　手元を何コマ目から使うか</legend>
+            <div class="variants" id="first"></div>
+            <p id="firstText"></p>
+            <button class="flat seek" data-cue="95">引きの最後へ　F095 ↑</button>
+          </fieldset>
+          <fieldset>
+            <legend>03　いつ列車の音に替えるか</legend>
+            <div class="variants" id="kind"></div>
+            <p id="kindText"></p>
+            <button class="flat seek" id="soundCue">音の直前へ ↑</button>
+          </fieldset>
+          <div class="controls">
+            <button id="watch" class="primary">この案を頭から再生</button
+            ><button id="toTable">編集表を見る ↓</button>
+          </div>
+        </section>
+      </div>
+      <section class="chapter" id="work" tabindex="-1" aria-labelledby="notesTitle">
+        <div class="split">
+          <div>
+            <span class="kicker">15 MIN　／　上映まで</span>
+            <h2 id="notesTitle">同じ封筒に、違う意味を持たせる</h2>
+          </div>
+          <button id="back">比較に戻る ↑</button>
+        </div>
+        <p class="lead">
+          一人なら、再生前の予想と見た後の気づきを分けてください。複数人なら、一人は映像を見ずに上映まで待ちます。
+        </p>
+        <div class="lesson">
+          <section>
+            <span class="kicker">0–3 分　／　監督</span>
+            <h3>見せたい瞬間を言葉にする</h3>
+            <p>
+              封筒を受け取るまで乗客のためらいを見てほしいのか。顔が映った時点でもう出発を急いでほしいのか。意図を一文にし、観客には伏せます。
+            </p>
+            <label>演出の狙い<input id="intention" maxlength="64" autocomplete="off" /></label>
+            <label
+              >上映後の最初の質問<input
+                id="question"
+                maxlength="64"
+                placeholder="何が起きたと思いましたか。"
+                autocomplete="off"
+            /></label>
+          </section>
+          <section>
+            <span class="kicker">3–7 分　／　撮影</span>
+            <h3>振り返ったのは誰か</h3>
+            <p>
+              乗客の寄りを止め、次に係員がどちらを向くか予想。C2とC3を比較します。わざと方向をそろえると、同じ何かを見たようにも読めます。引きで関係が分かるまで待てますか。
+            </p>
+            <p>軸を越える前に全景を足す実験は、尺も1秒増えます。実習室のCN-004で別に試します。</p>
+            <label
+              >二人の向きと、関係が分かったコマ<input id="direction" maxlength="64" autocomplete="off"
+            /></label>
+          </section>
+          <section>
+            <span class="kicker">7–11 分　／　編集・音</span>
+            <h3>指と封の位置を見比べる</h3>
+            <p>
+              出力F095とF096を往復し、受け取る指と封筒の丸い封を見ます。画を決めたらもう一案へ写し、列車音の位置だけを変えます。最初は消音、その後は同じ音量で等速再生します。
+            </p>
+            <label>素材の開始コマを選んだ理由<input id="gesture" maxlength="64" autocomplete="off" /></label>
+            <label>音で意味が変わった場所<input id="listening" maxlength="64" autocomplete="off" /></label>
+          </section>
+          <section>
+            <span class="kicker">11–15 分　／　上映</span>
+            <h3>初見の答えを聞く</h3>
+            <p>
+              一案だけを説明なしで見せます。「別れ」と言う前に、何が起きて、何が手掛かりだったかを聞きます。次の案を見せてから出た意見は別に記録します。
+            </p>
+            <label>初見の言葉と上映した案<input id="response" maxlength="64" autocomplete="off" /></label>
+            <label>別案を見た後の言葉<input id="second" maxlength="64" autocomplete="off" /></label>
+            <label
+              >作り手の解釈・採用案と次の変更<input id="decision" maxlength="64" autocomplete="off"
+            /></label>
+          </section>
+        </div>
+      </section>
+      <section id="decisionList" class="chapter" tabindex="-1" aria-labelledby="tableTitle">
+        <div class="split">
+          <div>
+            <span class="kicker">CUT LIST　／　24 fps・48 kHz</span>
+            <h2 id="tableTitle">素材のどこを、何秒目に置くか</h2>
+          </div>
+          <button id="csv">表示中の編集表を保存（CSV）</button>
+        </div>
+        <p class="lead" id="decisions"></p>
+        <div id="edl"></div>
+        <details>
+          <summary>音の位置・編集表・比較の限界</summary>
+          <p>
+            番号は0起点、OUTは最初に使わないコマ。時計は出力F000から、列車音の素材はF024から配置し、選んだ時点を中心に10
+            ms（480サンプル）かけて音量を入れ替えます。耳で列車に気づく時刻とはずれます。
+          </p>
+          <p>
+            上映用MP4はWeb版が960×540、素材集が1920×1080で、音はAACです。素材集の08_Sequenceには、フルHD素材を参照するOTIOと非圧縮の合成音声があります。元の画と音を再編集する場合は、展開したフォルダの位置関係を保ちます。
+          </p>
+          <p>
+            人物と駅はオリジナルのCG、時計と列車は合成音です。係員を撮る側を変えると背景も変わります。観客の感情や実機での結果は、この教材だけでは確かめられません。
+          </p>
+        </details>
+        <details>
+          <summary>映像と音を文章で読む</summary>
+          <p id="description"></p>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="saveTitle">
+        <h2 id="saveTitle">上映の記録を持ち帰る</h2>
+        <p class="lead">
+          記入欄はこの画面だけに残ります。ページを離れる前に保存してください。氏名や連絡先は書かず、観客の言葉は同意を得て記録します。
+        </p>
+        <label class="check"
+          ><input type="checkbox" id="include" autocomplete="off" />印刷に記入した内容を含める</label
+        >
+        <div class="controls">
+          <button id="print" class="primary">2案の比較票を印刷（A4）</button>
+          <button id="txt">記入内容と2案を保存（TXT）</button>
+          <button id="share">2案とコマだけのURLをコピー</button>
+          <a id="clip" download>表示中のMP4</a><a id="material">素材と編集データ</a>
+        </div>
+        <input readonly id="shareUrl" aria-label="共有用URL" hidden />
+        <p id="feedback" role="status"></p>
+        <button class="flat" id="return">比較に戻る ↑</button>
+      </section>
+      <footer class="split"><b>Miramenta</b><span>CN-004・011・015　／　CGによる編集実習</span></footer>
+    </main>
+    <dialog id="theatre" aria-label="説明を隠して上映">
+      <video id="clean" playsinline preload="none" aria-label="7秒の短編"></video>
+      <div class="curtain">
+        <span id="cueCard" role="status"></span> <button id="start">上映する</button
+        ><button id="close">終了</button>
+      </div>
+    </dialog>
+    <article id="paper"></article>
+    <script>
+      "use strict";(()=>{var O="https://github.com/Josh-Temple/Miramenta/archive/b692a17da6ca5dffbd5da272bc3d05d6b41c78e2.zip";var I=[{slug:"CN-011-C2D22J",axis:"C2",first:22,kind:"J",cue:60,revision:"f6e3e289ecc8",fullRevision:"aa650ac65219",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:22,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-J.wav"},{slug:"CN-011-C2D22S",axis:"C2",first:22,kind:"S",cue:120,revision:"5c97eb55201e",fullRevision:"a0893d336000",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:22,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-S.wav"},{slug:"CN-011-C2D22L",axis:"C2",first:22,kind:"L",cue:132,revision:"a8425c839ad6",fullRevision:"5282bde69970",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:22,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-L.wav"},{slug:"CN-011-C2D24J",axis:"C2",first:24,kind:"J",cue:60,revision:"464af7644dda",fullRevision:"710cf73613e2",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:24,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-J.wav"},{slug:"CN-011-C2D24S",axis:"C2",first:24,kind:"S",cue:120,revision:"c3bd81ab1d94",fullRevision:"e6d179827c16",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:24,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-S.wav"},{slug:"CN-011-C2D24L",axis:"C2",first:24,kind:"L",cue:132,revision:"559caae7a613",fullRevision:"d4ad27a7ad4f",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:24,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-L.wav"},{slug:"CN-011-C2D26J",axis:"C2",first:26,kind:"J",cue:60,revision:"82144a22fa25",fullRevision:"050622ce595a",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:26,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-J.wav"},{slug:"CN-011-C2D26S",axis:"C2",first:26,kind:"S",cue:120,revision:"d52cb5a60d0f",fullRevision:"58e10031965e",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:26,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-S.wav"},{slug:"CN-011-C2D26L",axis:"C2",first:26,kind:"L",cue:132,revision:"8abc8f30702f",fullRevision:"ac3a5a95dfae",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C2.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u624B\u524D\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:26,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-L.wav"},{slug:"CN-011-C3D22J",axis:"C3",first:22,kind:"J",cue:60,revision:"4df845db34ae",fullRevision:"21b325d3c655",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:22,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-J.wav"},{slug:"CN-011-C3D22S",axis:"C3",first:22,kind:"S",cue:120,revision:"fb9560795eb0",fullRevision:"e0fbcead7ccc",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:22,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-S.wav"},{slug:"CN-011-C3D22L",axis:"C3",first:22,kind:"L",cue:132,revision:"0025599ac260",fullRevision:"6fe555553729",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:22,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-L.wav"},{slug:"CN-011-C3D24J",axis:"C3",first:24,kind:"J",cue:60,revision:"2912b3cdd0af",fullRevision:"708335e0d40a",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:24,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-J.wav"},{slug:"CN-011-C3D24S",axis:"C3",first:24,kind:"S",cue:120,revision:"f068aeb1bbde",fullRevision:"9fa848334236",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:24,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-S.wav"},{slug:"CN-011-C3D24L",axis:"C3",first:24,kind:"L",cue:132,revision:"e40f8dd72cb2",fullRevision:"b5ddd6e256e7",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:24,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-L.wav"},{slug:"CN-011-C3D26J",axis:"C3",first:26,kind:"J",cue:60,revision:"6811be985861",fullRevision:"3f6517c957b8",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:26,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-J.wav"},{slug:"CN-011-C3D26S",axis:"C3",first:26,kind:"S",cue:120,revision:"035145d73ef1",fullRevision:"1546a7b56352",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:26,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-S.wav"},{slug:"CN-011-C3D26L",axis:"C3",first:26,kind:"L",cue:132,revision:"8c3736911cb4",fullRevision:"15e1d7c599c8",cuts:[{source:"03_Platform/CN-015-Room.mp4",label:"\u5F85\u5408\u5BA4",first:0,dest:0,length:24},{source:"02_Counter/CN-004-C1.mp4",label:"\u4E57\u5BA2\u306E\u5BC4\u308A",first:0,dest:24,length:24},{source:"02_Counter/CN-004-C3.mp4",label:"\u4FC2\u54E1\u306E\u5BC4\u308A\u30FB\u5965\u5074",first:0,dest:48,length:24},{source:"02_Counter/CN-011-V.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u5F15\u304D",first:0,dest:72,length:24},{source:"02_Counter/CN-011-D.mp4",label:"\u53D7\u3051\u6E21\u3057\u30FB\u624B\u5143",first:26,dest:96,length:24},{source:"03_Platform/CN-015-Platform.mp4",label:"\u30DB\u30FC\u30E0",first:24,dest:120,length:48}],mix:"08_Sequence/Clock-Train-L.wav"}];var h=24,f=168,d=e=>"F"+String(e).padStart(3,"0"),H=e=>e.slug.slice(7),ue={J:"\u5148\u884C\u30FBJ\u30AB\u30C3\u30C8",S:"\u540C\u6642",L:"\u5F8C\u6B8B\u3057\u30FBL\u30AB\u30C3\u30C8"},z={axis:[["C2","\u540C\u3058\u5074\u3000C2"],["C3","\u8EF8\u3092\u8D8A\u3059\u3000C3"]],first:[[22,"F022"],[24,"F024"],[26,"F026"]],kind:[["J","\u5148\u884C J"],["S","\u540C\u6642"],["L","\u5F8C\u6B8B\u3057 L"]]},fe=({axis:e,first:t,kind:s})=>e+"D"+t+s,L=new Map(I.map(e=>[H(e),e])),T=()=>({pair:[L.get("C2D24S"),L.get("C2D24J")],slot:0,k:0});function $(e,t,s){return L.get(fe({...e,[t]:s}))}function x({pair:e,slot:t,k:s}){return"s1/"+e.map(H).join("/")+"/"+t+"/"+s}function G(e){let t=/^s1\/(C[23]D2[246][JSL])\/(C[23]D2[246][JSL])\/([01])\/(\d{1,3})$/.exec(e);if(!t||Number(t[4])>=f)return null;let s=t.slice(1,3).map(l=>L.get(l));return s.every(Boolean)?{pair:s,slot:Number(t[3]),k:Number(t[4])}:null}function J([e,t]){let s=[];return e.axis!==t.axis&&s.push("\u4FC2\u54E1\u306E\u30AB\u30E1\u30E9"),e.first!==t.first&&s.push("\u624B\u5143\u306E\u958B\u59CB"),e.kind!==t.kind&&s.push("\u5217\u8ECA\u97F3\u306E\u5165\u308A"),s.length?s.length===1?"\u9055\u3044\u306F\u300C"+s[0]+"\u300D\u3060\u3051\u3067\u3059\u3002":"\u7570\u306A\u308B\u6761\u4EF6\u306F"+s.join("\u3001")+"\u3002\u4E00\u3064\u305A\u3064\u623B\u3059\u3068\u539F\u56E0\u3092\u7D5E\u308C\u307E\u3059\u3002":"A\u3068B\u306F\u540C\u3058\u6848\u3067\u3059\u3002\u4E00\u3064\u3060\u3051\u6761\u4EF6\u3092\u5909\u3048\u3066\u6BD4\u3079\u307E\u3059\u3002"}var W=(e,t)=>e.cuts.find(s=>t>=s.dest&&t<s.dest+s.length),V=e=>e.source.split("-").at(-1).split(".")[0];var F=e=>e.axis+"\uFF08"+(e.axis==="C2"?"\u540C\u3058\u5074":"\u8EF8\u8D8A\u3048")+"\uFF09\u3000\u624B\u5143 "+d(e.first)+" \u304B\u3089\u3000"+ue[e.kind]+" "+d(e.cue),y=e=>"\u5217\u8ECA\u306E\u753B\u306FF120\u3002\u97F3\u306E\u5207\u66FF\u4E2D\u5FC3\u306F"+d(e.cue)+"\uFF08"+(e.cue/h).toFixed(2)+"\u79D2\u3001"+(e.cue*2e3).toLocaleString("en-US")+"\u30B5\u30F3\u30D7\u30EB\uFF09\u3002";function A(e){return"<table><thead><tr>"+["\u753B\u3068\u97F3","\u7D20\u6750 IN","OUT","\u51FA\u529B IN","OUT"].map(t=>'<th scope="col">'+t+"</th>").join("")+"</tr></thead><tbody>"+[...e.cuts,{label:"\u6642\u8A08 \u2192 \u5217\u8ECA",first:0,dest:0,length:f}].map(t=>'<tr><th scope="row">'+(t.source?"<b>"+V(t)+"</b> "+t.label:t.label)+"</th>"+[t.first,t.first+t.length,t.dest,t.dest+t.length].map(s=>"<td>"+d(s)+"</td>").join("")+"</tr>").join("")+"</tbody></table>"}function K(e){let t=[["\u6848","\u30C8\u30E9\u30C3\u30AF","\u30D5\u30A1\u30A4\u30EB","\u7D20\u6750IN","\u7D20\u6750OUT_\u542B\u307E\u306A\u3044","\u51FA\u529BIN","\u51FA\u529BOUT_\u542B\u307E\u306A\u3044","\u9577\u3055_\u30B3\u30DE","fps","\u97F3\u306E\u4E2D\u5FC3_\u30B3\u30DE","\u97F3\u306E\u4E2D\u5FC3_48kHz\u30B5\u30F3\u30D7\u30EB"]];for(let{source:s,first:l,dest:u,length:q}of e.cuts)t.push([e.slug,"V1",s,l,l+q,u,u+q,q,h,"",""]);return t.push([e.slug,"A1",e.mix,0,f,0,f,f,h,e.cue,e.cue*2e3]),"\uFEFF"+t.map(s=>s.join(",")).join(`\r
+`)+`\r
+`}var U={intention:"\u76E3\u7763\u3000\u4F55\u3092\u3044\u3064\u611F\u3058\u3066\u307B\u3057\u3044\u304B",question:"\u4E0A\u6620\u5F8C\u306E\u6700\u521D\u306E\u8CEA\u554F",direction:"\u64AE\u5F71\u3000\u4E8C\u4EBA\u306E\u5411\u304D\u3068\u4F4D\u7F6E\u95A2\u4FC2\u304C\u5206\u304B\u3063\u305F\u30B3\u30DE",gesture:"\u7DE8\u96C6\u3000\u6307\u3068\u5C01\u306E\u4F4D\u7F6E\u30FB\u958B\u59CB\u30B3\u30DE\u3092\u9078\u3093\u3060\u7406\u7531",listening:"\u97F3\u3000\u5217\u8ECA\u306B\u6C17\u3065\u3044\u305F\u30B3\u30DE\u3068\u3001\u610F\u5473\u304C\u5909\u308F\u3063\u305F\u5834\u6240",response:"\u4E0A\u6620\u3000\u5148\u306B\u898B\u305B\u305F\u6848\u3068\u521D\u898B\u306E\u8A00\u8449",second:"\u5225\u6848\u3092\u898B\u305B\u3066\u304B\u3089\u306E\u8A00\u8449",decision:"\u4F5C\u308A\u624B\u306E\u89E3\u91C8\u30FB\u63A1\u7528\u7406\u7531\u30FB\u6B21\u306B\u5909\u3048\u308B\u3053\u3068"};function E(e){return e.map((t,s)=>"\u6848 "+(s?"B":"A")+"\u3000"+F(t)).join(`
+`)+`
+`+J(e)}function Q({pair:e,slot:t}){let s=e[t];return'<header><strong>Miramenta</strong><span>\u77ED\u7DE8\u306E\u6F14\u51FA\u3000\uFF0F\u3000CN-004\u30FB011\u30FB015</span></header><h1>\u6E21\u3059\u304B\u3001\u4E57\u308B\u304B\u3000<span>15\u5206\u306E\u6F14\u51FA\u30CE\u30FC\u30C8</span></h1><p>\u5F85\u5408\u5BA4\u304B\u3089\u7A93\u53E3\u3001\u305D\u3057\u3066\u30DB\u30FC\u30E0\u3078\u3002\u6642\u8A08\u3068\u5217\u8ECA\u306E\u97F3\u304C\u3001\u5C01\u7B52\u3092\u53D7\u3051\u53D6\u308B\u52D5\u4F5C\u306B\u3069\u3093\u306A\u610F\u5473\u3092\u4E0E\u3048\u308B\u304B\u3002</p><p class="pair-notes">'+E(e)+"</p><h2>\u6848 "+(t?"B":"A")+" \u306E\u7DE8\u96C6\u8868\u3000\uFF0F\u30007\u79D2\u30FB24 fps\u30FB48 kHz</h2>"+A(s)+"<p>0\u8D77\u70B9\u3002OUT\u306F\u6700\u521D\u306B\u4F7F\u308F\u306A\u3044\u30B3\u30DE\u3002\u624B\u5143\u3078\u306F\u51FA\u529BF096\u3067\u5207\u308A\u66FF\u3048\u3002"+y(s)+"</p><h2>\u76E3\u7763 3\u5206\u3000\u2192\u3000\u64AE\u5F71 4\u5206\u3000\u2192\u3000\u7DE8\u96C6\u30FB\u97F3 4\u5206\u3000\u2192\u3000\u4E0A\u6620 4\u5206</h2><p>1\u6761\u4EF6\u305A\u3064\u6BD4\u8F03\u3057\u30011\u6848\u3092\u8AAC\u660E\u306A\u3057\u3067\u4E0A\u6620\u3002\u4F55\u304C\u8D77\u304D\u3001\u4F55\u304C\u624B\u639B\u304B\u308A\u306B\u306A\u3063\u305F\u304B\u3092\u805E\u304D\u307E\u3059\u3002</p>"+Object.entries(U).map(([l,u])=>"<section><b>"+u+'</b><p data-note="'+l+'"></p></section>').join("")+"<footer><span>\u89B3\u5BA2\u306E\u8A00\u8449\u306F\u540C\u610F\u3092\u5F97\u3066\u533F\u540D\u3067\u8A18\u9332\u3057\u307E\u3059\u3002\u8A18\u5165\u5F8C\u306E\u5171\u6709\u5148\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002</span><span>CG\u30FB\u5408\u6210\u74B0\u5883\u97F3</span></footer>"}var b=!0,r=e=>document.getElementById(e),n=(e,t)=>r(e).textContent=t,p=(e,t)=>e.setAttribute("aria-pressed",String(t)),i=r("film"),a=r("clean"),m=r("theatre"),o=T(),S=!1,g=!1,X=0,_=0,P=null,c=()=>o.pair[o.slot],w=e=>(b?"":"/studio/media/")+e.slug+".mp4"+(b?"":"?v="+e.revision);function k(e){let t=r(e);t.focus({preventScroll:!0}),t.scrollIntoView({block:"start"})}function Y(e,t,s){let l=document.createElement("button");return l.type="button",l.textContent=t,l.onclick=s,r(e).append(l),l}function Z(e,t,s){let l=document.createElement("a");l.href=URL.createObjectURL(new Blob([s],{type:t})),l.download=e,document.body.append(l),l.click(),l.remove(),setTimeout(()=>URL.revokeObjectURL(l.href),2e4)}function ee(e){document.documentElement.dataset.theme=e?"dark":"light",p(r("theme"),e)}var M=matchMedia("(prefers-color-scheme: dark)").matches;if(!b)try{M={dark:!0,light:!1}[localStorage.getItem("miramenta-theme")]??M}catch{}ee(M);r("theme").onclick=()=>ee(document.documentElement.dataset.theme!=="dark");r("toNotes").onclick=()=>k("work");r("toTable").onclick=()=>k("decisionList");for(let e of["back","return"])r(e).onclick=()=>k("picture");document.querySelector(".skip").onclick=e=>{e.preventDefault(),k("picture")};r("share").hidden=b;r("material").href=b?"../FILES.html":O;function B(){if(n("feedback",""),r("shareUrl").hidden=!0,b)return;let e="#"+x(o);if(location.hash!==e)try{history.replaceState(history.state,"",e)}catch{}}function te(e,t){let s=t<e.cue?"\uFF3B\u6642\u8A08\u304C\u523B\u3080\u97F3\uFF3D":"\uFF3B\u5217\u8ECA\u306E\u8D70\u884C\u97F3\uFF3D";n("caption",s),r("caption").hidden=!g}function se(e,t){let s=e.querySelector("track")||document.createElement("track");s.kind="captions",s.srclang="ja",s.label="\u65E5\u672C\u8A9E\u30FB\u74B0\u5883\u97F3";let l="00:00:0"+(t.cue/24).toFixed(3),u=`WEBVTT
+
+00:00:00.000 --> `+l+`
+\uFF3B\u6642\u8A08\u304C\u523B\u3080\u97F3\uFF3D
+
+`+l+` --> 00:00:07.000
+\uFF3B\u5217\u8ECA\u306E\u8D70\u884C\u97F3\uFF3D
+`;s.src="data:text/vtt;charset=utf-8,"+encodeURIComponent(u),s.parentNode||e.append(s),s.track.mode=e===a&&g?"showing":"disabled"}var de=["\u5F85\u5408\u5BA4","\u4E57\u5BA2","\u4FC2\u54E1","\u5F15\u304D","\u624B\u5143","\u30DB\u30FC\u30E0"].map((e,t)=>{let s=Y("strip",e,()=>C(c().cuts[t].dest));return s.title=d(c().cuts[t].dest)+"\u3000"+e,s});function D(e){o.k=Math.max(0,Math.min(e,f-1));let t=c(),s=W(t,o.k);e=o.k,r("position").value=e,r("position").setAttribute("aria-valuetext",d(e)+"\u3000"+s.label),n("frame",d(e)+" / 167"),n("burn","\u6848 "+(o.slot?"B":"A")+"\u3000"+d(e)),r("needle").style.left=(e+.5)/f*100+"%",n("current",V(s)+"\u3000\u7D20\u6750 "+d(s.first+e-s.dest)+"\u3000\uFF0F\u3000"+(e<t.cue?"\u6642\u8A08":"\u5217\u8ECA")),n("clock","00:00:0"+Math.floor(e/24)+":"+String(e%24).padStart(2,"0")),r("prev").disabled=e===0,r("next").disabled=e===f-1,de.forEach((l,u)=>p(l,t.cuts[u]===s)),te(t,e)}function re(){P!==null&&(i.cancelVideoFrameCallback?i.cancelVideoFrameCallback(P):cancelAnimationFrame(P),P=null)}function oe(e){if(e!==_||i.paused)return;let t=s=>{if(e!==_||i.paused)return;let l=Math.floor(s*h+1e-5);l!==o.k&&D(l),oe(e)};P=i.requestVideoFrameCallback?i.requestVideoFrameCallback((s,l)=>t(l.mediaTime)):requestAnimationFrame(()=>t(i.currentTime))}function N(){_++,re(),i.pause(),n("play","\u518D\u751F")}function j(){if(i.readyState<1)return;let e=(o.k+.25)/h;Math.abs(i.currentTime-e)>1e-5&&(i.currentTime=e)}function C(e){N(),D(e),j(),B()}function le(e){C(e),k("picture")}i.onended=()=>C(f-1);i.onpause=()=>{i.paused&&(re(),n("play","\u518D\u751F"),B())};i.onerror=()=>{N(),n("videoError",b?"\u52D5\u753B\u3092\u958B\u3051\u307E\u305B\u3093\u300208_Sequence\u306E\u3059\u3079\u3066\u306E\u6620\u50CF\u3068\u4E00\u7DD2\u306B\u5C55\u958B\u3057\u3066\u304F\u3060\u3055\u3044\u3002":"\u52D5\u753B\u3092\u958B\u3051\u307E\u305B\u3093\u3002\u63A5\u7D9A\u3092\u78BA\u8A8D\u3059\u308B\u304B\u3001MP4\u3092\u4FDD\u5B58\u3057\u3066\u518D\u751F\u3057\u3066\u304F\u3060\u3055\u3044\u3002")};async function ne(e=!1){if(!e&&!i.paused){C(o.k);return}N();let t=_;(e||o.k===f-1)&&D(0),i.currentTime=o.k/h,i.playbackRate=S?.5:1,n("play","\u505C\u6B62");try{await i.play(),t===_&&(oe(t),n("play","\u505C\u6B62"))}catch{t===_&&(N(),n("videoError","\u518D\u751F\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u518D\u751F\u30DC\u30BF\u30F3\u3092\u62BC\u3059\u304B\u3001MP4\u3067\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002"))}}r("play").onclick=()=>ne();r("watch").onclick=()=>{k("picture"),ne(!0)};r("position").oninput=e=>C(+e.target.value);r("prev").onclick=()=>C(o.k-1);r("next").onclick=()=>C(o.k+1);r("slow").onclick=()=>{S=!S,i.playbackRate=S?.5:1,p(r("slow"),S)};r("mute").onclick=()=>{i.muted=!i.muted,p(r("mute"),i.muted)};r("cc").onclick=()=>{g=!g,p(r("cc"),g),te(c(),o.k)};for(let e of document.querySelectorAll("[data-cue]"))e.onclick=()=>le(+e.dataset.cue);r("soundCue").onclick=()=>le(c().cue-12);var ie=[];for(let[e,t]of Object.entries(z))for(let[s,l]of t){let u=Y(e,l,()=>{c()[e]!==s&&(o.pair[o.slot]=$(c(),e,s),v())});ie.push({b:u,key:e,value:s})}r("a").onclick=()=>{o.slot=0,v()};r("b").onclick=()=>{o.slot=1,v()};r("clone").onclick=()=>{o.pair[1-o.slot]=c(),o.slot=1-o.slot,v()};r("reset").onclick=()=>{o=T(),v()};function Ce(e){let t=e.axis==="C2";n("axisText",t?"\u4E57\u5BA2\u306F\u53F3\u3001\u4FC2\u54E1\u306F\u5DE6\u3092\u5411\u304F\u3002\u4E8C\u4EBA\u304C\u5411\u304D\u5408\u3046\u95A2\u4FC2\u3092\u3001\u5F15\u304D\u306B\u5207\u308B\u524D\u306B\u4F1D\u3048\u3089\u308C\u308B\u304B\u3002":"\u4E8C\u4EBA\u3068\u3082\u53F3\u3092\u5411\u304F\u3002\u898B\u3066\u3044\u308B\u76F8\u624B\u304C\u5909\u308F\u3063\u305F\u3088\u3046\u306B\u8AAD\u3081\u308B\u304B\u3002\u51FA\u529BF072\u3067\u5F15\u304D\u306B\u623B\u308A\u307E\u3059\u3002"),n("firstText","\u753B\u306E\u5207\u70B9\u306F\u51FA\u529BF096\u3002"+{22:"2\u30B3\u30DE\u623B\u3057\u3001\u52D5\u4F5C\u3092\u91CD\u306D\u307E\u3059\u3002\u5C01\u7B52\u306E\u52D5\u304D\u306B\u91CD\u307F\u304C\u51FA\u308B\u304B\u3002",24:"\u540C\u3058\u6642\u7CFB\u5217\u306E\u6B21\u306E\u30B3\u30DE\u3002\u753B\u89D2\u304C\u5909\u308F\u3063\u3066\u3082\u624B\u304C\u6ED1\u3089\u304B\u306B\u52D5\u304F\u304B\u3002",26:"2\u30B3\u30DE\u98DB\u3070\u3057\u307E\u3059\u3002\u53D7\u3051\u53D6\u308B\u624B\u304C\u6025\u306B\u96E2\u308C\u3066\u898B\u3048\u308B\u304B\u3002"}[e.first]),n("kindText",{J:"F060\u3067\u5217\u8ECA\u97F3\u3078\u3002\u624B\u6E21\u3057\u306E\u524D\u306B\u3001\u4FC2\u54E1\u306E\u9854\u304B\u3089\u51FA\u767A\u3092\u4E88\u611F\u3055\u305B\u307E\u3059\u3002",S:"F120\u3067\u753B\u3068\u97F3\u3092\u4E00\u7DD2\u306B\u30DB\u30FC\u30E0\u3078\u3002\u53D7\u3051\u53D6\u308B\u9593\u306F\u6642\u8A08\u306E\u97F3\u304C\u7D9A\u304D\u307E\u3059\u3002",L:"F132\u307E\u3067\u6642\u8A08\u306E\u97F3\u3092\u6B8B\u3057\u307E\u3059\u3002\u5217\u8ECA\u304C\u6620\u3063\u3066\u304B\u3089\u534A\u79D2\u9593\u3001\u7A93\u53E3\u306E\u6642\u9593\u3092\u5F15\u304D\u305A\u308B\u304B\u3002"}[e.kind]),n("soundCue","\u5207\u66FF\u306E\u534A\u79D2\u524D\u3078\u3000"+d(e.cue-12)+" \u2191"),n("description","\u5F85\u5408\u5BA4\u306E\u6642\u8A08\u3068\u9784\u3002\u53F3\u3092\u5411\u304F\u4E57\u5BA2\u306E\u5BC4\u308A\u306B\u7D9A\u304D\u3001\u4FC2\u54E1\u304C"+(t?"\u5DE6":"\u53F3")+"\u3092\u5411\u304F\u3002\u7A93\u53E3\u306E\u5F15\u304D\u3067\u4FC2\u54E1\u304B\u3089\u4E57\u5BA2\u3078\u8D64\u3044\u5C01\u7B52\u304C\u6E21\u308B\u3002\u624B\u5143\u306E\u5BC4\u308A\u306E\u5F8C\u3001\u30DB\u30FC\u30E0\u306B\u5217\u8ECA\u304C\u898B\u3048\u308B\u3002"+y(e)+"\u53F0\u8A5E\u306F\u3042\u308A\u307E\u305B\u3093\u3002")}function v(){N();let e=c(),t=o.slot;n("notice",""),n("selection","\u7DE8\u96C6\u4E2D\u3000"+(t?"B":"A")),n("clone",t?"B\u3092A\u3078\u5199\u3059":"A\u3092B\u3078\u5199\u3059"),p(r("a"),t===0),p(r("b"),t===1);for(let{b:s,key:l,value:u}of ie)p(s,e[l]===u);if(n("difference",J(o.pair)),r("sound").style.gridTemplateColumns=e.cue+"fr "+(f-e.cue)+"fr",n("decisions","\u6848 "+(t?"B":"A")+"\u3000\uFF0F\u3000"+F(e)+"\u3002"+y(e)+" OUT\u306E\u30B3\u30DE\u306F\u542B\u307F\u307E\u305B\u3093\u3002"),r("edl").innerHTML=A(e),Ce(e),i.getAttribute("src")!==w(e)){let s=++X;n("videoError",""),i.onloadedmetadata=()=>{s===X&&i.paused&&j()},se(i,e),i.src=w(e),r("clip").href=w(e),r("clip").download=e.slug+".mp4"}D(o.k),j(),B()}function ae(){let e=location.hash.slice(1),t=G(e);o=t||T(),v(),e&&!t&&n("notice","URL\u306E\u7DE8\u96C6\u6761\u4EF6\u3092\u5FA9\u5143\u3067\u304D\u307E\u305B\u3093\u3002\u6700\u521D\u306E2\u6848\u3092\u958B\u304D\u307E\u3057\u305F\u3002")}window.addEventListener("hashchange",ae);window.addEventListener("pagehide",()=>{N(),a.pause()});ae();var R=e=>{n("cueCard",e),m.classList.remove("rolling"),a.pause(),r("start").focus()};r("screening").onclick=()=>{C(o.k),a.getAttribute("src")!==w(c())&&(a.src=w(c())),se(a,c()),a.playbackRate=1,a.muted=i.muted,m.showModal(),n("start","\u4E0A\u6620\u3059\u308B"),R("7\u79D2\u3000\uFF0F\u3000"+(a.muted?"\u6D88\u97F3":"\u97F3\u3042\u308A")+(g?"\u30FB\u5B57\u5E55\u3042\u308A":""))};r("start").onclick=async()=>{if(m.open){a.currentTime=0,m.classList.add("rolling"),r("close").focus({preventScroll:!0});try{await a.play()}catch{m.open&&R("\u518D\u751F\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002")}}};a.onended=()=>{n("start","\u3082\u3046\u4E00\u5EA6"),R("\u4E0A\u6620\u7D42\u4E86")};a.onerror=()=>{m.open&&R("\u52D5\u753B\u3092\u958B\u3051\u307E\u305B\u3093\u3002")};r("close").onclick=()=>m.close();m.onclose=()=>{a.pause(),m.classList.remove("rolling")};document.addEventListener("visibilitychange",()=>{document.hidden&&(i.paused||C(o.k),m.open&&R("\u4E00\u6642\u4E2D\u65AD"))});r("csv").onclick=()=>Z(c().slug+".csv","text/csv;charset=utf-8",K(c()));r("share").onclick=async()=>{C(o.k);let e=x(o),t=location.origin+location.pathname+"#"+e;try{await navigator.clipboard.writeText(t),x(o)===e&&n("feedback","2\u6848\u3068\u8868\u793A\u30B3\u30DE\u306EURL\u3092\u30B3\u30D4\u30FC\u3057\u307E\u3057\u305F\u3002\u8A18\u5165\u5185\u5BB9\u306F\u542B\u307F\u307E\u305B\u3093\u3002")}catch{if(x(o)!==e)return;r("shareUrl").value=t,r("shareUrl").hidden=!1,r("shareUrl").select(),n("feedback","\u3053\u306EURL\u3092\u30B3\u30D4\u30FC\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u8A18\u5165\u5185\u5BB9\u306F\u542B\u307F\u307E\u305B\u3093\u3002")}};r("txt").onclick=()=>{let e=["\u6E21\u3059\u304B\u3001\u4E57\u308B\u304B\u3000\uFF0F\u3000Miramenta","7\u79D2\u300024 fps\u300048 kHz",E(o.pair),...Object.entries(U).map(([t,s])=>`
+`+s+`
+`+r(t).value.trim())];Z("Miramenta-Notes.txt","text/plain;charset=utf-8",e.join(`\r
+`)+`\r
+`),n("feedback","\u6848\u3068\u8A18\u5165\u5185\u5BB9\u3092\u542B\u3080\u30C6\u30AD\u30B9\u30C8\u306E\u4FDD\u5B58\u3092\u958B\u59CB\u3057\u307E\u3057\u305F\u3002\u5171\u6709\u7BC4\u56F2\u306B\u3054\u6CE8\u610F\u304F\u3060\u3055\u3044\u3002")};function me(){if(C(o.k),r("paper").innerHTML=Q(o),r("include").checked)for(let e of r("paper").querySelectorAll("[data-note]"))e.textContent=r(e.dataset.note).value.trim()}window.addEventListener("beforeprint",me);window.addEventListener("afterprint",()=>r("paper").replaceChildren());r("print").onclick=()=>window.print();})();
+
+    </script>
+  </body>
+</html>
