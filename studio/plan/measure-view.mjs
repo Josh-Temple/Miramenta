@@ -1,5 +1,13 @@
-import { frameId, fmt, signed, serialize } from './model.mjs';
-import { matchingStudy, readMarks, compare, measurementCSV } from './measure.mjs';
+import { frameId, fmt, signed, serialize, modes } from './model.mjs';
+import {
+  matchingStudy,
+  readMarks,
+  compare,
+  measurementCSV,
+  rawCSV,
+  sessionFile,
+  readSession,
+} from './measure.mjs';
 
 const archive = __MEASURED_WIDTHS__;
 const $ = (id) => document.getElementById(id);
@@ -58,16 +66,23 @@ function graph(r, s) {
     '</svg>'
   );
 }
-export function mountMeter({ jump, download }) {
+export function mountMeter({ jump, download, frame, restore }) {
   let model,
     mode,
     key,
     take = null,
     input,
     result,
+    pending,
     revision = 0;
+  function dismiss() {
+    pending = null;
+    $('resume').hidden = true;
+    txt('resumeSummary', '');
+  }
   function reset() {
     revision++;
+    dismiss();
     input = result = null;
     $('measured').hidden = true;
     $('observed').removeAttribute('aria-invalid');
@@ -180,6 +195,12 @@ export function mountMeter({ jump, download }) {
     action('最大差 ' + frameId(worst.k) + ' へ', () => jump(worst.k));
     if (first.out !== null && first.out !== worst.k)
       action('範囲外 ' + frameId(first.out) + ' へ', () => jump(first.out));
+    action('設定と測定値を保存（再開用JSON）', () =>
+      download('Miramenta-Session.json', 'application/json', sessionFile(model, mode, frame(), result)),
+    );
+    action('測定値だけを保存（2列CSV）', () =>
+      download('Miramenta-Marks.csv', 'text/csv;charset=utf-8', rawCSV(result)),
+    );
     action('照合結果のCSV', () =>
       download('Miramenta-Observed.csv', 'text/csv;charset=utf-8', measurementCSV(model, mode, result)),
     );
@@ -189,6 +210,7 @@ export function mountMeter({ jump, download }) {
     reset();
     try {
       input = readMarks($('observed').value, model.settings, mode, archive);
+      if (input.edge !== undefined) $('edge').value = input.edge;
     } catch (e) {
       $('observed').setAttribute('aria-invalid', 'true');
       txt('measureError', e.message);
@@ -197,7 +219,10 @@ export function mountMeter({ jump, download }) {
     show();
   }
   $('observed').oninput = reset;
-  $('edge').oninput = show;
+  $('edge').oninput = () => {
+    dismiss();
+    show();
+  };
   $('calculate').onclick = calculate;
   $('clear').onclick = () => {
     reset();
@@ -215,21 +240,67 @@ export function mountMeter({ jump, download }) {
     const file = ev.target.files?.[0];
     if (!file) return;
     ev.target.value = '';
-    reset();
-    const current = revision;
-    if (file.size > 1024 * 1024) {
-      txt('measureError', 'ファイルは1 MB以内にしてください。');
+    dismiss();
+    txt('measureError', '');
+    const current = ++revision;
+    if (file.size > 2 * 1024 * 1024) {
+      txt('measureError', 'ファイルは2 MB以内にしてください。');
       return;
     }
     try {
       const raw = await file.text();
       if (revision !== current) return;
+      if (/\.json$/i.test(file.name) || raw.trimStart().startsWith('{')) {
+        try {
+          pending = readSession(raw, archive);
+        } catch (err) {
+          txt('measureError', err.message);
+          return;
+        }
+        const { settings: s, mode: m, k } = pending.shot;
+        txt(
+          'resumeSummary',
+          modes[m] +
+            '　' +
+            s.px +
+            ' × ' +
+            s.py +
+            ' px　' +
+            frameId(k) +
+            '　／　' +
+            s.count +
+            'コマ中' +
+            pending.input.samples.size +
+            'コマを測定、各端 ±' +
+            pending.edge +
+            ' px。現在の条件と測定値を入れ替えます。カット名とメモは変更しません。',
+        );
+        $('resume').hidden = false;
+        $('acceptResume').focus();
+        return;
+      }
       $('observed').value = raw;
       calculate();
     } catch {
       if (revision === current)
         txt('measureError', 'ファイルを読めません。UTF-8のテキストで保存し直してください。');
     }
+  };
+  $('cancelResume').onclick = () => {
+    dismiss();
+    $('import').focus();
+  };
+  $('acceptResume').onclick = () => {
+    if (!pending) return;
+    const next = pending;
+    reset();
+    restore(next.shot);
+    $('observed').value = next.text;
+    $('edge').value = next.edge;
+    input = next.input;
+    show();
+    $('measureStatus').tabIndex = -1;
+    $('measureStatus').focus();
   };
   function printLine() {
     if (!result) return '';

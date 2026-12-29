@@ -1,15 +1,15 @@
-import { composeVisualPrompt, matchesEntry } from './vocabulary.mjs';
+import { composeVisualPrompt, searchEntries, searchTools } from './vocabulary.mjs';
 
 const SERVER_INFO = {
   name: 'miramenta-mcp',
-  version: '0.3.0',
+  version: '0.4.0',
 };
 
 const TOOLS = [
   {
     name: 'search_miramenta',
     description:
-      'Search Miramenta visual, photography, painting, and cinema techniques by keyword or discipline.',
+      'Search Miramenta visual, photography, painting, and cinema techniques by keyword or discipline. Named tools return matching exercises as well.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -163,14 +163,23 @@ export async function handleMcpRequest(request, env) {
     if (toolName === 'search_miramenta') {
       const catalog = await fetchAssetJson(env, '/api/v1/catalog.json');
       const q = String(args.query ?? '');
-      const matches = (catalog?.entries ?? [])
-        .filter((item) => (!args.discipline || item.discipline === args.discipline) && matchesEntry(item, q))
-        .map(({ promptVocabulary, readingText, ...summary }) => summary);
+      const matches = searchEntries(catalog?.entries ?? [], q, args.discipline || 'all').map(
+        ({ promptVocabulary, readingText, ...summary }) => summary,
+      );
       return jsonResponse({
         jsonrpc: '2.0',
         id,
         result: {
-          content: [{ type: 'text', text: JSON.stringify({ count: matches.length, matches }, null, 2) }],
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify(
+                { count: matches.length, matches, exercises: searchTools(q, args.discipline || 'all') },
+                null,
+                2,
+              ),
+            },
+          ],
         },
       });
     }

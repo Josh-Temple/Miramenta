@@ -2702,3 +2702,47 @@ footer small,
     gap: 8px;
   }
 }
+
+.exercise-matches {
+  margin: 0 0 1.75rem;
+  border-top: 2px solid var(--accent);
+  background: var(--raised);
+  padding: 1rem clamp(0.9rem, 2vw, 1.5rem);
+}
+.exercise-matches > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0.5rem 2rem;
+}
+.exercise-matches .kicker {
+  font: 700 0.78rem/1.6 var(--sans);
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+.exercise-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.35rem;
+}
+.exercise-link strong {
+  font: 600 1.12rem/1.55 var(--serif);
+}
+.exercise-link p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+.exercise-link .exercise-file {
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.exercise-link:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.exercise-link svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}

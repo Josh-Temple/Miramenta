@@ -109,7 +109,7 @@ await withReader(async (page) => {
     if (!/^(data|blob):|^http:\/\/127\.0\.0\.1:\d+\//.test(q.url())) errors.push(q.url());
   });
   await page.goto(path);
-  const home = page.url();
+  const home = page.url().split('#')[0];
   const origin = new URL(home).origin;
   const layout = async (label) => {
     for (const width of widths) {
@@ -316,6 +316,8 @@ await withReader(async (page) => {
       return data;
     };
     const sampleCSV = await getResults();
+    await fileUpload(sampleCSV);
+    assert.equal(await getResults(), sampleCSV);
     if (kit) {
       const data = readFileSync(join(kit, '01_Harbour/CN-021-' + key + '-decoded.csv'), 'utf8');
       await fileUpload(data);
@@ -339,6 +341,16 @@ await withReader(async (page) => {
   assert.match(await text('observedTol'), /範囲内/);
   await el('edge').fill('1.5');
   assert.match(await text('observedTol'), /境界/);
+  const capture = async (label, name) => {
+    const [f] = await Promise.all([
+      page.waitForEvent('download'),
+      el('measureActions').getByRole('button', { name: label }).click(),
+    ]);
+    assert.equal(f.suggestedFilename(), name);
+    const content = readFileSync(await f.path(), 'utf8');
+    assert.ok(!content.includes('撮撮') && !content.includes('録録'));
+    return content;
+  };
   const saved = await download('offline', 'Miramenta-Camera.html');
   assert.ok(!saved.includes('523.212345') && !saved.includes('533.676591'));
   await pick('modes', 1);
@@ -351,6 +363,46 @@ await withReader(async (page) => {
   await el('observed').fill('0,2\n95,5');
   await click('calculate');
   assert.match(await text('measureError'), /上限/);
+  await click('clear');
+  await go(defaults, 0, 31);
+  await el('edge').fill('0.75');
+  await fileUpload('0,560\n95,640');
+  const raw = await capture(/測定値だけ/, 'Miramenta-Marks.csv');
+  const full = await capture(/照合結果のCSV/, 'Miramenta-Observed.csv');
+  const session = await capture(/再開用JSON/, 'Miramenta-Session.json');
+  assert.deepEqual(raw.trim().split('\r\n'), ['コマ,前景幅_px', '0,560', '95,640']);
+  assert.deepEqual(JSON.parse(session).samples, [
+    [0, 560],
+    [95, 640],
+  ]);
+  await click('clear');
+  await el('edge').fill('1');
+  await fileUpload(raw);
+  assert.equal(await el('edge').inputValue(), '1');
+  await fileUpload(full);
+  assert.equal(await el('edge').inputValue(), '0.75');
+  await go({ ...defaults, px: 1600 }, 0, 35);
+  await fileUpload(full);
+  assert.match(await text('measureError'), /一致しません/);
+  const open = async () => {
+    await el('dataFile').setInputFiles({
+      name: 'shot.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(session),
+    });
+    await el('resume').waitFor();
+    assert.match(await text('resumeSummary'), /F031.*96コマ中2コマ/);
+  };
+  await open();
+  await click('cancelResume');
+  assert.equal(await text('frame'), 'F035');
+  await open();
+  await click('acceptResume');
+  assert.equal(await text('frame'), 'F031');
+  assert.equal(await el('observed').inputValue(), '0,560\n95,640');
+  assert.match(await text('measureStatus'), /96コマのうち2コマ/);
+  assert.equal(await capture(/照合結果のCSV/, 'Miramenta-Observed.csv'), full);
+  assert.equal(page.url(), home + '#' + serialize(defaults, 0, 31));
   await click('clear');
   for (const [i, e] of extremes.entries()) {
     for (let m = 0; m < 3; m++) {

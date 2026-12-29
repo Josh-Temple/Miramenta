@@ -41,6 +41,12 @@ try {
   await page.goto(url);
   await locate('.gallery').waitFor();
   assert.equal(await locate('.entry-card').count(), entries.length);
+  await locate('.search input').fill('シャッター角');
+  await locate('.exercise-file').waitFor();
+  assert.match(await locate('.exercise-file').innerText(), /Miramenta-Pan.html/);
+  assert.equal(await locate('.exercise-link').getAttribute('href'), '#field/CN-032');
+  await locate('.search input').fill('動作つなぎ');
+  assert.equal(await locate('.exercise-link').getAttribute('href'), '#field/CN-011');
   await locate('.search input').fill('ひしゃかいしんど');
   await locate('.index-link').click();
   await locate('.glossary').waitFor();

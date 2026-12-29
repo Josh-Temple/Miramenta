@@ -24,7 +24,8 @@
       <div class="wrap split">
         <div class="identity"><a id="brand" href="/">Miramenta</a><span>撮影設計票</span></div>
         <nav aria-label="関連教材" class="controls">
-          <a data-net href="/studio/pan/">パンとシャッター</a><a data-net id="goStudio" href="/studio/#CN-021">映画の実習室</a>
+          <a data-net href="/studio/pan/">パンとシャッター</a
+          ><a data-net id="goStudio" href="/studio/#CN-021">映画の実習室</a>
           <a data-net href="/#field/CN-021">現場ノート</a>
           <button id="theme" aria-pressed="false">暗い背景</button>
         </nav>
@@ -121,14 +122,14 @@
             計算通りに撮れたか、狙った幅に収まったかを分けて見ます。港の例はフルHDのCG映像で白線の中心を読み取った値です。
           </p>
           <details id="readings" class="observations">
-            <summary>測定値を入力する・CSVを読み込む</summary>
+            <summary>測定値を入力する・CSVや再開用JSONを開く</summary>
             <div class="readingGrid">
               <div>
                 <label for="observed">コマ番号と前景幅（px）</label>
                 <textarea
                   id="observed"
                   rows="6"
-                  maxlength="1048576"
+                  maxlength="2097152"
                   autocapitalize="off"
                   spellcheck="false"
                   autocomplete="off"
@@ -139,7 +140,14 @@
                   <button class="primary" id="calculate">入力値を照合</button
                   ><button id="import">ファイルを選ぶ</button><button id="clear">消去</button>
                 </div>
-                <input id="dataFile" type="file" accept=".csv,.txt,.tsv" hidden />
+                <input id="dataFile" type="file" accept=".csv,.txt,.tsv,.json" hidden />
+                <div id="resume" class="resume" hidden>
+                  <p id="resumeSummary" role="status"></p>
+                  <div class="controls">
+                    <button id="acceptResume" class="primary">この内容で再開</button>
+                    <button id="cancelResume">取り消す</button>
+                  </div>
+                </div>
               </div>
               <div>
                 <label
@@ -155,11 +163,11 @@
                 /></label>
                 <p id="pairHint" class="hint"></p>
                 <p class="hint">
-                  出力と同じ寸法で読み、1コマ1行でカンマかタブで区切ります。始点と終点は必須。途中の未入力コマは判定しません。UTF-8の2列の表か、素材集の港の
-                  -decoded.csv に対応します。
+                  出力と同じ寸法で読み、1コマ1行でカンマかタブで区切ります。始点と終点は必須。途中の未入力コマは判定しません。UTF-8の2列の表、港の
+                  -decoded.csv、同じ案と撮影条件で書き出した照合結果のCSVを読めます（2 MBまで）。
                 </p>
                 <p class="hint">
-                  読み込みはこの画面の中だけです。測定値は「照合結果のCSV」と、照合後の印刷用紙にだけ入ります。
+                  次回のために設定・表示コマ・測定値・読取幅を一緒に残すには、照合後に再開用JSONを保存します。読込・計算はこの端末内で行います。
                 </p>
               </div>
             </div>
@@ -175,6 +183,9 @@
             </p>
             <p id="observedTol"></p>
             <p class="hint" id="observedBasis"></p>
+            <p class="hint">
+              2列のCSVはコマと実測幅だけです。読み直すときは撮影条件と読取幅を確認してください。照合結果のCSVは読取幅も復元します。
+            </p>
             <div class="controls" id="measureActions"></div>
           </div>
         </section>
@@ -190,8 +201,13 @@
             <br />港の4案、卓上、窓口、後退の記入例を収録。ZIP内の設計票は港 A から始まります。
           </p>
           <p class="hint">
-            画面を離れる前に保存してください。カット名とメモは印刷にだけ入ります。URL、CSV、持ち出し用HTMLには含めません。
+            設定入りHTMLやURLには撮影条件・案・表示コマだけが入ります。測定値は別途保存してください。印刷には照合中の結果を載せ、カット名とメモの有無を選べます。
           </p>
+          <p class="hint" id="continuity"></p>
+          <details class="export-fields">
+            <summary>設定入りHTMLと共有URLの内容を確認</summary>
+            <p class="hint" id="sharedFields"></p>
+          </details>
           <div class="notes">
             <label
               >カット名（20字まで）<input
@@ -208,6 +224,10 @@
                 placeholder="試写で確かめる点・現場で変えられる条件"
             /></label>
           </div>
+          <label class="print-toggle"
+            ><input type="checkbox" id="includeNotes" checked autocomplete="off" />
+            カット名とメモを印刷に含める</label
+          >
           <div class="controls">
             <button class="primary" id="print">設計票をA4で印刷</button>
             <button id="csv">全コマのCSV</button>

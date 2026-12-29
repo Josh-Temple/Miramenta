@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { matchesEntry } from '../../../scripts/vocabulary.mjs';
+import { searchEntries } from '../../../scripts/vocabulary.mjs';
 import studio from '../../../data/studio.json';
 import { standalone } from '../../data/edition';
 import { BY_ID, ENTRIES, pathFor } from '../../data/entries';
 import type { MiramentaEntry } from '../../data/schema';
 import { Bookmark, Icon, type SavedProps } from '../Controls';
 import { ReaderLink } from '../ReaderLink';
-import { SearchField, FilterBar, useIndexSearch } from '../IndexSearch';
+import { SearchField, FilterBar, useIndexSearch, ExerciseMatches } from '../IndexSearch';
 import { Actions, TakeEditor, blankTake, type LabProps } from './tools';
 import { SCENES, fieldUrl, pageNumber, fieldEdition } from './guide';
 import { FieldPaper, BookFront, Comparison } from './FieldPaper';
@@ -35,9 +35,7 @@ function Index({ saved }: SavedProps) {
   const { query, filter } = search;
   const [onlySaved, setOnlySaved] = useState(false);
   const source = onlySaved ? saved.map((id) => BY_ID.get(id)!) : ENTRIES;
-  const results = source.filter(
-    (e) => (filter === 'all' || filter === e.discipline) && matchesEntry(e, query),
-  );
+  const results = searchEntries(source, query, filter);
   const active = query.trim() || filter !== 'all' || onlySaved;
   const clear = () => {
     search.update('all', '');
@@ -143,6 +141,7 @@ function Index({ saved }: SavedProps) {
         </button>
       </div>
       <FilterBar search={search} items={source} summary={results.length + ' 件を表示'} />
+      {!onlySaved && <ExerciseMatches search={search} />}
       {results.length ? (
         <ul className="fn-directory">
           {results.map((e) => (

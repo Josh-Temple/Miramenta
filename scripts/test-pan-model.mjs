@@ -45,6 +45,7 @@ function reference(s, mode) {
   let peak = 0,
     blur = 0,
     lean = 0;
+  const inside = [];
   const frames = [],
     hit = [],
     long = [];
@@ -56,6 +57,10 @@ function reference(s, mode) {
     else {
       frames.push(k);
       near(r.x, x + s.width / 2);
+      const dx = x + s.width / 2 - (s.width * s.aim) / 100;
+      near(r.dx, dx);
+      assert.equal(r.within, Math.abs(dx) <= s.tolerance + 1e-8);
+      if (r.within) inside.push(k);
       if ((r.x - (s.aim * s.width) / 100) * dir <= 1e-8) hit.push(k);
     }
     if (k === length) assert.equal(r.next, null);
@@ -69,6 +74,32 @@ function reference(s, mode) {
     lean = Math.max(lean, Math.abs(r.skew));
     if (r.blur >= s.streak - 1e-9) long.push(k);
     ++checked;
+  }
+  const t = v.target;
+  assert.equal(t.first?.k, inside[0]);
+  assert.equal(t.last?.k, inside.at(-1));
+  assert.deepEqual(
+    t.pair.map((r) => r.k),
+    [t.pair[0].k, t.pair[0].k + 1],
+  );
+  if (t.time !== null) {
+    near(project(lamp, t.time), s.width * (s.aim / 100 - 0.5), 1e-6);
+    assert.ok(t.time >= t.pair[0].k && t.time <= t.pair[1].k);
+    if (t.exact) near(t.exact.dx, 0);
+  } else {
+    const start = project(lamp, 0),
+      end = project(lamp, length);
+    if (start !== null && end !== null) {
+      const goal = s.width * (s.aim / 100 - 0.5);
+      assert.ok(goal < Math.min(start, end) || goal > Math.max(start, end));
+    }
+  }
+  if (t.option) {
+    assert.equal(inside.length, 0);
+    const { count, k, dx } = t.option;
+    const sample = project(lamp, (k * length) / (count - 1));
+    near(dx, sample + s.width / 2 - (s.width * s.aim) / 100);
+    assert.ok(Math.abs(dx) <= s.tolerance + 1e-8 && Math.abs(sample) <= s.width / 2 + 1e-7);
   }
   assert.equal(v.first?.k, frames[0]);
   assert.equal(v.goal?.k, hit[0]);
@@ -117,11 +148,50 @@ for (const [i, exp] of [
     ]) {
       expected === null ? assert.equal(fields[j], '') : near(+fields[j], expected);
     }
+    r.dx === null ? assert.equal(fields[24], '') : near(+fields[24], r.dx);
+    assert.equal(+fields[25], s.tolerance);
+    assert.equal(fields[26], r.within === null ? '' : String(+r.within));
+    near(+fields[27], v.target.time);
     const nx = v.rows[r.k + 1]?.x;
     if (nx != null && r.x != null) near(+fields[5], nx - r.x);
     else assert.equal(fields[5], '');
   }
 }
+const whip = useShot(2);
+for (const direction of [1, -1]) {
+  const s = { ...whip.s, turn: direction * 84 };
+  const m = reference(s, 1);
+  near(m.target.time, 7.5);
+  assert.deepEqual(
+    m.target.pair.map((r) => r.k),
+    [7, 8],
+  );
+  near(m.rows[7].dx, 136.8756 * direction, 0.001);
+  near(m.rows[8].dx, -136.8756 * direction, 0.001);
+  assert.equal(m.target.first, undefined);
+  assert.equal(m.target.option.count, 17);
+  assert.equal(m.target.option.k, 8);
+  const centered = reference({ ...s, count: 17, tolerance: 0 }, 1);
+  assert.equal(centered.target.exact.k, 8);
+  assert.equal(centered.target.option, null);
+  const broad = reference({ ...s, tolerance: 137 }, 1);
+  assert.deepEqual([broad.target.first.k, broad.target.last.k], [7, 8]);
+}
+const unseen = reference({ ...base, turn: 120, count: 8, beacon: 60, lens: 144 }, 1);
+assert.equal(unseen.target.nearest, null);
+near(unseen.target.time, 3.5);
+assert.equal(unseen.target.option.count, 9);
+for (const mode of [0, 1]) {
+  for (const beacon of [0, 40]) {
+    const v = reference({ ...base, beacon, tolerance: 0 }, mode);
+    assert.equal(v.target.exact.k, beacon ? 95 : 0);
+  }
+  const exact = reference({ ...base, aim: 80, beacon: 0 }, mode);
+  assert.ok(exact.target.passed && exact.target.time === null && !exact.target.option);
+  const late = reference({ ...base, beacon: 60 }, mode);
+  assert.ok(!late.target.passed && late.target.time === null && !late.target.option);
+}
+assert.deepEqual(decode('p1/84,42,50,16,1,35,36,1920,180,16,24,100,1,7,1'), whip);
 const equal = reference(base, 0),
   ease = reference(base, 1);
 assert.equal(equal.needed, 79);
@@ -164,6 +234,7 @@ for (let i = 0; i < 450; i++) {
     beacon: rand(0, 15000) / 100,
     aim: rand(500, 9500) / 100,
     width: rand(320, 12288),
+    tolerance: rand(0, 4000) / 100,
     stepLimit: rand(10, 3000) / 100,
     streak: rand(10, 10000) / 100,
   };
@@ -210,5 +281,5 @@ for (const arg of [
 console.log(
   '[miramenta:pan] PASS ·',
   checked,
-  'frames, world rays, temporal offsets, cue and blur ranges, shortest durations, CSV and numeric links',
+  'frames, world rays, temporal offsets, crossings, tolerances, cue and blur ranges, shortest durations, CSV and numeric links',
 );

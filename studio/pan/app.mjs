@@ -1,7 +1,20 @@
 import { rates, rateName, tc, fmt, signed, frameId as F } from '../plan/model.mjs';
 import { labels, shots, limits, useShot, evaluate, validate, encode, decode, csv } from './model.mjs';
 import { makeView } from './render.mjs';
-import { table, chart, cursor, shortText, bandText, instruction, pos, sheet } from './report.mjs';
+import { portable, annotation } from '../portable.mjs';
+import {
+  table,
+  chart,
+  cursor,
+  shortText,
+  bandText,
+  instruction,
+  pos,
+  sheet,
+  alternative,
+  hits,
+  difference,
+} from './report.mjs';
 
 const $ = (id) => document.getElementById(id);
 const text = (id, value) => ($(id).textContent = value);
@@ -52,6 +65,58 @@ let s,
   anim;
 const active = () => models[mode];
 const draw = makeView($('port'));
+const transfer = portable(offline);
+const photos = [0, 1].map(() => {
+  const b = button('pair', '', () => go(Number(b.dataset.frame)));
+  const still = node('span', ''),
+    canvas = document.createElement('canvas'),
+    dot = node('i', ''),
+    caption = node('span', '');
+  canvas.setAttribute('aria-hidden', 'true');
+  still.className = 'pair-frame';
+  caption.className = 'pair-caption';
+  still.append(canvas, dot);
+  b.append(still, caption);
+  return { b, still, canvas, dot, caption };
+});
+function align(m) {
+  const { target: t } = m;
+  photos.forEach(({ b, still, canvas, dot, caption }, i) => {
+    const row = t.pair[i];
+    b.dataset.frame = row.k;
+    still.style.setProperty('--guide', m.s.aim + '%');
+    draw(m, row.k, 0, true, canvas);
+    dot.hidden = row.x === null;
+    if (row.x !== null) dot.style.left = (row.x / m.s.width) * 100 + '%';
+    caption.textContent =
+      F(row.k) + '　' + (row.x === null ? '枠外' : pos(row, m.s) + '　' + difference(row));
+  });
+  text('toleranceResult', '左右各' + m.s.tolerance + ' px以内　' + hits(m));
+  text('altText', alternative(m));
+  $('extend').hidden = !t.option;
+  if (t.option) text('extend', t.option.count + 'コマに延ばして試す');
+}
+$('toPair').onclick = () => {
+  pause();
+  paint();
+  $('alignment').focus({ preventScroll: true });
+  $('alignment').scrollIntoView({ block: 'start' });
+};
+$('extend').onclick = () => {
+  const option = active().target.option;
+  if (!option || error) return;
+  apply({ s: { ...s, count: option.count }, k: option.k, mode, view });
+  go(option.k);
+};
+for (const [id, v] of [
+  ['quarter', 90],
+  ['half', 180],
+]) {
+  $(id).onclick = () => {
+    view = 1;
+    change('shutter', v);
+  };
+}
 const inputs = {};
 function input(key, parent) {
   const [min, max, p, label] = limits[key];
@@ -80,6 +145,7 @@ for (const [caption, keys] of [
   for (const key of keys) input(key, group);
   $('inputs').append(group);
 }
+input('tolerance', $('toleranceInput'));
 input('stepLimit', $('stepInput'));
 input('streak', $('flowInput'));
 function read() {
@@ -110,13 +176,23 @@ function check(d) {
     el.removeAttribute('aria-describedby');
     if (error?.[0] === key) el.setAttribute('aria-invalid', 'true');
   }
-  const id = error?.[0] === 'stepLimit' ? 'stepError' : error?.[0] === 'streak' ? 'flowError' : 'invalid';
-  for (const name of ['invalid', 'flowError', 'stepError']) text(name, name === id && error ? error[1] : '');
+  const id =
+    error?.[0] === 'tolerance'
+      ? 'targetError'
+      : error?.[0] === 'stepLimit'
+        ? 'stepError'
+        : error?.[0] === 'streak'
+          ? 'flowError'
+          : 'invalid';
+  for (const name of ['invalid', 'flowError', 'stepError', 'targetError'])
+    text(name, name === id && error ? error[1] : '');
   $('viewer').classList.toggle('unavailable', !!error);
   $('report').classList.toggle('unavailable', !!error);
   for (const id of ['print', 'csv', 'offline', 'share']) if ($(id)) $(id).disabled = !!error;
   if (error) {
     inputs[error[0]].setAttribute('aria-describedby', id);
+    transfer.show(null);
+    text('sharedFields', '入力を確認してください。');
     text('gate', '');
     $('bandActions').replaceChildren();
     $('apply').hidden = true;
@@ -133,6 +209,7 @@ function apply(a) {
   if (check(s)) refresh(s);
 }
 function refresh(d) {
+  text('status', '');
   s = d;
   k = Math.min(k, s.count - 1);
   models = [evaluate(s, 0), evaluate(s, 1)];
@@ -159,6 +236,9 @@ function refresh(d) {
   });
   shutters.forEach((b, i) => pressed(b, s.shutter === [45, 90, 180, 360][i]));
   pressed(simultaneous, s.scan === 0);
+  pressed($('quarter'), s.shutter === 90);
+  pressed($('half'), s.shutter === 180);
+  align(m);
   pressed($('ease'), mode === 1);
   pressed($('linear'), mode === 0);
   $('graph').innerHTML = chart(models, k);
@@ -187,7 +267,10 @@ function refresh(d) {
   $('jumps').replaceChildren();
   for (const [label, r] of [
     ['灯台が入る', m.first],
-    ['目標線', m.goal],
+    [
+      m.target.exact ? '線に一致' : '通過後',
+      m.target.time === null ? null : m.rows[Math.ceil(m.target.time)],
+    ],
     ['最大移動', m.step],
     ['終点', m.rows[s.count - 1]],
   ]) {
@@ -196,7 +279,7 @@ function refresh(d) {
     b.dataset.jump = r.k;
   }
   const [head, tip] = instruction(m);
-  text('task', 'CN-017　／　灯台の中心と合図');
+  text('task', '灯台の中心と合図　／　中央行の露光中点');
   text('finding', head);
   text('advice', tip);
   $('position').max = s.count - 1;
@@ -230,6 +313,7 @@ function paint() {
   $('plus').disabled = k === s.count - 1;
   pressed($('show'), !!view);
   $('guideline').hidden = !guide;
+  text('blurNow', '流れ ' + fmt(r.blur, 1) + ' px');
   text('renderLabel', view ? '露光の近似' : '瞬間図');
   $('port').setAttribute(
     'aria-label',
@@ -259,12 +343,28 @@ function paint() {
   for (const b of $('jumps').children) b.classList.toggle('on', Number(b.dataset.jump) === k);
   for (const field of ['x1', 'x2']) $('rail').setAttribute(field, cursor(s, k));
   text('railLabel', F(k));
-  if (!offline && !playing && location.hash.startsWith('#p1/') && decode(location.hash.slice(1))) {
-    const hash = '#' + coords();
-    if (location.hash !== hash)
-      try {
-        history.replaceState(history.state, '', hash);
-      } catch {}
+  if (!playing) {
+    transfer.show(coords());
+    text(
+      'sharedFields',
+      [
+        labels[mode],
+        view ? '露光の近似' : '瞬間図',
+        F(k),
+        s.count + 'コマ',
+        rateName(s.rate) + ' fps',
+        'パン ' + signed(s.turn) + '°',
+        '方位差 ' + s.beacon + '°',
+        '目標 ' + s.aim + '% ±' + s.tolerance + ' px',
+        'レンズ ' + s.lens + ' mm',
+        '撮像幅 ' + s.gate + ' mm',
+        '横 ' + s.width + ' px',
+        'シャッター ' + s.shutter + '°',
+        '上下差 ' + signed(s.scan, 3) + ' ms',
+        '移動上限 ' + s.stepLimit + ' px',
+        '流れの下限 ' + s.streak + ' px',
+      ].join('　／　'),
+    );
   }
 }
 function pause() {
@@ -348,6 +448,7 @@ $('offline').onclick = () => {
     'feedback',
     'この設定とコマから始まるHTMLの保存を開始しました。オフラインでも計算、印刷、CSVの保存ができます。',
   );
+  transfer.exported(coords());
 };
 if (!offline)
   $('share').onclick = async () => {
@@ -382,8 +483,8 @@ function prepare() {
     images[i] = $('port').toDataURL('image/png');
   }
   $('paper').innerHTML = sheet(models, mode, k, images);
-  text('printName', $('name').value.trim() || 'パンの撮影案');
-  text('printMemo', $('note').value.trim() || '');
+  text('printName', annotation('name') || 'パンの撮影案');
+  text('printMemo', annotation('note'));
 }
 window.addEventListener('beforeprint', prepare);
 window.addEventListener('afterprint', () => $('paper').replaceChildren());
@@ -391,9 +492,24 @@ $('print').onclick = () => window.print();
 
 function load() {
   const raw = location.hash.slice(1) || JSON.parse($('preset').textContent);
-  const i = raw ? shots.findIndex((shot) => shot.id === raw) : -1;
+  const i = raw === 'left' ? 3 : raw ? shots.findIndex((shot) => shot.id === raw) : -1;
   const restored = i >= 0 ? useShot(i) : raw ? decode(raw) : useShot(1);
   apply(restored || useShot(1));
+  if (
+    restored?.s.turn === 20.85 &&
+    restored.s.beacon === 20.85 &&
+    [35, 50].includes(s.lens) &&
+    s.count === 96 &&
+    s.scan === 0 &&
+    s.shutter === 180 &&
+    s.rate === 1 &&
+    s.gate === 36 &&
+    s.width === 1920
+  )
+    text(
+      'status',
+      '映画教室と同じ水平パンの例。角度は小数第2位まで。横1,920 px、シャッター角180°、上下差0 msは実習の仮設定です。',
+    );
   if (!restored) text('status', '共有用の設定が読み取れませんでした。「中盤の速さ」の例を表示しています。');
 }
 window.addEventListener('hashchange', load);

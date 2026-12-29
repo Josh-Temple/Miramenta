@@ -15,6 +15,7 @@ export const base = {
   scan: 12,
   stepLimit: 24,
   streak: 100,
+  tolerance: 10,
 };
 export const shots = [
   { id: 'CN-017', name: '台詞で灯台を出す', changes: { turn: 50, beacon: 46, aim: 60, scan: 0 }, k: 71 },
@@ -55,6 +56,7 @@ export const limits = {
   scan: [-42, 42, 3, '上下の時間差（ms）'],
   stepLimit: [0.1, 4000, 2, '移動量の上限（px）'],
   streak: [0.1, 4000, 2, '流れの下限（px）'],
+  tolerance: [0, 12288, 2, '目標線の許容幅（左右各 px）'],
 };
 const keys = Object.keys(limits);
 export const labels = ['等速', '緩急あり'];
@@ -87,11 +89,13 @@ export function validate(s) {
   return null;
 }
 export function encode(s, mode, k, view) {
-  return 'p1/' + [...keys.map((key) => s[key]), mode, k, view].join(',');
+  return 'p2/' + [...keys.map((key) => s[key]), mode, k, view].join(',');
 }
 export function decode(raw) {
-  if (typeof raw !== 'string' || !raw.startsWith('p1/') || raw.length > 200) return null;
+  if (typeof raw !== 'string' || !/^p[12]\//.test(raw) || raw.length > 200) return null;
   const v = raw.slice(3).split(',');
+  // Legacy links had no position tolerance. They keep all their original coordinates.
+  if (raw.startsWith('p1/')) v.splice(keys.length - 1, 0, String(base.tolerance));
   if (v.length !== keys.length + 3 || v.some((a) => !/^[-]?\d+(?:\.\d+)?$/.test(a))) return null;
   const [mode, k, view] = v.slice(-3).map(Number);
   const s = Object.fromEntries(keys.map((key, i) => [key, Number(v[i])]));
@@ -137,7 +141,9 @@ function frame(s, m, o, k) {
   const next = k === s.count - 1 ? null : offset(1);
   const blur = Math.abs(offset(o.exposure / 2) - offset(-o.exposure / 2));
   const skew = offset(o.scan / 2) - offset(-o.scan / 2);
-  return { k, a, x, next, blur, skew };
+  const dx = x === null ? null : x - (s.width * s.aim) / 100;
+  const within = dx === null ? null : Math.abs(dx) <= s.tolerance + 1e-8;
+  return { k, a, x, next, blur, skew, dx, within };
 }
 // Equal spacing or a symmetric smoothstep. The largest angular step straddles
 // or touches mid-time. Tangent is monotone here (maximum step < 26 degrees).
@@ -155,6 +161,60 @@ export function shortest(s, m) {
     else low = n + 1;
   }
   return low;
+}
+// A line crossing can fall entirely between two sampled frames. Invert the
+// monotone yaw curve using the bearing, even when both samples are off screen.
+function target(s, mode, o, rows) {
+  const progress = o.goal / s.turn;
+  let u = null;
+  if (progress >= -1e-12 && progress <= 1 + 1e-12) {
+    u = Math.max(0, Math.min(1, progress));
+    if (mode && u > 0 && u < 1) {
+      let lo = 0,
+        hi = 1;
+      for (let i = 0; i < 52; i++) {
+        const t = (lo + hi) / 2;
+        if (t * t * (3 - 2 * t) < u) lo = t;
+        else hi = t;
+      }
+      u = (lo + hi) / 2;
+    }
+  }
+  const exact = rows.find((r) => r.dx !== null && Math.abs(r.dx) <= 1e-8);
+  const time = exact ? exact.k : u === null ? null : u * (s.count - 1);
+  const visible = rows.filter((r) => r.x !== null);
+  const nearest = visible.reduce((a, r) => (!a || Math.abs(r.dx) < Math.abs(a.dx) - 1e-8 ? r : a), null);
+  const inside = visible.filter((r) => r.within);
+  const first = inside[0],
+    last = inside[inside.length - 1];
+  // If the mark skips the allowed band, test longer takes in order. Only the
+  // two samples bracketing the crossing can be closest on this monotone pan.
+  let option = null;
+  if (!first && u !== null) {
+    for (let count = s.count + 1; count <= limits.count[1]; count++) {
+      const before = Math.floor(u * (count - 1));
+      const longer = { ...s, count };
+      const a = frame(longer, mode, o, before),
+        b = frame(longer, mode, o, Math.min(count - 1, before + 1));
+      if (a.within || b.within) {
+        const best = !b.within || (a.within && Math.abs(a.dx) <= Math.abs(b.dx)) ? a : b;
+        option = { count, k: best.k, dx: best.dx };
+        break;
+      }
+    }
+  }
+  const start = time === null ? (nearest?.k ?? 0) : Math.floor(time);
+  const left = Math.max(0, Math.min(s.count - 2, start - (exact && start > 0 ? 1 : 0)));
+  return {
+    time,
+    exact,
+    nearest,
+    first,
+    last,
+    option,
+    pair: [rows[left], rows[left + 1]],
+    passed: progress < 0,
+  };
 }
 export function evaluate(s, mode) {
   const error = validate(s);
@@ -180,6 +240,7 @@ export function evaluate(s, mode) {
     first,
     goal,
     bands,
+    target: target(s, mode, o, rows),
     step: peak('next'),
     flow: peak('blur'),
     lean: peak('skew'),
@@ -214,6 +275,10 @@ export function csv(model) {
     'bottom_delay_ms',
     'step_limit_px',
     'blur_limit_px',
+    'lamp_minus_target_px',
+    'target_tolerance_each_px',
+    'lamp_in_tolerance',
+    'crossing_frame_fractional',
   ];
   const settings = [
     mode ? 'smoothstep' : 'linear',
@@ -250,6 +315,10 @@ export function csv(model) {
           str(r.skew),
           r.blur + 1e-9 >= s.streak ? 1 : 0,
           ...settings,
+          str(r.dx),
+          s.tolerance,
+          r.within === null ? '' : Number(r.within),
+          str(model.target.time),
         ].join(',');
       }),
     ].join('\r\n') + '\r\n'

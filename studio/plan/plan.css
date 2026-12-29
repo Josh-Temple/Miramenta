@@ -953,3 +953,45 @@ footer {
     font-size: 8.3pt;
   }
 }
+
+.print-toggle {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 42px;
+  gap: 9px;
+  margin: 0 0 12px;
+  cursor: pointer;
+}
+.print-toggle input {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+}
+#continuity {
+  color: var(--pine);
+  margin-top: 8px;
+}
+
+.resume {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--pine);
+  border-radius: 0.5rem;
+}
+.resume p {
+  margin: 0 0 0.7rem;
+}
+.export-fields {
+  margin: 0.75rem 0 1.5rem;
+}
+.export-fields summary {
+  font-size: 0.9rem;
+  color: var(--pine);
+  font-weight: 650;
+}
+.export-fields p {
+  line-height: 2;
+  overflow-wrap: anywhere;
+}

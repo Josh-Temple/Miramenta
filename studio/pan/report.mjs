@@ -5,39 +5,69 @@ export const pos = (r, s) => (r?.x != null ? fmt((100 * r.x) / s.width, 2) + '%'
 export const interval = (v) => v.bands.map(([a, b]) => (a === b ? F(a) : F(a) + '〜' + F(b))).join('、');
 const frame = (r) => (r ? F(r.k) : '該当なし');
 const peak = (v) => fmt(Math.abs(v.step.next)) + ' px';
+export function crossing({ target: t }) {
+  if (t.exact) return F(t.exact.k);
+  if (t.time === null) return t.passed ? '始点で通過済み' : '終点で未到達';
+  return F(t.pair[0].k) + ' と ' + F(t.pair[1].k) + ' の間';
+}
+export function hits({ target: t }) {
+  if (!t.first) return '該当なし';
+  return F(t.first.k) + (t.first === t.last ? '' : '〜' + F(t.last.k));
+}
+export function difference(row) {
+  if (row.dx === null) return '枠外';
+  if (Math.abs(row.dx) <= 1e-8) return '目標線と一致';
+  return (
+    (row.dx > 0 ? '右へ' : '左へ') + (Math.abs(row.dx) < 0.01 ? '0.01 px未満' : fmt(Math.abs(row.dx)) + ' px')
+  );
+}
 export function instruction(v) {
-  const { o, s, goal, first } = v;
-  if (!first)
-    return [
-      '画面内に灯台の中心があるコマがありません',
-      '始点・終点の向きと画角を確認します。速いパンでは露光中だけ横切る場合もあります。',
-    ];
-  if (!goal)
-    return [
-      '灯台の中心が入るのは' + frame(first),
-      '指定位置に達した中心軸が写るコマはありません。パン角を広げるか、目標線の位置や尺を見直します。',
-    ];
-  if (!goal.k)
-    return [
-      '始点ですでに目標線に届いています',
-      '最初の横位置は左端から' + pos(goal, s) + '。もっと遅く見せるには、灯台との方位差を広げてください。',
-    ];
-  return [
-    '合図の' + goal.k + 'コマ前から振り始める',
-    frame(first) +
-      'で灯台の中心が入り、' +
-      frame(goal) +
-      'で目標線（左から' +
-      fmt(s.aim) +
-      '%）に届きます。振り始めから約' +
-      fmt(goal.k / o.fps, 3) +
-      '秒。輪郭や光が見え始める時刻は別に試写で確認します。',
-  ];
+  const { s, o, target: t, first } = v;
+  const head =
+    t.time === null ? crossing(v) : t.exact ? F(t.exact.k) + ' で目標線に一致' : crossing(v) + 'で通過';
+  const entry = !first
+    ? '灯台の中心が写るコマはありません。'
+    : first.k === 0
+      ? '始点から灯台の中心が見えます。'
+      : '最初に灯台の中心が写るのは' + F(first.k) + '。';
+  const timing =
+    t.time === null
+      ? '別の方位差やパン角でも試します。'
+      : '始点から約' + fmt(t.time / o.fps, 4) + '秒で左から' + fmt(s.aim) + '%の線を通ります。';
+  const hit = '左右各' + s.tolerance + ' px以内は' + hits(v) + '。';
+  return [head, entry + timing + hit];
+}
+export function alternative({ s, target: t, o }) {
+  if (t.first)
+    return (
+      '最も近いコマは' +
+      F(t.nearest.k) +
+      '（' +
+      difference(t.nearest) +
+      '）。露光中の流れも見て切点を決めます。'
+    );
+  if (!t.option)
+    return t.time === null
+      ? 'パン角と目標位置を見直してください。'
+      : '2,400コマまで延ばしても許容幅に収まりません。狙う位置や始点を調整します。';
+  const { count, k } = t.option;
+  return (
+    '同じ角度と緩急で' +
+    count +
+    'コマに延ばすと、' +
+    F(k) +
+    'は' +
+    difference(t.option) +
+    '。約' +
+    fmt((1000 * (count - s.count)) / o.fps, 1) +
+    ' ms長くなり、速さも変わります。'
+  );
 }
 export function table(models, selected) {
   const rows = [
     ['灯台の中心が入る', (v) => frame(v.first)],
-    ['目標線に届く', (v) => frame(v.goal)],
+    ['目標線の通過', crossing],
+    ['許容幅内のコマ', hits],
     ['最大のコマ間移動', (v) => peak(v)],
     ['露光中の流れの最大', (v) => fmt(v.flow.blur) + ' px'],
     ['上下差の絶対値の最大', (v) => fmt(Math.abs(v.lean.skew)) + ' px'],
@@ -122,7 +152,7 @@ export function sheet(models, selected, k, images) {
  <p>シャッター角 ${fmt(s.shutter)}°　露光 ${fmt((1000 * o.exposure) / o.fps, 3)} ms　上下の時間差 ${signed(s.scan, 3)} ms（下が遅いと正）</p>
  <div class="photos">${images.map((url, i) => `<figure><img alt="港の模式図" src="${url}"><figcaption>${i ? '各行の露光を反映した近似' : '中央行の露光中点での瞬間図'}　／　${F(k)}</figcaption></figure>`).join('')}</div>
  <p>向き ${signed(r.a, 3)}°　灯台 ${pos(r, s)}　次へ ${next}　露光中 ${fmt(r.blur)} px　下端−上端 ${signed(r.skew)} px</p>
- <p class="call"><b>${times[0]}</b>　${times[1]}</p>
+ <p class="call"><b>${times[0]}</b>　${times[1]}<br>${alternative(m)}</p>
  <h2>コマ間の移動と露光中の流れ</h2>
  <div class="pan-grid"><figure>${chart(models, k)}<figcaption>実線　緩急あり　／　破線　等速</figcaption></figure>${table(models, selected)}</div>
  <p>移動の上限 ${s.stepLimit} px　${shortText(m)}</p>

@@ -47,10 +47,10 @@ function rays(art, s, width) {
   }
   return { x: Float64Array.from(x), z: Float64Array.from(z) };
 }
-export function makeView(canvas) {
+export function makeView(main) {
   let art, key, geometry;
-  const g = canvas.getContext('2d', { alpha: false });
-  return (m, k, view, quick = false) => {
+  return (m, k, view, quick = false, canvas = main) => {
+    const g = canvas.getContext('2d', { alpha: false });
     const { s, o, mode } = m;
     const next = [s.lens / s.gate, s.turn, s.beacon].join('/');
     if (next !== key) {

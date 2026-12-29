@@ -37,6 +37,36 @@ await withReader(async (p) => {
     await el('linear').click();
     await check(s, 0, k);
   }
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto(url + '#CN-032');
+  await el('plus').click();
+  assert.match(await el('finding').innerText(), /F007 と F008 の間で通過/);
+  assert.match(await el('toleranceResult').innerText(), /該当なし/);
+  assert.match(await el('pair').innerText(), /57.13%[\s\S]*42.87%/);
+  const dx = await el('stats').locator('dd').nth(1).innerText();
+  assert.match(await el('blurNow').innerText(), /136.2 px/);
+  await el('quarter').click();
+  assert.match(await el('blurNow').innerText(), /68.1 px/);
+  assert.equal(dx, await el('stats').locator('dd').nth(1).innerText());
+  for (const id of ['port', 'quick', 'blurNow']) {
+    const b = await el(id).boundingBox();
+    assert.ok(b.y >= 0 && b.y + b.height <= 844, id + ' left the screen');
+  }
+  assert.match(await el('continuity').innerText(), /未保存/);
+  await p.reload();
+  const shot = { ...useShot(2).s, shutter: 90 };
+  await check(shot, 1, 8);
+  await el('toPair').click();
+  await el('in-tolerance').fill('137');
+  assert.match(await el('toleranceResult').innerText(), /F007〜F008/);
+  await el('in-tolerance').fill('0');
+  await el('extend').click();
+  await check({ ...shot, count: 17, tolerance: 0 }, 1, 8);
+  assert.match(await el('finding').innerText(), /F008 で目標線に一致/);
+  await p.goto(url + '#left');
+  await check(useShot(3).s, 1, 59);
+  await p.goto(url + '#p1/84,42,50,16,1,35,36,1920,180,16,24,100,1,7,1');
+  await check(useShot(2).s, 1, 7);
   await p.goto(url);
   await access();
   await el('theme').click();
@@ -68,6 +98,10 @@ await withReader(async (p) => {
   const { s } = useShot(1);
   await el('name').fill('非公開の試写');
   await el('note').fill('非公開の試写');
+  await el('includeNotes').uncheck();
+  await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  assert.ok(!(await el('paper').textContent()).includes('非公開'));
+  await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await el('share').click();
   assert.equal(p.url(), url + '#' + encode(s, 1, 48, 0));
   const [zip] = await Promise.all([p.waitForEvent('download'), el('pocket').click()]);

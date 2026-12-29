@@ -266,7 +266,8 @@
     margin-top: 3mm;
   }
 }
-#report.unavailable .chapter:first-child {
+#report.unavailable .alignment-results,
+#report.unavailable .chapter[aria-labelledby='speedTitle'] {
   display: none;
 }
 .inline-error:empty {
@@ -278,4 +279,132 @@
 .footnotes p {
   overflow-wrap: anywhere;
   padding-inline-end: 1em;
+}
+
+.quick-angle {
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 0.84rem;
+}
+#blurNow {
+  font-weight: bold;
+  color: var(--pine);
+  margin-inline-start: auto;
+}
+#alignment:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 5px;
+}
+#toleranceInput label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+#toleranceInput input {
+  width: 7em;
+  margin: 0;
+}
+.alignment-results > p {
+  margin-top: 10px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(8px, 1.9vw, 24px);
+  margin-block: 16px;
+}
+.pair button {
+  padding: 0;
+  overflow: hidden;
+  min-width: 0;
+  text-align: left;
+}
+.pair button:hover {
+  border-color: var(--pine);
+}
+.pair-frame {
+  display: block;
+  position: relative;
+}
+.pair canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pair-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--guide);
+  border-left: 2px dashed white;
+  filter: drop-shadow(1px 0 1px #183830);
+}
+.pair-frame i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  border: 2px solid #162e2d;
+  background: #ffdb61;
+}
+.pair-caption {
+  display: block;
+  font-size: 0.93rem;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.align-actions {
+  background: var(--tint);
+  padding: 18px 22px;
+  border-radius: 6px;
+}
+.align-actions h3 {
+  color: var(--pine);
+  font-size: 1.07rem;
+  margin-bottom: 4px;
+}
+.align-actions p {
+  font-size: 0.92rem;
+}
+.align-actions > div {
+  flex: 1 1 400px;
+}
+@media (max-width: 650px) {
+  .pair-caption {
+    font-size: 0.82rem;
+    padding: 9px;
+  }
+  .align-actions {
+    padding: 13px;
+  }
+  .pair-frame i {
+    width: 10px;
+    height: 10px;
+  }
+  .quick-angle {
+    font-size: 0.78rem;
+  }
+  .stats {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .quick-angle > span:first-child {
+    display: none;
+  }
+}
+@media print {
+  #paper .pan-table th,
+  #paper .pan-table td {
+    padding: 0.8mm 0.6mm;
+    font-size: 8pt;
+  }
+  #paper .pan-table td {
+    max-width: 28mm;
+  }
 }

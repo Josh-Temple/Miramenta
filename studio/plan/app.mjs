@@ -18,6 +18,7 @@ import {
 } from './model.mjs';
 import { monitor, curve } from './figures.mjs';
 import { sheet } from './print.mjs';
+import { portable, annotation } from '../portable.mjs';
 import { mountMeter } from './measure-view.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -37,6 +38,7 @@ function button(parent, name, handler) {
 const offline = document.documentElement.dataset.edition === 'offline';
 // Snapshot the pristine form before creating controls. Export only numbers
 // into the inert JSON slot, never the live DOM, URLs or a user's annotations.
+const transfer = portable(offline);
 const clean = document.documentElement.cloneNode(true);
 for (const el of clean.querySelectorAll('[data-net]')) el.remove();
 clean.dataset.edition = 'offline';
@@ -116,6 +118,8 @@ let model,
   origin,
   lines = true;
 const meter = mountMeter({
+  frame: () => k,
+  restore: ({ settings, mode, k }) => selectCase(settings, mode, k),
   download,
   jump: (at) => {
     seek(at);
@@ -198,6 +202,7 @@ function update() {
   }
   txt('invalid', invalid?.[1] ?? '');
   if (invalid) {
+    transfer.show(null);
     meter.enter(null, mode);
     const f = fields[invalid[0]];
     if (f.closest('fieldset').nextElementSibling !== $('invalid')) f.closest('fieldset').after($('invalid'));
@@ -399,12 +404,27 @@ function draw() {
   values.forEach((v, i) => {
     stats[i].textContent = v;
   });
-  if (!offline && !playing && location.hash.startsWith('#c1/') && parse(location.hash.slice(1))) {
-    const hash = '#' + coordinates();
-    if (location.hash !== hash)
-      try {
-        history.replaceState(history.state, '', hash);
-      } catch {}
+  if (!playing) {
+    transfer.show(coordinates());
+    txt(
+      'sharedFields',
+      [
+        modes[mode],
+        frameId(k),
+        s.count + 'コマ',
+        rateName(s.rate) + ' fps',
+        s.ease ? '緩急あり' : '等速',
+        '前景 ' + s.near + ' m',
+        '背景 ' + s.far + ' m',
+        '目印幅 ' + s.mark + ' m',
+        '移動 ' + signed(s.travel, 3) + ' m',
+        '開始 ' + s.start + ' mm',
+        'レンズ ' + s.wide + '〜' + s.tele + ' mm',
+        '撮像面 ' + s.sw + ' × ' + s.sh + ' mm',
+        s.px + ' × ' + s.py + ' px',
+        '許容差 ±' + s.tol + '%',
+      ].join('　／　'),
+    );
   }
   const pos = 70 + (506 * k) / (s.count - 1);
   for (const a of ['x1', 'x2']) $('playhead').setAttribute(a, String(pos));
@@ -482,6 +502,7 @@ $('offline').onclick = () => {
   clean.querySelector('#preset').textContent = JSON.stringify(coordinates());
   const source = '<!doctype html>\n' + clean.outerHTML.replace(/^[ \t]+$/gm, '');
   download('Miramenta-Camera.html', 'text/html;charset=utf-8', source);
+  transfer.exported(coordinates());
   txt('feedback', 'この条件で開くHTMLの保存を開始しました。図と計算はオフラインで使えます。');
 };
 if (!offline)
@@ -511,9 +532,9 @@ function prepare() {
   }
   seek(k);
   $('paper').innerHTML = sheet(model, mode, k, $('decision').textContent);
-  txt('printName', $('name').value.trim() || '_______________________');
+  txt('printName', annotation('name') || '_______________________');
   if (meter.printLine()) txt('sampleLine', meter.printLine());
-  txt('printNote', $('note').value.trim() || '');
+  txt('printNote', annotation('note') || '');
 }
 window.addEventListener('beforeprint', prepare);
 window.addEventListener('afterprint', () => $('paper').replaceChildren());

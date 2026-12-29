@@ -25,6 +25,7 @@ import { ReaderLink } from '../ReaderLink';
 
 import { createLabDraft } from './draft';
 import { standalone } from '../../data/edition';
+import { classroomPan } from '../../../studio/pan/classroom-link.mjs';
 import { dollyLink } from '../../../studio/plan/field-link.mjs';
 import {
   axes,
@@ -347,6 +348,11 @@ export function Camera({ initial }: { initial?: string }) {
   const { rig } = setup;
   const { x, z, pan, tilt } = rig;
   const alignment = manual ? sightline(rig) : undefined;
+  const panShot =
+    !manual && (choice === 'pan-reveal' || choice === 'ease-camera')
+      ? classroomPan(harborMove(choice, true, 1).rig, after || choice === 'pan-reveal', player.frame)
+      : null;
+  const staticA = choice === 'pan-reveal' && !after;
   function select(key: string) {
     player.seek(0);
     updateDraft({
@@ -476,6 +482,12 @@ export function Camera({ initial }: { initial?: string }) {
                 <ReaderLink className="inline-link" href={pathFor(entry)}>
                   解説と撮影課題 <Icon name="arrow" size={16} />
                 </ReaderLink>
+                {panShot && !standalone && (
+                  <a className="inline-link" href={panShot.href}>
+                    {staticA ? '動かす案 B でパン実習へ' : 'このコマからパン実習へ'}{' '}
+                    <Icon name="arrow" size={16} />
+                  </a>
+                )}
                 {choice === 'dolly-zoom' && (
                   <ReaderLink className="inline-link" href="/#studies/CN-021/lab">
                     距離とズームを試す <Icon name="arrow" size={16} />
@@ -493,6 +505,13 @@ export function Camera({ initial }: { initial?: string }) {
                   </a>
                 )}
               </div>
+              {panShot && (
+                <p className="muted">
+                  {standalone && '別冊の Miramenta-Pan.html に次の値を入力します。'}
+                  {staticA && 'Aは固定撮影です。ここではBのパンを試します。'}
+                  {panShot.details}
+                </p>
+              )}
             </div>
           )}
         </div>

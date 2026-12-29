@@ -1,8 +1,8 @@
 import { ReaderLink } from './ReaderLink';
 import { useState } from 'react';
-import { matchesEntry, matchesTerm } from '../../scripts/vocabulary.mjs';
+import { searchEntries, matchesTerm } from '../../scripts/vocabulary.mjs';
 import { BY_ID, ENTRIES, GALLERY, GLOSSARY, pathFor } from '../data/entries';
-import { SearchField, FilterBar, useIndexSearch } from './IndexSearch';
+import { SearchField, FilterBar, useIndexSearch, ExerciseMatches } from './IndexSearch';
 import { DISCIPLINE_META, type MiramentaEntry } from '../data/schema';
 import { Bookmark, Icon, type SavedProps } from './Controls';
 import { SchematicPlate } from './SchematicPlate';
@@ -70,9 +70,7 @@ export function Gallery({ onlySaved, ...saved }: SavedProps & { onlySaved: boole
   const { query, filter, update } = search;
   const termMatches = query.trim() ? GLOSSARY.filter((term) => matchesTerm(term, query)).length : 0;
   const source = onlySaved ? saved.saved.flatMap((id) => BY_ID.get(id) ?? []) : overview;
-  const results = source.filter(
-    (e) => (filter === 'all' || e.discipline === filter) && matchesEntry(e, query),
-  );
+  const results = searchEntries(source, query, filter);
 
   return (
     <section id="atlas" tabIndex={-1} className={onlySaved ? 'gallery saved-page' : 'gallery'}>
@@ -103,7 +101,8 @@ export function Gallery({ onlySaved, ...saved }: SavedProps & { onlySaved: boole
           query || onlySaved || filter !== 'all' ? results.length + ' 件を表示' : 'A / B で図を切り替え'
         }
       />
-      {!onlySaved && filter === 'cinema' && (
+      {!onlySaved && <ExerciseMatches search={search} />}
+      {!onlySaved && filter === 'cinema' && !query.trim() && (
         <div className="film-options film-callout">
           <ReaderLink href="/#cinema" className="inline-link">
             映画教室でカメラを動かす <Icon name="arrow" />

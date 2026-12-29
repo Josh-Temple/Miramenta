@@ -1,5 +1,5 @@
 import { cameraPage, panPage } from './camera-page.mjs';
-import { readingText } from './vocabulary.mjs';
+import { readingText, aliasesOf } from './vocabulary.mjs';
 import studio from '../data/studio.json' with { type: 'json' };
 import { workbook } from './workbook.mjs';
 import { renderPlates } from './render-plates.mjs';
@@ -87,6 +87,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
         keywords,
         promptVocabulary,
         readingText: readingText(entry),
+        searchAliases: aliasesOf(id),
         fieldUrl: '/#field/' + id,
         panUrl: ['CN-017', 'CN-024', 'CN-032'].includes(id) ? '/studio/pan/#' + id : undefined,
         studioUrl: studio[id] ? '/studio/#' + id : undefined,

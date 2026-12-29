@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { handleMcpRequest } from './mcp-handler.mjs';
 import { studies, checkStudyOutput } from './test-study-prompts.mjs';
-import { matchesEntry } from './vocabulary.mjs';
+import { searchEntries, searchTools } from './vocabulary.mjs';
 
 const entries = JSON.parse(fs.readFileSync('data/entries.json', 'utf8'));
 const read = (route) => fs.readFileSync(path.join('dist', route), 'utf8');
@@ -92,6 +92,16 @@ for (const discipline of ['composition', 'photography', 'painting', 'cinema']) {
 
 for (const [query, id] of [
   ['ＰＨ－００３', 'PH-003'],
+  ['180°ルール', 'CN-004'],
+  ['パンとシャッター', 'CN-032'],
+  ['撮影設計票', 'CN-021'],
+  ['動作つなぎ', 'CN-011'],
+  ['絵コンテ', 'CN-040'],
+  ['ローリングシャッター', 'CN-024'],
+  ['フォーカス送り', 'CN-003'],
+  ['シャッター角', 'CN-032'],
+  ['パンの速度', 'CN-024'],
+  ['映画の実習室', 'CN-015'],
   ['ひしゃかいしんど', 'PH-007'],
   ['ぎゃっこう', 'PH-003'],
   ['ｳﾝﾄﾞｳｼｻ', 'CN-008'],
@@ -115,7 +125,8 @@ for (const [query, id] of [
   ['zz-no-such-id', null],
 ]) {
   const search = await call('search_miramenta', { query });
-  const expected = entries.filter((e) => matchesEntry(e, query)).map((e) => e.id);
+  assert.deepEqual(search.exercises, searchTools(query));
+  const expected = searchEntries(entries, query).map((e) => e.id);
   if (id) assert.ok(expected.includes(id), query);
   else assert.equal(expected.length, 0);
   assert.deepEqual(
@@ -144,7 +155,7 @@ for (const [idx, entry] of entries.entries()) {
     );
     assert.deepEqual(
       matches.map((x) => x.id),
-      entries.filter((x) => matchesEntry(x, query)).map((x) => x.id),
+      searchEntries(entries, query).map((x) => x.id),
     );
   }
   assert.deepEqual(JSON.parse(read(item.specUrl)), entry, id);

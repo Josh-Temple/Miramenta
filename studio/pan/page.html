@@ -72,6 +72,15 @@
                 <button id="guide" aria-pressed="true">目標線</button>
               </div>
             </div>
+            <div
+              class="controls jump quick-angle"
+              id="quick"
+              role="group"
+              aria-label="その場でシャッターを比較"
+            >
+              <span>シャッター</span><button id="quarter">90°</button><button id="half">180°</button
+              ><span id="blurNow"></span>
+            </div>
             <dl class="stats" id="stats"></dl>
             <p class="legend" id="sight"></p>
             <div id="jumps" class="controls jump" role="group" aria-label="目印のコマに移動"></div>
@@ -80,6 +89,7 @@
             <span class="kicker" id="task"></span>
             <h2 id="finding"></h2>
             <p id="advice"></p>
+            <button class="flat" id="toPair">前後のコマと許容幅を見る ↓</button>
           </div>
         </section>
         <section id="setup" class="card" tabindex="-1" aria-labelledby="setupTitle">
@@ -99,6 +109,30 @@
         </section>
       </div>
       <div id="report">
+        <section id="alignment" class="chapter" aria-labelledby="alignTitle" tabindex="-1">
+          <div class="split">
+            <h2 id="alignTitle">線を通る瞬間と、実際に写る位置</h2>
+            <div id="toleranceInput"></div>
+          </div>
+          <p class="inline-error" id="targetError" role="alert"></p>
+          <div class="alignment-results">
+            <p class="hint">
+              白い破線は目標位置。黄点は中央行の露光中点での灯台の中心です。下の2枚は瞬間図です。コマを選ぶと上のプレビューに移動します。
+            </p>
+            <div class="pair" id="pair"></div>
+            <div class="align-actions split">
+              <div>
+                <h3 id="toleranceResult"></h3>
+                <p id="altText"></p>
+              </div>
+              <button id="extend"></button>
+            </div>
+            <p class="hint">
+              許容幅は位置合わせの目安です。初期値の左右各10
+              pxは練習用です。線をまたいだ2コマとも枠外になることがあります。
+            </p>
+          </div>
+        </section>
         <section class="chapter" aria-labelledby="speedTitle">
           <div class="split">
             <h2 id="speedTitle">同じ角度、同じ尺で何が変わるか</h2>
@@ -148,6 +182,11 @@
           <p class="hint">
             撮影条件、速度の選択とコマを残せます。カット名とメモが入るのは印刷用紙だけです。移動する前に保存してください。
           </p>
+          <p class="hint" id="continuity"></p>
+          <details class="export-fields">
+            <summary>設定入りHTMLと共有URLの内容を確認</summary>
+            <p class="hint" id="sharedFields"></p>
+          </details>
           <div class="notes">
             <label
               >カット名（20字まで）<input
@@ -166,6 +205,10 @@
                 placeholder="例　台詞の「見えた」に灯台の中心を合わせる"
             /></label>
           </div>
+          <label class="print-toggle"
+            ><input type="checkbox" id="includeNotes" checked autocomplete="off" />
+            カット名とメモを印刷に含める</label
+          >
           <div class="controls">
             <button id="print" class="primary">設計票を印刷（A4）</button>
             <button id="csv">全コマのCSV</button>
@@ -189,10 +232,12 @@
         <details>
           <summary>台詞に合わせて、灯台を見せる</summary>
           <p>
-            「台詞で灯台を出す」の例で、目標線を表示します。0コマ目が始点です。灯台の中心軸が画面端に入ったコマと、画面の左から60%の位置まで来たコマを記録します。台詞の合図に後者を合わせるには、そのコマ数だけ前から振り始めます。
+            「台詞で灯台を出す」の例で、目標線を表示します。0コマ目が始点です。灯台の中心が写り始める F050
+            と、画面の左から60%の線を通る F070〜F071
+            の間を比べます。通過後の最初のコマに台詞を合わせるなら、合図の71コマ前から振り始めます。
           </p>
           <p>
-            判定は中央行の露光の中点です。塔の一部や光の筋が先に見える場合があります。位置合わせを終えたら実際の音を重ね、初見の人がどの時点で気付くかを聞きます。
+            線を通る時刻は角度を連続的に変えて求めます。各コマの位置は中央行の露光の中点で判定します。塔の一部や光の筋が先に見える場合があります。位置合わせを終えたら実際の音を重ね、初見の人がどの時点で気付くかを聞きます。
           </p>
         </details>
         <details>
@@ -217,7 +262,10 @@
             です。最後のコマにも1コマ分の再生時間があります。タイムコードは0起点、ノンドロップです。
           </p>
           <p>
-            毎コマ中央に写る仮の縦線について、次コマまでの移動、中央行の露光の始めから終わりまでの移動、最下行と最上行の露光中点の横位置の差を求めます。枠を越えても投影面上の距離で示します。CSVでは右向きが正。灯台の列は別に計算し、画面外のコマは空欄です。
+            毎コマ中央に写る仮の縦線について、次コマまでの移動、中央行の露光の始めから終わりまでの移動、最下行と最上行の露光中点の横位置の差を求めます。枠を越えても投影面上の距離で示します。CSVでは右向きが正。灯台の列は別に計算し、画面外のコマは空欄です。lamp_minus_target_px
+            は灯台の中心から目標位置を引いた値、lamp_in_tolerance
+            は許容幅内なら1、外なら0です。crossing_frame_fractional
+            は線を通る時刻をコマ単位で示し、通過しない場合は空欄です。
           </p>
           <p>
             「上下の時間差」は有効画面の最上行から最下行までの露光中点の差です。ローリングシャッターの読み出し時間は機種や記録モードによって変わります。露光時間はシャッター角を360°とフレームレートで割って求めます。例の値は仮定です。

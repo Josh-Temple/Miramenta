@@ -1,17 +1,27 @@
+import discovery from '../data/discovery.json' with { type: 'json' };
 // Shared by the browser and the stateless MCP handler.
 // Match narrow/full-width forms, hiragana/katakana and common ID dash variants.
 const normalize = (value) =>
   value
     .normalize('NFKC')
     .toLowerCase()
+    .replace(/(\d)\s*°/g, '$1度')
     .replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60))
     .replace(/[‐‑–—−]/g, '-');
 
+const byId = new Map();
+for (const { ids, aliases } of discovery) {
+  for (const id of ids) byId.set(id, [...new Set([...(byId.get(id) ?? []), ...aliases])]);
+}
+export function aliasesOf(id) {
+  return byId.get(id) ?? [];
+}
 export function readingText(entry) {
   const ab = entry.singleVariableAB;
   const note = entry.fieldNote;
   const project = note?.project;
   return [
+    ...aliasesOf(entry.id),
     entry.summaryJa,
     entry.practiceJa,
     note?.titleJa,
@@ -50,8 +60,40 @@ export function readingText(entry) {
   ].join(' ');
 }
 
-const queryTerms = (query) => normalize(query).replace(/[?。!]+$/,'').trim().split(/\s+/).filter(Boolean);
+const queryTerms = (query) =>
+  normalize(query)
+    .replace(/[?。!]+$/, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
 
+const key = (q) => queryTerms(q).join('');
+// Show specific exercises for named topics only. General text searches remain
+// scoped to the reader's selected discipline and the saved collection.
+export function searchTools(query, discipline = 'all') {
+  if (!['cinema', 'all'].includes(discipline)) return [];
+  const q = key(query);
+  if (!q) return [];
+  return discovery.filter((item) => [item.titleJa, ...item.aliases].some((name) => key(name) === q));
+}
+export function searchEntries(entries, query, discipline = 'all') {
+  const q = key(query);
+  const filtered = entries.filter(
+    (e) => (discipline === 'all' || e.discipline === discipline) && matchesEntry(e, query),
+  );
+  if (!q) return filtered;
+  const rank = (e) => {
+    const names = [e.id, e.titleJa, e.titleEn, e.readingJa].filter(Boolean).map(key);
+    if (names.includes(q)) return 0;
+    if (aliasesOf(e.id).some((a) => key(a) === q)) return 1;
+    if (names.some((name) => name.includes(q))) return 2;
+    return 3;
+  };
+  return filtered
+    .map((e) => [rank(e), e])
+    .sort(([a], [b]) => a - b)
+    .map(([, e]) => e);
+}
 export function matchesTerm(term, query) {
   const text = normalize(
     [term.titleJa, term.titleEn, term.readingJa, term.definitionJa, term.tryJa].join(' '),
@@ -62,6 +104,7 @@ export function matchesTerm(term, query) {
 export function matchesEntry(entry, query) {
   const terms = queryTerms(query);
   if (!terms.length) return true;
+  if (aliasesOf(entry.id).some((alias) => key(alias) === terms.join(''))) return true;
   const pv = entry.promptVocabulary;
   const text = normalize(
     [

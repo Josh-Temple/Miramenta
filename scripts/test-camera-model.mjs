@@ -17,7 +17,15 @@ import {
   tc,
   validate,
 } from '../studio/plan/model.mjs';
-import { compare, readMarks, measurementCSV, matchingStudy } from '../studio/plan/measure.mjs';
+import {
+  compare,
+  readMarks,
+  measurementCSV,
+  matchingStudy,
+  rawCSV,
+  sessionFile,
+  readSession,
+} from '../studio/plan/measure.mjs';
 const cuts = JSON.parse(readFileSync(new URL('../studio/cuts.json', import.meta.url))).edits;
 function close(a, b, eps = 1e-8) {
   assert.ok(Number.isFinite(a) && Math.abs(a - b) <= eps, a + ' ≠ ' + b + ' ± ' + eps);
@@ -248,6 +256,12 @@ for (const [id, take] of Object.keys(archive).entries()) {
   const series = { take, samples: new Map(archive[take].entries()) };
   const study = compare(m, 0, series, 1);
   assert.ok(study.full);
+  const stored = sessionFile(m, 0, 27, study);
+  const data = readSession(stored, archive);
+  assert.equal(data.shot.k, 27);
+  assert.deepEqual(data.input, series);
+  const report = measurementCSV(m, 0, study);
+  assert.deepEqual(readMarks(report, s, 0, archive), { ...series, edge: 1 });
   assert.equal(study.worst.k, [81, 36, 24, 84][id]);
   assert.equal(study.first.out, id === 0 ? 71 : null);
   assert.equal(study.first.unsure, id === 0 ? 69 : null);
@@ -285,6 +299,60 @@ for (const mode of [0, 1, 2]) {
   assert.ok(values.every((r) => r.length === head.length && r[0] === '入力値'));
   assert.equal(values.at(-1)[17], result.end.state);
 }
+const sparse = make('0,560\n95,640');
+const result = compare(A, 0, sparse, 1.23);
+assert.deepEqual(rawCSV(result).trim().split('\r\n'), ['コマ,前景幅_px', '0,560', '95,640']);
+assert.deepEqual(make(rawCSV(result)), sparse);
+const report = measurementCSV(A, 0, result);
+assert.deepEqual(make(report), { ...sparse, edge: 1.23 });
+for (const setting of [{ px: 1280 }, { tol: 3.1 }, { start: 38 }, { ease: 1 - defaults.ease }])
+  assert.throws(() => make(report, { ...defaults, ...setting }));
+assert.throws(() => make(report, defaults, 1));
+assert.throws(() => make(report.replace('範囲内', '境界')));
+const json = sessionFile(A, 0, 56, result);
+const reopened = readSession(json, archive);
+assert.deepEqual(reopened.shot, { settings: defaults, mode: 0, k: 56 });
+assert.deepEqual(reopened.input, sparse);
+assert.equal(reopened.edge, 1.23);
+for (const override of [
+  { edge: -1 },
+  { take: 'A' },
+  {
+    samples: [
+      [0, 560],
+      [95, '640'],
+    ],
+  },
+  { note: 'unexpected' },
+  { shot: 'x' },
+  { format: 2 },
+  {
+    samples: [
+      [0, 0],
+      [95, 640],
+    ],
+  },
+  {
+    samples: [
+      [0, 560],
+      [0, 560],
+      [95, 640],
+    ],
+  },
+]) {
+  assert.throws(() => readSession(JSON.stringify({ ...JSON.parse(json), ...override }), archive));
+}
+const long = { ...defaults, count: 3600 };
+const full = {
+  take: null,
+  samples: new Map(Array.from({ length: long.count }, (_, i) => [i, i === 1 ? 0.000001 : 560.000001])),
+};
+const fullModel = plan(long);
+const fullResult = compare(fullModel, 0, full, 0);
+const big = measurementCSV(fullModel, 0, fullResult);
+assert.ok(Buffer.byteLength(big) < 2 * 1024 * 1024);
+assert.deepEqual(make(big, long), { ...full, edge: 0 });
+assert.deepEqual(make(rawCSV(fullResult), long), full);
 const boundary = make('0,500\n95,510');
 assert.equal(compare(A, 0, boundary, 0).end.state, '範囲内');
 assert.equal(compare(A, 0, boundary, 1).end.state, '境界');

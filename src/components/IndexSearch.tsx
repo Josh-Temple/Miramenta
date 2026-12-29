@@ -1,8 +1,11 @@
 import { useLayoutEffect, useState } from 'react';
-import { indexParams, replaceIndexParams } from '../data/edition';
+import { indexParams, replaceIndexParams, standalone } from '../data/edition';
 import { AXES } from '../data/entries';
 import { DISCIPLINE_META, type DisciplineId } from '../data/schema';
 import { Icon } from './Controls';
+
+import { ReaderLink } from './ReaderLink';
+import { searchTools } from '../../scripts/vocabulary.mjs';
 
 type Filter = 'all' | DisciplineId;
 const filters: Filter[] = ['all', ...AXES];
@@ -103,5 +106,35 @@ export function FilterBar({
         {summary}
       </span>
     </div>
+  );
+}
+
+export function ExerciseMatches({ search: { query, filter } }: { search: Search }) {
+  const tools = searchTools(query, filter);
+  if (!tools.length) return null;
+  return (
+    <aside className="exercise-matches" aria-label="使える道具">
+      <span className="kicker">使える道具</span>
+      <div>
+        {tools.map(({ href, detailJa, fileJa, titleJa, ids }) => {
+          const separate = standalone && fileJa;
+          const to = separate ? '/#field/' + ids[0] : href;
+          return (
+            <ReaderLink key={href} href={to} className="exercise-link">
+              <div>
+                <strong>{titleJa}</strong>
+                <p>{detailJa}</p>
+                {separate && (
+                  <p className="exercise-file">
+                    実習は別冊の {fileJa} を開きます。ここでは関連する現場ノートへ進みます。
+                  </p>
+                )}
+              </div>
+              <Icon name="arrow" size={18} />
+            </ReaderLink>
+          );
+        })}
+      </div>
+    </aside>
   );
 }
