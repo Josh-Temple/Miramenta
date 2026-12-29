@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "agent:emit": "node scripts/emit-agent-artifacts.mjs",
     "agent:test-mcp": "node scripts/test-mcp.mjs",
+    "test:sequence": "node scripts/test-sequence.mjs",
     "test:discovery": "node scripts/test-discovery.mjs",
     "test:site": "node scripts/test-site.mjs",
     "test:reader": "node scripts/test-reader.mjs",

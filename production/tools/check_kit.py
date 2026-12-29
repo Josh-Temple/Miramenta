@@ -151,6 +151,39 @@ def check_lists(root, files):
     print(f'{len(index.files)} links. {len(src)} sources. {len(cuts)} references in {len(edits)} edits.')
 
 
+def check_workshop(root):
+    shorts = json.loads((BASE.parent / 'studio/sequence/edits.json').read_text())
+    assert len(shorts) == 18
+    workshop = root / '08_Sequence'
+    for path in (workshop / 'index.html', root / '09_Pan/Miramenta-Pan.html'):
+        content = path.read_text()
+        assert '/workspace/' not in content and '127.0.0.1' not in content
+        assert not re.search(r'<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|/)', content, re.I)
+    with fitz.open(workshop / 'Worksheet.pdf') as doc:
+        assert len(doc) == 1 and '採用理由' in doc[0].get_text()
+        assert max(b[3] for b in doc[0].get_text('blocks')) * MM < 287
+    with fitz.open(root / '09_Pan/Miramenta-Pan-Examples.pdf') as doc:
+        assert len(doc) == 4 and '17コマ' in doc[2].get_text()
+    with (workshop / 'Cut-list.csv').open(encoding='utf-8-sig') as f:
+        rows = list(csv.reader(f))[1:]
+    assert len(rows) == 7 * 18
+    for ed in shorts:
+        slug = ed['slug']
+        file = workshop / (slug + '.mp4')
+        assert hashlib.sha256(file.read_bytes()).hexdigest()[:12] == ed['revision']
+        parts = [r for r in rows if r[0] == slug]
+        assert len(parts) == 7 and int(parts[-1][-1]) == ed['cue'] * 2000
+        obj = json.loads((workshop / (slug + '.otio')).read_text())
+        clips = [c for tr in obj['tracks']['children'] for c in tr['children']]
+        for c, row in zip(clips, parts, strict=True):
+            src = c['media_references'][c['active_media_reference_key']]['target_url']
+            assert (workshop / src).resolve() == (root / row[2]).resolve()
+            assert (root / row[2]).is_file()
+            for field, i in [('start_time', 3), ('duration', 7)]:
+                t = c['source_range'][field]
+                assert t['value'] * 24 == int(row[i]) * t['rate']
+
+
 def check(root, pack):
     if pack:
         # Preserve the same links in the source tree and the extracted folder.
@@ -160,9 +193,10 @@ def check(root, pack):
     paths = [p for p in root.rglob('*') if p.is_file() and p.relative_to(root).as_posix() != 'SHA256SUMS']
     counts = Counter(p.suffix for p in paths)
     assert counts == Counter(
-        {'.mp4': 24, '.wav': 5, '.otio': 16, '.blend': 4, '.csv': 14, '.pdf': 6, '.html': 3, '.md': 1, '': 1}
+        {'.mp4': 42, '.wav': 8, '.otio': 34, '.blend': 4, '.csv': 19, '.pdf': 8, '.html': 5, '.md': 1, '': 1}
     ), counts
     check_pdf(root)
+    check_workshop(root)
     check_lists(root, {p.relative_to(root).as_posix() for p in paths})
     checksums = ''.join(
         hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.relative_to(root).as_posix() + '\n'

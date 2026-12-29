@@ -28,7 +28,7 @@ function sheet(chapter, heading, body, cls = '') {
       chapter +
       '</span></header><main>' +
       body +
-      '</main><footer><span>実習ガイド　／　試用版 0.3.0</span><span>' +
+      '</main><footer><span>実習ガイド　／　試用版 0.4.0</span><span>' +
       heading +
       '</span><b>' +
       pad(p) +

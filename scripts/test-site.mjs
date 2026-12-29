@@ -20,6 +20,10 @@ assert.equal(catalog.studioUrl, '/studio/');
 assert.equal(catalog.cameraPlanUrl, '/studio/plan/');
 assert.equal(catalog.cameraExamplesUrl, '/studio/Miramenta-Camera-Examples.pdf');
 assert.equal(catalog.cameraKitUrl, '/studio/Miramenta-Camera.zip');
+assert.equal(catalog.sequenceUrl, '/studio/sequence/');
+const sequence = await get(catalog.sequenceUrl);
+assert.ok(sequence.includes('rel="canonical" href="' + canonical + '/studio/sequence/"'));
+assert.ok(sequence.includes('渡すか、乗るか'));
 assert.equal(catalog.panUrl, '/studio/pan/');
 const pan = await get(catalog.panUrl);
 assert.ok(pan.includes('rel="canonical" href="' + canonical + '/studio/pan/"'));
@@ -82,7 +86,9 @@ async function rangeTest(path, range, start, end, mime, status = 206) {
   assert.equal(result.length, end - start + 1);
   assert.ok(file.subarray(start, end + 1).equals(result), path);
 }
-for (const clip of clips) {
+const shorts = JSON.parse(readFileSync('studio/sequence/edits.json'));
+assert.equal(shorts.length, 18);
+for (const clip of [...clips, ...shorts]) {
   const path = '/studio/media/' + clip.slug + '.mp4';
   await rangeTest(path, '0-31', 0, 31, 'video/mp4');
   if (clip.slug === 'CN-015-J') {
@@ -109,7 +115,7 @@ const links = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 const routes = ['/', ...entries.map((e) => '/entries/' + e.id + '/')];
 assert.deepEqual(
   links.sort(),
-  [...routes, '/film/', '/book/', '/studio/', '/studio/plan/', '/studio/pan/']
+  [...routes, '/film/', '/book/', '/studio/', '/studio/plan/', '/studio/pan/', '/studio/sequence/']
     .map((r) => canonical + r)
     .sort(),
 );
@@ -141,5 +147,5 @@ console.log(
   version,
   canonical,
   routes.length + 3,
-  'canonical pages, JSON-LD, social images, 16 streaming cuts, 2 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
+  'canonical pages, JSON-LD, social images, 34 streaming cuts, 2 shooting PDFs, camera ZIP, catalog, sitemap, robots and MCP',
 );

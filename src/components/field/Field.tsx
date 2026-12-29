@@ -101,6 +101,13 @@ function Index({ saved }: SavedProps) {
           <Icon name="arrow" size={18} />
         </a>
       )}
+      {!active && !standalone && (
+        <a className="fn-studio" href="/studio/sequence/">
+          <b>渡すか、乗るか</b>
+          <span>15分の演出実習。視線、手の動き、列車音を変えて7秒の短編を編集し、上映する</span>
+          <Icon name="arrow" size={18} />
+        </a>
+      )}
       {!active && (
         <details className="fn-details fn-guide">
           <summary>現場での使い方と検証の範囲</summary>
@@ -279,6 +286,16 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
               パンの角度とシャッターを変えてみる <Icon name="arrow" size={15} />
             </a>
           )}
+          {['CN-004', 'CN-011', 'CN-015', 'CN-033', 'CN-040'].includes(entry.id) &&
+            (standalone ? (
+              <p className="fn-legend">
+                短編の演出実習は撮影・編集素材集の 08_Sequence/index.html に収録しています。
+              </p>
+            ) : (
+              <a className="fn-plain" href="/studio/sequence/">
+                7秒の短編で試す　渡すか、乗るか <Icon name="arrow" size={15} />
+              </a>
+            ))}
           {!standalone && cuts && (
             <a className="fn-plain" href={'/studio/#' + entry.id}>
               映画の実習室で{cuts}案のCG映像を見比べる <Icon name="arrow" size={15} />

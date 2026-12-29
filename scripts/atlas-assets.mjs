@@ -1,3 +1,4 @@
+import { sequencePage } from './sequence-page.mjs';
 import { cameraPage, panPage } from './camera-page.mjs';
 import { readingText, aliasesOf } from './vocabulary.mjs';
 import studio from '../data/studio.json' with { type: 'json' };
@@ -57,6 +58,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     bookUrl: '/book/',
     filmUrl: '/film/',
     studioUrl: '/studio/',
+    sequenceUrl: '/studio/sequence/',
     panUrl: '/studio/pan/',
     cameraPlanUrl: '/studio/plan/',
     cameraExamplesUrl: '/studio/Miramenta-Camera-Examples.pdf',
@@ -90,6 +92,9 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
         searchAliases: aliasesOf(id),
         fieldUrl: '/#field/' + id,
         panUrl: ['CN-017', 'CN-024', 'CN-032'].includes(id) ? '/studio/pan/#' + id : undefined,
+        sequenceUrl: ['CN-004', 'CN-011', 'CN-015', 'CN-033', 'CN-040'].includes(id)
+          ? '/studio/sequence/'
+          : undefined,
         studioUrl: studio[id] ? '/studio/#' + id : undefined,
         cameraPlanUrl: ['CN-001', 'CN-021', 'PH-001'].includes(id) ? '/studio/plan/' : undefined,
         fieldTitleJa: entry.fieldNote.titleJa,
@@ -127,6 +132,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
   assets.set(catalog.glossaryUrl, json(glossary));
   assets.set('/book/index.html', workbook(entries, lessons, glossary, escapeXml));
   assets.set('/film/index.html', workbook(entries, lessons, glossary, escapeXml, true));
+  assets.set('/studio/sequence/index.html', await sequencePage(origin));
   assets.set('/studio/pan/index.html', await panPage(origin));
   assets.set('/studio/plan/index.html', await cameraPage(origin));
   const pages = [
@@ -136,6 +142,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
     origin + '/studio/',
     origin + '/studio/plan/',
     origin + '/studio/pan/',
+    origin + '/studio/sequence/',
     ...catalog.entries.map((item) => origin + item.pageUrl),
   ];
   assets.set(
@@ -167,6 +174,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
       '- [Camera planning sheet](/studio/plan/) compares focal length, camera travel and background scale. Custom gate, lens limits, frame rate and output crop. Results are projected estimates.',
       '- [Offline camera kit](/studio/Miramenta-Camera.zip) includes the planner, printable targets and four CSVs of measured CG widths.',
       '- [Worked camera sheets](/studio/Miramenta-Camera-Examples.pdf) has seven examples with an index, including the four harbour CG checks.',
+      '- [Direct a seven-second film](/studio/sequence/) compares 18 edits of the same scene. Change screen direction, the handover cut and sound timing. Includes a blind screening, cut lists and a printable workshop.',
       '- [Cinema studio](/studio/) compares 16 original CG clips. Open /studio/#CN-021, CN-004, CN-011, CN-015 or CN-033 for a specific exercise.',
       '- [Film school workbook](/film/) includes cinema lessons and printable production sheets.',
       '- [Illustrated workbook](/book/) includes all technique pages, exercises, and chapter answer keys in print order.',

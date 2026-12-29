@@ -1,0 +1,956 @@
+[
+  {
+    "slug": "CN-011-C2D22J",
+    "axis": "C2",
+    "first": 22,
+    "kind": "J",
+    "cue": 60,
+    "revision": "f6e3e289ecc8",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 22,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-J.wav"
+  },
+  {
+    "slug": "CN-011-C2D22S",
+    "axis": "C2",
+    "first": 22,
+    "kind": "S",
+    "cue": 120,
+    "revision": "5c97eb55201e",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 22,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-S.wav"
+  },
+  {
+    "slug": "CN-011-C2D22L",
+    "axis": "C2",
+    "first": 22,
+    "kind": "L",
+    "cue": 132,
+    "revision": "a8425c839ad6",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 22,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-L.wav"
+  },
+  {
+    "slug": "CN-011-C2D24J",
+    "axis": "C2",
+    "first": 24,
+    "kind": "J",
+    "cue": 60,
+    "revision": "464af7644dda",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 24,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-J.wav"
+  },
+  {
+    "slug": "CN-011-C2D24S",
+    "axis": "C2",
+    "first": 24,
+    "kind": "S",
+    "cue": 120,
+    "revision": "c3bd81ab1d94",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 24,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-S.wav"
+  },
+  {
+    "slug": "CN-011-C2D24L",
+    "axis": "C2",
+    "first": 24,
+    "kind": "L",
+    "cue": 132,
+    "revision": "559caae7a613",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 24,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-L.wav"
+  },
+  {
+    "slug": "CN-011-C2D26J",
+    "axis": "C2",
+    "first": 26,
+    "kind": "J",
+    "cue": 60,
+    "revision": "82144a22fa25",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 26,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-J.wav"
+  },
+  {
+    "slug": "CN-011-C2D26S",
+    "axis": "C2",
+    "first": 26,
+    "kind": "S",
+    "cue": 120,
+    "revision": "d52cb5a60d0f",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 26,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-S.wav"
+  },
+  {
+    "slug": "CN-011-C2D26L",
+    "axis": "C2",
+    "first": 26,
+    "kind": "L",
+    "cue": 132,
+    "revision": "8abc8f30702f",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C2.mp4",
+        "label": "係員の寄り・手前側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 26,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-L.wav"
+  },
+  {
+    "slug": "CN-011-C3D22J",
+    "axis": "C3",
+    "first": 22,
+    "kind": "J",
+    "cue": 60,
+    "revision": "4df845db34ae",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 22,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-J.wav"
+  },
+  {
+    "slug": "CN-011-C3D22S",
+    "axis": "C3",
+    "first": 22,
+    "kind": "S",
+    "cue": 120,
+    "revision": "fb9560795eb0",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 22,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-S.wav"
+  },
+  {
+    "slug": "CN-011-C3D22L",
+    "axis": "C3",
+    "first": 22,
+    "kind": "L",
+    "cue": 132,
+    "revision": "0025599ac260",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 22,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-L.wav"
+  },
+  {
+    "slug": "CN-011-C3D24J",
+    "axis": "C3",
+    "first": 24,
+    "kind": "J",
+    "cue": 60,
+    "revision": "2912b3cdd0af",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 24,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-J.wav"
+  },
+  {
+    "slug": "CN-011-C3D24S",
+    "axis": "C3",
+    "first": 24,
+    "kind": "S",
+    "cue": 120,
+    "revision": "f068aeb1bbde",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 24,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-S.wav"
+  },
+  {
+    "slug": "CN-011-C3D24L",
+    "axis": "C3",
+    "first": 24,
+    "kind": "L",
+    "cue": 132,
+    "revision": "e40f8dd72cb2",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 24,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-L.wav"
+  },
+  {
+    "slug": "CN-011-C3D26J",
+    "axis": "C3",
+    "first": 26,
+    "kind": "J",
+    "cue": 60,
+    "revision": "6811be985861",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 26,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-J.wav"
+  },
+  {
+    "slug": "CN-011-C3D26S",
+    "axis": "C3",
+    "first": 26,
+    "kind": "S",
+    "cue": 120,
+    "revision": "035145d73ef1",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 26,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-S.wav"
+  },
+  {
+    "slug": "CN-011-C3D26L",
+    "axis": "C3",
+    "first": 26,
+    "kind": "L",
+    "cue": 132,
+    "revision": "8c3736911cb4",
+    "cuts": [
+      {
+        "source": "03_Platform/CN-015-Room.mp4",
+        "label": "待合室",
+        "first": 0,
+        "dest": 0,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C1.mp4",
+        "label": "乗客の寄り",
+        "first": 0,
+        "dest": 24,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-004-C3.mp4",
+        "label": "係員の寄り・奥側",
+        "first": 0,
+        "dest": 48,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-V.mp4",
+        "label": "受け渡し・引き",
+        "first": 0,
+        "dest": 72,
+        "length": 24
+      },
+      {
+        "source": "02_Counter/CN-011-D.mp4",
+        "label": "受け渡し・手元",
+        "first": 26,
+        "dest": 96,
+        "length": 24
+      },
+      {
+        "source": "03_Platform/CN-015-Platform.mp4",
+        "label": "ホーム",
+        "first": 24,
+        "dest": 120,
+        "length": 48
+      }
+    ],
+    "mix": "08_Sequence/Clock-Train-L.wav"
+  }
+]

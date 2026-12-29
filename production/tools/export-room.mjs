@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { launchBrowser } from '../../scripts/reader-browser.mjs';
+import { sequencePage } from '../../scripts/sequence-page.mjs';
 import { cameraPage } from '../../scripts/camera-page.mjs';
 import { defaults, serialize } from '../../studio/plan/model.mjs';
 
@@ -43,6 +44,18 @@ writeFileSync(join(kit, 'START.html'), html);
 // before a website build, with no server and no public-facing URL.
 const browser = await launchBrowser();
 try {
+  const study = await sequencePage();
+  assert.doesNotMatch(study, /<(?:script|link|img|video)\b[^>]*(?:href|src)="(?:https?:|\/)/i);
+  writeFileSync(join(kit, '08_Sequence/index.html'), study);
+  const proof = await browser.newPage({ locale: 'ja-JP' });
+  await proof.route('**/*', (r) => r.abort());
+  await proof.setContent(study);
+  await proof.pdf({
+    path: join(kit, '08_Sequence/Worksheet.pdf'),
+    preferCSSPageSize: true,
+    printBackground: true,
+  });
+  await proof.close();
   const page = await browser.newPage({ locale: 'ja-JP' });
   await page.route('**/*', (route) => route.abort());
   await page.setContent(await cameraPage('http://127.0.0.1'));
@@ -89,6 +102,16 @@ const groups = [
     '07_Reference',
     '07　編集見本',
     '12本のつなぎ方を実際に確認できます。港の4案は01の動画をそのまま使います。',
+  ],
+  [
+    '08_Sequence',
+    '08　渡すか、乗るか',
+    'index.htmlで短編を編集。映像18案は960×540、各OTIOは02・03のフルHD映像とこのフォルダのWAVを参照します。Worksheet.pdfは上映用の比較票です。',
+  ],
+  [
+    '09_Pan',
+    '09　パンとシャッター',
+    'Miramenta-Pan.htmlで条件を入力。4案のPDFと全コマのCSVを使って合図と位置を比べます。',
   ],
 ];
 const all = readdirSync(kit);

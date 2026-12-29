@@ -7,6 +7,6 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/mcp", "/", "/entries/*", "/studio/", "/studio/plan/", "/studio/pan/", "/studio/media/*", "/studio/Miramenta-Shoot-Guide.pdf", "/studio/Miramenta-Camera-Examples.pdf", "/sitemap.xml", "/robots.txt", "/api/v1/catalog.json"]
+    "run_worker_first": ["/mcp", "/", "/entries/*", "/studio/", "/studio/plan/", "/studio/pan/", "/studio/sequence/", "/studio/media/*", "/studio/Miramenta-Shoot-Guide.pdf", "/studio/Miramenta-Camera-Examples.pdf", "/sitemap.xml", "/robots.txt", "/api/v1/catalog.json"]
   }
 }

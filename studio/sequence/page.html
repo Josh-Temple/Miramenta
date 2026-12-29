@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>渡すか、乗るか　7秒の短編を編集する — Miramenta</title>
+    <meta
+      name="description"
+      content="駅の窓口で一通の封筒を受け取る。カメラを置く側、手元に切るタイミング、列車音の入りを選んで18案を比較。上映、編集表と印刷用の演出ノートが付いた15分の映画実習です。"
+    />
+    <link rel="icon" href="ICON_DATA" />
+    <!-- metadata -->
+    <style>
+      /* style */
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#picture">映像と操作へ</a>
+    <header class="mast">
+      <div class="wrap split">
+        <div class="identity"><a href="BRAND_URL" id="brand">Miramenta</a><span>短編の演出</span></div>
+        <nav aria-label="関連教材" class="controls">
+          <a href="ROOM_URL">映画の実習室</a><!-- resources --><button id="theme" aria-pressed="false">
+            暗い背景
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>JavaScriptを有効にすると、18案の再生、比較、編集表の保存ができます。</noscript>
+      <header class="opening split">
+        <div>
+          <span class="kicker">01　／　SCENE STUDY　　7秒・24 fps</span>
+          <h1>渡すか、乗るか</h1>
+          <p>封筒を受け取る一瞬を、別れに見せたい。列車の気配を、いつから入れるか。</p>
+        </div>
+        <div class="controls">
+          <button class="flat" id="toNotes">15分の進め方 ↓</button
+          ><button id="screening" class="primary">説明を隠して上映</button>
+        </div>
+      </header>
+      <p id="notice" role="status"></p>
+      <div class="bench">
+        <section class="deck" id="picture" tabindex="-1" aria-label="編集プレビュー">
+          <div class="cinemascope">
+            <video
+              id="film"
+              playsinline
+              preload="auto"
+              aria-label="窓口の受け渡しと列車。音は時計と列車の合成環境音です。"
+              aria-describedby="description"
+            ></video>
+            <span class="burn" id="burn"></span>
+            <span class="caption" id="caption" hidden></span>
+          </div>
+          <div class="edit-panel">
+            <div class="split">
+              <div class="controls">
+                <button class="primary" id="play">再生</button>
+                <button id="prev" aria-label="1コマ戻る">−1</button
+                ><button id="next" aria-label="1コマ進む">＋1</button>
+                <span class="time" id="frame"></span>
+              </div>
+              <div class="controls">
+                <button id="slow" aria-pressed="false">½速</button
+                ><button id="mute" aria-pressed="false">消音</button
+                ><button id="cc" aria-pressed="false">音の字幕</button>
+              </div>
+            </div>
+            <input id="position" aria-label="出力コマ" type="range" min="0" max="167" step="1" value="0" />
+            <div id="tracks">
+              <div id="strip" role="group" aria-label="カットの先頭に移動"></div>
+              <div id="sound" aria-hidden="true"><span>時計</span><span>列車</span></div>
+              <i aria-hidden="true" id="needle"></i>
+            </div>
+            <div class="split telemetry"><span id="current"></span><span id="clock"></span></div>
+            <p class="message" id="videoError" role="alert"></p>
+            <div class="pair-control split">
+              <div class="controls" role="group" aria-label="編集する案">
+                <button id="a">案 A</button><button id="b">案 B</button
+                ><button id="clone" class="flat">AをBへ写す</button>
+              </div>
+              <button class="flat" id="reset">最初の2案に戻す</button>
+            </div>
+            <p id="difference" role="status"></p>
+          </div>
+        </section>
+        <section class="choices" aria-labelledby="choicesTitle">
+          <div class="split">
+            <h2 id="choicesTitle">撮影と編集を決める</h2>
+            <span class="tag" id="selection"></span>
+          </div>
+          <p class="fine">2案を同じコマで切り替えます。下の選択は表示中の案に反映されます。</p>
+          <fieldset>
+            <legend>01　係員をどちら側から撮るか</legend>
+            <div class="variants" id="axis"></div>
+            <p id="axisText"></p>
+            <button class="flat seek" data-cue="36">乗客の顔から見る　F036 ↑</button>
+          </fieldset>
+          <fieldset>
+            <legend>02　手元を何コマ目から使うか</legend>
+            <div class="variants" id="first"></div>
+            <p id="firstText"></p>
+            <button class="flat seek" data-cue="95">引きの最後へ　F095 ↑</button>
+          </fieldset>
+          <fieldset>
+            <legend>03　いつ列車の音に替えるか</legend>
+            <div class="variants" id="kind"></div>
+            <p id="kindText"></p>
+            <button class="flat seek" id="soundCue">音の直前へ ↑</button>
+          </fieldset>
+          <div class="controls">
+            <button id="watch" class="primary">この案を頭から再生</button
+            ><button id="toTable">編集表を見る ↓</button>
+          </div>
+        </section>
+      </div>
+      <section class="chapter" id="work" tabindex="-1" aria-labelledby="notesTitle">
+        <div class="split">
+          <div>
+            <span class="kicker">15 MIN　／　上映まで</span>
+            <h2 id="notesTitle">同じ封筒に、違う意味を持たせる</h2>
+          </div>
+          <button id="back">比較に戻る ↑</button>
+        </div>
+        <p class="lead">
+          一人なら、再生前の予想と見た後の気づきを分けてください。複数人なら、一人は映像を見ずに上映まで待ちます。
+        </p>
+        <div class="lesson">
+          <section>
+            <span class="kicker">0–3 分　／　監督</span>
+            <h3>見せたい瞬間を言葉にする</h3>
+            <p>
+              封筒を受け取るまで乗客のためらいを見てほしいのか。顔が映った時点でもう出発を急いでほしいのか。意図を一文にし、観客には伏せます。
+            </p>
+            <label>演出の狙い<input id="intention" maxlength="64" autocomplete="off" /></label>
+            <label
+              >上映後の最初の質問<input
+                id="question"
+                maxlength="64"
+                placeholder="何が起きたと思いましたか。"
+                autocomplete="off"
+            /></label>
+          </section>
+          <section>
+            <span class="kicker">3–7 分　／　撮影</span>
+            <h3>振り返ったのは誰か</h3>
+            <p>
+              乗客の寄りを止め、次に係員がどちらを向くか予想。C2とC3を比較します。わざと方向をそろえると、同じ何かを見たようにも読めます。引きで関係が分かるまで待てますか。
+            </p>
+            <p>軸を越える前に全景を足す実験は、尺も1秒増えます。実習室のCN-004で別に試します。</p>
+            <label
+              >二人の向きと、関係が分かったコマ<input id="direction" maxlength="64" autocomplete="off"
+            /></label>
+          </section>
+          <section>
+            <span class="kicker">7–11 分　／　編集・音</span>
+            <h3>指と封の位置を見比べる</h3>
+            <p>
+              出力F095とF096を往復し、受け取る指と封筒の丸い封を見ます。画を決めたらもう一案へ写し、列車音の位置だけを変えます。最初は消音、その後は同じ音量で等速再生します。
+            </p>
+            <label>素材の開始コマを選んだ理由<input id="gesture" maxlength="64" autocomplete="off" /></label>
+            <label>音で意味が変わった場所<input id="listening" maxlength="64" autocomplete="off" /></label>
+          </section>
+          <section>
+            <span class="kicker">11–15 分　／　上映</span>
+            <h3>初見の答えを聞く</h3>
+            <p>
+              一案だけを説明なしで見せます。「別れ」と言う前に、何が起きて、何が手掛かりだったかを聞きます。次の案を見せてから出た意見は別に記録します。
+            </p>
+            <label>初見の言葉と上映した案<input id="response" maxlength="64" autocomplete="off" /></label>
+            <label>別案を見た後の言葉<input id="second" maxlength="64" autocomplete="off" /></label>
+            <label
+              >作り手の解釈・採用案と次の変更<input id="decision" maxlength="64" autocomplete="off"
+            /></label>
+          </section>
+        </div>
+      </section>
+      <section id="decisionList" class="chapter" tabindex="-1" aria-labelledby="tableTitle">
+        <div class="split">
+          <div>
+            <span class="kicker">CUT LIST　／　24 fps・48 kHz</span>
+            <h2 id="tableTitle">素材のどこを、何秒目に置くか</h2>
+          </div>
+          <button id="csv">表示中の編集表を保存（CSV）</button>
+        </div>
+        <p class="lead" id="decisions"></p>
+        <div id="edl"></div>
+        <details>
+          <summary>音の位置・編集表・比較の限界</summary>
+          <p>
+            番号は0起点、OUTは最初に使わないコマ。時計は出力F000から、列車音の素材はF024から配置し、選んだ時点を中心に10
+            ms（480サンプル）かけて音量を入れ替えます。耳で列車に気づく時刻とはずれます。
+          </p>
+          <p>
+            上映用MP4は960×540・AACです。素材集の08_Sequenceには、フルHD素材を参照するOTIOと非圧縮の合成音声があります。元の画と音を再編集する場合は、展開したフォルダの位置関係を保ちます。
+          </p>
+          <p>
+            人物と駅はオリジナルのCG、時計と列車は合成音です。係員を撮る側を変えると背景も変わります。観客の感情や実機での結果は、この教材だけでは確かめられません。
+          </p>
+        </details>
+        <details>
+          <summary>映像と音を文章で読む</summary>
+          <p id="description"></p>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="saveTitle">
+        <h2 id="saveTitle">上映の記録を持ち帰る</h2>
+        <p class="lead">
+          記入欄はこの画面だけに残ります。ページを離れる前に保存してください。氏名や連絡先は書かず、観客の言葉は同意を得て記録します。
+        </p>
+        <label class="check"
+          ><input type="checkbox" id="include" autocomplete="off" />印刷に記入した内容を含める</label
+        >
+        <div class="controls">
+          <button id="print" class="primary">2案の比較票を印刷（A4）</button>
+          <button id="txt">記入内容と2案を保存（TXT）</button>
+          <button id="share">2案とコマだけのURLをコピー</button>
+          <a id="clip" download>表示中のMP4</a><a id="material">素材と編集データ</a>
+        </div>
+        <input readonly id="shareUrl" aria-label="共有用URL" hidden />
+        <p id="feedback" role="status"></p>
+        <button class="flat" id="return">比較に戻る ↑</button>
+      </section>
+      <footer class="split"><b>Miramenta</b><span>CN-004・011・015　／　CGによる編集実習</span></footer>
+    </main>
+    <dialog id="theatre" aria-label="説明を隠して上映">
+      <video id="clean" playsinline preload="none" aria-label="7秒の短編"></video>
+      <div class="curtain">
+        <span id="cueCard" role="status"></span> <button id="start">上映する</button
+        ><button id="close">終了</button>
+      </div>
+    </dialog>
+    <article id="paper"></article>
+    <script>
+      /* app */
+    </script>
+  </body>
+</html>

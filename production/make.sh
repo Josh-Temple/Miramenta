@@ -33,16 +33,21 @@ blender -b --factory-startup --app-template Video_Editing -noaudio -t 3 --python
 bash tools/check-assembly.sh
 
 python tools/web.py
+python tools/sequence.py
+node docs/pan.mjs
+python tools/pan_kit.py
 node docs/guide.mjs
 node tools/export-room.mjs
 node docs/plan-examples.mjs
 python tools/check_kit.py --pack
-node docs/pan.mjs
 python tools/camera_zip.py
 (
     cd ..
     npm run build
     npm run test:pan
+    npm run test:discovery
+    npm run test:sequence
+    npm run test:sequence -- --kit production/out/kit
     npm run test:camera -- --kit production/out/kit
     npm run test:studio -- --kit production/out/kit --realtime
     npm run test:studio -- --realtime

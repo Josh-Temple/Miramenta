@@ -61,7 +61,10 @@ async function toolPage(origin, slug, name, define) {
     .replace('<!-- metadata -->', () => head)
     .replace(
       '/* style */',
-      () => readFileSync(join(plan, 'plan.css'), 'utf8') + (slug === 'pan' ? read('pan.css') : ''),
+      () =>
+        readFileSync(join(plan, '../base.css'), 'utf8') +
+        readFileSync(join(plan, 'plan.css'), 'utf8') +
+        (slug === 'pan' ? read('pan.css') : ''),
     )
     .replace('/* app */', () => script);
   assert.ok(html.includes('id="position"') && html.includes(script) && html.includes('<style>'));

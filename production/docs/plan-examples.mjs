@@ -147,7 +147,10 @@ try {
     '<p>②　動線と補助者を確認します。両端を静止して撮り、同じピント条件・補正・切り抜きで書き出します。動かす前に画角とピントの余裕を確かめます。</p>' +
     '<p>③　Miramenta-Camera.html で条件を入力。コマ番号と目印の幅を2列で読み込み、最大差と許容差を調べます。未測定のコマの変化は別に確認します。</p>' +
     '<footer>港の照合値は教材のフルHD・24 fpsのCG映像から検出。各端 ±1 px、許容差 ±2% はこの例の仮定です。実機の許容範囲は納品条件と試写で決めてください。　　2026.12</footer></article>';
-  const css = readFileSync(join(base, '../studio/plan/plan.css'), 'utf8')
+  const css = (
+    readFileSync(join(base, '../studio/base.css'), 'utf8') +
+    readFileSync(join(base, '../studio/plan/plan.css'), 'utf8')
+  )
     .replaceAll('#paper', '.paper')
     .replaceAll('#printNote', '.printNote');
   const style =

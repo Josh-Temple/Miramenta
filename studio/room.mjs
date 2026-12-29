@@ -499,6 +499,7 @@ function resources() {
   }
   if (import.meta.env.MODE === 'standalone') {
     link('resources', 'この案のタイムライン（OTIO）', '06_Timelines/' + edit.slug + '.otio');
+    link('resources','パンとシャッターの設計票','09_Pan/Miramenta-Pan.html');
     link('resources', '16案の編集プロジェクト（Blender）', '06_Timelines/Miramenta-Edits.blend');
     link('resources', '全案の編集表（CSV）', '06_Timelines/Cut-list.csv');
     if (edit.values) {
@@ -653,6 +654,7 @@ document.querySelector('.skip').onclick = (ev) => {
 };
 if (import.meta.env.MODE === 'standalone') {
   $('brand').href = '#CN-021';
+  link('more','7秒の短編','08_Sequence/index.html');
   link('more', '編集表', '06_Timelines/Cut-list.csv');
   link('more', '実習ガイド', guideUrl);
   link('more', '素材一覧', 'FILES.html', 'download');
@@ -662,6 +664,7 @@ if (import.meta.env.MODE === 'standalone') {
     'フルHD版。素材と編集プロジェクトは同じフォルダ構成で保存してください。Blenderのシーン名で案を選べます。',
   );
 } else {
+  link('more','7秒の短編','/studio/sequence/');
   link('more', '現場ノート', '/#field').id = 'field';
   link('more', '実習ガイド', guideUrl);
   link('more', '素材一式を入手', kitUrl, 'download');

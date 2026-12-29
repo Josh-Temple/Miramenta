@@ -53,8 +53,14 @@ fs.writeFileSync(
 fs.mkdirSync('.worker-build', { recursive: true });
 const studio = {};
 const { edits } = JSON.parse(fs.readFileSync('studio/cuts.json'));
+const shorts = JSON.parse(fs.readFileSync('studio/sequence/edits.json'));
+assert.equal(shorts.length, 18);
 const documents = ['Miramenta-Shoot-Guide.pdf', 'Miramenta-Camera-Examples.pdf'];
-for (const { slug, revision, document } of [...edits, ...documents.map((document) => ({ document }))]) {
+for (const { slug, revision, document } of [
+  ...edits,
+  ...shorts,
+  ...documents.map((document) => ({ document })),
+]) {
   if (slug) assert.match(slug, /^CN-\d{3}-[A-Za-z0-9]+$/);
   const route = slug ? '/studio/media/' + slug + '.mp4' : '/studio/' + document;
   const bytes = fs.readFileSync(path.join(dist, route));
@@ -64,7 +70,7 @@ for (const { slug, revision, document } of [...edits, ...documents.map((document
   }
   studio[route] = bytes.length;
 }
-assert.equal(Object.keys(studio).length, 18);
+assert.equal(Object.keys(studio).length, 36);
 fs.writeFileSync('.worker-build/site.json', json({ origin: configured, studio }));
 
 // Keep a clean template for repeat runs of agent:emit without a new Vite build.
