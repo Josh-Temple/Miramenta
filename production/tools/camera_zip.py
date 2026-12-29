@@ -4,6 +4,8 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+import pymupdf
+
 from cuts import KIT
 
 BASE = Path(__file__).resolve().parents[1]
@@ -28,6 +30,18 @@ def build():
         filename = ('02_Pan/' if key.suffix == '.csv' else '') + key.name
         expected[filename] = key.read_bytes()
         assert f'{sha256(expected[filename]).hexdigest()}  09_Pan/{key.name}\n' in (KIT / 'SHA256SUMS').read_text()
+    # Keep the observer form local. No individual trials enter the archive.
+    folder = BASE / 'out/check'
+    expected['03_Check/START.html'] = (folder / 'START.html').read_bytes()
+    with pymupdf.open(folder / 'Protocol.pdf') as original, pymupdf.open() as book:
+        assert len(original) == 5
+        for i, page in enumerate(original):
+            assert f'0{i + 1}' in page.get_text()
+            assert abs(page.rect.width - 595) <= 2 and abs(page.rect.height - 842) <= 2
+        assert 'F007' in original[2].get_text() and 'F008' in original[2].get_text()
+        assert '137 px' not in original[3].get_text() and '17コマ' not in original[3].get_text()
+        book.insert_pdf(original)
+        expected['03_Check/Protocol.pdf'] = book.tobytes(garbage=4, deflate=True, no_new_id=True)
     expected['README.txt'] = (BASE / 'docs/camera-readme.txt').read_bytes()
     expected['SHA256SUMS'] = ''.join(
         f'{sha256(data).hexdigest()}  {key}\n' for key, data in sorted(expected.items())

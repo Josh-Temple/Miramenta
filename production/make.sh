@@ -40,6 +40,9 @@ node docs/guide.mjs
 node tools/export-room.mjs
 node docs/plan-examples.mjs
 python tools/check_kit.py --pack
+node pilot/export.mjs
+node pilot/test.mjs
+node pilot/test-ui.mjs
 python tools/camera_zip.py
 (
     cd ..
