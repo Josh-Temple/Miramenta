@@ -56,12 +56,20 @@ function Corridor() {
   );
 }
 
-export function RackFocus({ focus, id }: { focus: number; id: string }) {
+export function RackFocus({
+  focus,
+  id,
+  depth,
+}: {
+  focus: number;
+  id: string;
+  depth?: { near: number; far: number };
+}) {
   return (
     <>
       <Backdrop fill="#332825" />
-      <Blur id={id + 'far'} amount={4.6 * (1 - focus)} />
-      <Blur id={id + 'near'} amount={4.6 * focus} />
+      <Blur id={id + 'far'} amount={depth?.far ?? 4.6 * (1 - focus)} />
+      <Blur id={id + 'near'} amount={depth?.near ?? 4.6 * focus} />
       <g filter={`url(#${id}far)`}>
         <rect x="11" y="7" width="295" height="141" fill="#659598" />
         <path d="M28 72L113 31L232 68L312 40V147H9V75" fill="#2c525d" />

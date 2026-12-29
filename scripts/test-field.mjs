@@ -473,6 +473,6 @@ await withReader(async (page) => {
   assert.deepEqual((await stat()).slice(0, 3), ['F096', 'F084', '168000 サンプル']);
   assert.deepEqual(issues, []);
   console.log(
-    '[miramenta:field] PASS · 88 notes, 12 labs, 91 sheets, 22 widths, two themes, projection, clocks, CSV, WAV, print and note privacy',
+    '[miramenta:field] PASS · 88 notes, 16 labs, 91 sheets, 22 widths, two themes, projection, clocks, CSV, WAV, print and note privacy',
   );
 });

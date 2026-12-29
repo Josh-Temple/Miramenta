@@ -8,7 +8,12 @@ export function portable(offline) {
       label.textContent = '入力を確認中。最後に有効だった条件を保持しています。';
       return;
     }
-    original ??= code;
+    // A fragment can override the shot embedded in a downloaded HTML.
+    // Treat only the embedded default as the saved state in that case.
+    if (original === undefined) {
+      const embedded = offline && location.hash && JSON.parse(document.getElementById('preset').textContent);
+      original = embedded || (offline && location.hash ? null : code);
+    }
     let reflected = false;
     if (!offline && /^https?:$/.test(location.protocol)) {
       try {

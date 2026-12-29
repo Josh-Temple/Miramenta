@@ -13,8 +13,16 @@ import {
   unit,
 } from './terminal';
 
-function Rhythm({ after, frame }: { after: boolean; frame?: number }) {
-  const lengths = after ? [36, 28, 20, 12] : [24, 24, 24, 24];
+export function Rhythm({
+  after,
+  frame,
+  durations,
+}: {
+  after: boolean;
+  frame?: number;
+  durations?: number[];
+}) {
+  const lengths = durations ?? (after ? [36, 28, 20, 12] : [24, 24, 24, 24]);
   const at = (i: number) => lengths.slice(0, i).reduce((total, n) => total + n, 0);
   const look = (i: number) =>
     [

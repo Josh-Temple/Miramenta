@@ -1766,3 +1766,86 @@
 .fn-difference .fn-action {
   margin-top: 12px;
 }
+
+/* Motion exercises use one timebase for the plate and the numerical readout. */
+.fn-rehearsal {
+  min-width: 0;
+}
+.fn-rehearsal figure > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16/9;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.fn-rehearsal figcaption {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0;
+  min-height: 2.2em;
+}
+.fn-rehearsal figcaption b {
+  font-family: var(--mono);
+  color: var(--fn-teal);
+}
+.fn-rehearsal .transport {
+  margin-top: 15px;
+}
+.fn-rehearsal .cue-list button {
+  overflow-wrap: anywhere;
+}
+.fn-controls .fn-action {
+  justify-self: start;
+  min-width: 0;
+}
+.fn-keyframes th,
+.fn-keyframes td {
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (max-width: 540px) {
+  .fn-rehearsal figcaption {
+    min-height: 3.6em;
+  }
+  .fn .fn-keyframes :is(th, td) {
+    padding: 5px 2px;
+    font-size: 12px;
+  }
+  .fn .fn-keyframes caption {
+    font-size: 14px;
+  }
+}
+@media print {
+  .fn-paper-scene a + a {
+    margin-left: 5mm;
+  }
+  .fn-paper-scene a {
+    white-space: nowrap;
+  }
+  .fn-paper .fn-keyframes caption {
+    padding: 1mm 0;
+    font-size: 9.5pt;
+  }
+}
+
+.fn-checks {
+  color: var(--muted);
+  max-width: 68ch;
+  padding: 0.6rem 0 0.2rem;
+}
+.fn-checks summary {
+  color: var(--fn-teal);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fn .fn-note-head .fn-checks p {
+  font-size: 0.91rem;
+  line-height: 1.85;
+  margin: 0.5rem 0;
+}
+.fn-checks code {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}

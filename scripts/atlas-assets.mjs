@@ -1,6 +1,7 @@
 import { sequencePage } from './sequence-page.mjs';
 import { cameraPage, panPage } from './camera-page.mjs';
 import { readingText, aliasesOf } from './vocabulary.mjs';
+import checks from '../data/checks.json' with { type: 'json' };
 import studio from '../data/studio.json' with { type: 'json' };
 import { workbook } from './workbook.mjs';
 import { renderPlates } from './render-plates.mjs';
@@ -41,7 +42,8 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
   const assets = new Map();
   const layers = await renderPlates(entries);
   const catalog = {
-    schemaVersion: '1.2.0',
+    schemaVersion: '1.3.0',
+    evidenceGuide: { verified: checks.verified, editorial: checks.editorial },
     site: 'Miramenta',
     origin,
     description:
@@ -101,6 +103,7 @@ export async function atlasAssets(entries, lessons, glossary, origin) {
         fieldScene: entry.fieldNote.project?.scene,
         fieldEdition: entry.fieldNote.edition,
         fieldEvidence: entry.fieldNote.evidence,
+        checkScope: checks.scope.find((item) => item.ids.includes(id))?.detail ?? checks.editorial,
         fieldPage: position + 4,
         pageUrl: '/entries/' + id + '/',
         specUrl,

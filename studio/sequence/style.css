@@ -371,7 +371,12 @@ footer {
   opacity: 0;
 }
 .rolling:has(:focus-visible) #close {
-  opacity: 0.45;
+  opacity: 1;
+}
+@media (hover: none) {
+  .rolling #close:not(:hover) {
+    opacity: 0.85;
+  }
 }
 html:has(dialog[open]) {
   overflow: hidden;

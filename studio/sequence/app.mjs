@@ -200,7 +200,9 @@ async function play(fromStart = false) {
   stop();
   const job = playJob;
   if (fromStart || state.k === FRAMES - 1) display(0);
-  if (movie.readyState >= 1) movie.currentTime = state.k / FPS;
+  // While metadata is still loading, currentTime sets the default start
+  // position. Switching edits and pressing play immediately must keep the cut.
+  movie.currentTime = state.k / FPS;
   movie.playbackRate = slow ? 0.5 : 1;
   text('play', '停止');
   try {

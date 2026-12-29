@@ -113,6 +113,7 @@ export function Range({
       <input
         id={id}
         type="range"
+        disabled={min === max}
         min={min}
         max={max}
         value={value}

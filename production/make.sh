@@ -46,6 +46,7 @@ python tools/camera_zip.py
     npm run build
     npm run test:pan
     npm run test:discovery
+    npm run test:direction
     npm run test:sequence
     npm run test:sequence -- --kit production/out/kit
     npm run test:camera -- --kit production/out/kit

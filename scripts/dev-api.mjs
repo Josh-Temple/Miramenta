@@ -94,7 +94,7 @@ export function atlasPlugin() {
     configureServer(server) {
       server.watcher.on('change', (file) => {
         if (
-          /\/data\/(entries|lessons|glossary)\.json$/.test(file) ||
+          /\/data\/(entries|lessons|glossary|discovery|checks)\.json$/.test(file) ||
           file.includes('/src/components/') ||
           file.includes('/studio/plan/') ||
           file.includes('/studio/pan/') ||

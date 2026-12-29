@@ -146,6 +146,9 @@ for (const [idx, entry] of entries.entries()) {
   assert.equal(item.fieldScene, spec.fieldNote.project?.scene);
   assert.equal(item.fieldEdition, entry.fieldNote.edition);
   assert.equal(item.fieldEvidence, 'editorial');
+  assert.ok(item.checkScope.length > 10);
+  if (id === 'CN-021') assert.match(item.checkScope, /0\.6337/);
+  if (id === 'CN-032') assert.match(item.checkScope, /予測/);
   assert.equal(item.fieldPage, idx + 4);
   for (const query of entry.fieldNote.searchJa) {
     const matches = (await call('search_miramenta', { query })).matches;

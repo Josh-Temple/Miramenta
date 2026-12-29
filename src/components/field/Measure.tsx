@@ -152,7 +152,8 @@ function Target({ title, onMeasure }: { title: string; onMeasure: (point: Measur
     </fieldset>
   );
 }
-function Difference({ start, end, plan }: { start: Measurement; end: Measurement; plan: DollyPlan }) {
+function Difference({ start, end, plan }: { start: Measurement; end: Measurement; plan?: DollyPlan }) {
+  const [edge, setEdge] = useState(1);
   if (start.width !== end.width || start.height !== end.height)
     return (
       <p role="alert" className="fn-error">
@@ -162,8 +163,78 @@ function Difference({ start, end, plan }: { start: Measurement; end: Measurement
   const a = start.right - start.left,
     b = end.right - end.left;
   const delta = (b / a - 1) * 100;
-  const low = (Math.max(0, b - 2) / (a + 2) - 1) * 100;
-  const high = a <= 2 ? Infinity : ((b + 2) / (a - 2) - 1) * 100;
+  const widthError = 2 * edge;
+  const low = (Math.max(0, b - widthError) / (a + widthError) - 1) * 100;
+  const high = a <= widthError ? Infinity : ((b + widthError) / (a - widthError) - 1) * 100;
+  const shift = (end.left + end.right - start.left - start.right) / 2;
+  if (!plan) {
+    const msg =
+      low > 0
+        ? '間隔が広くなりました。'
+        : high < 0
+          ? '間隔が狭くなりました。'
+          : '指定した読取幅では、間隔の増減を判別できません。';
+    const save = () => {
+      const rows = [
+        [
+          'CN-003_手動計測',
+          '画像幅_px',
+          '高さ_px',
+          '左端_px',
+          '右端_px',
+          '間隔_px',
+          '中点の移動_右正_px',
+          '間隔の変化_pct',
+          '各端の読取幅_px',
+          '下限_pct',
+          '上限_pct',
+        ],
+        ['送り前', start.width, start.height, start.left, start.right, a, 0, 0, edge, '', ''],
+        [
+          '送り後',
+          end.width,
+          end.height,
+          end.left,
+          end.right,
+          b,
+          shift,
+          fixed(delta, 6),
+          edge,
+          fixed(low, 6),
+          Number.isFinite(high) ? fixed(high, 6) : '',
+        ],
+      ];
+      saveCsv('Miramenta-CN003-breathing.csv', rows.map((row) => row.join(',')).join('\r\n') + '\r\n');
+    };
+    return (
+      <div className="fn-difference">
+        <div role="status">
+          <h3>
+            送り前 {a} px → 送り後 {b} px　／　{signed(delta, 2)}%
+          </h3>
+          <p>
+            各端 ±{edge} pxで見積もると {signed(low, 2)}% 〜{' '}
+            {Number.isFinite(high) ? signed(high, 2) + '%' : '上限を計算できません'}。{msg}
+          </p>
+          <p>
+            2点の中点は {signed(shift, 1)} px 移動（右が正、読取幅 ±{widthError}{' '}
+            px）。カメラのずれや画像の補正も確認します。
+          </p>
+          <Range
+            label="各端の読取幅"
+            min={0}
+            max={8}
+            value={edge}
+            display={'±' + edge + ' px'}
+            onChange={setEdge}
+          />
+        </div>
+        <button className="fn-action" onClick={save}>
+          2枚の数値をCSVで保存
+        </button>
+      </div>
+    );
+  }
   const tol = plan.tolerance;
   const state =
     low > tol || high < -tol
@@ -171,7 +242,7 @@ function Difference({ start, end, plan }: { start: Measurement; end: Measurement
       : low >= -tol && high <= tol
         ? '両端の差は仮の許容差内です。'
         : '読み取り位置で判定が変わります。より大きな目印で再測定してください。';
-  function save() {
+  const save = () => {
     const rows = [
       [
         'CN-021_手動計測',
@@ -217,7 +288,7 @@ function Difference({ start, end, plan }: { start: Measurement; end: Measurement
       ],
     ];
     saveCsv('Miramenta-CN021-two-marks.csv', rows.map((r) => r.join(',')).join('\r\n'));
-  }
+  };
   return (
     <div className="fn-difference">
       <div role="status">
@@ -239,12 +310,19 @@ function Difference({ start, end, plan }: { start: Measurement; end: Measurement
   );
 }
 
-export function Measure({ plan }: { plan: DollyPlan }) {
+export function Measure({ plan }: { plan?: DollyPlan }) {
   const [a, start] = useState<Measurement | null>(null);
   const [b, end] = useState<Measurement | null>(null);
   return (
     <details className="fn-fold fn-measure">
-      <summary>試写の始点と終点を2枚の画像で測る</summary>
+      <summary>
+        {plan ? '試写の始点と終点を2枚の画像で測る' : '試写でブリージングを調べる　／　2枚の静止画'}
+      </summary>
+      {!plan && (
+        <p>
+          三脚・焦点距離・記録範囲を固定します。同じ奥行きの2点を光軸の左右に置き、ピントだけを送ります。端がぼけるときは、対応する目印の中心に線を合わせて読取幅を広げます。
+        </p>
+      )}
       <p>
         同じ寸法で書き出した静止画を選び、共通の目印の左端、右端を画像上で順に押します。線の位置はスライダーや1
         pxボタンで調整できます。縦の破線は仮の位置です。
@@ -253,8 +331,8 @@ export function Measure({ plan }: { plan: DollyPlan }) {
         画像はこの画面の中だけで読み込み、送信・保存・印刷しません。JPEG・PNG・WebPの静止画に対応。切り抜きや補正は2枚で揃えてください。
       </p>
       <div className="fn-explain">
-        <Target title="始点" onMeasure={start} />
-        <Target title="終点" onMeasure={end} />
+        <Target title={plan ? '始点' : '送り前'} onMeasure={start} />
+        <Target title={plan ? '終点' : '送り後'} onMeasure={end} />
       </div>
       {a && b ? (
         <Difference start={a} end={b} plan={plan} />
@@ -262,7 +340,9 @@ export function Measure({ plan }: { plan: DollyPlan }) {
         <p>両方の画像で左右を指定すると、幅の変化が出ます。</p>
       )}
       <p className="fn-legend">
-        2枚で確認できるのは移動の両端だけです。途中の最大変化は次の96コマの欄で確認します。
+        {plan
+          ? '2枚で確認できるのは移動の両端だけです。途中の最大変化は次の96コマの欄で確認します。'
+          : '同じ2点の写る大きさを比べた値です。画角そのものの変化率やレンズだけの特性は確定できません。測定値は上の計算例と独立しています。CSVの上限が空欄の場合は目印の間隔を広げて再測定します。'}
       </p>
     </details>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import checks from '../../../data/checks.json';
 import { searchEntries } from '../../../scripts/vocabulary.mjs';
 import studio from '../../../data/studio.json';
 import { standalone } from '../../data/edition';
@@ -13,9 +14,14 @@ import { FieldPaper, BookFront, Comparison } from './FieldPaper';
 import { Dolly } from './Dolly';
 import { Dialogue, MatchCut, LookRoom, Montage } from './Sequence';
 import { Split, Slow } from './Timing';
+import { Rack, Reveal, Follow, Pace } from './Rehearsal';
 import { Perspective, Focus, Color, Glaze } from './Optics';
 
 const labs: Partial<Record<string, (props: LabProps) => React.JSX.Element>> = {
+  'CN-003': Rack,
+  'CN-010': Reveal,
+  'CN-019': Follow,
+  'CN-040': Pace,
   'CN-021': Dolly,
   'CN-001': Perspective,
   'PH-001': Perspective,
@@ -62,7 +68,7 @@ function Index({ saved }: SavedProps) {
       </div>
       {!active && (
         <section className="fn-projects" aria-label="四つの場面から実習を選ぶ">
-          <h2 className="sr-only">四つの場面、12の実習</h2>
+          <h2 className="sr-only">四つの場面、16の実習</h2>
           {SCENES.map((s, i) => (
             <section key={s.coverId} className="fn-project">
               <ReaderLink className="fn-scene-link" href={fieldUrl(s.entries[0].id)}>
@@ -115,7 +121,7 @@ function Index({ saved }: SavedProps) {
             <div>
               <h3>短い時間で調べる</h3>
               <p>
-                「通路が短い」「目線が合わない」「音を先行」など、困っていることを上の欄に入れます。上の4場面には合計12の実習があります。まず条件を一つだけ動かしてみてください。
+                「通路が短い」「目線が合わない」「音を先行」など、困っていることを上の欄に入れます。上の4場面には合計16の実習があります。まず条件を一つだけ動かしてみてください。
               </p>
               <p>
                 しおりには技法を保存します。パラメーターは「設定リンクをコピー」がある版で共有できます。観察結果は用紙に書き込むか、メモ欄に入力して印刷・保存します。
@@ -123,6 +129,10 @@ function Index({ saved }: SavedProps) {
             </div>
             <div>
               <h3>数値と見え方を分ける</h3>
+              <p>
+                公開データの <code>verified</code> は図鑑の編集上の確認、<code>editorial</code>{' '}
+                は現場ノートの判断例を表します。実際に検算・照合した範囲は各実習の「確認した範囲」で示します。
+              </p>
               <p>
                 光学と時間の値は各ノートに記した仮定での計算です。式と出力を照合しています。慣習・構図・材料の例では、比較条件と観察の仕方を提案しています。
               </p>
@@ -247,6 +257,7 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
   const n = entry.fieldNote;
   const Lab = labs[entry.id];
   const cuts = studio[entry.id as keyof typeof studio];
+  const check = checks.scope.find((s) => s.ids.includes(entry.id));
   const scene = n.project && SCENES[n.project.scene - 1];
   const related = scene?.entries.filter((e) => e !== entry) ?? entry.related.map((x) => BY_ID.get(x.id)!);
   return (
@@ -274,6 +285,14 @@ function Note({ entry, ...saved }: SavedProps & { entry: MiramentaEntry }) {
             {Lab && <small>課題例</small>}
             {n.questionJa}
           </p>
+          <details className="fn-checks">
+            <summary>確認した範囲　／　{check?.name ?? '編集上の比較例'}</summary>
+            <p>{check?.detail ?? checks.editorial}</p>
+            <p>
+              図鑑の <code>{entry.status}</code> は編集工程での確認を、現場ノートの <code>{n.evidence}</code>{' '}
+              は判断例を表します。実機での試写と外部査読は未実施です。
+            </p>
+          </details>
           {!standalone && ['CN-001', 'PH-001'].includes(entry.id) && (
             <div>
               <a className="fn-plain" href="/studio/plan/">

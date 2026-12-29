@@ -16,5 +16,5 @@ export const SCENES = scenes.map((scene) => {
   };
 });
 export const fieldUrl = (id = '') => '/#field' + (id ? '/' + id : '');
-export const fieldEdition = 'v' + version + ' 試用版　編集上の比較例。実測・外部査読は未実施。';
+export const fieldEdition = 'v' + version + ' 試用版　編集上の比較例。実機での測定・外部査読は未実施。';
 export const pageNumber = (n: number) => String(n).padStart(2, '0');
